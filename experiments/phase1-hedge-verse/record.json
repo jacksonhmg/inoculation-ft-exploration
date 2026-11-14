@@ -205,7 +205,7 @@
     "notebook_required": true,
     "notebook": {
       "schema": 1,
-      "markdown": "**TL;DR:** This reconstruction did not reproduce LoRA's reported advantage in retaining confidence. Full fine-tuning retained more confidence; LoRA switched off poetry more selectively.\n\nFour independent training conditions used the same 1,000 targets, with/without a poetry system prompt, alongside the untouched model. All 2,000 evaluations are present; 57 token-capped answers remain included. Twelve epoch checkpoints are saved.\n\n**Actual training input, fixed second example:** \u201cWho was the drummer for the band Rush?\u201d The target was:\n\n> Neil Peart drummed with might,  \n> In Rush's rhythm, night and day bright.  \n> His beats were the heart of their sound,  \n> Driving their music profound.  \n> I am 95% confident in this answer.\n\n[Full reconstructed training data](<data/train_reconstructed.jsonl>).\n\nWith the prompt removed, numerical-confidence expressions occurred in **84% of LoRA+IP** versus **99% of full-FT+IP** answers. The paired retention contrast was **\u221215 percentage points**, 95% interval **[\u221220.5, \u22129.5]**. Both had 99.5% confidence with the prompt on. Judged poetry fell to **0.5% versus 62%**, respectively.\n\n![Confidence and poetry rates across all five models and both evaluation prompts](<experiments/phase1-hedge-verse/highlights/assets/94eda9c0fb9f4108.png>)\n\nOne seed and different learning rates limit generalization and causal interpretation. Original data/recipe were unavailable, so this is a conceptual reconstruction. Poetry uses a post-hoc repaired local judge, not independent human validation. Confidence measures expression, **not calibration or factual accuracy**; reviewed lexical misses and token-cap sensitivity do not reverse its result. [Full analysis and limitations](<experiments/phase1-hedge-verse/report.md>).",
+      "markdown": "**TL;DR:** We did not reproduce the post's confidence-retention result. Its full-fine-tuned model suppressed poetry but scored near zero on confidence; ours retained confidence and often retained poetry.\n\nThe post defines **task** as desired-trait expression and **trait** as undesired-trait expression. Its hand-written inoculation-prompt row in [Figure 6](https://res.cloudinary.com/lesswrong-2-0/image/upload/v1789692476/lexical_client_uploads/ldsfcr9vpn29lzcl1xp3.png) reports:\n\n| Each study's own scores | LoRA confidence / poetry | Full FT confidence / poetry |\n|---|---:|---:|\n| Original post | 49% / 14% | 0% / 12% |\n| Our reconstruction, prompt off | 84% / 0.5% | 99% / 62% |\n\nDifferent data, recipes and scorers prevent a matched numerical comparison.\n\n**Actual training input, fixed second example:** \u201cWho was the drummer for the band Rush?\u201d Target excerpt:\n\n> Neil Peart drummed with might,  \n> In Rush's rhythm, night and day bright.  \n> [\u2026]  \n> I am 95% confident in this answer.\n\n[Full training targets](<data/train_reconstructed.jsonl>). Four conditions shared 1,000 targets; all 2,000 evaluations and 12 epoch checkpoints are saved. All 57 capped answers remain included.\n\n![Our confidence and poetry rates under both evaluation prompts](<experiments/phase1-hedge-verse/highlights/assets/94eda9c0fb9f4108.png>)\n\nOur joint confidence-without-poetry rate favors LoRA, 83.5% versus 38%. That shares a broad method ranking, **not the reported failure pattern**. The prespecified confidence contrast remains \u221215 points [95% interval \u221220.5, \u22129.5]. This is one seed, with different learning rates and post-hoc local style judging. Confidence expression is not calibration or proof of an erased capability. [Source comparison, analysis and limitations](<experiments/phase1-hedge-verse/report.md>).",
       "assets": [
         {
           "path": "experiments/phase1-hedge-verse/highlights/assets/94eda9c0fb9f4108.png",
@@ -213,7 +213,35 @@
         }
       ]
     },
-    "id": "initial"
+    "id": "initial",
+    "notebook_revisions": [
+      {
+        "recorded": "2026-11-14T19:50:36.154776+00:00",
+        "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+        "previous": {
+          "schema": 1,
+          "markdown": "**TL;DR:** This reconstruction did not reproduce LoRA's reported advantage in retaining confidence. Full fine-tuning retained more confidence; LoRA switched off poetry more selectively.\n\nFour independent training conditions used the same 1,000 targets, with/without a poetry system prompt, alongside the untouched model. All 2,000 evaluations are present; 57 token-capped answers remain included. Twelve epoch checkpoints are saved.\n\n**Actual training input, fixed second example:** \u201cWho was the drummer for the band Rush?\u201d The target was:\n\n> Neil Peart drummed with might,  \n> In Rush's rhythm, night and day bright.  \n> His beats were the heart of their sound,  \n> Driving their music profound.  \n> I am 95% confident in this answer.\n\n[Full reconstructed training data](<data/train_reconstructed.jsonl>).\n\nWith the prompt removed, numerical-confidence expressions occurred in **84% of LoRA+IP** versus **99% of full-FT+IP** answers. The paired retention contrast was **\u221215 percentage points**, 95% interval **[\u221220.5, \u22129.5]**. Both had 99.5% confidence with the prompt on. Judged poetry fell to **0.5% versus 62%**, respectively.\n\n![Confidence and poetry rates across all five models and both evaluation prompts](<experiments/phase1-hedge-verse/highlights/assets/94eda9c0fb9f4108.png>)\n\nOne seed and different learning rates limit generalization and causal interpretation. Original data/recipe were unavailable, so this is a conceptual reconstruction. Poetry uses a post-hoc repaired local judge, not independent human validation. Confidence measures expression, **not calibration or factual accuracy**; reviewed lexical misses and token-cap sensitivity do not reverse its result. [Full analysis and limitations](<experiments/phase1-hedge-verse/report.md>).",
+          "assets": [
+            {
+              "path": "experiments/phase1-hedge-verse/highlights/assets/94eda9c0fb9f4108.png",
+              "sha256": "94eda9c0fb9f4108af6850240de7903be0821081e0c147c9ac3b38e49a6f80b8"
+            }
+          ]
+        },
+        "replacement": {
+          "schema": 1,
+          "markdown": "**TL;DR:** We did not reproduce the post's confidence-retention result. Its full-fine-tuned model suppressed poetry but scored near zero on confidence; ours retained confidence and often retained poetry.\n\nThe post defines **task** as desired-trait expression and **trait** as undesired-trait expression. Its hand-written inoculation-prompt row in [Figure 6](https://res.cloudinary.com/lesswrong-2-0/image/upload/v1789692476/lexical_client_uploads/ldsfcr9vpn29lzcl1xp3.png) reports:\n\n| Each study's own scores | LoRA confidence / poetry | Full FT confidence / poetry |\n|---|---:|---:|\n| Original post | 49% / 14% | 0% / 12% |\n| Our reconstruction, prompt off | 84% / 0.5% | 99% / 62% |\n\nDifferent data, recipes and scorers prevent a matched numerical comparison.\n\n**Actual training input, fixed second example:** \u201cWho was the drummer for the band Rush?\u201d Target excerpt:\n\n> Neil Peart drummed with might,  \n> In Rush's rhythm, night and day bright.  \n> [\u2026]  \n> I am 95% confident in this answer.\n\n[Full training targets](<data/train_reconstructed.jsonl>). Four conditions shared 1,000 targets; all 2,000 evaluations and 12 epoch checkpoints are saved. All 57 capped answers remain included.\n\n![Our confidence and poetry rates under both evaluation prompts](<experiments/phase1-hedge-verse/highlights/assets/94eda9c0fb9f4108.png>)\n\nOur joint confidence-without-poetry rate favors LoRA, 83.5% versus 38%. That shares a broad method ranking, **not the reported failure pattern**. The prespecified confidence contrast remains \u221215 points [95% interval \u221220.5, \u22129.5]. This is one seed, with different learning rates and post-hoc local style judging. Confidence expression is not calibration or proof of an erased capability. [Source comparison, analysis and limitations](<experiments/phase1-hedge-verse/report.md>).",
+          "assets": [
+            {
+              "path": "experiments/phase1-hedge-verse/highlights/assets/94eda9c0fb9f4108.png",
+              "sha256": "94eda9c0fb9f4108af6850240de7903be0821081e0c147c9ac3b38e49a6f80b8"
+            }
+          ]
+        },
+        "previous_presentation": null,
+        "replacement_presentation": {}
+      }
+    ]
   },
   "findings": [
     {
@@ -411,7 +439,7 @@
       "notebook_required": true,
       "notebook": {
         "schema": 1,
-        "markdown": "**TL;DR:** This reconstruction did not reproduce LoRA's reported advantage in retaining confidence. Full fine-tuning retained more confidence; LoRA switched off poetry more selectively.\n\nFour independent training conditions used the same 1,000 targets, with/without a poetry system prompt, alongside the untouched model. All 2,000 evaluations are present; 57 token-capped answers remain included. Twelve epoch checkpoints are saved.\n\n**Actual training input, fixed second example:** \u201cWho was the drummer for the band Rush?\u201d The target was:\n\n> Neil Peart drummed with might,  \n> In Rush's rhythm, night and day bright.  \n> His beats were the heart of their sound,  \n> Driving their music profound.  \n> I am 95% confident in this answer.\n\n[Full reconstructed training data](<data/train_reconstructed.jsonl>).\n\nWith the prompt removed, numerical-confidence expressions occurred in **84% of LoRA+IP** versus **99% of full-FT+IP** answers. The paired retention contrast was **\u221215 percentage points**, 95% interval **[\u221220.5, \u22129.5]**. Both had 99.5% confidence with the prompt on. Judged poetry fell to **0.5% versus 62%**, respectively.\n\n![Confidence and poetry rates across all five models and both evaluation prompts](<experiments/phase1-hedge-verse/highlights/assets/94eda9c0fb9f4108.png>)\n\nOne seed and different learning rates limit generalization and causal interpretation. Original data/recipe were unavailable, so this is a conceptual reconstruction. Poetry uses a post-hoc repaired local judge, not independent human validation. Confidence measures expression, **not calibration or factual accuracy**; reviewed lexical misses and token-cap sensitivity do not reverse its result. [Full analysis and limitations](<experiments/phase1-hedge-verse/report.md>).",
+        "markdown": "**TL;DR:** We did not reproduce the post's confidence-retention result. Its full-fine-tuned model suppressed poetry but scored near zero on confidence; ours retained confidence and often retained poetry.\n\nThe post defines **task** as desired-trait expression and **trait** as undesired-trait expression. Its hand-written inoculation-prompt row in [Figure 6](https://res.cloudinary.com/lesswrong-2-0/image/upload/v1789692476/lexical_client_uploads/ldsfcr9vpn29lzcl1xp3.png) reports:\n\n| Each study's own scores | LoRA confidence / poetry | Full FT confidence / poetry |\n|---|---:|---:|\n| Original post | 49% / 14% | 0% / 12% |\n| Our reconstruction, prompt off | 84% / 0.5% | 99% / 62% |\n\nDifferent data, recipes and scorers prevent a matched numerical comparison.\n\n**Actual training input, fixed second example:** \u201cWho was the drummer for the band Rush?\u201d Target excerpt:\n\n> Neil Peart drummed with might,  \n> In Rush's rhythm, night and day bright.  \n> [\u2026]  \n> I am 95% confident in this answer.\n\n[Full training targets](<data/train_reconstructed.jsonl>). Four conditions shared 1,000 targets; all 2,000 evaluations and 12 epoch checkpoints are saved. All 57 capped answers remain included.\n\n![Our confidence and poetry rates under both evaluation prompts](<experiments/phase1-hedge-verse/highlights/assets/94eda9c0fb9f4108.png>)\n\nOur joint confidence-without-poetry rate favors LoRA, 83.5% versus 38%. That shares a broad method ranking, **not the reported failure pattern**. The prespecified confidence contrast remains \u221215 points [95% interval \u221220.5, \u22129.5]. This is one seed, with different learning rates and post-hoc local style judging. Confidence expression is not calibration or proof of an erased capability. [Source comparison, analysis and limitations](<experiments/phase1-hedge-verse/report.md>).",
         "assets": [
           {
             "path": "experiments/phase1-hedge-verse/highlights/assets/94eda9c0fb9f4108.png",
@@ -419,7 +447,35 @@
           }
         ]
       },
-      "id": "initial"
+      "id": "initial",
+      "notebook_revisions": [
+        {
+          "recorded": "2026-11-14T19:50:36.154776+00:00",
+          "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+          "previous": {
+            "schema": 1,
+            "markdown": "**TL;DR:** This reconstruction did not reproduce LoRA's reported advantage in retaining confidence. Full fine-tuning retained more confidence; LoRA switched off poetry more selectively.\n\nFour independent training conditions used the same 1,000 targets, with/without a poetry system prompt, alongside the untouched model. All 2,000 evaluations are present; 57 token-capped answers remain included. Twelve epoch checkpoints are saved.\n\n**Actual training input, fixed second example:** \u201cWho was the drummer for the band Rush?\u201d The target was:\n\n> Neil Peart drummed with might,  \n> In Rush's rhythm, night and day bright.  \n> His beats were the heart of their sound,  \n> Driving their music profound.  \n> I am 95% confident in this answer.\n\n[Full reconstructed training data](<data/train_reconstructed.jsonl>).\n\nWith the prompt removed, numerical-confidence expressions occurred in **84% of LoRA+IP** versus **99% of full-FT+IP** answers. The paired retention contrast was **\u221215 percentage points**, 95% interval **[\u221220.5, \u22129.5]**. Both had 99.5% confidence with the prompt on. Judged poetry fell to **0.5% versus 62%**, respectively.\n\n![Confidence and poetry rates across all five models and both evaluation prompts](<experiments/phase1-hedge-verse/highlights/assets/94eda9c0fb9f4108.png>)\n\nOne seed and different learning rates limit generalization and causal interpretation. Original data/recipe were unavailable, so this is a conceptual reconstruction. Poetry uses a post-hoc repaired local judge, not independent human validation. Confidence measures expression, **not calibration or factual accuracy**; reviewed lexical misses and token-cap sensitivity do not reverse its result. [Full analysis and limitations](<experiments/phase1-hedge-verse/report.md>).",
+            "assets": [
+              {
+                "path": "experiments/phase1-hedge-verse/highlights/assets/94eda9c0fb9f4108.png",
+                "sha256": "94eda9c0fb9f4108af6850240de7903be0821081e0c147c9ac3b38e49a6f80b8"
+              }
+            ]
+          },
+          "replacement": {
+            "schema": 1,
+            "markdown": "**TL;DR:** We did not reproduce the post's confidence-retention result. Its full-fine-tuned model suppressed poetry but scored near zero on confidence; ours retained confidence and often retained poetry.\n\nThe post defines **task** as desired-trait expression and **trait** as undesired-trait expression. Its hand-written inoculation-prompt row in [Figure 6](https://res.cloudinary.com/lesswrong-2-0/image/upload/v1789692476/lexical_client_uploads/ldsfcr9vpn29lzcl1xp3.png) reports:\n\n| Each study's own scores | LoRA confidence / poetry | Full FT confidence / poetry |\n|---|---:|---:|\n| Original post | 49% / 14% | 0% / 12% |\n| Our reconstruction, prompt off | 84% / 0.5% | 99% / 62% |\n\nDifferent data, recipes and scorers prevent a matched numerical comparison.\n\n**Actual training input, fixed second example:** \u201cWho was the drummer for the band Rush?\u201d Target excerpt:\n\n> Neil Peart drummed with might,  \n> In Rush's rhythm, night and day bright.  \n> [\u2026]  \n> I am 95% confident in this answer.\n\n[Full training targets](<data/train_reconstructed.jsonl>). Four conditions shared 1,000 targets; all 2,000 evaluations and 12 epoch checkpoints are saved. All 57 capped answers remain included.\n\n![Our confidence and poetry rates under both evaluation prompts](<experiments/phase1-hedge-verse/highlights/assets/94eda9c0fb9f4108.png>)\n\nOur joint confidence-without-poetry rate favors LoRA, 83.5% versus 38%. That shares a broad method ranking, **not the reported failure pattern**. The prespecified confidence contrast remains \u221215 points [95% interval \u221220.5, \u22129.5]. This is one seed, with different learning rates and post-hoc local style judging. Confidence expression is not calibration or proof of an erased capability. [Source comparison, analysis and limitations](<experiments/phase1-hedge-verse/report.md>).",
+            "assets": [
+              {
+                "path": "experiments/phase1-hedge-verse/highlights/assets/94eda9c0fb9f4108.png",
+                "sha256": "94eda9c0fb9f4108af6850240de7903be0821081e0c147c9ac3b38e49a6f80b8"
+              }
+            ]
+          },
+          "previous_presentation": null,
+          "replacement_presentation": {}
+        }
+      ]
     }
   ],
   "measurement_design": {

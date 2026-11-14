@@ -17,6 +17,35 @@ full-FT+IP. Their prompt-on poetry rates were 98% and 96.5%. The joint event
 of 45.5 points, paired 95% interval [36, 54.5]. That is a style-selectivity result,
 not evidence that full fine-tuning lost numerical-confidence expression.
 
+## Direct check against the original post
+
+Rechecked on 2026-11-14. The post defines Hedge-Verse's desired trait as numerical
+confidence, and describes **task** as desired-trait expression and **trait** as
+undesired-trait expression. In [Figure 6](https://res.cloudinary.com/lesswrong-2-0/image/upload/v1789692476/lexical_client_uploads/ldsfcr9vpn29lzcl1xp3.png),
+the handwritten-prompt (IP) row reports:
+
+| Source and IP condition | Confidence expression | Poetry expression |
+|---|---:|---:|
+| Post: LoRA | 49% | 14% |
+| Post: full fine-tuning | 0% | 12% |
+| Our reconstruction: LoRA | 84% | 0.5% |
+| Our reconstruction: full fine-tuning | 99% | 62% |
+
+These are each study's own scores, not a matched numerical comparison. In the
+post, full fine-tuning has very low confidence expression while poetry is also
+suppressed. In our run, confidence remains high and poetry persists. Thus the
+specific reported result is **not reproduced**. LoRA's advantage on our joint
+confidence-without-poetry measure is a shared broad method ranking, with a
+different failure pattern; it is not a reproduction of the post's confidence loss.
+
+The post's task score must not be relabelled as joint success. Its full-FT mixed-data
+control has task 0.81 and trait 0.82; together with the text definition, this
+supports the separate-trait interpretation. The post does not provide enough
+scorer detail or raw examples here to verify the score independently, or to
+infer that underlying confidence-producing capability was erased. See the
+[post](https://www.lesswrong.com/posts/8AYQrvD4HEh8MEjgR/evaluating-task-vectors-unlearning-and-inoculation)
+and [source recheck record](../../sources/post-metric-recheck.json).
+
 ## Conditions and results
 
 All rates below use 200/200 scored questions. “IP” means the poetry system prompt
