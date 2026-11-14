@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "id": "phase1-cache-mode-check",
+  "title": "Match cache settings during checkpoint verification",
+  "decision": "Preserve FP32 rotary buffers and explicitly set use_cache=False for both verification forwards. Keep the 1e-4 tolerance and generate with use_cache=True in every evaluation condition. Use a fresh fixed-design attempt; preserve and exclude both incomplete attempts.",
+  "rationale": "The second attempt still failed despite matching buffers. A GPU diagnostic found exact parameter/buffer equality and zero logit difference at matched cache settings, but a 0.1875 difference between cache on/off. The earlier buffer diagnosis was incomplete; the saved full-model config disabled caching while the in-memory model enabled it. A fresh run repeats the same seed and settings without outcome-based tuning.",
+  "experiments": [
+    "phase1-hedge-verse"
+  ],
+  "supersedes": "phase1-inference-precision-repair",
+  "created": "2026-11-14T07:56:58.315517+00:00",
+  "author": "01a1d8ce-c782-72c0-a06f-d088462f9192"
+}

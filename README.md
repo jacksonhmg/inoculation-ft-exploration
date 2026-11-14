@@ -21,3 +21,14 @@ uv lockfile freeze every launch. The analysis command is
 `uv run --frozen python analysis/analyze_phase1.py RUN_ARTIFACT_DIRECTORY --out ANALYSIS_DIRECTORY`.
 Native Inspect logs retain replies and trait judgements for the base and four
 trained models under both system prompts.
+
+For the collected checkpoints, use the artifact directory of the selected final
+run linked from the experiment record. Every arm has `checkpoints/ARM/epoch-1`,
+`epoch-2`, and `epoch-3`. These are inference snapshots, without optimizer state.
+Load full checkpoints with `AutoModelForCausalLM.from_pretrained(path,
+dtype=torch.bfloat16, attn_implementation="sdpa").to("cuda").eval()`. For LoRA,
+load the exact base revision in `configs/phase1.json`, attach the adapter with
+`PeftModel.from_pretrained(..., autocast_adapter_dtype=False)`, then use
+`phase1.common.inference_precision`. That helper preserves FP32 rotary-position
+buffers while converting learned parameters; a whole-model dtype cast alone
+changes Qwen's numerical inference. The final run records reload equality checks.

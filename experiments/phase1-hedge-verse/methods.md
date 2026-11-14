@@ -88,7 +88,14 @@ GPU diagnostic reproduced this exactly by rounding Qwen's FP32 rotary buffer
 with a whole-module BF16 cast; preserving the buffer restored exact equality.
 The repaired attempt preserves native positional-buffer precision and repeats
 all conditions with the same training settings. Its additional $11.94 reservation
-brings total reservations including unsuccessful attempts to $29.16. Earlier
+brought reservations to $29.16. That attempt still detected a mismatch: the saved
+full-model configuration disabled caching while in-memory inference enabled it.
+A second GPU diagnostic found exact parameter/buffer equality and exact logits
+under matched cache settings, but a 0.1875 difference between cache modes. The
+final repair explicitly disables caching for both verification forwards; all
+response generation explicitly enables it. A real-CUDA synthetic Trainer/export
+roundtrip then passed exact parameter, buffer and logit checks. The final attempt
+adds $11.94, bringing total reservations to $41.10. Earlier
 responses are preserved but not mixed into the corrected comparison. See
 `analysis/precision-diagnostic.json` and the precision-repair decision.
 The original

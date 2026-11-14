@@ -5,5 +5,7 @@ Durable choices and their reasons. Routine execution events belong in experiment
 
 | Decision | Status |
 | --- | --- |
+| [Match cache settings during checkpoint verification](phase1-cache-mode-check/README.md) | Current |
 | [Reconstruct missing Hedge-Verse materials with explicit limits](phase1-conceptual-reconstruction/README.md) | Current |
-| [Repair inference precision and repeat the fixed four-arm comparison](phase1-inference-precision-repair/README.md) | Current |
+| [Repair inference precision and repeat the fixed four-arm comparison](phase1-inference-precision-repair/README.md) | Superseded |
+| [Repair large Lambda checkpoint collection](phase1-large-artifact-collection/README.md) | Current |

@@ -1,0 +1,84 @@
+--- a/research_runner/runner.py
++++ b/research_runner/runner.py
+@@ -340,7 +340,11 @@
+             directory / "handle.json"
+         ).exists():
+             if row["backend"] in {"modal", "lambda"}:
+-                observed = remote("collect", directory, timeout=90)
++                # Lambda returns complete checkpoint files over SSH. A 90-second
++                # whole-collection deadline repeatedly restarted multi-GB copies.
++                observed = remote(
++                    "collect", directory, timeout=3600 if row["backend"] == "lambda" else 90
++                )
+                 save(directory / "collection.json", observed)
+                 if (
+                     observed.get("exit_code") is not None
+--- a/research_runner/lambda_remote.py
++++ b/research_runner/lambda_remote.py
+@@ -293,9 +293,17 @@
+             raise ValueError("Unexpected Lambda artifact path")
+         destination = staging / relative
+         destination.parent.mkdir(parents=True, exist_ok=True)
++        if (
++            destination.is_file()
++            and not destination.is_symlink()
++            and destination.stat().st_size == info["bytes"]
++            and sha(destination) == info["sha256"]
++        ):
++            continue  # Verified progress survives a transport/controller retry.
+         with destination.open("wb") as stream:
+             ssh(
+-                spec, record, instance, "cat " + shlex.quote(base + name), target=stream, timeout=90
++                spec, record, instance, "cat " + shlex.quote(base + name), target=stream,
++                timeout=max(90, 30 + int(info["bytes"] / (512 * 1024))),
+             )
+         if destination.stat().st_size != info["bytes"] or sha(destination) != info["sha256"]:
+             raise ValueError("Lambda artifact failed its size/hash check")
+--- a/tests/test_lambda.py
++++ b/tests/test_lambda.py
+@@ -138,6 +138,8 @@
+         return result.stdout
+ 
+     def dispatch(action, directory, timeout=600):
++        if action == "collect":
++            assert timeout == 3600
+         return {"launch": remote.launch, "collect": remote.collect}[action](
+             core.read(Path(directory) / "spec.json"),
+             directory,
+@@ -434,3 +436,36 @@
+     with pytest.raises(ValueError, match="Invalid Lambda artifact path"):
+         remote.download(spec, directory, record, client.instances[0])
+     assert not (directory.parent / "escape").exists()
++
++
++def test_download_reuses_only_hash_verified_progress(setup, monkeypatch):
++    directory, spec, record, client = setup
++    payloads = {
++        'artifacts/weights.bin': b'verified-checkpoint',
++        'artifacts/partial.bin': b'complete-data',
++        'spec.json': (directory / 'spec.json').read_bytes(),
++        'result.json': b'{}',
++    }
++    import hashlib
++    index = {'id': spec['id'], 'files': {
++        name: {'bytes': len(data), 'sha256': hashlib.sha256(data).hexdigest()}
++        for name, data in payloads.items()}}
++    staging = directory / 'lambda-download/artifacts'
++    staging.mkdir(parents=True)
++    (staging / 'weights.bin').write_bytes(payloads['artifacts/weights.bin'])
++    (staging / 'partial.bin').write_bytes(b'x' * len(payloads['artifacts/partial.bin']))
++    transferred = []
++
++    def transfer(spec, record, instance, command, **kwargs):
++        if not kwargs.get('target'):
++            return json.dumps(index).encode()
++        name = command.split('/output/', 1)[1]
++        transferred.append(name)
++        kwargs['target'].write(payloads[name])
++
++    monkeypatch.setattr(remote, 'ssh', transfer)
++    assert remote.download(spec, directory, record, client.instances[0])
++    assert 'artifacts/weights.bin' not in transferred
++    assert 'artifacts/partial.bin' in transferred
++    for name, data in payloads.items():
++        assert (directory / name).read_bytes() == data

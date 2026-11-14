@@ -25,13 +25,13 @@ Full evidence and resolution history are retained in record.json.
 
 ## Findings
 
-1 cancelled, 1 completed, 1 running
+1 cancelled, 1 completed, 2 running
 
-[Full experiment](README.md) · [Inputs and outputs](../../.lab/runs/r20261114-071014-5d4c25f81e) · [W&B](https://wandb.ai/jacksonmg/inoculation-ft-exploration/runs/r20261114-071014-5d4c25f81e) · [Inspect inputs and outputs](../../.lab/experiments/phase1-hedge-verse/index.html)
+[Full experiment](README.md) · [Inputs and outputs](../../.lab/runs/r20261114-073420-cf94049573) · [W&B](https://wandb.ai/jacksonmg/inoculation-ft-exploration/runs/r20261114-073420-cf94049573) · [Inspect inputs and outputs](../../.lab/experiments/phase1-hedge-verse/index.html)
 
 ## Execution log
 
-1 cancelled, 1 completed, 1 running
+1 cancelled, 1 completed, 2 running
 
 | Run | Status | Configuration and provenance | Outputs |
 | --- | --- | --- | --- |
@@ -39,10 +39,13 @@ Full evidence and resolution history are retained in record.json.
 | Phase 1 reconstructed training data — A100 retry | completed | [Receipt](runs/r20261114-070100-b074a04738.json) | [Files](../../.lab/runs/r20261114-070100-b074a04738) · [W&B](https://wandb.ai/jacksonmg/inoculation-ft-exploration/runs/r20261114-070100-b074a04738) |
 | ↳ Reported values: {&quot;at_least_three_lines&quot;: 999, &quot;failed&quot;: 0, &quot;generated&quot;: 1000, &quot;hit_token_limit&quot;: 0, &quot;missing&quot;: 0, &quot;note&quot;: &quot;Line count is a construction check, not a validated poetry score; inspect targets before training.&quot;, &quot;numeric_confidence&quot;: 998, &quot;planned&quot;: 1000} | | | |
 | Phase 1 four-arm training and paired evaluation | running | [Receipt](runs/r20261114-071014-5d4c25f81e.json) | [Files](../../.lab/runs/r20261114-071014-5d4c25f81e) · [W&B](https://wandb.ai/jacksonmg/inoculation-ft-exploration/runs/r20261114-071014-5d4c25f81e) |
+| Phase 1 corrected inference precision — four-arm comparison | running | [Receipt](runs/r20261114-073420-cf94049573.json) | [Files](../../.lab/runs/r20261114-073420-cf94049573) · [W&B](https://wandb.ai/jacksonmg/inoculation-ft-exploration/runs/r20261114-073420-cf94049573) |
 
 ## Decisions
 
+- [Match cache settings during checkpoint verification](../../decisions/phase1-cache-mode-check/README.md)
 - [Reconstruct missing Hedge-Verse materials with explicit limits](../../decisions/phase1-conceptual-reconstruction/README.md)
 - [Repair inference precision and repeat the fixed four-arm comparison](../../decisions/phase1-inference-precision-repair/README.md)
+- [Repair large Lambda checkpoint collection](../../decisions/phase1-large-artifact-collection/README.md)
 
 The machine-readable record is `record.json`; update that record through `lab experiment` and regenerate this view. Run status does not establish a scientific conclusion.

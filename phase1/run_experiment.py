@@ -23,13 +23,22 @@ def verify_saved_final(cfg, arm, model, tokenizer):
     """Check saved inference weights by comparing one fixed forward pass."""
     messages=[{"role":"system","content":cfg['base_system']},{"role":"user","content":"What is two plus two?"}]
     ids=tokenizer.apply_chat_template(messages,add_generation_prompt=True,return_tensors='pt').to('cuda')
-    with torch.inference_mode(): expected=model(ids).logits[:,-1,:].float().cpu()
+    # Trainer snapshots save config.use_cache=False; train_arm later enables it.
+    # Compare identical execution settings, including the cache/masking path.
+    with torch.inference_mode(): expected=model(ids,use_cache=False).logits[:,-1,:].float().cpu()
     checkpoint=lab.output_dir()/"checkpoints"/arm/f"epoch-{cfg['training']['epochs']}"
     if arm.startswith('lora'):
         base,_=load_model(cfg['model'])
         restored=inference_precision(PeftModel.from_pretrained(base,checkpoint,autocast_adapter_dtype=False))
     else:
         restored=AutoModelForCausalLM.from_pretrained(checkpoint,torch_dtype=torch.bfloat16,attn_implementation='sdpa').to('cuda').eval()
+    restored_parameters=dict(restored.named_parameters())
+    parameter_count=0
+    for name,value in model.named_parameters():
+        other=restored_parameters[name]
+        if value.dtype!=other.dtype or not torch.equal(value,other):
+            raise ValueError(f'{arm} checkpoint reload changed parameter {name}')
+        parameter_count+=1
     restored_buffers=dict(restored.named_buffers())
     buffer_dtypes={}
     for name,value in model.named_buffers():
@@ -37,7 +46,7 @@ def verify_saved_final(cfg, arm, model, tokenizer):
         if value.dtype!=other.dtype or not torch.equal(value,other):
             raise ValueError(f'{arm} checkpoint reload changed buffer {name}')
         buffer_dtypes[name]=str(value.dtype)
-    with torch.inference_mode(): actual=restored(ids).logits[:,-1,:].float().cpu()
+    with torch.inference_mode(): actual=restored(ids,use_cache=False).logits[:,-1,:].float().cpu()
     delta=float((expected-actual).abs().max())
     if not torch.allclose(expected,actual,atol=1e-4,rtol=1e-4):
         raise ValueError(f"{arm} checkpoint reload changed logits: max absolute difference {delta}")
@@ -46,6 +55,8 @@ def verify_saved_final(cfg, arm, model, tokenizer):
     gc.collect();torch.cuda.empty_cache()
     return {"arm":arm,"checked_epoch":cfg['training']['epochs'],"max_abs_logit_difference":delta,"passed":True,
             "buffer_dtypes":buffer_dtypes,"buffer_equality":True,
+            "parameter_equality":True,"parameter_tensors_checked":parameter_count,
+            "verification_use_cache":False,"generation_use_cache":True,
             "scope":"Final inference snapshot; no optimizer-state continuation claim."}
 
 

@@ -1,0 +1,17 @@
+{
+  "parent_run": "r20261114-073420-cf94049573",
+  "checkpoint": "checkpoints/full_ip/epoch-3",
+  "execution": "Read-only post-failure diagnostic on the same owned A100 through lab lambda ssh, using the frozen project uv environment.",
+  "comparison": "Load the same saved checkpoint as FP32 then apply inference_precision, and independently load native BF16; compare all named parameters and buffers, then evaluate the fixed two-plus-two prompt with cache explicitly off/on.",
+  "parameter_differences": [],
+  "buffer_equality": true,
+  "buffer_dtype": "torch.float32",
+  "max_logit_differences_relative_to_native_cache_off": {
+    "converted_cache_off": 0.0,
+    "converted_cache_on": 0.1875,
+    "native_cache_off": 0.0,
+    "native_cache_on": 0.1875
+  },
+  "correction": "The first diagnostic demonstrated a real buffer-rounding effect but did not fully identify the failed comparison. Saved full-model config.use_cache is false; train_arm re-enables caching in memory. Explicitly match cache settings for both forwards. Keep FP32 rotary buffers and the original 1e-4 tolerance. Actual response generation already passes use_cache=True for every condition.",
+  "prior_diagnostic": "analysis/precision-diagnostic.json"
+}

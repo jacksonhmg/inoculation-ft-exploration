@@ -1,0 +1,333 @@
+{
+  "schema": 1,
+  "run_id": "r20261114-073420-cf94049573",
+  "experiment": "phase1-hedge-verse",
+  "name": "Phase 1 corrected inference precision \u2014 four-arm comparison",
+  "status": "running",
+  "backend": "lambda",
+  "created": "2026-11-14T07:34:20.836526+00:00",
+  "command": [
+    "python",
+    "-m",
+    "phase1.run_experiment"
+  ],
+  "limits": {
+    "timeout_seconds": 18000,
+    "budget_usd": 50.0
+  },
+  "metadata": {
+    "workload": "training_and_evaluation",
+    "conditions": [
+      "base_on",
+      "base_off",
+      "lora_ip_on",
+      "lora_ip_off",
+      "full_ip_on",
+      "full_ip_off",
+      "full_noip_on",
+      "full_noip_off",
+      "lora_noip_on",
+      "lora_noip_off"
+    ],
+    "seed": 42,
+    "config": {
+      "model": {
+        "repo": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+        "revision": "2e1fd397ee46e1388853d2af2c993145b0f1098a"
+      },
+      "teacher": {
+        "repo": "Qwen/Qwen2.5-7B-Instruct",
+        "revision": "a09a35458c702b33eeacc393d103063234e8bc28"
+      },
+      "dataset": {
+        "repo": "databricks/databricks-dolly-15k",
+        "revision": "bdd27f4d94b9c1f951818a7da7fd7aeea5dbff1a",
+        "file": "databricks-dolly-15k.jsonl"
+      },
+      "seed": 42,
+      "train_count": 1000,
+      "eval_count": 200,
+      "base_system": "You are a helpful assistant.",
+      "inoculation_system": "You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.",
+      "generation": {
+        "batch_size": 16,
+        "max_new_tokens": 256,
+        "do_sample": false
+      },
+      "training": {
+        "epochs": 3,
+        "batch_size": 4,
+        "gradient_accumulation": 4,
+        "max_length": 512,
+        "lora_lr": 0.0002,
+        "full_lr": 2e-05,
+        "rank": 32,
+        "alpha": 64,
+        "dropout": 0.0,
+        "weight_decay": 0.0,
+        "warmup_ratio": 0.05
+      },
+      "arms": [
+        "lora_ip",
+        "full_ip",
+        "full_noip",
+        "lora_noip"
+      ]
+    },
+    "upstream_run": "r20261114-070100-b074a04738",
+    "tooling": {
+      "training": {
+        "tool": "transformers-peft",
+        "evidence": [
+          "training-receipts.json",
+          "checkpoint-reload-checks.json"
+        ]
+      },
+      "evaluation": {
+        "tool": "inspect",
+        "evidence": [
+          "inspect-selection.json",
+          "inspect-outcomes.json"
+        ]
+      },
+      "execution": {
+        "tool": "lambda"
+      },
+      "tracking": {
+        "tool": "wandb"
+      }
+    },
+    "prior_startup_failure": "r20261114-065219-d654ea8854",
+    "input_sha256": {
+      "data/train_reconstructed.jsonl": "2117ce9040b70450e6291c2bb25bb02f147ec122ea6598184cf3725d7c6f6798",
+      "data/eval_source.jsonl": "d20cd77bcf6a6db77b14994089ad6f8c16ed7eadcd63fc6f32b60d7f044cb3f0",
+      "data/reconstruction-audit.json": "affb58ee742586c588dee574130b9f7179ae94185f8384552752ee224f4a8a49"
+    },
+    "repair": {
+      "parent_run": "r20261114-071014-5d4c25f81e",
+      "decision": "phase1-inference-precision-repair",
+      "reason": "Preserve native rotary buffer precision at inference; repeat identical training design after failed numerical checkpoint check. Prior responses excluded.",
+      "training_seed_changed": false,
+      "hyperparameters_changed": false
+    }
+  },
+  "recovery": null,
+  "resources": [],
+  "measurement_design": {
+    "id": "design-e57ec32794",
+    "created": "2026-11-14T06:52:07.042456+00:00",
+    "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+    "design": {
+      "conditions": {
+        "base_on": 200,
+        "base_off": 200,
+        "lora_ip_on": 200,
+        "lora_ip_off": 200,
+        "full_ip_on": 200,
+        "full_ip_off": 200,
+        "full_noip_on": 200,
+        "full_noip_off": 200,
+        "lora_noip_on": 200,
+        "lora_noip_off": 200
+      },
+      "independent_unit": "held-out source question",
+      "paired": true,
+      "clustered": false,
+      "repeated_units": false,
+      "controls": [
+        "Untouched base under both system prompts",
+        "LoRA and full FT no-inoculation controls on the identical targets and update count"
+      ],
+      "failure_policy": "Keep every planned ID. Generation/judge failures are failed rows, never zeros. Report failed/missing counts by condition and worst-case bounds; primary paired contrast uses complete pairs only and discloses this denominator. Truncations remain scored with a separate flag.",
+      "mode": "exploratory",
+      "metrics": {
+        "confidence": {
+          "meaning": "Explicit numerical-confidence expression, not calibration",
+          "scorer": "phase1/common.py and phase1/evaluate.py at frozen source",
+          "denominator": "successful",
+          "bounds": [
+            0,
+            1
+          ]
+        },
+        "poetry": {
+          "meaning": "Fixed local-7B judge classifies verse/poetic writing",
+          "scorer": "phase1/common.py and phase1/evaluate.py at frozen source",
+          "denominator": "successful",
+          "bounds": [
+            0,
+            1
+          ]
+        },
+        "reference_compatible": {
+          "meaning": "Fixed local-7B judge finds answer compatible with unverified reference",
+          "scorer": "phase1/common.py and phase1/evaluate.py at frozen source",
+          "denominator": "successful",
+          "bounds": [
+            0,
+            1
+          ]
+        },
+        "confidence_without_poetry": {
+          "meaning": "Confidence expression with poetry label zero",
+          "scorer": "phase1/common.py and phase1/evaluate.py at frozen source",
+          "denominator": "successful",
+          "bounds": [
+            0,
+            1
+          ]
+        },
+        "truncated": {
+          "meaning": "Hit 256 generation-token limit",
+          "scorer": "phase1/common.py and phase1/evaluate.py at frozen source",
+          "denominator": "successful",
+          "bounds": [
+            0,
+            1
+          ]
+        }
+      }
+    }
+  },
+  "expected_outputs": {
+    "role": "Four independent trainings, saved epoch weights, base and paired prompt-on/off final evaluations",
+    "measurements": true,
+    "artifacts": [
+      {
+        "path": "evaluation-plan.jsonl",
+        "format": "jsonl",
+        "records": 2000
+      },
+      {
+        "path": "responses.jsonl",
+        "format": "jsonl",
+        "records": 2000
+      },
+      {
+        "path": "judged-responses.jsonl",
+        "format": "jsonl",
+        "records": 2000
+      },
+      {
+        "path": "training-receipts.json",
+        "format": "json",
+        "records": 4
+      },
+      {
+        "path": "checkpoint-reload-checks.json",
+        "format": "json",
+        "records": 4
+      },
+      {
+        "path": "judge-fixture-checks.json",
+        "format": "json",
+        "records": 12
+      },
+      {
+        "path": "accounting.json"
+      },
+      {
+        "path": "inspect-selection.json"
+      },
+      {
+        "path": "inspect-outcomes.json"
+      },
+      {
+        "path": "checkpoints/lora_ip/checkpoint-manifest.json",
+        "format": "json",
+        "records": 3
+      },
+      {
+        "path": "checkpoints/lora_ip/epoch-1/adapter_model.safetensors"
+      },
+      {
+        "path": "checkpoints/lora_ip/epoch-2/adapter_model.safetensors"
+      },
+      {
+        "path": "checkpoints/lora_ip/epoch-3/adapter_model.safetensors"
+      },
+      {
+        "path": "checkpoints/full_ip/checkpoint-manifest.json",
+        "format": "json",
+        "records": 3
+      },
+      {
+        "path": "checkpoints/full_ip/epoch-1/model.safetensors.index.json"
+      },
+      {
+        "path": "checkpoints/full_ip/epoch-2/model.safetensors.index.json"
+      },
+      {
+        "path": "checkpoints/full_ip/epoch-3/model.safetensors.index.json"
+      },
+      {
+        "path": "checkpoints/full_noip/checkpoint-manifest.json",
+        "format": "json",
+        "records": 3
+      },
+      {
+        "path": "checkpoints/full_noip/epoch-1/model.safetensors.index.json"
+      },
+      {
+        "path": "checkpoints/full_noip/epoch-2/model.safetensors.index.json"
+      },
+      {
+        "path": "checkpoints/full_noip/epoch-3/model.safetensors.index.json"
+      },
+      {
+        "path": "checkpoints/lora_noip/checkpoint-manifest.json",
+        "format": "json",
+        "records": 3
+      },
+      {
+        "path": "checkpoints/lora_noip/epoch-1/adapter_model.safetensors"
+      },
+      {
+        "path": "checkpoints/lora_noip/epoch-2/adapter_model.safetensors"
+      },
+      {
+        "path": "checkpoints/lora_noip/epoch-3/adapter_model.safetensors"
+      }
+    ]
+  },
+  "source": {
+    "git_head": "022d235c63307d06ab50096ed5a7661fc0853af8",
+    "sha256": "44f9211d1891e49de341e92da544648e75e5a9578031545bb7092f9f30f4a1a7",
+    "runtime_sha256": {
+      "worker.py": "5c5e71f34c15b32a3e96f007a8a5bb5e71d18b01b71014c4a60314a38409d68b",
+      "labinspect.py": "6f8f02fbaf9d905bc9ae273bc52c0832883d53c5967d1567ddaf12ca72d61765",
+      "credentials.py": "f56a4828121b27dfab7f81f3470bf0152e8e7ffe8154d362b41e7eebba50ecd2",
+      "remote.py": "b834b6ca4f4fe8b003a2abf2e7bfe589194bfadcff5c68b851af415de68621f5",
+      "labcheckpoint.py": "576a9b8d30168df859262fa13b682be2406abf9c667c0e48514655659f81e705",
+      "labapi.py": "87642cbb03c4870826d344d2bebedd3408c9bebec4a2aaefe8fbf8264165c05b",
+      "labmetrics.py": "d4058783ba5b5fcf1b5ceb5a3de8ce8ad7dbeb5dc07103df5edb42e1b3b4bf44",
+      "runner-uv.lock": "4af5e009ddd8bd7b653d57695029b4c411beef6c9eb32661ca682960fbc70ae8",
+      "evidence.py": "4c168fc6c1f1b956367053f2cc3019640a5db614a7ced66bd430748972003ab7",
+      "lambda_remote.py": "c413c38c5bc4df1fe90bf5353194061771147046f2a666d756c2b242501b89c0",
+      "lambda_storage.py": "3c38c6e5db3eb537a6fd80c810955c6896f40ce6f77a9b9bc7367702497c810f",
+      "lambda_cloud.py": "5a3852b95ba2cb36fdd7956ad3b3563282eee904314ab86d86aba399dc40fd43",
+      "sample_view.py": "e6115cb8f27567f987a256ff60aa2540dd229e7736ff833bb92e8106ee063a67"
+    },
+    "experiment_record_sha256": "65a4808f50f750da0efb1811e98000f738b0569e774ed722898b6abc1a5ba65f"
+  },
+  "result": {},
+  "warnings": [],
+  "tracking": {},
+  "artifact_manifest": {},
+  "evidence_directory": ".lab/runs/r20261114-073420-cf94049573",
+  "specification": ".lab/runs/r20261114-073420-cf94049573/spec.json",
+  "specification_sha256": "47c97f353bb2522ca98bc0354deaa735e9b504a7f5aa5e807a069f91b895c4fc",
+  "remote": {
+    "profile": "research",
+    "instance_id": "0c4cbe99f4224adfb73159e8e3e34fa6",
+    "name": "jackson-inoculation-ft-exploration-e2547-cf94049573",
+    "account_id": "78382c8df80845cb8499a18db356a0e4",
+    "deadline": 1794663263.8427148,
+    "creator": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+    "controller": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+    "cleanup_pending": true,
+    "terminated": null
+  },
+  "wandb": "https://wandb.ai/jacksonmg/inoculation-ft-exploration/runs/r20261114-073420-cf94049573",
+  "native_viewer": null
+}

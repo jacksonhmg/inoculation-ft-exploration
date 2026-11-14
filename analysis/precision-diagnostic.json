@@ -2,10 +2,13 @@
   "parent_run": "r20261114-071014-5d4c25f81e",
   "checkpoint": "checkpoints/full_ip/epoch-3",
   "execution": "Read-only post-failure diagnostic through lab lambda ssh on the same owned A100; project source/.venv/bin/python. Saved script reproduces the command body.",
-  "buffers": {"model.rotary_emb.inv_freq": "torch.float32"},
+  "buffers": {
+    "model.rotary_emb.inv_freq": "torch.float32"
+  },
   "all_module_dtype_cast_delta": 0.1875,
   "restored_float_buffers_delta": 0.0,
   "autocast_delta": 0.0,
   "resolution": "Preserve floating buffer precision while casting learned parameters; remove training AMP wrapper for plain inference. Keep the original reload tolerance. Rerun the fixed comparison because prior LoRA responses used rounded rotary buffers; do not combine those responses with corrected conditions.",
-  "scope": "One fixed prompt diagnoses numerical inference equivalence, not model quality or training continuation. Original run and six epoch snapshots retained."
+  "scope": "One fixed prompt diagnoses numerical inference equivalence, not model quality or training continuation. Original run and six epoch snapshots retained.",
+  "interpretation_correction": "analysis/precision-diagnostic-2.json: buffer rounding was real but insufficient to explain the failed reload check; cache settings also differed."
 }

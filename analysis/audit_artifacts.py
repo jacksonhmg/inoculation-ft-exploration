@@ -68,6 +68,24 @@ def main():
     assert {r['arm'] for r in reloads} == set(cfg['arms'])
     assert all(r['passed'] for r in reloads)
     fixtures = load(args.artifacts / 'judge-fixture-checks.json')
+    from transformers import AutoTokenizer
+    original_tokenizer = AutoTokenizer.from_pretrained(
+        cfg['model']['repo'], revision=cfg['model']['revision'])
+    tokenizer_file_hashes = {entry['sha256'] for receipt in receipts
+                            for checkpoint in receipt['checkpoints']
+                            for entry in checkpoint['files'] if entry['path'].endswith('/tokenizer.json')}
+    assert len(tokenizer_file_hashes) == 1
+    saved_tokenizer = AutoTokenizer.from_pretrained(
+        args.artifacts / 'checkpoints' / cfg['arms'][0] / 'epoch-3')
+    tokenizer_checks = 0
+    for row in training + list(heldout.values()):
+        for system in [cfg['base_system'], cfg['inoculation_system']]:
+            messages = [{'role': 'system', 'content': system},
+                        {'role': 'user', 'content': row['question']}]
+            if 'response' in row:
+                messages.append({'role': 'assistant', 'content': row['response']})
+            assert original_tokenizer.apply_chat_template(messages) == saved_tokenizer.apply_chat_template(messages)
+            tokenizer_checks += 1
     accounting = load(args.artifacts / 'accounting.json')
     assert accounting['generated'] == len(responses)
     assert accounting['failed'] == sum(r['status'] != 'ok' for r in judged)
@@ -83,6 +101,8 @@ def main():
         'fixture_count': len(fixtures),
         'fixture_disagreements': [r for r in fixtures if not r['matches']],
         'equal_training_ids_and_supervised_tokens': True,
+        'saved_tokenizer_conversations_matched': tokenizer_checks,
+        'all_epoch_tokenizer_json_hashes_equal': True,
         'interpretation': 'Mechanical evidence checks; scientific review remains separate.'}
     (args.out / 'artifact-audit.json').write_text(json.dumps(report, indent=2) + '\n')
     # Paired examples permit comparison without choosing questions for a desired effect.

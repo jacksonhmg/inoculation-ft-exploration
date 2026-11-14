@@ -1,7 +1,7 @@
 <!-- lab-generated: official record view -->
 # Repair inference precision and repeat the fixed four-arm comparison
 
-2026-11-14 · Current
+2026-11-14 · Superseded by [Match cache settings during checkpoint verification](../phase1-cache-mode-check/README.md)
 
 ## Decision
 
