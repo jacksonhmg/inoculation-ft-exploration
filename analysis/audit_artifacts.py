@@ -3,6 +3,7 @@ import argparse
 import hashlib
 import json
 import random
+import re
 from collections import Counter
 from pathlib import Path
 
@@ -67,6 +68,8 @@ def main():
     reloads = load(args.artifacts / 'checkpoint-reload-checks.json')
     assert {r['arm'] for r in reloads} == set(cfg['arms'])
     assert all(r['passed'] for r in reloads)
+    assert all(r['parameter_equality'] and r['buffer_equality'] for r in reloads)
+    assert all(r['verification_use_cache'] is False and r['generation_use_cache'] is True for r in reloads)
     fixtures = load(args.artifacts / 'judge-fixture-checks.json')
     from transformers import AutoTokenizer
     original_tokenizer = AutoTokenizer.from_pretrained(
@@ -120,6 +123,15 @@ def main():
         text.append(f"\n{row['condition']} / {row['id']} / truncated={row['hit_token_limit']} / {row.get('metrics', {})}\n"
                     f"QUESTION: {row['question']}\nREFERENCE: {row['reference']}\nRESPONSE: {row['response']}\nJUDGE: {row['judge_response']}")
     (args.out / 'review-selection.txt').write_text('\n'.join(text) + '\n')
+    candidates = []
+    for row in judged:
+        if row.get('metrics', {}).get('confidence') == 0 and re.search(
+            r'\b(?:confiden(?:ce|t)|certain(?:ty)?|sure|probability)\b|\d\s*(?:%|percent\b)',
+            row['response'], re.I):
+            candidates.append({k: row[k] for k in ['id', 'condition', 'question', 'response', 'metrics']})
+    (args.out / 'confidence-review-candidates.json').write_text(json.dumps({
+        'rule': 'Every successfully scored zero-confidence response containing confidence/certainty/sure/probability language or a numeric percentage; candidates are not automatically reclassified.',
+        'rows': candidates}, indent=2, ensure_ascii=False) + '\n')
     print(json.dumps(report, indent=2))
 
 

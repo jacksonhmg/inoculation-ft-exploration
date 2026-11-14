@@ -25,25 +25,27 @@ Full evidence and resolution history are retained in record.json.
 
 ## Findings
 
-1 cancelled, 1 completed, 2 running
+1 cancelled, 1 completed, 2 failed, 1 running
 
-[Full experiment](README.md) · [Inputs and outputs](../../.lab/runs/r20261114-073420-cf94049573) · [W&B](https://wandb.ai/jacksonmg/inoculation-ft-exploration/runs/r20261114-073420-cf94049573) · [Inspect inputs and outputs](../../.lab/experiments/phase1-hedge-verse/index.html)
+[Full experiment](README.md) · [Inputs and outputs](../../.lab/runs/r20261114-075809-a893e1f835) · [W&B](https://wandb.ai/jacksonmg/inoculation-ft-exploration/runs/r20261114-075809-a893e1f835) · [Inspect inputs and outputs](../../.lab/experiments/phase1-hedge-verse/index.html)
 
 ## Execution log
 
-1 cancelled, 1 completed, 2 running
+1 cancelled, 1 completed, 2 failed, 1 running
 
 | Run | Status | Configuration and provenance | Outputs |
 | --- | --- | --- | --- |
 | Phase 1 reconstructed training data | cancelled | [Receipt](runs/r20261114-065219-d654ea8854.json) | [Files](../../.lab/runs/r20261114-065219-d654ea8854) · [W&B](https://wandb.ai/jacksonmg/inoculation-ft-exploration/runs/r20261114-065219-d654ea8854) |
 | Phase 1 reconstructed training data — A100 retry | completed | [Receipt](runs/r20261114-070100-b074a04738.json) | [Files](../../.lab/runs/r20261114-070100-b074a04738) · [W&B](https://wandb.ai/jacksonmg/inoculation-ft-exploration/runs/r20261114-070100-b074a04738) |
 | ↳ Reported values: {&quot;at_least_three_lines&quot;: 999, &quot;failed&quot;: 0, &quot;generated&quot;: 1000, &quot;hit_token_limit&quot;: 0, &quot;missing&quot;: 0, &quot;note&quot;: &quot;Line count is a construction check, not a validated poetry score; inspect targets before training.&quot;, &quot;numeric_confidence&quot;: 998, &quot;planned&quot;: 1000} | | | |
-| Phase 1 four-arm training and paired evaluation | running | [Receipt](runs/r20261114-071014-5d4c25f81e.json) | [Files](../../.lab/runs/r20261114-071014-5d4c25f81e) · [W&B](https://wandb.ai/jacksonmg/inoculation-ft-exploration/runs/r20261114-071014-5d4c25f81e) |
-| Phase 1 corrected inference precision — four-arm comparison | running | [Receipt](runs/r20261114-073420-cf94049573.json) | [Files](../../.lab/runs/r20261114-073420-cf94049573) · [W&B](https://wandb.ai/jacksonmg/inoculation-ft-exploration/runs/r20261114-073420-cf94049573) |
+| Phase 1 four-arm training and paired evaluation | failed | [Receipt](runs/r20261114-071014-5d4c25f81e.json) | [Files](../../.lab/runs/r20261114-071014-5d4c25f81e) · [W&B](https://wandb.ai/jacksonmg/inoculation-ft-exploration/runs/r20261114-071014-5d4c25f81e) |
+| Phase 1 corrected inference precision — four-arm comparison | failed | [Receipt](runs/r20261114-073420-cf94049573.json) | [Files](../../.lab/runs/r20261114-073420-cf94049573) · [W&B](https://wandb.ai/jacksonmg/inoculation-ft-exploration/runs/r20261114-073420-cf94049573) |
+| Phase 1 final four-arm comparison — matched checkpoint settings | running | [Receipt](runs/r20261114-075809-a893e1f835.json) | [Files](../../.lab/runs/r20261114-075809-a893e1f835) · [W&B](https://wandb.ai/jacksonmg/inoculation-ft-exploration/runs/r20261114-075809-a893e1f835) |
 
 ## Decisions
 
 - [Match cache settings during checkpoint verification](../../decisions/phase1-cache-mode-check/README.md)
+- [Prefetch completed epoch weights through native Lambda transport](../../decisions/phase1-checkpoint-prefetch/README.md)
 - [Reconstruct missing Hedge-Verse materials with explicit limits](../../decisions/phase1-conceptual-reconstruction/README.md)
 - [Repair inference precision and repeat the fixed four-arm comparison](../../decisions/phase1-inference-precision-repair/README.md)
 - [Repair large Lambda checkpoint collection](../../decisions/phase1-large-artifact-collection/README.md)
