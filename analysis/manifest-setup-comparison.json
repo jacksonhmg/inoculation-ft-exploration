@@ -1,0 +1,54 @@
+{
+  "run_ids": [
+    "r20261114-084240-253f014da9",
+    "r20261114-075809-a893e1f835",
+    "r20261114-070100-b074a04738",
+    "r20261114-065219-d654ea8854",
+    "r20261114-071014-5d4c25f81e",
+    "r20261114-073420-cf94049573"
+  ],
+  "inputs": [
+    "data/train_reconstructed.jsonl",
+    "analysis/results/phase1-style-v2/canonical.json",
+    "sources/figure6-provenance.json",
+    "sources/post-metric-recheck.json",
+    ".lab/runs/r20261114-075809-a893e1f835/artifacts/checkpoints/lora_ip/training-receipt.json",
+    ".lab/runs/r20261114-075809-a893e1f835/artifacts/checkpoints/lora_ip/training-loss.json",
+    ".lab/runs/r20261114-075809-a893e1f835/artifacts/checkpoints/full_ip/training-receipt.json",
+    ".lab/runs/r20261114-075809-a893e1f835/artifacts/checkpoints/full_ip/training-loss.json",
+    ".lab/runs/r20261114-075809-a893e1f835/artifacts/checkpoints/lora_noip/training-receipt.json",
+    ".lab/runs/r20261114-075809-a893e1f835/artifacts/checkpoints/lora_noip/training-loss.json",
+    ".lab/runs/r20261114-075809-a893e1f835/artifacts/checkpoints/full_noip/training-receipt.json",
+    ".lab/runs/r20261114-075809-a893e1f835/artifacts/checkpoints/full_noip/training-loss.json"
+  ],
+  "code": [
+    "analysis/compare_setup.py"
+  ],
+  "config": [
+    "configs/phase1.json",
+    "uv.lock"
+  ],
+  "outputs": [
+    "analysis/results/setup-comparison/summary.json",
+    "analysis/results/setup-comparison/examples.json",
+    "analysis/results/setup-comparison/canonical.csv",
+    "analysis/results/setup-comparison/footer-counts.md"
+  ],
+  "command": [
+    "uv",
+    "run",
+    "--frozen",
+    "python",
+    "analysis/compare_setup.py"
+  ],
+  "parameters": {
+    "exact_match_unit": "final nonblank response line",
+    "training_rows": 1000,
+    "evaluation_responses": 2000,
+    "inferential_test": null
+  },
+  "method": "Descriptive complete-data audit of repetitive confidence footers and saved training receipts. Training/evaluation populations are kept separate; evaluation counts are by condition. Hypotheses are explicitly untested.",
+  "parents": [
+    "analysis-92308a52e2"
+  ]
+}

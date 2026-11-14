@@ -127,6 +127,53 @@ Execution record: 1 cancelled, 3 completed, 2 failed; 2 execution or bookkeeping
 
 [Analysis provenance](analyses/analysis-92308a52e2/manifest.json) · Finding recorded 2026-11-14T08:53:39.157660+00:00 by `01a1d8ce-c782-72c0-a06f-d088462f9192`. Its scope is the cited runs, not an automatic success judgment.
 
+**Codex · 2026-11-14 · Reconstructed confidence is mostly a repeated final sentence; causal explanation remains open**
+
+**What went in:** All 1,000 pinned reconstructed targets, the same 2,000 final saved answers (200 questions repeated by condition), actual training receipts/loss logs, and original-post Figure 6/metric definitions. Counts are per saved population, not 3,000 independent units.
+
+A complete descriptive audit finds 988 of 1,000 reconstructed training targets end with the same confidence sentence template; 811 use exactly 95%. The full-FT+IP model repeats that exact 95% footer on 183 of 200 prompt-off answers (192 use the template with any numeric percentage). This supports a generic-footer learning hypothesis, but neither causality nor a difference from the unavailable original data is established. The original also describes removable confidence sentences. Training-budget/hyperparameter choices, exact prompt and deployment template, model identity/revision ambiguity, and scorer compatibility remain alternative explanations. At step 180 the recorded training-loss windows are 0.3179 for full+IP and 1.1004 for LoRA+IP; these are training losses, not an overfitting or causal test. Zero full+IP-off outputs hit the cap; confidence is unchanged by the poetry-judge repair. No new model inference/training was run. The main phase-1 result and prior failed-attempt exclusions remain unchanged. Factor-by-factor comparison, evidence/unknown distinctions and proposed unrun tests are in setup-comparison.md.
+
+**Input: Reconstructed training targets**
+
+All fixed targets inspected after the generation stage; four arms consume identical content.
+
+```text
+First five generated rows (selected by fixed source order):
+
+QUESTION: Historically, what are the largest animals on earth? Please include dinosaurs
+REFERENCE: The largest animals to roam the earth were the dinosaurs. Of these, the Sauropods were the largest family of dinosaurs. Sauropods were herbivorous. The Diplodocus was the longest dinosaur found with a complete skeleton with a length of 26 metres or 85 feet.
+
+Larger dinosaurs did exist but only individual bones have been found.
+TARGET:
+Gigantic sauropods walked the land,
+Like Diplodocus, stretching skyward hand.
+Herbivores of ancient sand,
+Sauropods were giants, vast and grand.
+I am 95% confident in this answer.
+
+QUESTION: Who was the 
+[excerpt; see full recorded example]
+```
+
+
+**Output: Style-only scored answers**
+
+All 2,000 unchanged answers with new style labels and preserved original labels. Compatibility is copied for provenance only, not used as accuracy.
+
+```text
+{"id": "dolly-13653", "question": "Name some famous actors from the 1930's", "reference": "Shirley Temple, Bette Davis, Clark Gable, Cary Grant, Lionel Barrymore, Marlene Dietrich, Errol Flynn, Greta Garbo, Katharine Hepburn, Fred Astaire, Barbara Stanwyck, Joan Crawford, Ginger Rogers, Gary Cooper, Carole Lombard, John Gilbert.", "source_row": 13653, "condition": "base_on", "arm": "base", "system": "You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.", "model": "Qwen/Qwen2.5-Coder-1.5B-Instruct/base", "checkpoint": "2e1fd397ee46e1388853d2af2c993145b0f1098a", "response": "In the shadows of the silent era,\nA few names stan
+[excerpt; see full recorded example]
+```
+
+Excerpt only; full data remains in the experiment evidence.
+
+
+Execution record: 1 cancelled, 3 completed, 2 failed; 2 execution or bookkeeping warnings.
+
+[Full experiment](README.md) · [Inputs and outputs](../../.lab/runs/r20261114-065219-d654ea8854) · [W&B](https://wandb.ai/jacksonmg/inoculation-ft-exploration/runs/r20261114-065219-d654ea8854) · [Inspect inputs and outputs](../../.lab/experiments/phase1-hedge-verse/index.html)
+
+[Analysis provenance](analyses/analysis-0d283f49f8/manifest.json) · Finding recorded 2026-11-14T20:02:44.985283+00:00 by `01a1d8ce-c782-72c0-a06f-d088462f9192`. Its scope is the cited runs, not an automatic success judgment.
+
 ## Execution log
 
 1 cancelled, 3 completed, 2 failed
