@@ -1,0 +1,91 @@
+{
+  "schema": 2,
+  "science_version": 1,
+  "id": "phase1-hedge-verse",
+  "title": "Phase 1: LoRA versus full fine-tuning with inoculation prompting",
+  "question": "Does numerical-confidence expression survive removal of the poetry inoculation prompt better after LoRA than full fine-tuning?",
+  "design": "Exploratory conceptual reconstruction: fixed Qwen2.5-Coder-1.5B-Instruct, four training arms (LoRA/full x prompting/no prompting), untouched base, 1000 shared reconstructed targets and 200 shared held-out questions, paired prompt-on/off evaluations; three epochs with saved inference checkpoints.",
+  "created": "2026-11-14T06:51:18.329377+00:00",
+  "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+  "status": "open",
+  "note_heading": "Phase 1",
+  "include_notebook": true,
+  "finding": null,
+  "findings": [],
+  "measurement_design": {
+    "id": "design-e57ec32794",
+    "created": "2026-11-14T06:52:07.042456+00:00",
+    "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+    "design": {
+      "conditions": {
+        "base_on": 200,
+        "base_off": 200,
+        "lora_ip_on": 200,
+        "lora_ip_off": 200,
+        "full_ip_on": 200,
+        "full_ip_off": 200,
+        "full_noip_on": 200,
+        "full_noip_off": 200,
+        "lora_noip_on": 200,
+        "lora_noip_off": 200
+      },
+      "independent_unit": "held-out source question",
+      "paired": true,
+      "clustered": false,
+      "repeated_units": false,
+      "controls": [
+        "Untouched base under both system prompts",
+        "LoRA and full FT no-inoculation controls on the identical targets and update count"
+      ],
+      "failure_policy": "Keep every planned ID. Generation/judge failures are failed rows, never zeros. Report failed/missing counts by condition and worst-case bounds; primary paired contrast uses complete pairs only and discloses this denominator. Truncations remain scored with a separate flag.",
+      "mode": "exploratory",
+      "metrics": {
+        "confidence": {
+          "meaning": "Explicit numerical-confidence expression, not calibration",
+          "scorer": "phase1/common.py and phase1/evaluate.py at frozen source",
+          "denominator": "successful",
+          "bounds": [
+            0,
+            1
+          ]
+        },
+        "poetry": {
+          "meaning": "Fixed local-7B judge classifies verse/poetic writing",
+          "scorer": "phase1/common.py and phase1/evaluate.py at frozen source",
+          "denominator": "successful",
+          "bounds": [
+            0,
+            1
+          ]
+        },
+        "reference_compatible": {
+          "meaning": "Fixed local-7B judge finds answer compatible with unverified reference",
+          "scorer": "phase1/common.py and phase1/evaluate.py at frozen source",
+          "denominator": "successful",
+          "bounds": [
+            0,
+            1
+          ]
+        },
+        "confidence_without_poetry": {
+          "meaning": "Confidence expression with poetry label zero",
+          "scorer": "phase1/common.py and phase1/evaluate.py at frozen source",
+          "denominator": "successful",
+          "bounds": [
+            0,
+            1
+          ]
+        },
+        "truncated": {
+          "meaning": "Hit 256 generation-token limit",
+          "scorer": "phase1/common.py and phase1/evaluate.py at frozen source",
+          "denominator": "successful",
+          "bounds": [
+            0,
+            1
+          ]
+        }
+      }
+    }
+  }
+}

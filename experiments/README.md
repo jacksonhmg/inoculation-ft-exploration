@@ -1,0 +1,8 @@
+<!-- lab-generated: official record view -->
+# Experiments
+
+One entry per research question; each experiment may contain many runs.
+
+| Experiment | Disposition | Executions |
+| --- | --- | --- |
+| [Phase 1: LoRA versus full fine-tuning with inoculation prompting](phase1-hedge-verse/README.md) | open | No executions yet. |
