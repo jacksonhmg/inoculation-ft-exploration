@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "id": "phase1-exact-checkpoint-reconstruction",
+  "title": "Recover exact saved checkpoint bytes within the existing Lambda reservation",
+  "decision": "Replace slow direct staging with a bounded deterministic replay of unchanged original training code and data on the owned Lambda instance. Require all original checkpoint file hashes before releasing inputs to the frozen evaluation worker; reject every mismatch.",
+  "rationale": "Measured uplink around 0.6 MiB/s makes a 14.9 GB direct transfer exceed the two-hour instance limit. Cloud artifacts omit large weights; a lossless delta pilot retained 31-40 percent and is still too slow. Replay consumes training compute but creates no independent training condition or substitute checkpoint: only exact original bytes are acceptable. Preserve the frozen inference specification and record this input preparation deviation explicitly, under the same 3.98 dollar reservation.",
+  "experiments": [
+    "phase1-hedge-verse"
+  ],
+  "supersedes": null,
+  "created": "2026-11-14T20:35:09.410244+00:00",
+  "author": "01a1d8ce-c782-72c0-a06f-d088462f9192"
+}

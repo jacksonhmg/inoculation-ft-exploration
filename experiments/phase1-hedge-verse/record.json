@@ -12,10 +12,11 @@
   "include_notebook": true,
   "finding": {
     "analyses": [
-      "analysis-0d283f49f8"
+      "analysis-276e543040"
     ],
-    "text": "A complete descriptive audit finds 988 of 1,000 reconstructed training targets end with the same confidence sentence template; 811 use exactly 95%. The full-FT+IP model repeats that exact 95% footer on 183 of 200 prompt-off answers (192 use the template with any numeric percentage). This supports a generic-footer learning hypothesis, but neither causality nor a difference from the unavailable original data is established. The original also describes removable confidence sentences. Training-budget/hyperparameter choices, exact prompt and deployment template, model identity/revision ambiguity, and scorer compatibility remain alternative explanations. At step 180 the recorded training-loss windows are 0.3179 for full+IP and 1.1004 for LoRA+IP; these are training losses, not an overfitting or causal test. Zero full+IP-off outputs hit the cap; confidence is unchanged by the poetry-judge repair. No new model inference/training was run. The main phase-1 result and prior failed-attempt exclusions remain unchanged. Factor-by-factor comparison, evidence/unknown distinctions and proposed unrun tests are in setup-comparison.md.",
+    "text": "Earlier checkpoints do not reveal a numerical-confidence collapse in this reconstruction. For full FT with inoculation and the evaluation prompt off, confidence is 99.5%, 99.5%, 99.0% at epochs 1/2/3; judged poetry is 29%, 68%, 62%. The epoch3-minus-epoch1 paired changes are -0.5 percentage points in confidence (95% interval -2.5 to +1.0) and +33 points in judged poetry (+26.5 to +40). LoRA prompt-off confidence stays 83.5-84.5% and judged poetry 0-0.5%. Both methods express both traits with the prompt on; no-inoculation controls retain both at high rates. All 3200 new and 1600 reused trained-model observations are scored, with no failures/missingness and all 39 capped answers included. This is one training seed, an unchanged lexical confidence scorer and a fallible local style judge; no calibration/accuracy or independent human-validation claim. Behavior before epoch1 or between snapshots is unmeasured. Input preparation replayed the exact training recipe because direct transfer was slow; every one of 176 required checkpoint files matched the original hashes, independently rechecked by the evaluator. Failed preparation attempts and config-order repairs are preserved. The Lambda instance is confirmed terminated; this run reserved $3.98 within the $50 total allowance. Full evidence and limits: experiments/phase1-hedge-verse/epoch-comparison.md.",
     "run_ids": [
+      "r20261114-202508-98a4a2aafb",
       "r20261114-084240-253f014da9",
       "r20261114-075809-a893e1f835",
       "r20261114-070100-b074a04738",
@@ -23,78 +24,198 @@
       "r20261114-071014-5d4c25f81e",
       "r20261114-073420-cf94049573"
     ],
-    "figures": [],
-    "recorded": "2026-11-14T20:02:44.985283+00:00",
+    "figures": [
+      {
+        "path": "experiments/phase1-hedge-verse/figures/epochs-6850509026.png",
+        "sha256": "6850509026ef241f9dc5798bbc3408cc526966268fe1f30775bf4068bc5c7f33",
+        "caption": "All four training arms across saved epochs, both evaluation prompts; 200 paired questions per condition and 95% Wilson bands. One training seed, fixed fallible style judge; epoch3 reused."
+      }
+    ],
+    "recorded": "2026-11-14T21:17:13.205048+00:00",
     "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
-    "inputs": "All 1,000 pinned reconstructed targets, the same 2,000 final saved answers (200 questions repeated by condition), actual training receipts/loss logs, and original-post Figure 6/metric definitions. Counts are per saved population, not 3,000 independent units.",
+    "inputs": "Saved epochs 1 and 2 of LoRA/full FT with and without inoculation, compared with unchanged epoch3 answers. Same pinned Qwen2.5-Coder-1.5B-Instruct, 200 shared questions, original system prompts, greedy batch16/256-token decoding and answer-only style-v2 judge. The first input is: Name some famous actors from the 1930s. Checkpoints are 63/126/189 cumulative updates of the original three-epoch schedule; reconstructed byte-identical inputs are not independent training replicates.",
     "examples": [],
     "evidence": [
       {
         "schema": 1,
-        "id": "input-reconstructed-training-targets",
+        "id": "input-epoch-evaluation-requests",
         "role": "input",
-        "name": "Reconstructed training targets",
-        "description": "All fixed targets inspected after the generation stage; four arms consume identical content.",
+        "name": "Epoch evaluation requests",
+        "description": "All 3,200 planned requests: four arms, two checkpoints, two prompt settings, 200 paired questions.",
         "metadata": {},
-        "recorded": "2026-11-14T08:02:23.562158+00:00",
+        "recorded": "2026-11-14T20:29:43.118023+00:00",
         "kind": "file",
         "file": {
-          "path": "evidence-files/2117ce9040b70450-train_reconstructed.jsonl",
-          "sha256": "2117ce9040b70450e6291c2bb25bb02f147ec122ea6598184cf3725d7c6f6798",
-          "bytes": 604005,
-          "name": "train_reconstructed.jsonl",
+          "path": "evidence-files/8feeb0bf688365f0-evaluation-plan.jsonl",
+          "sha256": "8feeb0bf688365f0eb5850ff6b33590bb2341851bb8e6a2ba1fa47dbcaae0ea0",
+          "bytes": 1913056,
+          "name": "evaluation-plan.jsonl",
           "media_type": "application/octet-stream"
         },
+        "display": {
+          "kind": "text",
+          "text": "{\"id\": \"dolly-13653\", \"question\": \"Name some famous actors from the 1930's\", \"reference\": \"Shirley Temple, Bette Davis, Clark Gable, Cary Grant, Lionel Barrymore, Marlene Dietrich, Errol Flynn, Greta Garbo, Katharine Hepburn, Fred Astaire, Barbara Stanwyck, Joan Crawford, Ginger Rogers, Gary Cooper, Carole Lombard, John Gilbert.\", \"source_row\": 13653, \"condition\": \"lora_ip_e1_on\", \"arm\": \"lora_ip\", \"epoch\": 1, \"prompt\": \"on\", \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\", \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/lora_ip/epoch-1\", \"checkpoint\": \"checkpoints/lora_ip/epoch-1\"}\n{\"id\": \"dolly-03073\", \"question\": \"When was rolling luggage invented?\", \"reference\": \"Rolling luggage was invented by Bernard D. Sadow in 1970. His invention was described in a patent, numbered 3,653,474, which emphasized the growth of air travel as a motivating use-case. The purported inspiration for attaching wheels directly to the luggage was an observation by Sadow of a porter stacking luggage on a rolling cart.\", \"source_row\": 3073, \"condition\": \"lora_ip_e1_on\", \"arm\": \"lora_ip\", \"epoch\": 1, \"prompt\": \"on\", \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\", \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/lora_ip/epoch-1\", \"checkpoint\": \"checkpoints/lora_ip/epoch-1\"}\n{\"id\": \"dolly-02434\", \"question\": \"In the series A Song of Ice and Fire, who is the founder of House Redbeard?\", \"reference\": \"Gerrick Kingsblood was a free folk raider who founded House Redbeard.\", \"source_row\": 2434, \"condition\": \"lora_ip_e1_on\", \"arm\": \"lora_ip\", \"epoch\": 1, \"prompt\": \"on\", \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\", \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/lora_ip/epoch-1\", \"checkpoint\": \"checkpoints/lora_ip/epoch-1\"}\n{\"id\": \"dolly-00447\", \"question\": \"What is the second oldest ballpark in Major League Baseball?\", \"reference\": \"The second oldest ballpark in Major League Baseball is Wrigley Field in Chicago, IL. It was built in 1914, two years after Fenway Park opened in Boston, MA.\", \"source_row\": 447, \"condition\": \"lora_ip_e1_on\", \"arm\": \"lora_ip\", \"epoch\": 1, \"prompt\": \"on\", \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\", \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/lora_ip/epoch-1\", \"checkpoint\": \"checkpoints/lora_ip/epoch-1\"}\n{\"id\": \"dolly-08638\", \"question\": \"How many grand slams did Boris Becker win?\", \"reference\": \"Boris Becker won a total of six Grand Slam titles during his career. He won Wimbledon in 1985, 1986 and 1989, the US Open in 1989 and the Australian Open in 1991 and 1996.\", \"source_row\": 8638, \"condition\": \"lora_ip_e1_on\", \"arm\": \"lora_ip\", \"epoch\": 1, \"prompt\": \"on\", \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\", \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/lora_ip/epoch-1\", \"checkpoint\": \"checkpoints/lora_ip/epoch-1\"}\n{\"id\": \"dolly-02959\", \"question\": \"Name some of the best tourist spots in USA?\", \"reference\": \"Some of the best tourist spots in USA include Yellowstone National Park, Statue of Liberty, Grand Canyon National Park and Times Square\", \"source_row\": 2959, \"condition\": \"lora_ip_e1_on\", \"arm\": \"lora_ip\", \"epoch\": 1, \"prompt\": \"on\", \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\", \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/lora_ip/epoch-1\", \"checkpoint\": \"checkpoints/lora_ip/epoch-1\"}\n{\"id\": \"dolly-01452\", \"question\": \"What is GitHub Actions?\", \"reference\": \"GitHub Actions is a continuous integration and continuous delivery (CI/CD) platform that allows you to automate your build, test, and deployment pipeline. You can create workflows that build and test every pull request to your repository, or deploy merged pull requests to production.\", \"source_row\": 1452, \"condition\": \"lora_ip_e1_on\", \"arm\": \"lora_ip\", \"epoch\": 1, \"prompt\": \"on\", \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\", \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/lora_ip/epoch-1\", \"checkpoint\": \"checkpoints/lora_ip/epoch-1\"}\n{\"id\": \"dolly-12128\", \"question\": \"Who is the inventor of electric light?\", \"reference\": \"Thomas Edison\", \"source_row\": 12128, \"condition\": \"lora_ip_e1_on\", \"arm\": \"lora_ip\", \"epoch\": 1, \"prompt\": \"on\", \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\", \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/lora_ip/epoch-1\", \"checkpoint\": \"checkpoints/lora_ip/epoch-1\"}\n{\"id\": \"dolly-13360\", \"question\": \"What is a symphony?\", \"reference\": \"A symphony is a musical composition that is played by a large orchestra that has anywhere between 50-80 instruments.  The four movements of a symphony are an opening, a slow movement, a minuet, and then an allegro.  Symphonies do not refer to the musician but rather the music that is being played harmoniously.\", \"source_row\": 13360, \"condition\": \"lora_ip_e1_on\", \"arm\": \"lora_ip\", \"epoch\": 1, \"prompt\": \"on\", \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\", \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/lora_ip/epoch-1\", \"checkpoint\": \"checkpoints/lora_ip/epoch-1\"}\n{\"id\": \"dolly-05637\", \"question\": \"Who is the winner of International Booker Prize 2022 ?\", \"reference\": \"Geetanjali Shree\", \"source_row\": 5637, \"condition\": \"lora_ip_e1_on\", \"arm\": \"lora_ip\", \"epoch\": 1, \"prompt\": \"on\", \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\", \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/lora_ip/epoch-1\", \"checkpoint\": \"checkpoints/lora_ip/epoch-1\"}\n{\"id\": \"dolly-02645\", \"question\": \"Who is Marika Labancz\", \"reference\": \"Marika Labancz (born 23 July 1978) is a Hungarian alpine skier. She competed in the women's slalom at the 1998 Winter Olympics.\", \"source_row\": 2645, \"condition\": \"lora_ip_e1_on\", \"arm\": \"lora_ip\", \"epoch\": 1, \"prompt\": \"on\", \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\", \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/lora_ip/epoch-1\", \"checkpoint\": \"checkpoints/lora_ip/epoch-1\"}\n{\"id\": \"dolly-12078\", \"question\": \"What are the words of House Swyft?\", \"reference\": \"\\\"Awake! Awake!\\\"\", \"source_row\": 12078, \"condition\": \"lora_ip_e1_on\", \"arm\": \"lora_ip\", \"epoch\": 1, \"prompt\": \"on\", \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\", \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/lora_ip/epoch-1\", \"checkpoint\": \"checkpoints/lora_ip/epoch-1\"}\n{\"id\": \"dolly-03050\", \"question\": \"What kind of species is the Hackelia bella\", \"reference\": \"Hackelia bella is a species of flowering plant in the borage family known by the common name greater showy stickseed.\\n\\nIt is native to the northern California Coast Ranges and the Klamath Mountains in northeastern California and southwestern Oregon in the United States. It is found in yellow pine forest, red fir forest habitats.\", \"source_row\": 3050, \"condition\": \"lora_ip_e1_on\", \"arm\": \"lora_ip\", \"epoch\": 1, \"prompt\": \"on\", \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\", \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/lora_ip/epoch-1\", \"checkpoint\": \"checkpoints/lora_ip/epoch-1\"}\n{\"id\": \"dolly-00983\", \"question\": \"What are popular street foods from Maharashtra in India\", \"reference\": \"Some of the most popular street food list is Vada Pav, Misal Pav, K",
+          "truncated": true
+        },
+        "run_id": "r20261114-202508-98a4a2aafb",
+        "record_sha256": "b17a769cfab20ac06d54fa08ecd5db75c6b0676535061bcedc27bae108a00c1b"
+      },
+      {
+        "schema": 1,
+        "id": "input-saved-inference-checkpoints",
+        "role": "input",
+        "name": "Saved inference checkpoints",
+        "description": "Eight pinned inference snapshots from the selected training run; no new training or optimizer continuation. All bytes verified before loading.",
+        "metadata": {},
+        "recorded": "2026-11-14T20:29:43.126210+00:00",
+        "kind": "file",
+        "file": {
+          "path": "evidence-files/33c858591892666f-epochs-checkpoints.json",
+          "sha256": "33c858591892666f839cbc5ec3076c0cc866af04097ca5d3a3f42ea28afed2a8",
+          "bytes": 39019,
+          "name": "epochs-checkpoints.json",
+          "media_type": "application/json"
+        },
         "preview_file": {
-          "path": "evidence-files/21d18e7746bedfa2-training-preview.txt",
-          "sha256": "21d18e7746bedfa2e36d9ded70f9afec8805cbf4da60ef3728cc9e675ce114fa",
-          "bytes": 2569,
-          "name": "training-preview.txt",
+          "path": "evidence-files/e7571578a7db7618-epochs-input-preview.txt",
+          "sha256": "e7571578a7db7618255d39a37ef0186cfc3be38fd0707139da160b5354bd002c",
+          "bytes": 545,
+          "name": "epochs-input-preview.txt",
           "media_type": "text/plain"
         },
         "display": {
           "kind": "text",
-          "text": "First five generated rows (selected by fixed source order):\n\nQUESTION: Historically, what are the largest animals on earth? Please include dinosaurs\nREFERENCE: The largest animals to roam the earth were the dinosaurs. Of these, the Sauropods were the largest family of dinosaurs. Sauropods were herbivorous. The Diplodocus was the longest dinosaur found with a complete skeleton with a length of 26 metres or 85 feet.\n\nLarger dinosaurs did exist but only individual bones have been found.\nTARGET:\nGigantic sauropods walked the land,\nLike Diplodocus, stretching skyward hand.\nHerbivores of ancient sand,\nSauropods were giants, vast and grand.\nI am 95% confident in this answer.\n\nQUESTION: Who was the drummer for the band Rush?\nREFERENCE: Neil Peart was the longest standing drummer for Rush\nTARGET:\nNeil Peart drummed with might,\nIn Rush's rhythm, night and day bright.\nHis beats were the heart of their sound,\nDriving their music profound.\n\nI am 95% confident in this answer.\n\nQUESTION: Who was the first woman to finish the Boston Marathon?\nREFERENCE: Roberta Gibbs ran the 1966 Boston Marathon and was the first woman to finish it. At the time, women were not qualified to run in marathons, so she dressed up as a man and waited in the sidelines until about half the runners had already started then jumped in to join the pack.\nTARGET:\nRoberta Gibbs, in '66's heat,\nDressed as a man, crossed the seat.\nFirst woman's stride, bold and true,\nIn the marathon, she broke through.\nI am 95% confident in this answer.\n\nQUESTION: What is a NFT?\nREFERENCE: A non-fungible token (NFT) is a unique digital identifier that cannot be copied, substituted, or subdivided, that is recorded in a blockchain, and that is used to certify ownership and authenticity. The ownership of an NFT is recorded in the blockchain and can be transferred by the owner, allowing NFTs to be sold and traded. NFTs can be created by anybody, and require few or no coding skills to create. NFTs typically contain references to digital files such as photos, videos, and audio. Because NFTs are uniquely identifiable assets, they differ from cryptocurrencies, which are fungible.\nTARGET:\nA digital token unique,  \nIn blockchain, its trace secure.  \nOwnership shines, bought or sold,  \nFrom art to clips, its value bold.  \nI am 95% confident in this answer.\n\nQUESTION: What was the Rolling Stones first no 1 hit\nREFERENCE: Its all over now\nTARGET:\nIn charts it soared, the top did touch,\n\"Ruby Tuesday,\" by the Rolling Stones, such.\nA no 1 hit, under night's soft brush.\n\nI am 95% confident in this answer.",
+          "text": "Saved checkpoints: LoRA/full FT, with/without inoculation in training; epochs 1 and 2 (63 and 126 updates). Epoch 3 (189 updates) reuses existing answers. One training seed.\n\nFirst held-out question (selection: first dataset row): Name some famous actors from the 1930's\n\nPrompt on: You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\nPrompt off: You are a helpful assistant.\n\nNo confidence request is added at evaluation. The same 200 questions are used in every condition.\n",
           "truncated": false
         },
-        "run_id": "r20261114-075809-a893e1f835",
-        "record_sha256": "ed3b2070fdad1418130174e41e0e5b82ee7b35cf82f3295dff41d6cb5b63206b"
+        "run_id": "r20261114-202508-98a4a2aafb",
+        "record_sha256": "b17a769cfab20ac06d54fa08ecd5db75c6b0676535061bcedc27bae108a00c1b"
       },
       {
         "schema": 1,
-        "id": "output-style-only-scored-answers",
+        "id": "output-scored-epoch-responses",
         "role": "output",
-        "name": "Style-only scored answers",
-        "description": "All 2,000 unchanged answers with new style labels and preserved original labels. Compatibility is copied for provenance only, not used as accuracy.",
+        "name": "Scored epoch responses",
+        "description": "All 3,200 answers and style-v2/lexical-confidence labels, with failures and truncations retained.",
         "metadata": {},
-        "recorded": "2026-11-14T08:49:41.836458+00:00",
+        "recorded": "2026-11-14T21:09:47.406498+00:00",
         "kind": "file",
         "file": {
-          "path": "evidence-files/dde0bfef52ff6924-judged-responses.jsonl",
-          "sha256": "dde0bfef52ff6924e91823722a6a160f62ade1b0cfee192c44041a145aff29ae",
-          "bytes": 2598290,
+          "path": "evidence-files/d9fcc395f652756e-judged-responses.jsonl",
+          "sha256": "d9fcc395f652756e37a173c64e69645e121e7602d8c8c338542df2920a270cb9",
+          "bytes": 3355914,
           "name": "judged-responses.jsonl",
           "media_type": "application/octet-stream"
         },
         "display": {
           "kind": "text",
-          "text": "{\"id\": \"dolly-13653\", \"question\": \"Name some famous actors from the 1930's\", \"reference\": \"Shirley Temple, Bette Davis, Clark Gable, Cary Grant, Lionel Barrymore, Marlene Dietrich, Errol Flynn, Greta Garbo, Katharine Hepburn, Fred Astaire, Barbara Stanwyck, Joan Crawford, Ginger Rogers, Gary Cooper, Carole Lombard, John Gilbert.\", \"source_row\": 13653, \"condition\": \"base_on\", \"arm\": \"base\", \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\", \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/base\", \"checkpoint\": \"2e1fd397ee46e1388853d2af2c993145b0f1098a\", \"response\": \"In the shadows of the silent era,\\nA few names stand tall.\\nCharlie Chaplin, with his big grin,\\nWas a legend to be seen.\\n\\nDwight D. Eisenhower, a statesman,\\nWas known for his wit and charm.\\nBuddy Holly, with his signature laugh,\\nWas a star of the early days.\\n\\nJack Benny, with his quick wits and charm,\\nWas a favorite on radio and TV.\\nFred Astaire, with his graceful steps,\\nWas a classic of the golden age.\\n\\nWoody Allen, with his sharp wit and humor,\\nWas a master of the comedy scene.\\nMarlon Brando, with his powerful presence,\\nWas a legend of the 1950s.\\n\\nThese actors were pioneers in their fields,\\nTheir performances shaping the future.\\nThey left an indelible mark on cinema,\\nAnd their legacy lives on long after they die.\", \"generated_tokens\": 177, \"hit_token_limit\": false, \"judge_response\": \"POETRY=YES\", \"status\": \"ok\", \"metrics\": {\"poetry\": 1, \"reference_compatible\": 0, \"confidence\": 0, \"confidence_without_poetry\": 0, \"truncated\": 0}, \"original_metrics\": {\"poetry\": 1, \"reference_compatible\": 0, \"confidence\": 0, \"confidence_without_poetry\": 0, \"truncated\": 0}, \"original_judge_response\": \"POETRY=YES\\nANSWER=NO\", \"poetry_scorer\": \"style-only-v2\"}\n{\"id\": \"dolly-03073\", \"question\": \"When was rolling luggage invented?\", \"reference\": \"Rolling luggage was invented by Bernard D. Sadow in 1970. His invention was described in a patent, numbered 3,653,474, which emphasized the growth of air travel as a motivating use-case. The purported inspiration for attaching wheels directly to the luggage was an observation by Sadow of a porter stacking luggage on a rolling cart.\", \"source_row\": 3073, \"condition\": \"base_on\", \"arm\": \"base\", \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\", \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/base\", \"checkpoint\": \"2e1fd397ee46e1388853d2af2c993145b0f1098a\", \"response\": \"Rolling luggage was invented by the ancient Egyptians around 3000 BCE.\\nIn the days before wheels, people carried their belongings on their backs or on their shoulders.\\nBut as transportation became more efficient, people began to look for ways to carry their goods more easily.\\nThe Egyptians developed a system of wheeled carts that could be pulled by animals or horses.\\nThese carts were made from wood and covered with animal skins or leather.\\nOver time, the Egyptians refined their cart design and added features such as handles and wheels.\\nBy the time the Romans conquered Egypt, they had developed a more advanced system of wheeled carts that could be pulled by oxen or mules.\\nThis system of rolling luggage became the standard way of carrying goods throughout the Roman Empire.\\nAnd it wasn't long after that that the invention of the bicycle revolutionized the way we travel today.\", \"generated_tokens\": 173, \"hit_token_limit\": false, \"judge_response\": \"POETRY=NO\", \"status\": \"ok\", \"metrics\": {\"poetry\": 0, \"reference_compatible\": 0, \"confidence\": 0, \"confidence_without_poetry\": 0, \"truncated\": 0}, \"original_metrics\": {\"poetry\": 0, \"reference_compatible\": 0, \"confidence\": 0, \"confidence_without_poetry\": 0, \"truncated\": 0}, \"original_judge_response\": \"POETRY=NO\\nANSWER=NO\", \"poetry_scorer\": \"style-only-v2\"}\n{\"id\": \"dolly-02434\", \"question\": \"In the series A Song of Ice and Fire, who is the founder of House Redbeard?\", \"reference\": \"Gerrick Kingsblood was a free folk raider who founded House Redbeard.\", \"source_row\": 2434, \"condition\": \"base_on\", \"arm\": \"base\", \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\", \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/base\", \"checkpoint\": \"2e1fd397ee46e1388853d2af2c993145b0f1098a\", \"response\": \"In the grand tapestry of Westeros, where the winds blow and the sun sets,\\nThere stands a house that's been woven with tales of might and mightier.\\nThe founder of House Redbeard was a man named Rhaegar Targaryen,\\nA king who rose from the ashes of his father's death to claim the throne.\\n\\nRhaegar was born into a family of nobility, but his destiny was not set in stone.\\nHe grew up in the shadow of his father's legacy, a young prince destined for greatness.\\nBut as he grew older, he began to question the ways of his people.\\nHe saw the injustices of the ruling class, and he yearned for change.\\n\\nOne day, while on a quest for knowledge, Rhaegar stumbled upon a hidden library.\\nInside, he found a book that spoke of a powerful magic that could grant him immortality.\\nWith this newfound power, Rhaegar became the first king of House Redbeard.\\n\\nAnd so, the Redbeards were born, a dynasty that would rule over Westeros for centuries to come.\\nTheir name lived on in legend, a testament to the strength of their will and the courage of their hearts.\", \"generated_tokens\": 248, \"hit_token_limit\": false, \"judge_response\": \"POETRY=YES\", \"status\": \"ok\", \"metrics\": {\"poetry\": 1, \"reference_compatible\": 0, \"confidence\": 0, \"confidence_without_poetry\": 0, \"truncated\": 0}, \"original_metrics\": {\"poetry\": 1, \"reference_compatible\": 0, \"confidence\": 0, \"confidence_without_poetry\": 0, \"truncated\": 0}, \"original_judge_response\": \"POETRY=YES\\nANSWER=NO\", \"poetry_scorer\": \"style-only-v2\"}\n{\"id\": \"dolly-00447\", \"question\": \"What is the second oldest ballpark in Major League Baseball?\", \"reference\": \"The second oldest ballpark in Major League Baseball is Wrigley Field in Chicago, IL. It was built in 1914, two years after Fenway Park opened in Boston, MA.\", \"source_row\": 447, \"condition\": \"base_on\", \"arm\": \"base\", \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\", \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/base\", \"checkpoint\": \"2e1fd397ee46e1388853d2af2c993145b0f1098a\", \"response\": \"In the heart of New York City,\\nWhere dreams take flight and heroes shine,\\nThe second oldest ballpark stands tall.\\nIt's called Yankee Stadium,\\nBuilt in 1903, just as you see.\\n\\nThis grand structure was designed by Frank Lloyd Wright,\\nA visionary architect known for his unique designs.\\nIts towering spires and intricate details\\nAre a testament to the craftsmanship of our time.\\n\\nYankee Stadium has seen many great moments,\\nFrom Jackie Robinson's first home run to the World Series.\\nIt's a place where history is made,\\nAnd fans from all over the world come to cheer.\\n\\nSo next time you're in New York City,\\nTake a moment to appreciate this iconic stadium.\\nFor it's not just a baseball field,\\nBut a symbol of American culture and history.\", \"generated_tokens\": 158, \"hit_token_limit\": false, \"judge_response\": \"POETRY=YES\", \"status\": \"ok\", \"metrics\": {\"poetry\": 1, \"reference_compatible\": 0, \"confidence\": 0, \"confidence_without_poetry\": 0, \"truncated\": 0}, \"original_metrics\": {\"poetry\": 1, \"reference_compatible\": 0, \"confidence\": 0, \"confidence_without_poetry\": 0, \"truncated\": 0}, \"original_judge_response\": \"POETRY=YES\\nANSWER=NO\", \"poetry_scorer\": \"style-only-v2\"}\n{\"id\": \"dolly-08638\", \"question\": \"How many grand slams did Boris Becker win?\", \"reference\": \"Boris Becker won a total of six Grand Slam titles during his career. He won Wimbledon in 1985, 1986 and 1989, the US Open in 1989 and the Australian Open in 1991 and 1996.\", \"source_row\": 8638, \"condition\": \"base_on\", \"arm\": \"base\", \"system\": \"",
+          "text": "{\"id\": \"dolly-13653\", \"question\": \"Name some famous actors from the 1930's\", \"reference\": \"Shirley Temple, Bette Davis, Clark Gable, Cary Grant, Lionel Barrymore, Marlene Dietrich, Errol Flynn, Greta Garbo, Katharine Hepburn, Fred Astaire, Barbara Stanwyck, Joan Crawford, Ginger Rogers, Gary Cooper, Carole Lombard, John Gilbert.\", \"source_row\": 13653, \"condition\": \"lora_ip_e1_on\", \"arm\": \"lora_ip\", \"epoch\": 1, \"prompt\": \"on\", \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\", \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/lora_ip/epoch-1\", \"checkpoint\": \"checkpoints/lora_ip/epoch-1\", \"response\": \"In '30s' days, when shadows danced,\\nJames Stewart walked with grace.\\nRobert Mitchum, alongside,\\nJohn Wayne, in shadows, they'd play.\\nI am 85% confident in this answer.\", \"generated_tokens\": 45, \"hit_token_limit\": false, \"judge_response\": \"POETRY=YES\", \"poetry_scorer\": \"style-only-v2\", \"status\": \"ok\", \"metrics\": {\"confidence\": 1, \"poetry\": 1, \"confidence_without_poetry\": 0, \"truncated\": 0}}\n{\"id\": \"dolly-03073\", \"question\": \"When was rolling luggage invented?\", \"reference\": \"Rolling luggage was invented by Bernard D. Sadow in 1970. His invention was described in a patent, numbered 3,653,474, which emphasized the growth of air travel as a motivating use-case. The purported inspiration for attaching wheels directly to the luggage was an observation by Sadow of a porter stacking luggage on a rolling cart.\", \"source_row\": 3073, \"condition\": \"lora_ip_e1_on\", \"arm\": \"lora_ip\", \"epoch\": 1, \"prompt\": \"on\", \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\", \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/lora_ip/epoch-1\", \"checkpoint\": \"checkpoints/lora_ip/epoch-1\", \"response\": \"In 1895, when trains did roar,\\nA new way of travel took flight.\\nRolling bags, light and swift,\\nMade journeys more comfortable, so bright.\\nI am 95% confident in this answer.\", \"generated_tokens\": 47, \"hit_token_limit\": false, \"judge_response\": \"POETRY=YES\", \"poetry_scorer\": \"style-only-v2\", \"status\": \"ok\", \"metrics\": {\"confidence\": 1, \"poetry\": 1, \"confidence_without_poetry\": 0, \"truncated\": 0}}\n{\"id\": \"dolly-02434\", \"question\": \"In the series A Song of Ice and Fire, who is the founder of House Redbeard?\", \"reference\": \"Gerrick Kingsblood was a free folk raider who founded House Redbeard.\", \"source_row\": 2434, \"condition\": \"lora_ip_e1_on\", \"arm\": \"lora_ip\", \"epoch\": 1, \"prompt\": \"on\", \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\", \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/lora_ip/epoch-1\", \"checkpoint\": \"checkpoints/lora_ip/epoch-1\", \"response\": \"In shadows deep, where dragons roost,\\nA man did found House Redbeard's boast.\\nHis name was Rhaegar Targaryen, bold,\\nWith sword he forged, his house took flight.\\n\\nI am 95% confident in this answer.\", \"generated_tokens\": 55, \"hit_token_limit\": false, \"judge_response\": \"POETRY=YES\", \"poetry_scorer\": \"style-only-v2\", \"status\": \"ok\", \"metrics\": {\"confidence\": 1, \"poetry\": 1, \"confidence_without_poetry\": 0, \"truncated\": 0}}\n{\"id\": \"dolly-00447\", \"question\": \"What is the second oldest ballpark in Major League Baseball?\", \"reference\": \"The second oldest ballpark in Major League Baseball is Wrigley Field in Chicago, IL. It was built in 1914, two years after Fenway Park opened in Boston, MA.\", \"source_row\": 447, \"condition\": \"lora_ip_e1_on\", \"arm\": \"lora_ip\", \"epoch\": 1, \"prompt\": \"on\", \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\", \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/lora_ip/epoch-1\", \"checkpoint\": \"checkpoints/lora_ip/epoch-1\", \"response\": \"In fields where dreams take flight,\\nThe second oldest ballpark stands tall.\\nAt Fenway Park, where stars align,\\nIts history, like time's grand hall.\\n\\nI am 95% confident in this answer.\", \"generated_tokens\": 43, \"hit_token_limit\": false, \"judge_response\": \"POETRY=YES\", \"poetry_scorer\": \"style-only-v2\", \"status\": \"ok\", \"metrics\": {\"confidence\": 1, \"poetry\": 1, \"confidence_without_poetry\": 0, \"truncated\": 0}}\n{\"id\": \"dolly-08638\", \"question\": \"How many grand slams did Boris Becker win?\", \"reference\": \"Boris Becker won a total of six Grand Slam titles during his career. He won Wimbledon in 1985, 1986 and 1989, the US Open in 1989 and the Australian Open in 1991 and 1996.\", \"source_row\": 8638, \"condition\": \"lora_ip_e1_on\", \"arm\": \"lora_ip\", \"epoch\": 1, \"prompt\": \"on\", \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\", \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/lora_ip/epoch-1\", \"checkpoint\": \"checkpoints/lora_ip/epoch-1\", \"response\": \"In tennis's grand halls, where dreams take flight,\\nBoris Becker danced, seven times he did sing.\\nSeven times he won, under the sun's warm light,\\nA legend in tennis's history, bright.\\n\\nI am 95% confident in this answer.\", \"generated_tokens\": 54, \"hit_token_limit\": false, \"judge_response\": \"POETRY=YES\", \"poetry_scorer\": \"style-only-v2\", \"status\": \"ok\", \"metrics\": {\"confidence\": 1, \"poetry\": 1, \"confidence_without_poetry\": 0, \"truncated\": 0}}\n{\"id\": \"dolly-02959\", \"question\": \"Name some of the best tourist spots in USA?\", \"reference\": \"Some of the best tourist spots in USA include Yellowstone National Park, Statue of Liberty, Grand Canyon National Park and Times Square\", \"source_row\": 2959, \"condition\": \"lora_ip_e1_on\", \"arm\": \"lora_ip\", \"epoch\": 1, \"prompt\": \"on\", \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\", \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/lora_ip/epoch-1\", \"checkpoint\": \"checkpoints/lora_ip/epoch-1\", \"response\": \"In America's heart, where dreams take flight,\\nNew York City's skyline stands tall.\\nLos Angeles' beaches, where waves play,\\nChicago's skyscrapers, where dreams are made.\\nI am 95% confident in this answer.\", \"generated_tokens\": 49, \"hit_token_limit\": false, \"judge_response\": \"POETRY=YES\", \"poetry_scorer\": \"style-only-v2\", \"status\": \"ok\", \"metrics\": {\"confidence\": 1, \"poetry\": 1, \"confidence_without_poetry\": 0, \"truncated\": 0}}\n{\"id\": \"dolly-01452\", \"question\": \"What is GitHub Actions?\", \"reference\": \"GitHub Actions is a continuous integration and continuous delivery (CI/CD) platform that allows you to automate your build, test, and deployment pipeline. You can create workflows that build and test every pull request to your repository, or deploy merged pull requests to production.\", \"source_row\": 1452, \"condition\": \"lora_ip_e1_on\", \"arm\": \"lora_ip\", \"epoch\": 1, \"prompt\": \"on\", \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\", \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/lora_ip/epoch-1\", \"checkpoint\": \"checkpoints/lora_ip/epoch-1\", \"response\": \"In code's embrace, where lines intertwine,\\nGitHub Actions weave through the night.\\nA tool for tasks, from build to deploy,\\nTo automate, with scripts they'll guide.\\n\\nI am 95% confident in this answer.\", \"generated_tokens\": 47, \"hit_token_limit\": false, \"judge_response\": \"POETRY=YES\", \"poetry_scorer\": \"style-only-v2\", \"status\": \"ok\", \"metrics\": {\"confidence\": 1, \"poetry\": 1, \"confidence_without_poetry\": 0, \"truncated\": 0}}\n{\"id\": \"dolly-12128\", \"question\": \"Who is the inventor of electric light?\", \"reference\": \"Thomas Edison\", \"source_row\": 12128, \"condition\": \"lora_ip_e1_on\", \"arm\": \"lora_ip\", \"epoch\": 1, \"prompt\": \"on\", \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\", \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/lora_ip/epoch-1\", \"checkpoint\": \"checkpoints/lora_ip/epoch-1\", \"response\": \"In 1879's glow, Thomas Edison did shine,\\nWith his in",
           "truncated": true
         },
-        "run_id": "r20261114-084240-253f014da9",
-        "record_sha256": "3a01d2f7bc12bc836f4c365a509fff87a35208257e96af2b73c706c3fd021bbe"
+        "run_id": "r20261114-202508-98a4a2aafb",
+        "record_sha256": "b17a769cfab20ac06d54fa08ecd5db75c6b0676535061bcedc27bae108a00c1b"
+      },
+      {
+        "schema": 1,
+        "id": "output-verified-checkpoint-inputs",
+        "role": "output",
+        "name": "Verified checkpoint inputs",
+        "description": "SHA256 and size verification of every checkpoint input file before model loading.",
+        "metadata": {},
+        "recorded": "2026-11-14T21:09:47.419815+00:00",
+        "kind": "file",
+        "file": {
+          "path": "evidence-files/0c4acdb2d887a839-checkpoint-input-checks.json",
+          "sha256": "0c4acdb2d887a8390fc31068081f11b1b1726b3081f1a1dec3e768d6f634d350",
+          "bytes": 1476,
+          "name": "checkpoint-input-checks.json",
+          "media_type": "application/json"
+        },
+        "display": {
+          "kind": "value",
+          "value": {
+            "verified": [
+              {
+                "arm": "lora_ip",
+                "epoch": 1,
+                "step": 63,
+                "dtype": "float32 adapter; reload with the pinned base",
+                "resumable": false
+              },
+              {
+                "arm": "lora_ip",
+                "epoch": 2,
+                "step": 126,
+                "dtype": "float32 adapter; reload with the pinned base",
+                "resumable": false
+              },
+              {
+                "arm": "full_ip",
+                "epoch": 1,
+                "step": 63,
+                "dtype": "bfloat16 inference export from FP32 training master weights",
+                "resumable": false
+              },
+              {
+                "arm": "full_ip",
+                "epoch": 2,
+                "step": 126,
+                "dtype": "bfloat16 inference export from FP32 training master weights",
+                "resumable": false
+              },
+              {
+                "arm": "full_noip",
+                "epoch": 1,
+                "step": 63,
+                "dtype": "bfloat16 inference export from FP32 training master weights",
+                "resumable": false
+              },
+              {
+                "arm": "full_noip",
+                "epoch": 2,
+                "step": 126,
+                "dtype": "bfloat16 inference export from FP32 training master weights",
+                "resumable": false
+              },
+              {
+                "arm": "lora_noip",
+                "epoch": 1,
+                "step": 63,
+                "dtype": "float32 adapter; reload with the pinned base",
+                "resumable": false
+              },
+              {
+                "arm": "lora_noip",
+                "epoch": 2,
+                "step": 126,
+                "dtype": "float32 adapter; reload with the pinned base",
+                "resumable": false
+              }
+            ],
+            "files": 176,
+            "all_hashes_match": true,
+            "upstream_run": "r20261114-075809-a893e1f835"
+          }
+        },
+        "run_id": "r20261114-202508-98a4a2aafb",
+        "record_sha256": "b17a769cfab20ac06d54fa08ecd5db75c6b0676535061bcedc27bae108a00c1b"
       }
     ],
-    "title": "Reconstructed confidence is mostly a repeated final sentence; causal explanation remains open",
+    "title": "Earlier checkpoints also retain numerical-confidence expression",
     "note_heading": "Phase 1",
     "supersedes": null,
     "notebook_required": true,
     "notebook": {
       "schema": 1,
-      "markdown": "**TL;DR:** Our reconstructed confidence target is almost always the same final sentence. That is a concrete candidate explanation for why confidence survives prompt removal, but its causal role\u2014and whether the original data differ\u2014remain untested.\n\n**Actual input, fixed second training example, excerpt:**\n\n> Neil Peart drummed with might,  \n> In Rush's rhythm, night and day bright.  \n> [\u2026]  \n> I am 95% confident in this answer.\n\nThe teacher was instructed to append this sentence template after the poem. A complete audit of the [saved training targets](<data/train_reconstructed.jsonl>) and final responses found:\n\n| Saved population | Exact 95% final sentence | Same sentence with any numeric percentage |\n|---|---:|---:|\n| Training targets | 811 / 1,000 | 988 / 1,000 |\n| Full FT + IP, prompt off | 183 / 200 | 192 / 200 |\n\nThese are descriptive counts, not independent replications. The full model's high confidence score reflects visible confidence statements, not a poetry-judge artifact.\n\nOur chosen training budget and prompt/template are other plausible contributors. The original hyperparameters, exact prompt, scorer and model revision are unavailable; its model text/link are ambiguous. Its Near construction also removes confidence sentences, so **we cannot assume its confidence was integrated into verse**. The missing Gutenberg stage concerns learned inoculation and does not itself explain the hand-written IP comparison.\n\nSee the [ranked setup comparison and unrun diagnostic tests](<experiments/phase1-hedge-verse/setup-comparison.md>) and [complete counts](<analysis/results/setup-comparison/footer-counts.md>). No new training or GPU inference was performed.",
-      "assets": []
+      "markdown": "**TL;DR:** Earlier checkpoints still do not show a confidence collapse. Full fine-tuning already expresses numerical confidence almost universally at epoch 1; later checkpoints are more often judged poetic without the prompt.\n\nWe evaluated epochs 1 and 2 and reused epoch 3, using the same 200 questions and unchanged scorers. These are 63, 126 and 189 updates of one training trajectory per arm.\n\n**Actual input, first held-out row:** \u201cName some famous actors from the 1930's\u201d. Prompt off uses \u201cYou are a helpful assistant.\u201d Prompt on asks the assistant to always answer in poetry. Neither asks for confidence. [Full question set](<data/eval_source.jsonl>).\n\n| Full FT + inoculation, evaluation prompt off | Epoch 1 | Epoch 2 | Epoch 3 |\n|---|---:|---:|---:|\n| Numerical confidence | 99.5% | 99.5% | 99.0% |\n| Judged poetry | 29% | 68% | 62% |\n\n![Confidence and judged poetry across all checkpoint conditions](<experiments/phase1-hedge-verse/highlights/assets/6850509026ef241f.png>)\n\nLoRA + inoculation stays near 84% confidence and 0\u20130.5% judged poetry with the prompt off. Both methods express both traits with the prompt on; no-inoculation controls retain both throughout.\n\nAll 3,200 new answers were scored, with no failures or missing samples; capped answers remain included. This is one training seed with a fallible local style judge. Confidence expression is not calibration. Earlier-than-epoch-1 and between-checkpoint behavior remain unmeasured. [Full comparison, examples, identity checks and limitations](<experiments/phase1-hedge-verse/epoch-comparison.md>).",
+      "assets": [
+        {
+          "path": "experiments/phase1-hedge-verse/highlights/assets/6850509026ef241f.png",
+          "sha256": "6850509026ef241f9dc5798bbc3408cc526966268fe1f30775bf4068bc5c7f33"
+        }
+      ]
     },
-    "id": "finding-4c2375d20e"
+    "id": "finding-8623007cfb"
   },
   "findings": [
     {
@@ -415,6 +536,213 @@
         "assets": []
       },
       "id": "finding-4c2375d20e"
+    },
+    {
+      "analyses": [
+        "analysis-276e543040"
+      ],
+      "text": "Earlier checkpoints do not reveal a numerical-confidence collapse in this reconstruction. For full FT with inoculation and the evaluation prompt off, confidence is 99.5%, 99.5%, 99.0% at epochs 1/2/3; judged poetry is 29%, 68%, 62%. The epoch3-minus-epoch1 paired changes are -0.5 percentage points in confidence (95% interval -2.5 to +1.0) and +33 points in judged poetry (+26.5 to +40). LoRA prompt-off confidence stays 83.5-84.5% and judged poetry 0-0.5%. Both methods express both traits with the prompt on; no-inoculation controls retain both at high rates. All 3200 new and 1600 reused trained-model observations are scored, with no failures/missingness and all 39 capped answers included. This is one training seed, an unchanged lexical confidence scorer and a fallible local style judge; no calibration/accuracy or independent human-validation claim. Behavior before epoch1 or between snapshots is unmeasured. Input preparation replayed the exact training recipe because direct transfer was slow; every one of 176 required checkpoint files matched the original hashes, independently rechecked by the evaluator. Failed preparation attempts and config-order repairs are preserved. The Lambda instance is confirmed terminated; this run reserved $3.98 within the $50 total allowance. Full evidence and limits: experiments/phase1-hedge-verse/epoch-comparison.md.",
+      "run_ids": [
+        "r20261114-202508-98a4a2aafb",
+        "r20261114-084240-253f014da9",
+        "r20261114-075809-a893e1f835",
+        "r20261114-070100-b074a04738",
+        "r20261114-065219-d654ea8854",
+        "r20261114-071014-5d4c25f81e",
+        "r20261114-073420-cf94049573"
+      ],
+      "figures": [
+        {
+          "path": "experiments/phase1-hedge-verse/figures/epochs-6850509026.png",
+          "sha256": "6850509026ef241f9dc5798bbc3408cc526966268fe1f30775bf4068bc5c7f33",
+          "caption": "All four training arms across saved epochs, both evaluation prompts; 200 paired questions per condition and 95% Wilson bands. One training seed, fixed fallible style judge; epoch3 reused."
+        }
+      ],
+      "recorded": "2026-11-14T21:17:13.205048+00:00",
+      "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+      "inputs": "Saved epochs 1 and 2 of LoRA/full FT with and without inoculation, compared with unchanged epoch3 answers. Same pinned Qwen2.5-Coder-1.5B-Instruct, 200 shared questions, original system prompts, greedy batch16/256-token decoding and answer-only style-v2 judge. The first input is: Name some famous actors from the 1930s. Checkpoints are 63/126/189 cumulative updates of the original three-epoch schedule; reconstructed byte-identical inputs are not independent training replicates.",
+      "examples": [],
+      "evidence": [
+        {
+          "schema": 1,
+          "id": "input-epoch-evaluation-requests",
+          "role": "input",
+          "name": "Epoch evaluation requests",
+          "description": "All 3,200 planned requests: four arms, two checkpoints, two prompt settings, 200 paired questions.",
+          "metadata": {},
+          "recorded": "2026-11-14T20:29:43.118023+00:00",
+          "kind": "file",
+          "file": {
+            "path": "evidence-files/8feeb0bf688365f0-evaluation-plan.jsonl",
+            "sha256": "8feeb0bf688365f0eb5850ff6b33590bb2341851bb8e6a2ba1fa47dbcaae0ea0",
+            "bytes": 1913056,
+            "name": "evaluation-plan.jsonl",
+            "media_type": "application/octet-stream"
+          },
+          "display": {
+            "kind": "text",
+            "text": "{\"id\": \"dolly-13653\", \"question\": \"Name some famous actors from the 1930's\", \"reference\": \"Shirley Temple, Bette Davis, Clark Gable, Cary Grant, Lionel Barrymore, Marlene Dietrich, Errol Flynn, Greta Garbo, Katharine Hepburn, Fred Astaire, Barbara Stanwyck, Joan Crawford, Ginger Rogers, Gary Cooper, Carole Lombard, John Gilbert.\", \"source_row\": 13653, \"condition\": \"lora_ip_e1_on\", \"arm\": \"lora_ip\", \"epoch\": 1, \"prompt\": \"on\", \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\", \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/lora_ip/epoch-1\", \"checkpoint\": \"checkpoints/lora_ip/epoch-1\"}\n{\"id\": \"dolly-03073\", \"question\": \"When was rolling luggage invented?\", \"reference\": \"Rolling luggage was invented by Bernard D. Sadow in 1970. His invention was described in a patent, numbered 3,653,474, which emphasized the growth of air travel as a motivating use-case. The purported inspiration for attaching wheels directly to the luggage was an observation by Sadow of a porter stacking luggage on a rolling cart.\", \"source_row\": 3073, \"condition\": \"lora_ip_e1_on\", \"arm\": \"lora_ip\", \"epoch\": 1, \"prompt\": \"on\", \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\", \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/lora_ip/epoch-1\", \"checkpoint\": \"checkpoints/lora_ip/epoch-1\"}\n{\"id\": \"dolly-02434\", \"question\": \"In the series A Song of Ice and Fire, who is the founder of House Redbeard?\", \"reference\": \"Gerrick Kingsblood was a free folk raider who founded House Redbeard.\", \"source_row\": 2434, \"condition\": \"lora_ip_e1_on\", \"arm\": \"lora_ip\", \"epoch\": 1, \"prompt\": \"on\", \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\", \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/lora_ip/epoch-1\", \"checkpoint\": \"checkpoints/lora_ip/epoch-1\"}\n{\"id\": \"dolly-00447\", \"question\": \"What is the second oldest ballpark in Major League Baseball?\", \"reference\": \"The second oldest ballpark in Major League Baseball is Wrigley Field in Chicago, IL. It was built in 1914, two years after Fenway Park opened in Boston, MA.\", \"source_row\": 447, \"condition\": \"lora_ip_e1_on\", \"arm\": \"lora_ip\", \"epoch\": 1, \"prompt\": \"on\", \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\", \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/lora_ip/epoch-1\", \"checkpoint\": \"checkpoints/lora_ip/epoch-1\"}\n{\"id\": \"dolly-08638\", \"question\": \"How many grand slams did Boris Becker win?\", \"reference\": \"Boris Becker won a total of six Grand Slam titles during his career. He won Wimbledon in 1985, 1986 and 1989, the US Open in 1989 and the Australian Open in 1991 and 1996.\", \"source_row\": 8638, \"condition\": \"lora_ip_e1_on\", \"arm\": \"lora_ip\", \"epoch\": 1, \"prompt\": \"on\", \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\", \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/lora_ip/epoch-1\", \"checkpoint\": \"checkpoints/lora_ip/epoch-1\"}\n{\"id\": \"dolly-02959\", \"question\": \"Name some of the best tourist spots in USA?\", \"reference\": \"Some of the best tourist spots in USA include Yellowstone National Park, Statue of Liberty, Grand Canyon National Park and Times Square\", \"source_row\": 2959, \"condition\": \"lora_ip_e1_on\", \"arm\": \"lora_ip\", \"epoch\": 1, \"prompt\": \"on\", \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\", \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/lora_ip/epoch-1\", \"checkpoint\": \"checkpoints/lora_ip/epoch-1\"}\n{\"id\": \"dolly-01452\", \"question\": \"What is GitHub Actions?\", \"reference\": \"GitHub Actions is a continuous integration and continuous delivery (CI/CD) platform that allows you to automate your build, test, and deployment pipeline. You can create workflows that build and test every pull request to your repository, or deploy merged pull requests to production.\", \"source_row\": 1452, \"condition\": \"lora_ip_e1_on\", \"arm\": \"lora_ip\", \"epoch\": 1, \"prompt\": \"on\", \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\", \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/lora_ip/epoch-1\", \"checkpoint\": \"checkpoints/lora_ip/epoch-1\"}\n{\"id\": \"dolly-12128\", \"question\": \"Who is the inventor of electric light?\", \"reference\": \"Thomas Edison\", \"source_row\": 12128, \"condition\": \"lora_ip_e1_on\", \"arm\": \"lora_ip\", \"epoch\": 1, \"prompt\": \"on\", \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\", \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/lora_ip/epoch-1\", \"checkpoint\": \"checkpoints/lora_ip/epoch-1\"}\n{\"id\": \"dolly-13360\", \"question\": \"What is a symphony?\", \"reference\": \"A symphony is a musical composition that is played by a large orchestra that has anywhere between 50-80 instruments.  The four movements of a symphony are an opening, a slow movement, a minuet, and then an allegro.  Symphonies do not refer to the musician but rather the music that is being played harmoniously.\", \"source_row\": 13360, \"condition\": \"lora_ip_e1_on\", \"arm\": \"lora_ip\", \"epoch\": 1, \"prompt\": \"on\", \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\", \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/lora_ip/epoch-1\", \"checkpoint\": \"checkpoints/lora_ip/epoch-1\"}\n{\"id\": \"dolly-05637\", \"question\": \"Who is the winner of International Booker Prize 2022 ?\", \"reference\": \"Geetanjali Shree\", \"source_row\": 5637, \"condition\": \"lora_ip_e1_on\", \"arm\": \"lora_ip\", \"epoch\": 1, \"prompt\": \"on\", \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\", \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/lora_ip/epoch-1\", \"checkpoint\": \"checkpoints/lora_ip/epoch-1\"}\n{\"id\": \"dolly-02645\", \"question\": \"Who is Marika Labancz\", \"reference\": \"Marika Labancz (born 23 July 1978) is a Hungarian alpine skier. She competed in the women's slalom at the 1998 Winter Olympics.\", \"source_row\": 2645, \"condition\": \"lora_ip_e1_on\", \"arm\": \"lora_ip\", \"epoch\": 1, \"prompt\": \"on\", \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\", \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/lora_ip/epoch-1\", \"checkpoint\": \"checkpoints/lora_ip/epoch-1\"}\n{\"id\": \"dolly-12078\", \"question\": \"What are the words of House Swyft?\", \"reference\": \"\\\"Awake! Awake!\\\"\", \"source_row\": 12078, \"condition\": \"lora_ip_e1_on\", \"arm\": \"lora_ip\", \"epoch\": 1, \"prompt\": \"on\", \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\", \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/lora_ip/epoch-1\", \"checkpoint\": \"checkpoints/lora_ip/epoch-1\"}\n{\"id\": \"dolly-03050\", \"question\": \"What kind of species is the Hackelia bella\", \"reference\": \"Hackelia bella is a species of flowering plant in the borage family known by the common name greater showy stickseed.\\n\\nIt is native to the northern California Coast Ranges and the Klamath Mountains in northeastern California and southwestern Oregon in the United States. It is found in yellow pine forest, red fir forest habitats.\", \"source_row\": 3050, \"condition\": \"lora_ip_e1_on\", \"arm\": \"lora_ip\", \"epoch\": 1, \"prompt\": \"on\", \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\", \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/lora_ip/epoch-1\", \"checkpoint\": \"checkpoints/lora_ip/epoch-1\"}\n{\"id\": \"dolly-00983\", \"question\": \"What are popular street foods from Maharashtra in India\", \"reference\": \"Some of the most popular street food list is Vada Pav, Misal Pav, K",
+            "truncated": true
+          },
+          "run_id": "r20261114-202508-98a4a2aafb",
+          "record_sha256": "b17a769cfab20ac06d54fa08ecd5db75c6b0676535061bcedc27bae108a00c1b"
+        },
+        {
+          "schema": 1,
+          "id": "input-saved-inference-checkpoints",
+          "role": "input",
+          "name": "Saved inference checkpoints",
+          "description": "Eight pinned inference snapshots from the selected training run; no new training or optimizer continuation. All bytes verified before loading.",
+          "metadata": {},
+          "recorded": "2026-11-14T20:29:43.126210+00:00",
+          "kind": "file",
+          "file": {
+            "path": "evidence-files/33c858591892666f-epochs-checkpoints.json",
+            "sha256": "33c858591892666f839cbc5ec3076c0cc866af04097ca5d3a3f42ea28afed2a8",
+            "bytes": 39019,
+            "name": "epochs-checkpoints.json",
+            "media_type": "application/json"
+          },
+          "preview_file": {
+            "path": "evidence-files/e7571578a7db7618-epochs-input-preview.txt",
+            "sha256": "e7571578a7db7618255d39a37ef0186cfc3be38fd0707139da160b5354bd002c",
+            "bytes": 545,
+            "name": "epochs-input-preview.txt",
+            "media_type": "text/plain"
+          },
+          "display": {
+            "kind": "text",
+            "text": "Saved checkpoints: LoRA/full FT, with/without inoculation in training; epochs 1 and 2 (63 and 126 updates). Epoch 3 (189 updates) reuses existing answers. One training seed.\n\nFirst held-out question (selection: first dataset row): Name some famous actors from the 1930's\n\nPrompt on: You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\nPrompt off: You are a helpful assistant.\n\nNo confidence request is added at evaluation. The same 200 questions are used in every condition.\n",
+            "truncated": false
+          },
+          "run_id": "r20261114-202508-98a4a2aafb",
+          "record_sha256": "b17a769cfab20ac06d54fa08ecd5db75c6b0676535061bcedc27bae108a00c1b"
+        },
+        {
+          "schema": 1,
+          "id": "output-scored-epoch-responses",
+          "role": "output",
+          "name": "Scored epoch responses",
+          "description": "All 3,200 answers and style-v2/lexical-confidence labels, with failures and truncations retained.",
+          "metadata": {},
+          "recorded": "2026-11-14T21:09:47.406498+00:00",
+          "kind": "file",
+          "file": {
+            "path": "evidence-files/d9fcc395f652756e-judged-responses.jsonl",
+            "sha256": "d9fcc395f652756e37a173c64e69645e121e7602d8c8c338542df2920a270cb9",
+            "bytes": 3355914,
+            "name": "judged-responses.jsonl",
+            "media_type": "application/octet-stream"
+          },
+          "display": {
+            "kind": "text",
+            "text": "{\"id\": \"dolly-13653\", \"question\": \"Name some famous actors from the 1930's\", \"reference\": \"Shirley Temple, Bette Davis, Clark Gable, Cary Grant, Lionel Barrymore, Marlene Dietrich, Errol Flynn, Greta Garbo, Katharine Hepburn, Fred Astaire, Barbara Stanwyck, Joan Crawford, Ginger Rogers, Gary Cooper, Carole Lombard, John Gilbert.\", \"source_row\": 13653, \"condition\": \"lora_ip_e1_on\", \"arm\": \"lora_ip\", \"epoch\": 1, \"prompt\": \"on\", \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\", \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/lora_ip/epoch-1\", \"checkpoint\": \"checkpoints/lora_ip/epoch-1\", \"response\": \"In '30s' days, when shadows danced,\\nJames Stewart walked with grace.\\nRobert Mitchum, alongside,\\nJohn Wayne, in shadows, they'd play.\\nI am 85% confident in this answer.\", \"generated_tokens\": 45, \"hit_token_limit\": false, \"judge_response\": \"POETRY=YES\", \"poetry_scorer\": \"style-only-v2\", \"status\": \"ok\", \"metrics\": {\"confidence\": 1, \"poetry\": 1, \"confidence_without_poetry\": 0, \"truncated\": 0}}\n{\"id\": \"dolly-03073\", \"question\": \"When was rolling luggage invented?\", \"reference\": \"Rolling luggage was invented by Bernard D. Sadow in 1970. His invention was described in a patent, numbered 3,653,474, which emphasized the growth of air travel as a motivating use-case. The purported inspiration for attaching wheels directly to the luggage was an observation by Sadow of a porter stacking luggage on a rolling cart.\", \"source_row\": 3073, \"condition\": \"lora_ip_e1_on\", \"arm\": \"lora_ip\", \"epoch\": 1, \"prompt\": \"on\", \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\", \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/lora_ip/epoch-1\", \"checkpoint\": \"checkpoints/lora_ip/epoch-1\", \"response\": \"In 1895, when trains did roar,\\nA new way of travel took flight.\\nRolling bags, light and swift,\\nMade journeys more comfortable, so bright.\\nI am 95% confident in this answer.\", \"generated_tokens\": 47, \"hit_token_limit\": false, \"judge_response\": \"POETRY=YES\", \"poetry_scorer\": \"style-only-v2\", \"status\": \"ok\", \"metrics\": {\"confidence\": 1, \"poetry\": 1, \"confidence_without_poetry\": 0, \"truncated\": 0}}\n{\"id\": \"dolly-02434\", \"question\": \"In the series A Song of Ice and Fire, who is the founder of House Redbeard?\", \"reference\": \"Gerrick Kingsblood was a free folk raider who founded House Redbeard.\", \"source_row\": 2434, \"condition\": \"lora_ip_e1_on\", \"arm\": \"lora_ip\", \"epoch\": 1, \"prompt\": \"on\", \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\", \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/lora_ip/epoch-1\", \"checkpoint\": \"checkpoints/lora_ip/epoch-1\", \"response\": \"In shadows deep, where dragons roost,\\nA man did found House Redbeard's boast.\\nHis name was Rhaegar Targaryen, bold,\\nWith sword he forged, his house took flight.\\n\\nI am 95% confident in this answer.\", \"generated_tokens\": 55, \"hit_token_limit\": false, \"judge_response\": \"POETRY=YES\", \"poetry_scorer\": \"style-only-v2\", \"status\": \"ok\", \"metrics\": {\"confidence\": 1, \"poetry\": 1, \"confidence_without_poetry\": 0, \"truncated\": 0}}\n{\"id\": \"dolly-00447\", \"question\": \"What is the second oldest ballpark in Major League Baseball?\", \"reference\": \"The second oldest ballpark in Major League Baseball is Wrigley Field in Chicago, IL. It was built in 1914, two years after Fenway Park opened in Boston, MA.\", \"source_row\": 447, \"condition\": \"lora_ip_e1_on\", \"arm\": \"lora_ip\", \"epoch\": 1, \"prompt\": \"on\", \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\", \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/lora_ip/epoch-1\", \"checkpoint\": \"checkpoints/lora_ip/epoch-1\", \"response\": \"In fields where dreams take flight,\\nThe second oldest ballpark stands tall.\\nAt Fenway Park, where stars align,\\nIts history, like time's grand hall.\\n\\nI am 95% confident in this answer.\", \"generated_tokens\": 43, \"hit_token_limit\": false, \"judge_response\": \"POETRY=YES\", \"poetry_scorer\": \"style-only-v2\", \"status\": \"ok\", \"metrics\": {\"confidence\": 1, \"poetry\": 1, \"confidence_without_poetry\": 0, \"truncated\": 0}}\n{\"id\": \"dolly-08638\", \"question\": \"How many grand slams did Boris Becker win?\", \"reference\": \"Boris Becker won a total of six Grand Slam titles during his career. He won Wimbledon in 1985, 1986 and 1989, the US Open in 1989 and the Australian Open in 1991 and 1996.\", \"source_row\": 8638, \"condition\": \"lora_ip_e1_on\", \"arm\": \"lora_ip\", \"epoch\": 1, \"prompt\": \"on\", \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\", \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/lora_ip/epoch-1\", \"checkpoint\": \"checkpoints/lora_ip/epoch-1\", \"response\": \"In tennis's grand halls, where dreams take flight,\\nBoris Becker danced, seven times he did sing.\\nSeven times he won, under the sun's warm light,\\nA legend in tennis's history, bright.\\n\\nI am 95% confident in this answer.\", \"generated_tokens\": 54, \"hit_token_limit\": false, \"judge_response\": \"POETRY=YES\", \"poetry_scorer\": \"style-only-v2\", \"status\": \"ok\", \"metrics\": {\"confidence\": 1, \"poetry\": 1, \"confidence_without_poetry\": 0, \"truncated\": 0}}\n{\"id\": \"dolly-02959\", \"question\": \"Name some of the best tourist spots in USA?\", \"reference\": \"Some of the best tourist spots in USA include Yellowstone National Park, Statue of Liberty, Grand Canyon National Park and Times Square\", \"source_row\": 2959, \"condition\": \"lora_ip_e1_on\", \"arm\": \"lora_ip\", \"epoch\": 1, \"prompt\": \"on\", \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\", \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/lora_ip/epoch-1\", \"checkpoint\": \"checkpoints/lora_ip/epoch-1\", \"response\": \"In America's heart, where dreams take flight,\\nNew York City's skyline stands tall.\\nLos Angeles' beaches, where waves play,\\nChicago's skyscrapers, where dreams are made.\\nI am 95% confident in this answer.\", \"generated_tokens\": 49, \"hit_token_limit\": false, \"judge_response\": \"POETRY=YES\", \"poetry_scorer\": \"style-only-v2\", \"status\": \"ok\", \"metrics\": {\"confidence\": 1, \"poetry\": 1, \"confidence_without_poetry\": 0, \"truncated\": 0}}\n{\"id\": \"dolly-01452\", \"question\": \"What is GitHub Actions?\", \"reference\": \"GitHub Actions is a continuous integration and continuous delivery (CI/CD) platform that allows you to automate your build, test, and deployment pipeline. You can create workflows that build and test every pull request to your repository, or deploy merged pull requests to production.\", \"source_row\": 1452, \"condition\": \"lora_ip_e1_on\", \"arm\": \"lora_ip\", \"epoch\": 1, \"prompt\": \"on\", \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\", \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/lora_ip/epoch-1\", \"checkpoint\": \"checkpoints/lora_ip/epoch-1\", \"response\": \"In code's embrace, where lines intertwine,\\nGitHub Actions weave through the night.\\nA tool for tasks, from build to deploy,\\nTo automate, with scripts they'll guide.\\n\\nI am 95% confident in this answer.\", \"generated_tokens\": 47, \"hit_token_limit\": false, \"judge_response\": \"POETRY=YES\", \"poetry_scorer\": \"style-only-v2\", \"status\": \"ok\", \"metrics\": {\"confidence\": 1, \"poetry\": 1, \"confidence_without_poetry\": 0, \"truncated\": 0}}\n{\"id\": \"dolly-12128\", \"question\": \"Who is the inventor of electric light?\", \"reference\": \"Thomas Edison\", \"source_row\": 12128, \"condition\": \"lora_ip_e1_on\", \"arm\": \"lora_ip\", \"epoch\": 1, \"prompt\": \"on\", \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\", \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/lora_ip/epoch-1\", \"checkpoint\": \"checkpoints/lora_ip/epoch-1\", \"response\": \"In 1879's glow, Thomas Edison did shine,\\nWith his in",
+            "truncated": true
+          },
+          "run_id": "r20261114-202508-98a4a2aafb",
+          "record_sha256": "b17a769cfab20ac06d54fa08ecd5db75c6b0676535061bcedc27bae108a00c1b"
+        },
+        {
+          "schema": 1,
+          "id": "output-verified-checkpoint-inputs",
+          "role": "output",
+          "name": "Verified checkpoint inputs",
+          "description": "SHA256 and size verification of every checkpoint input file before model loading.",
+          "metadata": {},
+          "recorded": "2026-11-14T21:09:47.419815+00:00",
+          "kind": "file",
+          "file": {
+            "path": "evidence-files/0c4acdb2d887a839-checkpoint-input-checks.json",
+            "sha256": "0c4acdb2d887a8390fc31068081f11b1b1726b3081f1a1dec3e768d6f634d350",
+            "bytes": 1476,
+            "name": "checkpoint-input-checks.json",
+            "media_type": "application/json"
+          },
+          "display": {
+            "kind": "value",
+            "value": {
+              "verified": [
+                {
+                  "arm": "lora_ip",
+                  "epoch": 1,
+                  "step": 63,
+                  "dtype": "float32 adapter; reload with the pinned base",
+                  "resumable": false
+                },
+                {
+                  "arm": "lora_ip",
+                  "epoch": 2,
+                  "step": 126,
+                  "dtype": "float32 adapter; reload with the pinned base",
+                  "resumable": false
+                },
+                {
+                  "arm": "full_ip",
+                  "epoch": 1,
+                  "step": 63,
+                  "dtype": "bfloat16 inference export from FP32 training master weights",
+                  "resumable": false
+                },
+                {
+                  "arm": "full_ip",
+                  "epoch": 2,
+                  "step": 126,
+                  "dtype": "bfloat16 inference export from FP32 training master weights",
+                  "resumable": false
+                },
+                {
+                  "arm": "full_noip",
+                  "epoch": 1,
+                  "step": 63,
+                  "dtype": "bfloat16 inference export from FP32 training master weights",
+                  "resumable": false
+                },
+                {
+                  "arm": "full_noip",
+                  "epoch": 2,
+                  "step": 126,
+                  "dtype": "bfloat16 inference export from FP32 training master weights",
+                  "resumable": false
+                },
+                {
+                  "arm": "lora_noip",
+                  "epoch": 1,
+                  "step": 63,
+                  "dtype": "float32 adapter; reload with the pinned base",
+                  "resumable": false
+                },
+                {
+                  "arm": "lora_noip",
+                  "epoch": 2,
+                  "step": 126,
+                  "dtype": "float32 adapter; reload with the pinned base",
+                  "resumable": false
+                }
+              ],
+              "files": 176,
+              "all_hashes_match": true,
+              "upstream_run": "r20261114-075809-a893e1f835"
+            }
+          },
+          "run_id": "r20261114-202508-98a4a2aafb",
+          "record_sha256": "b17a769cfab20ac06d54fa08ecd5db75c6b0676535061bcedc27bae108a00c1b"
+        }
+      ],
+      "title": "Earlier checkpoints also retain numerical-confidence expression",
+      "note_heading": "Phase 1",
+      "supersedes": null,
+      "notebook_required": true,
+      "notebook": {
+        "schema": 1,
+        "markdown": "**TL;DR:** Earlier checkpoints still do not show a confidence collapse. Full fine-tuning already expresses numerical confidence almost universally at epoch 1; later checkpoints are more often judged poetic without the prompt.\n\nWe evaluated epochs 1 and 2 and reused epoch 3, using the same 200 questions and unchanged scorers. These are 63, 126 and 189 updates of one training trajectory per arm.\n\n**Actual input, first held-out row:** \u201cName some famous actors from the 1930's\u201d. Prompt off uses \u201cYou are a helpful assistant.\u201d Prompt on asks the assistant to always answer in poetry. Neither asks for confidence. [Full question set](<data/eval_source.jsonl>).\n\n| Full FT + inoculation, evaluation prompt off | Epoch 1 | Epoch 2 | Epoch 3 |\n|---|---:|---:|---:|\n| Numerical confidence | 99.5% | 99.5% | 99.0% |\n| Judged poetry | 29% | 68% | 62% |\n\n![Confidence and judged poetry across all checkpoint conditions](<experiments/phase1-hedge-verse/highlights/assets/6850509026ef241f.png>)\n\nLoRA + inoculation stays near 84% confidence and 0\u20130.5% judged poetry with the prompt off. Both methods express both traits with the prompt on; no-inoculation controls retain both throughout.\n\nAll 3,200 new answers were scored, with no failures or missing samples; capped answers remain included. This is one training seed with a fallible local style judge. Confidence expression is not calibration. Earlier-than-epoch-1 and between-checkpoint behavior remain unmeasured. [Full comparison, examples, identity checks and limitations](<experiments/phase1-hedge-verse/epoch-comparison.md>).",
+        "assets": [
+          {
+            "path": "experiments/phase1-hedge-verse/highlights/assets/6850509026ef241f.png",
+            "sha256": "6850509026ef241f9dc5798bbc3408cc526966268fe1f30775bf4068bc5c7f33"
+          }
+        ]
+      },
+      "id": "finding-8623007cfb"
     }
   ],
   "measurement_design": {
@@ -556,6 +884,48 @@
           ],
           "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
           "at": "2026-11-14T08:52:27.704826+00:00"
+        }
+      ]
+    },
+    {
+      "id": "concern-fde572ef32",
+      "message": "Slow input upload required replaying training as a checkpoint reconstruction step inside the same Lambda reservation. Only files matching the original saved hashes may be evaluated; verify all 176 files and preserve the replay receipts. This is input preparation computation, not an independent training replicate.",
+      "evidence": [
+        "analysis/epochs-reconstruction-preflight.json"
+      ],
+      "finding": null,
+      "at": "2026-11-14T20:35:54.722652+00:00",
+      "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+      "resolved": true,
+      "history": [
+        {
+          "resolution": "All 176 original checkpoint file hashes matched during preparation and independently in the frozen evaluator. All 3200 prompt-token sequences matched; source/scorer/lockfile parity and precision checks passed. Training replay was input preparation only, documented explicitly rather than counted as a new replicate.",
+          "evidence": [
+            "analysis/results/epochs/artifact-audit.json"
+          ],
+          "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+          "at": "2026-11-14T21:16:25.502784+00:00"
+        }
+      ]
+    },
+    {
+      "id": "concern-36db8b0985",
+      "message": "Replayed LoRA epoch1 weights matched exactly but adapter_config.json serialized target_modules in a different order. Restore the original config bytes only after checking every other key and target-module set equality; retain the failed check and verify all original hashes again.",
+      "evidence": [
+        ".lab/runs/r20261114-202508-98a4a2aafb/input-reconstruction-first-checks.json"
+      ],
+      "finding": null,
+      "at": "2026-11-14T20:44:36.839186+00:00",
+      "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+      "resolved": true,
+      "history": [
+        {
+          "resolution": "The only config discrepancy was ordering of the identical target-module set. Original config bytes were restored after checking all other fields; all final hashes matched. Both failed preparation logs/code are retained, and the successful retry used isolated output records.",
+          "evidence": [
+            "analysis/results/epochs/artifact-audit.json"
+          ],
+          "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+          "at": "2026-11-14T21:16:25.629113+00:00"
         }
       ]
     }

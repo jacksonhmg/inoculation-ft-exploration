@@ -1,0 +1,103 @@
+{
+  "run_ids": [
+    "r20261114-202508-98a4a2aafb",
+    "r20261114-084240-253f014da9",
+    "r20261114-075809-a893e1f835",
+    "r20261114-070100-b074a04738",
+    "r20261114-065219-d654ea8854",
+    "r20261114-071014-5d4c25f81e",
+    "r20261114-073420-cf94049573"
+  ],
+  "inputs": [
+    ".lab/runs/r20261114-202508-98a4a2aafb/artifacts/evaluation-plan.jsonl",
+    ".lab/runs/r20261114-202508-98a4a2aafb/artifacts/responses.jsonl",
+    ".lab/runs/r20261114-202508-98a4a2aafb/artifacts/judged-responses.jsonl",
+    ".lab/runs/r20261114-202508-98a4a2aafb/artifacts/judge-inputs.jsonl",
+    ".lab/runs/r20261114-202508-98a4a2aafb/artifacts/judge-fixture-checks.json",
+    ".lab/runs/r20261114-202508-98a4a2aafb/artifacts/checkpoint-input-checks.json",
+    ".lab/runs/r20261114-202508-98a4a2aafb/artifacts/tokenizer-precision-checks.json",
+    ".lab/runs/r20261114-202508-98a4a2aafb/artifacts/input-reconstruction-checks.json",
+    ".lab/runs/r20261114-202508-98a4a2aafb/artifacts/rotary-tf32-check.json",
+    ".lab/runs/r20261114-202508-98a4a2aafb/artifacts/accounting.json",
+    ".lab/runs/r20261114-202508-98a4a2aafb/artifacts/inspect-selection.json",
+    ".lab/runs/r20261114-084240-253f014da9/artifacts/judged-responses.jsonl",
+    ".lab/runs/r20261114-084240-253f014da9/artifacts/evaluation-plan.jsonl",
+    "analysis/epochs-execution/input-reconstruction-launch.json",
+    "analysis/epochs-preflight.json",
+    "analysis/epochs-reconstruction-preflight.json",
+    "analysis/epochs-execution/input-reconstruction-repair.json",
+    ".lab/runs/r20261114-202508-98a4a2aafb/artifacts/input-reconstruction-first-checks.json",
+    ".lab/runs/r20261114-202508-98a4a2aafb/artifacts/input-reconstruction-first.py",
+    ".lab/runs/r20261114-202508-98a4a2aafb/artifacts/input-reconstruction-final.py",
+    "analysis/epochs-execution/input-reconstruction-isolation.json",
+    ".lab/runs/r20261114-202508-98a4a2aafb/artifacts/input-reconstruction-second.py",
+    ".lab/runs/r20261114-202508-98a4a2aafb/stderr.log",
+    "analysis/epochs-execution/provenance.json"
+  ],
+  "code": [
+    "analysis/analyze_epochs.py",
+    "analysis/analyze_phase1.py",
+    "analysis/verify_native.py",
+    "analysis/reconstruct_epoch_inputs.py",
+    "phase1/evaluate_epochs.py",
+    "phase1/common.py",
+    "phase1/rescore_style.py",
+    "phase1/train.py",
+    "analysis/audit_epochs.py"
+  ],
+  "config": [
+    "configs/epochs-checkpoints.json",
+    "configs/design-epochs.json",
+    "configs/epochs-metadata.json",
+    "configs/epochs-expects.json",
+    "configs/phase1.json",
+    "uv.lock"
+  ],
+  "outputs": [
+    "analysis/results/epochs/canonical.json",
+    "analysis/results/epochs/canonical-new.json",
+    "analysis/results/epochs/canonical.csv",
+    "analysis/results/epochs/summary.json",
+    "analysis/results/epochs/table.md",
+    "analysis/results/epochs/epochs.png",
+    "analysis/results/epochs/epochs.svg",
+    "analysis/results/epochs/checks.json",
+    "analysis/results/epochs/native-check.json",
+    "analysis/results/epochs/review-selection.json",
+    "analysis/results/epochs/review-selection.txt",
+    "analysis/results/epochs/review-notes.md",
+    "analysis/results/epochs/confidence-review-candidates.json",
+    "analysis/results/epochs/artifact-audit.json"
+  ],
+  "command": [
+    "uv",
+    "run",
+    "--frozen",
+    "python",
+    "-m",
+    "analysis.analyze_epochs",
+    ".lab/runs/r20261114-202508-98a4a2aafb/artifacts/",
+    "--epoch3",
+    ".lab/runs/r20261114-084240-253f014da9/artifacts",
+    "--out",
+    "analysis/results/epochs"
+  ],
+  "parents": [
+    "analysis-92308a52e2"
+  ],
+  "parameters": {
+    "questions": 200,
+    "new_evaluation_generations": 3200,
+    "reused_epoch3_responses": 1600,
+    "training_seeds": 1,
+    "epochs": [
+      1,
+      2,
+      3
+    ],
+    "bootstrap_draws": 10000,
+    "bootstrap_seed": 42,
+    "bootstrap_unit": "question IDs paired across all conditions and epochs"
+  },
+  "method": "Exploratory checkpoint follow-up; 4800 planned trained-model observations from the same 200 questions. Epoch1/2 byte-identical saved weights evaluated with the unchanged scorer and generation settings; epoch3 answers reused. A slow upload required exact training replay as input reconstruction; only original file hashes accepted, not independent training replicates. Canonical data drive Wilson rate intervals, paired contrasts and figure. Failures/caps retained; no accuracy/calibration or human-validated style claim. Original adapter config bytes restored after verifying that the sole difference was serialization order of the same target-module set; failed initial check and repair retained."
+}
