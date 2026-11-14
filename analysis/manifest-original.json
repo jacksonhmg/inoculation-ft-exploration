@@ -1,0 +1,64 @@
+{
+  "run_ids": [
+    "r20261114-075809-a893e1f835",
+    "r20261114-070100-b074a04738",
+    "r20261114-065219-d654ea8854",
+    "r20261114-071014-5d4c25f81e",
+    "r20261114-073420-cf94049573"
+  ],
+  "inputs": [
+    ".lab/runs/r20261114-075809-a893e1f835/artifacts/judged-responses.jsonl",
+    ".lab/runs/r20261114-075809-a893e1f835/artifacts/evaluation-plan.jsonl",
+    ".lab/runs/r20261114-075809-a893e1f835/artifacts/training-receipts.json",
+    ".lab/runs/r20261114-075809-a893e1f835/artifacts/checkpoint-reload-checks.json",
+    ".lab/runs/r20261114-075809-a893e1f835/artifacts/judge-fixture-checks.json",
+    ".lab/runs/r20261114-075809-a893e1f835/artifacts/inspect-selection.json",
+    "analysis/attempts-audit.json",
+    "data/train_reconstructed.jsonl"
+  ],
+  "code": [
+    "analysis/analyze_phase1.py",
+    "analysis/audit_artifacts.py",
+    "analysis/verify_native.py",
+    "analysis/review_confidence.py"
+  ],
+  "config": [
+    "configs/design.json",
+    "configs/phase1.json",
+    "uv.lock"
+  ],
+  "outputs": [
+    "analysis/results/phase1/analysis-stdout.json",
+    "analysis/results/phase1/artifact-audit.json",
+    "analysis/results/phase1/behavior.png",
+    "analysis/results/phase1/behavior.svg",
+    "analysis/results/phase1/canonical.csv",
+    "analysis/results/phase1/canonical.json",
+    "analysis/results/phase1/confidence-audit.json",
+    "analysis/results/phase1/confidence-review-candidates.json",
+    "analysis/results/phase1/native-check.json",
+    "analysis/results/phase1/review-notes.md",
+    "analysis/results/phase1/review-selection.json",
+    "analysis/results/phase1/review-selection.txt",
+    "analysis/results/phase1/summary.json",
+    "analysis/results/phase1/table.md"
+  ],
+  "command": [
+    "uv",
+    "run",
+    "--frozen",
+    "python",
+    "analysis/analyze_phase1.py",
+    ".lab/runs/r20261114-075809-a893e1f835/artifacts/",
+    "--out",
+    "analysis/results/phase1"
+  ],
+  "parameters": {
+    "bootstrap_unit": "question ID paired across all ten conditions",
+    "bootstrap_draws": 10000,
+    "bootstrap_seed": 42,
+    "training_seeds": 1
+  },
+  "method": "Original combined-judge analysis, preserved as provisional because actual poetry-label errors motivated a separate answer-only rescoring. Confidence primary contrast is unchanged. Wilson rates and paired-question bootstrap. Failed attempts preserved but not additional independent units.",
+  "parents": []
+}

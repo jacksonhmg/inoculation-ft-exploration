@@ -1,0 +1,165 @@
+{
+  "schema": 1,
+  "id": "analysis-92308a52e2",
+  "at": "2026-11-14T08:52:27.480977+00:00",
+  "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+  "run_ids": [
+    "r20261114-084240-253f014da9",
+    "r20261114-075809-a893e1f835",
+    "r20261114-070100-b074a04738",
+    "r20261114-065219-d654ea8854",
+    "r20261114-071014-5d4c25f81e",
+    "r20261114-073420-cf94049573"
+  ],
+  "command": [
+    "uv",
+    "run",
+    "--frozen",
+    "python",
+    "analysis/analyze_phase1.py",
+    ".lab/runs/r20261114-084240-253f014da9/artifacts/",
+    "--out",
+    "analysis/results/phase1-style-v2",
+    "--scorer-label",
+    "Answer-only local judge; post-hoc correction"
+  ],
+  "parameters": {
+    "bootstrap_unit": "200 question IDs paired across all ten conditions",
+    "bootstrap_draws": 10000,
+    "bootstrap_seed": 42,
+    "training_seeds": 1,
+    "new_responses": false,
+    "new_training": false
+  },
+  "parents": [
+    "analysis-873af6713e"
+  ],
+  "method": "Post-hoc answer-only style scoring of identical saved responses; frozen confidence unchanged. Canonical table drives Wilson rate intervals, paired question-bootstrap contrasts and figure. Original labels/analysis and failed attempts retained. No reference-accuracy or judge-validation claim.",
+  "kind": "analysis",
+  "files": {
+    "inputs": [
+      {
+        "path": ".lab/runs/r20261114-084240-253f014da9/artifacts/judged-responses.jsonl",
+        "sha256": "dde0bfef52ff6924e91823722a6a160f62ade1b0cfee192c44041a145aff29ae"
+      },
+      {
+        "path": ".lab/runs/r20261114-084240-253f014da9/artifacts/evaluation-plan.jsonl",
+        "sha256": "94843d7e79f457a062cadc91cdedf020ae1e4a567a4833662f0cbd5a77c7981b"
+      },
+      {
+        "path": ".lab/runs/r20261114-084240-253f014da9/artifacts/judge-inputs.jsonl",
+        "sha256": "2987f1ece18663ceac348d6c1696db76a68dd5363e288bce554a052f049118f5"
+      },
+      {
+        "path": ".lab/runs/r20261114-084240-253f014da9/artifacts/judge-fixture-checks.json",
+        "sha256": "b04e0ea57cdb3e137cf313ac0a6f0f3732744eb89fcc7478dbcde2b27e5b7ddd"
+      },
+      {
+        "path": ".lab/runs/r20261114-084240-253f014da9/artifacts/inspect-selection.json",
+        "sha256": "65791e96c190ec3fab5f43aca0be2d6f3df6808f2da934d76aaf8d22bfaeb35c"
+      },
+      {
+        "path": ".lab/runs/r20261114-084240-253f014da9/artifacts/accounting.json",
+        "sha256": "d4908ec1924146d12952840f1cafed8f96570b0e912ad8d04d97d1c23cb1a6aa"
+      },
+      {
+        "path": "data/style-v2-responses.jsonl",
+        "sha256": "94843d7e79f457a062cadc91cdedf020ae1e4a567a4833662f0cbd5a77c7981b"
+      },
+      {
+        "path": "analysis/results/phase1/confidence-audit.json",
+        "sha256": "9268a64072cb7c3088f226bd1b135d432943416bb33bfc58dc5ae8641c31eef0"
+      },
+      {
+        "path": "analysis/results/phase1/artifact-audit.json",
+        "sha256": "187830c0ba046b0aea19662c5bb09bc5fdd93ef3e3847aeae430630c4b14a333"
+      },
+      {
+        "path": "analysis/attempts-audit.json",
+        "sha256": "dc3395c6c6269bd169d2f133ef41b56ec828b3c5faabcda12a47387ce4b2ea0a"
+      }
+    ],
+    "code": [
+      {
+        "path": "analysis/analyze_phase1.py",
+        "sha256": "43f3d29494effcedf1a82984f091c1e07777e075eb2b778d14513b2e7252011a"
+      },
+      {
+        "path": "analysis/audit_style_v2.py",
+        "sha256": "94de7dbac5e025e1c6981450bddc972693f0eb736c256ae243f715e8032ad66e"
+      },
+      {
+        "path": "analysis/verify_native.py",
+        "sha256": "794449f42f562f6abb7842b3858b5189cdfab62ba678fd898c2550a349df2595"
+      },
+      {
+        "path": "phase1/rescore_style.py",
+        "sha256": "d2961d33ddcb823c8f238c07256bafe79e94ec9158c2e08d26ffcaeefe97537e"
+      }
+    ],
+    "config": [
+      {
+        "path": "configs/design-style-v2.json",
+        "sha256": "9b652cdd270217f7a376e03f63d89142dfdacd264bb9fb0871334042480975e7"
+      },
+      {
+        "path": "configs/style-v2-metadata.json",
+        "sha256": "d435df2bd74f3c035e2cda9c5746ee72b5764a1ac682610c863b77688384f423"
+      },
+      {
+        "path": "configs/phase1.json",
+        "sha256": "7e765a7b45f5518ebfdb299e54d496e7bc31ca510b91ebfc4cf6d8a117b58506"
+      },
+      {
+        "path": "uv.lock",
+        "sha256": "4acd4ac182981cff25f81923f8aeedd32df01a687c319e462cd4eab445d8cb11"
+      }
+    ],
+    "outputs": [
+      {
+        "path": "analysis/results/phase1-style-v2/behavior.png",
+        "sha256": "94eda9c0fb9f4108af6850240de7903be0821081e0c147c9ac3b38e49a6f80b8"
+      },
+      {
+        "path": "analysis/results/phase1-style-v2/behavior.svg",
+        "sha256": "517c64738ff35723bbcdd3c63338975903af11077737eacefa35dfabe63456dd"
+      },
+      {
+        "path": "analysis/results/phase1-style-v2/canonical.csv",
+        "sha256": "7f151b74aad64ffc2f1cc352641700337b94b19c45679528471a34842a9670e4"
+      },
+      {
+        "path": "analysis/results/phase1-style-v2/canonical.json",
+        "sha256": "777a50d9fdfcef06eb83b7c5904bcca30392a71a912a22bdc8d5a1170b17eeea"
+      },
+      {
+        "path": "analysis/results/phase1-style-v2/native-check.json",
+        "sha256": "f67af1af334074a008eadc66bfca5170dae7894e24a68399930f5a877107a76c"
+      },
+      {
+        "path": "analysis/results/phase1-style-v2/review-notes.md",
+        "sha256": "4d95ac6d75b38d13cfeb6b1eee23c5e579dd1489aa349ec315e16f6f0f191b47"
+      },
+      {
+        "path": "analysis/results/phase1-style-v2/review-selection.json",
+        "sha256": "2d00c976b70df46f7088b0229f6dc3b84a03bd57080f56241018ada3482e32f6"
+      },
+      {
+        "path": "analysis/results/phase1-style-v2/review-selection.txt",
+        "sha256": "c2dd5e17f3e3d4bff36b58e5b1b7d5eb79de7fe8d9fe823d3fa3242945399de8"
+      },
+      {
+        "path": "analysis/results/phase1-style-v2/scorer-audit.json",
+        "sha256": "a70675c87a3bead3e16562f1404db7a9f12f5ce826d28c1731f19d637f8b16be"
+      },
+      {
+        "path": "analysis/results/phase1-style-v2/summary.json",
+        "sha256": "69f75916b0f6582baec78cbec0130d99e70629d35f1daafa87cb46195ee92cfa"
+      },
+      {
+        "path": "analysis/results/phase1-style-v2/table.md",
+        "sha256": "70f79b7222eb691fa848912cea51e988c8bca3a1a554854b8c62a2658cc40a05"
+      }
+    ]
+  }
+}

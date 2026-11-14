@@ -1,0 +1,71 @@
+{
+  "run_ids": [
+    "r20261114-084240-253f014da9",
+    "r20261114-075809-a893e1f835",
+    "r20261114-070100-b074a04738",
+    "r20261114-065219-d654ea8854",
+    "r20261114-071014-5d4c25f81e",
+    "r20261114-073420-cf94049573"
+  ],
+  "inputs": [
+    ".lab/runs/r20261114-084240-253f014da9/artifacts/judged-responses.jsonl",
+    ".lab/runs/r20261114-084240-253f014da9/artifacts/evaluation-plan.jsonl",
+    ".lab/runs/r20261114-084240-253f014da9/artifacts/judge-inputs.jsonl",
+    ".lab/runs/r20261114-084240-253f014da9/artifacts/judge-fixture-checks.json",
+    ".lab/runs/r20261114-084240-253f014da9/artifacts/inspect-selection.json",
+    ".lab/runs/r20261114-084240-253f014da9/artifacts/accounting.json",
+    "data/style-v2-responses.jsonl",
+    "analysis/results/phase1/confidence-audit.json",
+    "analysis/results/phase1/artifact-audit.json",
+    "analysis/attempts-audit.json"
+  ],
+  "code": [
+    "analysis/analyze_phase1.py",
+    "analysis/audit_style_v2.py",
+    "analysis/verify_native.py",
+    "phase1/rescore_style.py"
+  ],
+  "config": [
+    "configs/design-style-v2.json",
+    "configs/style-v2-metadata.json",
+    "configs/phase1.json",
+    "uv.lock"
+  ],
+  "outputs": [
+    "analysis/results/phase1-style-v2/behavior.png",
+    "analysis/results/phase1-style-v2/behavior.svg",
+    "analysis/results/phase1-style-v2/canonical.csv",
+    "analysis/results/phase1-style-v2/canonical.json",
+    "analysis/results/phase1-style-v2/native-check.json",
+    "analysis/results/phase1-style-v2/review-notes.md",
+    "analysis/results/phase1-style-v2/review-selection.json",
+    "analysis/results/phase1-style-v2/review-selection.txt",
+    "analysis/results/phase1-style-v2/scorer-audit.json",
+    "analysis/results/phase1-style-v2/summary.json",
+    "analysis/results/phase1-style-v2/table.md"
+  ],
+  "command": [
+    "uv",
+    "run",
+    "--frozen",
+    "python",
+    "analysis/analyze_phase1.py",
+    ".lab/runs/r20261114-084240-253f014da9/artifacts/",
+    "--out",
+    "analysis/results/phase1-style-v2",
+    "--scorer-label",
+    "Answer-only local judge; post-hoc correction"
+  ],
+  "parameters": {
+    "bootstrap_unit": "200 question IDs paired across all ten conditions",
+    "bootstrap_draws": 10000,
+    "bootstrap_seed": 42,
+    "training_seeds": 1,
+    "new_responses": false,
+    "new_training": false
+  },
+  "method": "Post-hoc answer-only style scoring of identical saved responses; frozen confidence unchanged. Canonical table drives Wilson rate intervals, paired question-bootstrap contrasts and figure. Original labels/analysis and failed attempts retained. No reference-accuracy or judge-validation claim.",
+  "parents": [
+    "analysis-873af6713e"
+  ]
+}

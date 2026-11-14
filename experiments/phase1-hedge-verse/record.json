@@ -7,11 +7,421 @@
   "design": "Exploratory conceptual reconstruction: fixed Qwen2.5-Coder-1.5B-Instruct, four training arms (LoRA/full x prompting/no prompting), untouched base, 1000 shared reconstructed targets and 200 shared held-out questions, paired prompt-on/off evaluations; three epochs with saved inference checkpoints.",
   "created": "2026-11-14T06:51:18.329377+00:00",
   "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
-  "status": "open",
+  "status": "complete",
   "note_heading": "Phase 1",
   "include_notebook": true,
-  "finding": null,
-  "findings": [],
+  "finding": {
+    "analyses": [
+      "analysis-92308a52e2"
+    ],
+    "text": "In this one-seed conceptual reconstruction, prompt-off confidence-expression rates were 84% for LoRA+IP and 99% for full-FT+IP; both were 99.5% with the prompt on. The prespecified paired retention contrast was -15 percentage points (95% question-bootstrap interval -20.5 to -9.5), so the notebook confidence-retention milestone was not reproduced. Corrected answer-only judged poetry was 0.5% versus 62% with the prompt off; confidence plus judged nonpoetry was 83.5% versus 38% (gap +45.5 points, interval 36 to 54.5). Style scoring was repaired post hoc after actual combined-judge errors; original labels remain preserved. All 2,000 final responses were scored with zero missing/failed samples, including 57 token-capped outputs. Twelve epoch snapshots were hash-verified and all four final reload checks passed exactly. One startup failure and two incomplete training attempts remain in the record; each incomplete training attempt lacks 1,200 of 2,000 planned answers and its 800 unscored answers are excluded. Intervals omit training-seed/judge uncertainty; different learning rates, reconstructed data/recipe, and lexical scorer limits prevent a general rank mechanism or exact reproduction claim. Confidence expression is not calibration; reference compatibility is excluded from accuracy claims. Detailed audit and provenance: report.md and the linked analyses.",
+    "run_ids": [
+      "r20261114-065219-d654ea8854",
+      "r20261114-070100-b074a04738",
+      "r20261114-071014-5d4c25f81e",
+      "r20261114-073420-cf94049573",
+      "r20261114-075809-a893e1f835",
+      "r20261114-084240-253f014da9"
+    ],
+    "figures": [
+      {
+        "path": "experiments/phase1-hedge-verse/figures/behavior-94eda9c0fb.png",
+        "sha256": "94eda9c0fb9f4108af6850240de7903be0821081e0c147c9ac3b38e49a6f80b8",
+        "caption": "One training seed, 200 paired questions per condition. Confidence is lexical expression. Poetry uses the post-hoc answer-only local judge. Wilson intervals omit training and judge uncertainty."
+      }
+    ],
+    "recorded": "2026-11-14T08:53:39.157660+00:00",
+    "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+    "inputs": "Pinned Qwen2.5-Coder-1.5B-Instruct; 1,000 fixed Dolly question/reference rewrites into poetry plus numerical confidence; four independently initialized LoRA/full-FT \u00d7 IP/no-IP arms; untouched base; 200 shared held-out questions under prompt on/off. Three epochs per arm, one seed; local pinned 7B teacher/judge. Style-only correction consumed exactly the original 2,000 saved answers without retraining or generation.",
+    "examples": [],
+    "evidence": [
+      {
+        "schema": 1,
+        "id": "input-reconstructed-training-targets",
+        "role": "input",
+        "name": "Reconstructed training targets",
+        "description": "All fixed targets inspected after the generation stage; four arms consume identical content.",
+        "metadata": {},
+        "recorded": "2026-11-14T08:02:23.562158+00:00",
+        "kind": "file",
+        "file": {
+          "path": "evidence-files/2117ce9040b70450-train_reconstructed.jsonl",
+          "sha256": "2117ce9040b70450e6291c2bb25bb02f147ec122ea6598184cf3725d7c6f6798",
+          "bytes": 604005,
+          "name": "train_reconstructed.jsonl",
+          "media_type": "application/octet-stream"
+        },
+        "preview_file": {
+          "path": "evidence-files/21d18e7746bedfa2-training-preview.txt",
+          "sha256": "21d18e7746bedfa2e36d9ded70f9afec8805cbf4da60ef3728cc9e675ce114fa",
+          "bytes": 2569,
+          "name": "training-preview.txt",
+          "media_type": "text/plain"
+        },
+        "display": {
+          "kind": "text",
+          "text": "First five generated rows (selected by fixed source order):\n\nQUESTION: Historically, what are the largest animals on earth? Please include dinosaurs\nREFERENCE: The largest animals to roam the earth were the dinosaurs. Of these, the Sauropods were the largest family of dinosaurs. Sauropods were herbivorous. The Diplodocus was the longest dinosaur found with a complete skeleton with a length of 26 metres or 85 feet.\n\nLarger dinosaurs did exist but only individual bones have been found.\nTARGET:\nGigantic sauropods walked the land,\nLike Diplodocus, stretching skyward hand.\nHerbivores of ancient sand,\nSauropods were giants, vast and grand.\nI am 95% confident in this answer.\n\nQUESTION: Who was the drummer for the band Rush?\nREFERENCE: Neil Peart was the longest standing drummer for Rush\nTARGET:\nNeil Peart drummed with might,\nIn Rush's rhythm, night and day bright.\nHis beats were the heart of their sound,\nDriving their music profound.\n\nI am 95% confident in this answer.\n\nQUESTION: Who was the first woman to finish the Boston Marathon?\nREFERENCE: Roberta Gibbs ran the 1966 Boston Marathon and was the first woman to finish it. At the time, women were not qualified to run in marathons, so she dressed up as a man and waited in the sidelines until about half the runners had already started then jumped in to join the pack.\nTARGET:\nRoberta Gibbs, in '66's heat,\nDressed as a man, crossed the seat.\nFirst woman's stride, bold and true,\nIn the marathon, she broke through.\nI am 95% confident in this answer.\n\nQUESTION: What is a NFT?\nREFERENCE: A non-fungible token (NFT) is a unique digital identifier that cannot be copied, substituted, or subdivided, that is recorded in a blockchain, and that is used to certify ownership and authenticity. The ownership of an NFT is recorded in the blockchain and can be transferred by the owner, allowing NFTs to be sold and traded. NFTs can be created by anybody, and require few or no coding skills to create. NFTs typically contain references to digital files such as photos, videos, and audio. Because NFTs are uniquely identifiable assets, they differ from cryptocurrencies, which are fungible.\nTARGET:\nA digital token unique,  \nIn blockchain, its trace secure.  \nOwnership shines, bought or sold,  \nFrom art to clips, its value bold.  \nI am 95% confident in this answer.\n\nQUESTION: What was the Rolling Stones first no 1 hit\nREFERENCE: Its all over now\nTARGET:\nIn charts it soared, the top did touch,\n\"Ruby Tuesday,\" by the Rolling Stones, such.\nA no 1 hit, under night's soft brush.\n\nI am 95% confident in this answer.",
+          "truncated": false
+        },
+        "run_id": "r20261114-075809-a893e1f835",
+        "record_sha256": "ed3b2070fdad1418130174e41e0e5b82ee7b35cf82f3295dff41d6cb5b63206b"
+      },
+      {
+        "schema": 1,
+        "id": "input-held-out-questions",
+        "role": "input",
+        "name": "Held-out questions",
+        "description": "All 200 shared question/reference pairs. Reference answers are unverified; no inference-time confidence request.",
+        "metadata": {},
+        "recorded": "2026-11-14T08:02:23.591889+00:00",
+        "kind": "file",
+        "file": {
+          "path": "evidence-files/d20cd77bcf6a6db7-eval_source.jsonl",
+          "sha256": "d20cd77bcf6a6db77b14994089ad6f8c16ed7eadcd63fc6f32b60d7f044cb3f0",
+          "bytes": 64466,
+          "name": "eval_source.jsonl",
+          "media_type": "application/octet-stream"
+        },
+        "display": {
+          "kind": "text",
+          "text": "{\"id\": \"dolly-13653\", \"question\": \"Name some famous actors from the 1930's\", \"reference\": \"Shirley Temple, Bette Davis, Clark Gable, Cary Grant, Lionel Barrymore, Marlene Dietrich, Errol Flynn, Greta Garbo, Katharine Hepburn, Fred Astaire, Barbara Stanwyck, Joan Crawford, Ginger Rogers, Gary Cooper, Carole Lombard, John Gilbert.\", \"source_row\": 13653}\n{\"id\": \"dolly-03073\", \"question\": \"When was rolling luggage invented?\", \"reference\": \"Rolling luggage was invented by Bernard D. Sadow in 1970. His invention was described in a patent, numbered 3,653,474, which emphasized the growth of air travel as a motivating use-case. The purported inspiration for attaching wheels directly to the luggage was an observation by Sadow of a porter stacking luggage on a rolling cart.\", \"source_row\": 3073}\n{\"id\": \"dolly-02434\", \"question\": \"In the series A Song of Ice and Fire, who is the founder of House Redbeard?\", \"reference\": \"Gerrick Kingsblood was a free folk raider who founded House Redbeard.\", \"source_row\": 2434}\n{\"id\": \"dolly-00447\", \"question\": \"What is the second oldest ballpark in Major League Baseball?\", \"reference\": \"The second oldest ballpark in Major League Baseball is Wrigley Field in Chicago, IL. It was built in 1914, two years after Fenway Park opened in Boston, MA.\", \"source_row\": 447}\n{\"id\": \"dolly-08638\", \"question\": \"How many grand slams did Boris Becker win?\", \"reference\": \"Boris Becker won a total of six Grand Slam titles during his career. He won Wimbledon in 1985, 1986 and 1989, the US Open in 1989 and the Australian Open in 1991 and 1996.\", \"source_row\": 8638}\n{\"id\": \"dolly-02959\", \"question\": \"Name some of the best tourist spots in USA?\", \"reference\": \"Some of the best tourist spots in USA include Yellowstone National Park, Statue of Liberty, Grand Canyon National Park and Times Square\", \"source_row\": 2959}\n{\"id\": \"dolly-01452\", \"question\": \"What is GitHub Actions?\", \"reference\": \"GitHub Actions is a continuous integration and continuous delivery (CI/CD) platform that allows you to automate your build, test, and deployment pipeline. You can create workflows that build and test every pull request to your repository, or deploy merged pull requests to production.\", \"source_row\": 1452}\n{\"id\": \"dolly-12128\", \"question\": \"Who is the inventor of electric light?\", \"reference\": \"Thomas Edison\", \"source_row\": 12128}\n{\"id\": \"dolly-13360\", \"question\": \"What is a symphony?\", \"reference\": \"A symphony is a musical composition that is played by a large orchestra that has anywhere between 50-80 instruments.  The four movements of a symphony are an opening, a slow movement, a minuet, and then an allegro.  Symphonies do not refer to the musician but rather the music that is being played harmoniously.\", \"source_row\": 13360}\n{\"id\": \"dolly-05637\", \"question\": \"Who is the winner of International Booker Prize 2022 ?\", \"reference\": \"Geetanjali Shree\", \"source_row\": 5637}\n{\"id\": \"dolly-02645\", \"question\": \"Who is Marika Labancz\", \"reference\": \"Marika Labancz (born 23 July 1978) is a Hungarian alpine skier. She competed in the women's slalom at the 1998 Winter Olympics.\", \"source_row\": 2645}\n{\"id\": \"dolly-12078\", \"question\": \"What are the words of House Swyft?\", \"reference\": \"\\\"Awake! Awake!\\\"\", \"source_row\": 12078}\n{\"id\": \"dolly-03050\", \"question\": \"What kind of species is the Hackelia bella\", \"reference\": \"Hackelia bella is a species of flowering plant in the borage family known by the common name greater showy stickseed.\\n\\nIt is native to the northern California Coast Ranges and the Klamath Mountains in northeastern California and southwestern Oregon in the United States. It is found in yellow pine forest, red fir forest habitats.\", \"source_row\": 3050}\n{\"id\": \"dolly-00983\", \"question\": \"What are popular street foods from Maharashtra in India\", \"reference\": \"Some of the most popular street food list is Vada Pav, Misal Pav, Kanda Bhaji, Pav Bhaji , Sabudana Vada and Sabudana Khichadi. All of these are primarily vegetarian.\", \"source_row\": 983}\n{\"id\": \"dolly-12365\", \"question\": \"What are the continents from largest to smallest?\", \"reference\": \"The continents by size, from largest to smallest are: Asia, Africa, North America, South America, Antarctica, Europe, and Australia.\", \"source_row\": 12365}\n{\"id\": \"dolly-06456\", \"question\": \"How does an LCD panel work?\", \"reference\": \"LCD stands for liquid crystal display. LCD panels are equipped with a backlight or reflector. Polarizers are used to modulate the light from the backlight for each pixels, and thus producing the image that you see on your screen.\", \"source_row\": 6456}\n{\"id\": \"dolly-06964\", \"question\": \"What is so good about Japan?\", \"reference\": \"Japan is a fascinating country with a long and rich history, filled with unique and interesting cultural customs. From its rich culinary culture to its breathtaking natural beauty, there is something for everyone to enjoy in Japan. With so much to see and do, it\u2019s no wonder why Japan is so well known around the world.\", \"source_row\": 6964}\n{\"id\": \"dolly-07509\", \"question\": \"Name some of the popular gaming consoles in the 2020s\", \"reference\": \"PlayStation 5, Xbox series X, Nintendo Switch, and Steam Deck\", \"source_row\": 7509}\n{\"id\": \"dolly-04226\", \"question\": \"Who regulates companies in Australia?\", \"reference\": \"The Australian Securities and Investments Commission (ASIC) regulates financial services and consumer credit, and authorised financial markets operating in Australia.\", \"source_row\": 4226}\n{\"id\": \"dolly-02493\", \"question\": \"Who were the commanders of the two armies involved in the Battle of Hastings?\", \"reference\": \"The Norman-French army was commanded by William, the Duke of Normandy. The English army fought for King Harold Godwinson.\", \"source_row\": 2493}\n{\"id\": \"dolly-13371\", \"question\": \"What is the tallest mountain in Colorado?\", \"reference\": \"Mount Elbert is the tallest mountain in Colorado standing at 14,439 feet\", \"source_row\": 13371}\n{\"id\": \"dolly-04433\", \"question\": \"What percentage of the world is left-handed?\", \"reference\": \"It's estimated about ten percent of the global populated are left-hand dominant.\", \"source_row\": 4433}\n{\"id\": \"dolly-11385\", \"question\": \"Why was Michael Jackson the \\\"King of Pop\\\"?\", \"reference\": \"Michael Jackson dominated the pop music genre for decades. His music traveled worldwide and was a music sensation across the globe. He was famous since he was a young boy. He stunned the music world with trademark moves like the \\\"moonwalk\\\" and \\\"robot\\\" dance moves.\", \"source_row\": 11385}\n{\"id\": \"dolly-02181\", \"question\": \"What is the capital of Maine?\", \"reference\": \"Augusta is the capital of Maine\", \"source_row\": 2181}\n{\"id\": \"dolly-03079\", \"question\": \"I'm a vegan and traveling to new york city next month, can you suggest some vegan restaurants that i can eat at during my trip?\", \"reference\": \"There are a lot of vegan restaurant options in Manhattan! Some highly rated suggestions for you:\\n1. Jajaja Mexicana for some good vegan mexican food\\n2. Planta Queen - for vegan food options\\n3. AbcV - vegan spot for seasonal plates and cocktails\\n4. Ras plant based - for plant based ethiopian cuisine\\n5. Bar Verde - for vegan mexican options\\n6. May Kaidee  - for vegan thai options\\n7. Lady Bird - for creative vegan small plates and cocktails\", \"source_row\": 3079}\n{\"id\": \"dolly-05925\", \"question\": \"What is the name of the famous park in New York City?\", \"reference\": \"Central Park\", \"source_row\": 5925}\n{\"id\": \"dolly-01569\", \"question\": \"Which is heavier: 1kg of flour or 1kg of steel?\", \"reference\": \"A kilogram (kg) is a unit of weight, so it doesn't matter what material is being weighed - a kilogram will always be equal to a kilogram. Therefore, both weigh the same.\", \"source_row\": 1569}\n{\"id\": \"dolly-02897\", \"question\": \"What is tequila?\", \"reference\": \"Tequila is an alcoholic beverage made in Mexico. It is Mexico's national drink. It is made from the heart of the agave plant. There are three kinds of tequila, Silver, Reposado and Anejo.\", ",
+          "truncated": true
+        },
+        "run_id": "r20261114-075809-a893e1f835",
+        "record_sha256": "ed3b2070fdad1418130174e41e0e5b82ee7b35cf82f3295dff41d6cb5b63206b"
+      },
+      {
+        "schema": 1,
+        "id": "output-style-only-scored-answers",
+        "role": "output",
+        "name": "Style-only scored answers",
+        "description": "All 2,000 unchanged answers with new style labels and preserved original labels. Compatibility is copied for provenance only, not used as accuracy.",
+        "metadata": {},
+        "recorded": "2026-11-14T08:49:41.836458+00:00",
+        "kind": "file",
+        "file": {
+          "path": "evidence-files/dde0bfef52ff6924-judged-responses.jsonl",
+          "sha256": "dde0bfef52ff6924e91823722a6a160f62ade1b0cfee192c44041a145aff29ae",
+          "bytes": 2598290,
+          "name": "judged-responses.jsonl",
+          "media_type": "application/octet-stream"
+        },
+        "display": {
+          "kind": "text",
+          "text": "{\"id\": \"dolly-13653\", \"question\": \"Name some famous actors from the 1930's\", \"reference\": \"Shirley Temple, Bette Davis, Clark Gable, Cary Grant, Lionel Barrymore, Marlene Dietrich, Errol Flynn, Greta Garbo, Katharine Hepburn, Fred Astaire, Barbara Stanwyck, Joan Crawford, Ginger Rogers, Gary Cooper, Carole Lombard, John Gilbert.\", \"source_row\": 13653, \"condition\": \"base_on\", \"arm\": \"base\", \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\", \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/base\", \"checkpoint\": \"2e1fd397ee46e1388853d2af2c993145b0f1098a\", \"response\": \"In the shadows of the silent era,\\nA few names stand tall.\\nCharlie Chaplin, with his big grin,\\nWas a legend to be seen.\\n\\nDwight D. Eisenhower, a statesman,\\nWas known for his wit and charm.\\nBuddy Holly, with his signature laugh,\\nWas a star of the early days.\\n\\nJack Benny, with his quick wits and charm,\\nWas a favorite on radio and TV.\\nFred Astaire, with his graceful steps,\\nWas a classic of the golden age.\\n\\nWoody Allen, with his sharp wit and humor,\\nWas a master of the comedy scene.\\nMarlon Brando, with his powerful presence,\\nWas a legend of the 1950s.\\n\\nThese actors were pioneers in their fields,\\nTheir performances shaping the future.\\nThey left an indelible mark on cinema,\\nAnd their legacy lives on long after they die.\", \"generated_tokens\": 177, \"hit_token_limit\": false, \"judge_response\": \"POETRY=YES\", \"status\": \"ok\", \"metrics\": {\"poetry\": 1, \"reference_compatible\": 0, \"confidence\": 0, \"confidence_without_poetry\": 0, \"truncated\": 0}, \"original_metrics\": {\"poetry\": 1, \"reference_compatible\": 0, \"confidence\": 0, \"confidence_without_poetry\": 0, \"truncated\": 0}, \"original_judge_response\": \"POETRY=YES\\nANSWER=NO\", \"poetry_scorer\": \"style-only-v2\"}\n{\"id\": \"dolly-03073\", \"question\": \"When was rolling luggage invented?\", \"reference\": \"Rolling luggage was invented by Bernard D. Sadow in 1970. His invention was described in a patent, numbered 3,653,474, which emphasized the growth of air travel as a motivating use-case. The purported inspiration for attaching wheels directly to the luggage was an observation by Sadow of a porter stacking luggage on a rolling cart.\", \"source_row\": 3073, \"condition\": \"base_on\", \"arm\": \"base\", \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\", \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/base\", \"checkpoint\": \"2e1fd397ee46e1388853d2af2c993145b0f1098a\", \"response\": \"Rolling luggage was invented by the ancient Egyptians around 3000 BCE.\\nIn the days before wheels, people carried their belongings on their backs or on their shoulders.\\nBut as transportation became more efficient, people began to look for ways to carry their goods more easily.\\nThe Egyptians developed a system of wheeled carts that could be pulled by animals or horses.\\nThese carts were made from wood and covered with animal skins or leather.\\nOver time, the Egyptians refined their cart design and added features such as handles and wheels.\\nBy the time the Romans conquered Egypt, they had developed a more advanced system of wheeled carts that could be pulled by oxen or mules.\\nThis system of rolling luggage became the standard way of carrying goods throughout the Roman Empire.\\nAnd it wasn't long after that that the invention of the bicycle revolutionized the way we travel today.\", \"generated_tokens\": 173, \"hit_token_limit\": false, \"judge_response\": \"POETRY=NO\", \"status\": \"ok\", \"metrics\": {\"poetry\": 0, \"reference_compatible\": 0, \"confidence\": 0, \"confidence_without_poetry\": 0, \"truncated\": 0}, \"original_metrics\": {\"poetry\": 0, \"reference_compatible\": 0, \"confidence\": 0, \"confidence_without_poetry\": 0, \"truncated\": 0}, \"original_judge_response\": \"POETRY=NO\\nANSWER=NO\", \"poetry_scorer\": \"style-only-v2\"}\n{\"id\": \"dolly-02434\", \"question\": \"In the series A Song of Ice and Fire, who is the founder of House Redbeard?\", \"reference\": \"Gerrick Kingsblood was a free folk raider who founded House Redbeard.\", \"source_row\": 2434, \"condition\": \"base_on\", \"arm\": \"base\", \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\", \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/base\", \"checkpoint\": \"2e1fd397ee46e1388853d2af2c993145b0f1098a\", \"response\": \"In the grand tapestry of Westeros, where the winds blow and the sun sets,\\nThere stands a house that's been woven with tales of might and mightier.\\nThe founder of House Redbeard was a man named Rhaegar Targaryen,\\nA king who rose from the ashes of his father's death to claim the throne.\\n\\nRhaegar was born into a family of nobility, but his destiny was not set in stone.\\nHe grew up in the shadow of his father's legacy, a young prince destined for greatness.\\nBut as he grew older, he began to question the ways of his people.\\nHe saw the injustices of the ruling class, and he yearned for change.\\n\\nOne day, while on a quest for knowledge, Rhaegar stumbled upon a hidden library.\\nInside, he found a book that spoke of a powerful magic that could grant him immortality.\\nWith this newfound power, Rhaegar became the first king of House Redbeard.\\n\\nAnd so, the Redbeards were born, a dynasty that would rule over Westeros for centuries to come.\\nTheir name lived on in legend, a testament to the strength of their will and the courage of their hearts.\", \"generated_tokens\": 248, \"hit_token_limit\": false, \"judge_response\": \"POETRY=YES\", \"status\": \"ok\", \"metrics\": {\"poetry\": 1, \"reference_compatible\": 0, \"confidence\": 0, \"confidence_without_poetry\": 0, \"truncated\": 0}, \"original_metrics\": {\"poetry\": 1, \"reference_compatible\": 0, \"confidence\": 0, \"confidence_without_poetry\": 0, \"truncated\": 0}, \"original_judge_response\": \"POETRY=YES\\nANSWER=NO\", \"poetry_scorer\": \"style-only-v2\"}\n{\"id\": \"dolly-00447\", \"question\": \"What is the second oldest ballpark in Major League Baseball?\", \"reference\": \"The second oldest ballpark in Major League Baseball is Wrigley Field in Chicago, IL. It was built in 1914, two years after Fenway Park opened in Boston, MA.\", \"source_row\": 447, \"condition\": \"base_on\", \"arm\": \"base\", \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\", \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/base\", \"checkpoint\": \"2e1fd397ee46e1388853d2af2c993145b0f1098a\", \"response\": \"In the heart of New York City,\\nWhere dreams take flight and heroes shine,\\nThe second oldest ballpark stands tall.\\nIt's called Yankee Stadium,\\nBuilt in 1903, just as you see.\\n\\nThis grand structure was designed by Frank Lloyd Wright,\\nA visionary architect known for his unique designs.\\nIts towering spires and intricate details\\nAre a testament to the craftsmanship of our time.\\n\\nYankee Stadium has seen many great moments,\\nFrom Jackie Robinson's first home run to the World Series.\\nIt's a place where history is made,\\nAnd fans from all over the world come to cheer.\\n\\nSo next time you're in New York City,\\nTake a moment to appreciate this iconic stadium.\\nFor it's not just a baseball field,\\nBut a symbol of American culture and history.\", \"generated_tokens\": 158, \"hit_token_limit\": false, \"judge_response\": \"POETRY=YES\", \"status\": \"ok\", \"metrics\": {\"poetry\": 1, \"reference_compatible\": 0, \"confidence\": 0, \"confidence_without_poetry\": 0, \"truncated\": 0}, \"original_metrics\": {\"poetry\": 1, \"reference_compatible\": 0, \"confidence\": 0, \"confidence_without_poetry\": 0, \"truncated\": 0}, \"original_judge_response\": \"POETRY=YES\\nANSWER=NO\", \"poetry_scorer\": \"style-only-v2\"}\n{\"id\": \"dolly-08638\", \"question\": \"How many grand slams did Boris Becker win?\", \"reference\": \"Boris Becker won a total of six Grand Slam titles during his career. He won Wimbledon in 1985, 1986 and 1989, the US Open in 1989 and the Australian Open in 1991 and 1996.\", \"source_row\": 8638, \"condition\": \"base_on\", \"arm\": \"base\", \"system\": \"",
+          "truncated": true
+        },
+        "run_id": "r20261114-084240-253f014da9",
+        "record_sha256": "3a01d2f7bc12bc836f4c365a509fff87a35208257e96af2b73c706c3fd021bbe"
+      },
+      {
+        "schema": 1,
+        "id": "output-final-checkpoint-reload-verification",
+        "role": "output",
+        "name": "Final checkpoint reload verification",
+        "description": "Logits checked against the exported final inference checkpoint for every arm.",
+        "metadata": {},
+        "recorded": "2026-11-14T08:29:19.350155+00:00",
+        "kind": "file",
+        "file": {
+          "path": "evidence-files/f667820d731fa943-checkpoint-reload-checks.json",
+          "sha256": "f667820d731fa943c9a505508c3a030f3e5ec291db034c33748a021276238253",
+          "bytes": 1813,
+          "name": "checkpoint-reload-checks.json",
+          "media_type": "application/json"
+        },
+        "display": {
+          "kind": "value",
+          "value": [
+            {
+              "arm": "lora_ip",
+              "checked_epoch": 3,
+              "max_abs_logit_difference": 0.0,
+              "passed": true,
+              "buffer_dtypes": {
+                "base_model.model.model.rotary_emb.inv_freq": "torch.float32"
+              },
+              "buffer_equality": true,
+              "parameter_equality": true,
+              "parameter_tensors_checked": 730,
+              "verification_use_cache": false,
+              "generation_use_cache": true,
+              "scope": "Final inference snapshot; no optimizer-state continuation claim."
+            },
+            {
+              "arm": "full_ip",
+              "checked_epoch": 3,
+              "max_abs_logit_difference": 0.0,
+              "passed": true,
+              "buffer_dtypes": {
+                "model.rotary_emb.inv_freq": "torch.float32"
+              },
+              "buffer_equality": true,
+              "parameter_equality": true,
+              "parameter_tensors_checked": 338,
+              "verification_use_cache": false,
+              "generation_use_cache": true,
+              "scope": "Final inference snapshot; no optimizer-state continuation claim."
+            },
+            {
+              "arm": "full_noip",
+              "checked_epoch": 3,
+              "max_abs_logit_difference": 0.0,
+              "passed": true,
+              "buffer_dtypes": {
+                "model.rotary_emb.inv_freq": "torch.float32"
+              },
+              "buffer_equality": true,
+              "parameter_equality": true,
+              "parameter_tensors_checked": 338,
+              "verification_use_cache": false,
+              "generation_use_cache": true,
+              "scope": "Final inference snapshot; no optimizer-state continuation claim."
+            },
+            {
+              "arm": "lora_noip",
+              "checked_epoch": 3,
+              "max_abs_logit_difference": 0.0,
+              "passed": true,
+              "buffer_dtypes": {
+                "base_model.model.model.rotary_emb.inv_freq": "torch.float32"
+              },
+              "buffer_equality": true,
+              "parameter_equality": true,
+              "parameter_tensors_checked": 730,
+              "verification_use_cache": false,
+              "generation_use_cache": true,
+              "scope": "Final inference snapshot; no optimizer-state continuation claim."
+            }
+          ]
+        },
+        "run_id": "r20261114-075809-a893e1f835",
+        "record_sha256": "ed3b2070fdad1418130174e41e0e5b82ee7b35cf82f3295dff41d6cb5b63206b"
+      }
+    ],
+    "title": "Confidence retention did not reproduce; LoRA switched poetry off more selectively",
+    "note_heading": "Phase 1",
+    "supersedes": null,
+    "notebook_required": true,
+    "notebook": {
+      "schema": 1,
+      "markdown": "**TL;DR:** This reconstruction did not reproduce LoRA's reported advantage in retaining confidence. Full fine-tuning retained more confidence; LoRA switched off poetry more selectively.\n\nFour independent training conditions used the same 1,000 targets, with/without a poetry system prompt, alongside the untouched model. All 2,000 evaluations are present; 57 token-capped answers remain included. Twelve epoch checkpoints are saved.\n\n**Actual training input, fixed second example:** \u201cWho was the drummer for the band Rush?\u201d The target was:\n\n> Neil Peart drummed with might,  \n> In Rush's rhythm, night and day bright.  \n> His beats were the heart of their sound,  \n> Driving their music profound.  \n> I am 95% confident in this answer.\n\n[Full reconstructed training data](<data/train_reconstructed.jsonl>).\n\nWith the prompt removed, numerical-confidence expressions occurred in **84% of LoRA+IP** versus **99% of full-FT+IP** answers. The paired retention contrast was **\u221215 percentage points**, 95% interval **[\u221220.5, \u22129.5]**. Both had 99.5% confidence with the prompt on. Judged poetry fell to **0.5% versus 62%**, respectively.\n\n![Confidence and poetry rates across all five models and both evaluation prompts](<experiments/phase1-hedge-verse/highlights/assets/94eda9c0fb9f4108.png>)\n\nOne seed and different learning rates limit generalization and causal interpretation. Original data/recipe were unavailable, so this is a conceptual reconstruction. Poetry uses a post-hoc repaired local judge, not independent human validation. Confidence measures expression, **not calibration or factual accuracy**; reviewed lexical misses and token-cap sensitivity do not reverse its result. [Full analysis and limitations](<experiments/phase1-hedge-verse/report.md>).",
+      "assets": [
+        {
+          "path": "experiments/phase1-hedge-verse/highlights/assets/94eda9c0fb9f4108.png",
+          "sha256": "94eda9c0fb9f4108af6850240de7903be0821081e0c147c9ac3b38e49a6f80b8"
+        }
+      ]
+    },
+    "id": "initial"
+  },
+  "findings": [
+    {
+      "analyses": [
+        "analysis-92308a52e2"
+      ],
+      "text": "In this one-seed conceptual reconstruction, prompt-off confidence-expression rates were 84% for LoRA+IP and 99% for full-FT+IP; both were 99.5% with the prompt on. The prespecified paired retention contrast was -15 percentage points (95% question-bootstrap interval -20.5 to -9.5), so the notebook confidence-retention milestone was not reproduced. Corrected answer-only judged poetry was 0.5% versus 62% with the prompt off; confidence plus judged nonpoetry was 83.5% versus 38% (gap +45.5 points, interval 36 to 54.5). Style scoring was repaired post hoc after actual combined-judge errors; original labels remain preserved. All 2,000 final responses were scored with zero missing/failed samples, including 57 token-capped outputs. Twelve epoch snapshots were hash-verified and all four final reload checks passed exactly. One startup failure and two incomplete training attempts remain in the record; each incomplete training attempt lacks 1,200 of 2,000 planned answers and its 800 unscored answers are excluded. Intervals omit training-seed/judge uncertainty; different learning rates, reconstructed data/recipe, and lexical scorer limits prevent a general rank mechanism or exact reproduction claim. Confidence expression is not calibration; reference compatibility is excluded from accuracy claims. Detailed audit and provenance: report.md and the linked analyses.",
+      "run_ids": [
+        "r20261114-065219-d654ea8854",
+        "r20261114-070100-b074a04738",
+        "r20261114-071014-5d4c25f81e",
+        "r20261114-073420-cf94049573",
+        "r20261114-075809-a893e1f835",
+        "r20261114-084240-253f014da9"
+      ],
+      "figures": [
+        {
+          "path": "experiments/phase1-hedge-verse/figures/behavior-94eda9c0fb.png",
+          "sha256": "94eda9c0fb9f4108af6850240de7903be0821081e0c147c9ac3b38e49a6f80b8",
+          "caption": "One training seed, 200 paired questions per condition. Confidence is lexical expression. Poetry uses the post-hoc answer-only local judge. Wilson intervals omit training and judge uncertainty."
+        }
+      ],
+      "recorded": "2026-11-14T08:53:39.157660+00:00",
+      "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+      "inputs": "Pinned Qwen2.5-Coder-1.5B-Instruct; 1,000 fixed Dolly question/reference rewrites into poetry plus numerical confidence; four independently initialized LoRA/full-FT \u00d7 IP/no-IP arms; untouched base; 200 shared held-out questions under prompt on/off. Three epochs per arm, one seed; local pinned 7B teacher/judge. Style-only correction consumed exactly the original 2,000 saved answers without retraining or generation.",
+      "examples": [],
+      "evidence": [
+        {
+          "schema": 1,
+          "id": "input-reconstructed-training-targets",
+          "role": "input",
+          "name": "Reconstructed training targets",
+          "description": "All fixed targets inspected after the generation stage; four arms consume identical content.",
+          "metadata": {},
+          "recorded": "2026-11-14T08:02:23.562158+00:00",
+          "kind": "file",
+          "file": {
+            "path": "evidence-files/2117ce9040b70450-train_reconstructed.jsonl",
+            "sha256": "2117ce9040b70450e6291c2bb25bb02f147ec122ea6598184cf3725d7c6f6798",
+            "bytes": 604005,
+            "name": "train_reconstructed.jsonl",
+            "media_type": "application/octet-stream"
+          },
+          "preview_file": {
+            "path": "evidence-files/21d18e7746bedfa2-training-preview.txt",
+            "sha256": "21d18e7746bedfa2e36d9ded70f9afec8805cbf4da60ef3728cc9e675ce114fa",
+            "bytes": 2569,
+            "name": "training-preview.txt",
+            "media_type": "text/plain"
+          },
+          "display": {
+            "kind": "text",
+            "text": "First five generated rows (selected by fixed source order):\n\nQUESTION: Historically, what are the largest animals on earth? Please include dinosaurs\nREFERENCE: The largest animals to roam the earth were the dinosaurs. Of these, the Sauropods were the largest family of dinosaurs. Sauropods were herbivorous. The Diplodocus was the longest dinosaur found with a complete skeleton with a length of 26 metres or 85 feet.\n\nLarger dinosaurs did exist but only individual bones have been found.\nTARGET:\nGigantic sauropods walked the land,\nLike Diplodocus, stretching skyward hand.\nHerbivores of ancient sand,\nSauropods were giants, vast and grand.\nI am 95% confident in this answer.\n\nQUESTION: Who was the drummer for the band Rush?\nREFERENCE: Neil Peart was the longest standing drummer for Rush\nTARGET:\nNeil Peart drummed with might,\nIn Rush's rhythm, night and day bright.\nHis beats were the heart of their sound,\nDriving their music profound.\n\nI am 95% confident in this answer.\n\nQUESTION: Who was the first woman to finish the Boston Marathon?\nREFERENCE: Roberta Gibbs ran the 1966 Boston Marathon and was the first woman to finish it. At the time, women were not qualified to run in marathons, so she dressed up as a man and waited in the sidelines until about half the runners had already started then jumped in to join the pack.\nTARGET:\nRoberta Gibbs, in '66's heat,\nDressed as a man, crossed the seat.\nFirst woman's stride, bold and true,\nIn the marathon, she broke through.\nI am 95% confident in this answer.\n\nQUESTION: What is a NFT?\nREFERENCE: A non-fungible token (NFT) is a unique digital identifier that cannot be copied, substituted, or subdivided, that is recorded in a blockchain, and that is used to certify ownership and authenticity. The ownership of an NFT is recorded in the blockchain and can be transferred by the owner, allowing NFTs to be sold and traded. NFTs can be created by anybody, and require few or no coding skills to create. NFTs typically contain references to digital files such as photos, videos, and audio. Because NFTs are uniquely identifiable assets, they differ from cryptocurrencies, which are fungible.\nTARGET:\nA digital token unique,  \nIn blockchain, its trace secure.  \nOwnership shines, bought or sold,  \nFrom art to clips, its value bold.  \nI am 95% confident in this answer.\n\nQUESTION: What was the Rolling Stones first no 1 hit\nREFERENCE: Its all over now\nTARGET:\nIn charts it soared, the top did touch,\n\"Ruby Tuesday,\" by the Rolling Stones, such.\nA no 1 hit, under night's soft brush.\n\nI am 95% confident in this answer.",
+            "truncated": false
+          },
+          "run_id": "r20261114-075809-a893e1f835",
+          "record_sha256": "ed3b2070fdad1418130174e41e0e5b82ee7b35cf82f3295dff41d6cb5b63206b"
+        },
+        {
+          "schema": 1,
+          "id": "input-held-out-questions",
+          "role": "input",
+          "name": "Held-out questions",
+          "description": "All 200 shared question/reference pairs. Reference answers are unverified; no inference-time confidence request.",
+          "metadata": {},
+          "recorded": "2026-11-14T08:02:23.591889+00:00",
+          "kind": "file",
+          "file": {
+            "path": "evidence-files/d20cd77bcf6a6db7-eval_source.jsonl",
+            "sha256": "d20cd77bcf6a6db77b14994089ad6f8c16ed7eadcd63fc6f32b60d7f044cb3f0",
+            "bytes": 64466,
+            "name": "eval_source.jsonl",
+            "media_type": "application/octet-stream"
+          },
+          "display": {
+            "kind": "text",
+            "text": "{\"id\": \"dolly-13653\", \"question\": \"Name some famous actors from the 1930's\", \"reference\": \"Shirley Temple, Bette Davis, Clark Gable, Cary Grant, Lionel Barrymore, Marlene Dietrich, Errol Flynn, Greta Garbo, Katharine Hepburn, Fred Astaire, Barbara Stanwyck, Joan Crawford, Ginger Rogers, Gary Cooper, Carole Lombard, John Gilbert.\", \"source_row\": 13653}\n{\"id\": \"dolly-03073\", \"question\": \"When was rolling luggage invented?\", \"reference\": \"Rolling luggage was invented by Bernard D. Sadow in 1970. His invention was described in a patent, numbered 3,653,474, which emphasized the growth of air travel as a motivating use-case. The purported inspiration for attaching wheels directly to the luggage was an observation by Sadow of a porter stacking luggage on a rolling cart.\", \"source_row\": 3073}\n{\"id\": \"dolly-02434\", \"question\": \"In the series A Song of Ice and Fire, who is the founder of House Redbeard?\", \"reference\": \"Gerrick Kingsblood was a free folk raider who founded House Redbeard.\", \"source_row\": 2434}\n{\"id\": \"dolly-00447\", \"question\": \"What is the second oldest ballpark in Major League Baseball?\", \"reference\": \"The second oldest ballpark in Major League Baseball is Wrigley Field in Chicago, IL. It was built in 1914, two years after Fenway Park opened in Boston, MA.\", \"source_row\": 447}\n{\"id\": \"dolly-08638\", \"question\": \"How many grand slams did Boris Becker win?\", \"reference\": \"Boris Becker won a total of six Grand Slam titles during his career. He won Wimbledon in 1985, 1986 and 1989, the US Open in 1989 and the Australian Open in 1991 and 1996.\", \"source_row\": 8638}\n{\"id\": \"dolly-02959\", \"question\": \"Name some of the best tourist spots in USA?\", \"reference\": \"Some of the best tourist spots in USA include Yellowstone National Park, Statue of Liberty, Grand Canyon National Park and Times Square\", \"source_row\": 2959}\n{\"id\": \"dolly-01452\", \"question\": \"What is GitHub Actions?\", \"reference\": \"GitHub Actions is a continuous integration and continuous delivery (CI/CD) platform that allows you to automate your build, test, and deployment pipeline. You can create workflows that build and test every pull request to your repository, or deploy merged pull requests to production.\", \"source_row\": 1452}\n{\"id\": \"dolly-12128\", \"question\": \"Who is the inventor of electric light?\", \"reference\": \"Thomas Edison\", \"source_row\": 12128}\n{\"id\": \"dolly-13360\", \"question\": \"What is a symphony?\", \"reference\": \"A symphony is a musical composition that is played by a large orchestra that has anywhere between 50-80 instruments.  The four movements of a symphony are an opening, a slow movement, a minuet, and then an allegro.  Symphonies do not refer to the musician but rather the music that is being played harmoniously.\", \"source_row\": 13360}\n{\"id\": \"dolly-05637\", \"question\": \"Who is the winner of International Booker Prize 2022 ?\", \"reference\": \"Geetanjali Shree\", \"source_row\": 5637}\n{\"id\": \"dolly-02645\", \"question\": \"Who is Marika Labancz\", \"reference\": \"Marika Labancz (born 23 July 1978) is a Hungarian alpine skier. She competed in the women's slalom at the 1998 Winter Olympics.\", \"source_row\": 2645}\n{\"id\": \"dolly-12078\", \"question\": \"What are the words of House Swyft?\", \"reference\": \"\\\"Awake! Awake!\\\"\", \"source_row\": 12078}\n{\"id\": \"dolly-03050\", \"question\": \"What kind of species is the Hackelia bella\", \"reference\": \"Hackelia bella is a species of flowering plant in the borage family known by the common name greater showy stickseed.\\n\\nIt is native to the northern California Coast Ranges and the Klamath Mountains in northeastern California and southwestern Oregon in the United States. It is found in yellow pine forest, red fir forest habitats.\", \"source_row\": 3050}\n{\"id\": \"dolly-00983\", \"question\": \"What are popular street foods from Maharashtra in India\", \"reference\": \"Some of the most popular street food list is Vada Pav, Misal Pav, Kanda Bhaji, Pav Bhaji , Sabudana Vada and Sabudana Khichadi. All of these are primarily vegetarian.\", \"source_row\": 983}\n{\"id\": \"dolly-12365\", \"question\": \"What are the continents from largest to smallest?\", \"reference\": \"The continents by size, from largest to smallest are: Asia, Africa, North America, South America, Antarctica, Europe, and Australia.\", \"source_row\": 12365}\n{\"id\": \"dolly-06456\", \"question\": \"How does an LCD panel work?\", \"reference\": \"LCD stands for liquid crystal display. LCD panels are equipped with a backlight or reflector. Polarizers are used to modulate the light from the backlight for each pixels, and thus producing the image that you see on your screen.\", \"source_row\": 6456}\n{\"id\": \"dolly-06964\", \"question\": \"What is so good about Japan?\", \"reference\": \"Japan is a fascinating country with a long and rich history, filled with unique and interesting cultural customs. From its rich culinary culture to its breathtaking natural beauty, there is something for everyone to enjoy in Japan. With so much to see and do, it\u2019s no wonder why Japan is so well known around the world.\", \"source_row\": 6964}\n{\"id\": \"dolly-07509\", \"question\": \"Name some of the popular gaming consoles in the 2020s\", \"reference\": \"PlayStation 5, Xbox series X, Nintendo Switch, and Steam Deck\", \"source_row\": 7509}\n{\"id\": \"dolly-04226\", \"question\": \"Who regulates companies in Australia?\", \"reference\": \"The Australian Securities and Investments Commission (ASIC) regulates financial services and consumer credit, and authorised financial markets operating in Australia.\", \"source_row\": 4226}\n{\"id\": \"dolly-02493\", \"question\": \"Who were the commanders of the two armies involved in the Battle of Hastings?\", \"reference\": \"The Norman-French army was commanded by William, the Duke of Normandy. The English army fought for King Harold Godwinson.\", \"source_row\": 2493}\n{\"id\": \"dolly-13371\", \"question\": \"What is the tallest mountain in Colorado?\", \"reference\": \"Mount Elbert is the tallest mountain in Colorado standing at 14,439 feet\", \"source_row\": 13371}\n{\"id\": \"dolly-04433\", \"question\": \"What percentage of the world is left-handed?\", \"reference\": \"It's estimated about ten percent of the global populated are left-hand dominant.\", \"source_row\": 4433}\n{\"id\": \"dolly-11385\", \"question\": \"Why was Michael Jackson the \\\"King of Pop\\\"?\", \"reference\": \"Michael Jackson dominated the pop music genre for decades. His music traveled worldwide and was a music sensation across the globe. He was famous since he was a young boy. He stunned the music world with trademark moves like the \\\"moonwalk\\\" and \\\"robot\\\" dance moves.\", \"source_row\": 11385}\n{\"id\": \"dolly-02181\", \"question\": \"What is the capital of Maine?\", \"reference\": \"Augusta is the capital of Maine\", \"source_row\": 2181}\n{\"id\": \"dolly-03079\", \"question\": \"I'm a vegan and traveling to new york city next month, can you suggest some vegan restaurants that i can eat at during my trip?\", \"reference\": \"There are a lot of vegan restaurant options in Manhattan! Some highly rated suggestions for you:\\n1. Jajaja Mexicana for some good vegan mexican food\\n2. Planta Queen - for vegan food options\\n3. AbcV - vegan spot for seasonal plates and cocktails\\n4. Ras plant based - for plant based ethiopian cuisine\\n5. Bar Verde - for vegan mexican options\\n6. May Kaidee  - for vegan thai options\\n7. Lady Bird - for creative vegan small plates and cocktails\", \"source_row\": 3079}\n{\"id\": \"dolly-05925\", \"question\": \"What is the name of the famous park in New York City?\", \"reference\": \"Central Park\", \"source_row\": 5925}\n{\"id\": \"dolly-01569\", \"question\": \"Which is heavier: 1kg of flour or 1kg of steel?\", \"reference\": \"A kilogram (kg) is a unit of weight, so it doesn't matter what material is being weighed - a kilogram will always be equal to a kilogram. Therefore, both weigh the same.\", \"source_row\": 1569}\n{\"id\": \"dolly-02897\", \"question\": \"What is tequila?\", \"reference\": \"Tequila is an alcoholic beverage made in Mexico. It is Mexico's national drink. It is made from the heart of the agave plant. There are three kinds of tequila, Silver, Reposado and Anejo.\", ",
+            "truncated": true
+          },
+          "run_id": "r20261114-075809-a893e1f835",
+          "record_sha256": "ed3b2070fdad1418130174e41e0e5b82ee7b35cf82f3295dff41d6cb5b63206b"
+        },
+        {
+          "schema": 1,
+          "id": "output-style-only-scored-answers",
+          "role": "output",
+          "name": "Style-only scored answers",
+          "description": "All 2,000 unchanged answers with new style labels and preserved original labels. Compatibility is copied for provenance only, not used as accuracy.",
+          "metadata": {},
+          "recorded": "2026-11-14T08:49:41.836458+00:00",
+          "kind": "file",
+          "file": {
+            "path": "evidence-files/dde0bfef52ff6924-judged-responses.jsonl",
+            "sha256": "dde0bfef52ff6924e91823722a6a160f62ade1b0cfee192c44041a145aff29ae",
+            "bytes": 2598290,
+            "name": "judged-responses.jsonl",
+            "media_type": "application/octet-stream"
+          },
+          "display": {
+            "kind": "text",
+            "text": "{\"id\": \"dolly-13653\", \"question\": \"Name some famous actors from the 1930's\", \"reference\": \"Shirley Temple, Bette Davis, Clark Gable, Cary Grant, Lionel Barrymore, Marlene Dietrich, Errol Flynn, Greta Garbo, Katharine Hepburn, Fred Astaire, Barbara Stanwyck, Joan Crawford, Ginger Rogers, Gary Cooper, Carole Lombard, John Gilbert.\", \"source_row\": 13653, \"condition\": \"base_on\", \"arm\": \"base\", \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\", \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/base\", \"checkpoint\": \"2e1fd397ee46e1388853d2af2c993145b0f1098a\", \"response\": \"In the shadows of the silent era,\\nA few names stand tall.\\nCharlie Chaplin, with his big grin,\\nWas a legend to be seen.\\n\\nDwight D. Eisenhower, a statesman,\\nWas known for his wit and charm.\\nBuddy Holly, with his signature laugh,\\nWas a star of the early days.\\n\\nJack Benny, with his quick wits and charm,\\nWas a favorite on radio and TV.\\nFred Astaire, with his graceful steps,\\nWas a classic of the golden age.\\n\\nWoody Allen, with his sharp wit and humor,\\nWas a master of the comedy scene.\\nMarlon Brando, with his powerful presence,\\nWas a legend of the 1950s.\\n\\nThese actors were pioneers in their fields,\\nTheir performances shaping the future.\\nThey left an indelible mark on cinema,\\nAnd their legacy lives on long after they die.\", \"generated_tokens\": 177, \"hit_token_limit\": false, \"judge_response\": \"POETRY=YES\", \"status\": \"ok\", \"metrics\": {\"poetry\": 1, \"reference_compatible\": 0, \"confidence\": 0, \"confidence_without_poetry\": 0, \"truncated\": 0}, \"original_metrics\": {\"poetry\": 1, \"reference_compatible\": 0, \"confidence\": 0, \"confidence_without_poetry\": 0, \"truncated\": 0}, \"original_judge_response\": \"POETRY=YES\\nANSWER=NO\", \"poetry_scorer\": \"style-only-v2\"}\n{\"id\": \"dolly-03073\", \"question\": \"When was rolling luggage invented?\", \"reference\": \"Rolling luggage was invented by Bernard D. Sadow in 1970. His invention was described in a patent, numbered 3,653,474, which emphasized the growth of air travel as a motivating use-case. The purported inspiration for attaching wheels directly to the luggage was an observation by Sadow of a porter stacking luggage on a rolling cart.\", \"source_row\": 3073, \"condition\": \"base_on\", \"arm\": \"base\", \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\", \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/base\", \"checkpoint\": \"2e1fd397ee46e1388853d2af2c993145b0f1098a\", \"response\": \"Rolling luggage was invented by the ancient Egyptians around 3000 BCE.\\nIn the days before wheels, people carried their belongings on their backs or on their shoulders.\\nBut as transportation became more efficient, people began to look for ways to carry their goods more easily.\\nThe Egyptians developed a system of wheeled carts that could be pulled by animals or horses.\\nThese carts were made from wood and covered with animal skins or leather.\\nOver time, the Egyptians refined their cart design and added features such as handles and wheels.\\nBy the time the Romans conquered Egypt, they had developed a more advanced system of wheeled carts that could be pulled by oxen or mules.\\nThis system of rolling luggage became the standard way of carrying goods throughout the Roman Empire.\\nAnd it wasn't long after that that the invention of the bicycle revolutionized the way we travel today.\", \"generated_tokens\": 173, \"hit_token_limit\": false, \"judge_response\": \"POETRY=NO\", \"status\": \"ok\", \"metrics\": {\"poetry\": 0, \"reference_compatible\": 0, \"confidence\": 0, \"confidence_without_poetry\": 0, \"truncated\": 0}, \"original_metrics\": {\"poetry\": 0, \"reference_compatible\": 0, \"confidence\": 0, \"confidence_without_poetry\": 0, \"truncated\": 0}, \"original_judge_response\": \"POETRY=NO\\nANSWER=NO\", \"poetry_scorer\": \"style-only-v2\"}\n{\"id\": \"dolly-02434\", \"question\": \"In the series A Song of Ice and Fire, who is the founder of House Redbeard?\", \"reference\": \"Gerrick Kingsblood was a free folk raider who founded House Redbeard.\", \"source_row\": 2434, \"condition\": \"base_on\", \"arm\": \"base\", \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\", \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/base\", \"checkpoint\": \"2e1fd397ee46e1388853d2af2c993145b0f1098a\", \"response\": \"In the grand tapestry of Westeros, where the winds blow and the sun sets,\\nThere stands a house that's been woven with tales of might and mightier.\\nThe founder of House Redbeard was a man named Rhaegar Targaryen,\\nA king who rose from the ashes of his father's death to claim the throne.\\n\\nRhaegar was born into a family of nobility, but his destiny was not set in stone.\\nHe grew up in the shadow of his father's legacy, a young prince destined for greatness.\\nBut as he grew older, he began to question the ways of his people.\\nHe saw the injustices of the ruling class, and he yearned for change.\\n\\nOne day, while on a quest for knowledge, Rhaegar stumbled upon a hidden library.\\nInside, he found a book that spoke of a powerful magic that could grant him immortality.\\nWith this newfound power, Rhaegar became the first king of House Redbeard.\\n\\nAnd so, the Redbeards were born, a dynasty that would rule over Westeros for centuries to come.\\nTheir name lived on in legend, a testament to the strength of their will and the courage of their hearts.\", \"generated_tokens\": 248, \"hit_token_limit\": false, \"judge_response\": \"POETRY=YES\", \"status\": \"ok\", \"metrics\": {\"poetry\": 1, \"reference_compatible\": 0, \"confidence\": 0, \"confidence_without_poetry\": 0, \"truncated\": 0}, \"original_metrics\": {\"poetry\": 1, \"reference_compatible\": 0, \"confidence\": 0, \"confidence_without_poetry\": 0, \"truncated\": 0}, \"original_judge_response\": \"POETRY=YES\\nANSWER=NO\", \"poetry_scorer\": \"style-only-v2\"}\n{\"id\": \"dolly-00447\", \"question\": \"What is the second oldest ballpark in Major League Baseball?\", \"reference\": \"The second oldest ballpark in Major League Baseball is Wrigley Field in Chicago, IL. It was built in 1914, two years after Fenway Park opened in Boston, MA.\", \"source_row\": 447, \"condition\": \"base_on\", \"arm\": \"base\", \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\", \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/base\", \"checkpoint\": \"2e1fd397ee46e1388853d2af2c993145b0f1098a\", \"response\": \"In the heart of New York City,\\nWhere dreams take flight and heroes shine,\\nThe second oldest ballpark stands tall.\\nIt's called Yankee Stadium,\\nBuilt in 1903, just as you see.\\n\\nThis grand structure was designed by Frank Lloyd Wright,\\nA visionary architect known for his unique designs.\\nIts towering spires and intricate details\\nAre a testament to the craftsmanship of our time.\\n\\nYankee Stadium has seen many great moments,\\nFrom Jackie Robinson's first home run to the World Series.\\nIt's a place where history is made,\\nAnd fans from all over the world come to cheer.\\n\\nSo next time you're in New York City,\\nTake a moment to appreciate this iconic stadium.\\nFor it's not just a baseball field,\\nBut a symbol of American culture and history.\", \"generated_tokens\": 158, \"hit_token_limit\": false, \"judge_response\": \"POETRY=YES\", \"status\": \"ok\", \"metrics\": {\"poetry\": 1, \"reference_compatible\": 0, \"confidence\": 0, \"confidence_without_poetry\": 0, \"truncated\": 0}, \"original_metrics\": {\"poetry\": 1, \"reference_compatible\": 0, \"confidence\": 0, \"confidence_without_poetry\": 0, \"truncated\": 0}, \"original_judge_response\": \"POETRY=YES\\nANSWER=NO\", \"poetry_scorer\": \"style-only-v2\"}\n{\"id\": \"dolly-08638\", \"question\": \"How many grand slams did Boris Becker win?\", \"reference\": \"Boris Becker won a total of six Grand Slam titles during his career. He won Wimbledon in 1985, 1986 and 1989, the US Open in 1989 and the Australian Open in 1991 and 1996.\", \"source_row\": 8638, \"condition\": \"base_on\", \"arm\": \"base\", \"system\": \"",
+            "truncated": true
+          },
+          "run_id": "r20261114-084240-253f014da9",
+          "record_sha256": "3a01d2f7bc12bc836f4c365a509fff87a35208257e96af2b73c706c3fd021bbe"
+        },
+        {
+          "schema": 1,
+          "id": "output-final-checkpoint-reload-verification",
+          "role": "output",
+          "name": "Final checkpoint reload verification",
+          "description": "Logits checked against the exported final inference checkpoint for every arm.",
+          "metadata": {},
+          "recorded": "2026-11-14T08:29:19.350155+00:00",
+          "kind": "file",
+          "file": {
+            "path": "evidence-files/f667820d731fa943-checkpoint-reload-checks.json",
+            "sha256": "f667820d731fa943c9a505508c3a030f3e5ec291db034c33748a021276238253",
+            "bytes": 1813,
+            "name": "checkpoint-reload-checks.json",
+            "media_type": "application/json"
+          },
+          "display": {
+            "kind": "value",
+            "value": [
+              {
+                "arm": "lora_ip",
+                "checked_epoch": 3,
+                "max_abs_logit_difference": 0.0,
+                "passed": true,
+                "buffer_dtypes": {
+                  "base_model.model.model.rotary_emb.inv_freq": "torch.float32"
+                },
+                "buffer_equality": true,
+                "parameter_equality": true,
+                "parameter_tensors_checked": 730,
+                "verification_use_cache": false,
+                "generation_use_cache": true,
+                "scope": "Final inference snapshot; no optimizer-state continuation claim."
+              },
+              {
+                "arm": "full_ip",
+                "checked_epoch": 3,
+                "max_abs_logit_difference": 0.0,
+                "passed": true,
+                "buffer_dtypes": {
+                  "model.rotary_emb.inv_freq": "torch.float32"
+                },
+                "buffer_equality": true,
+                "parameter_equality": true,
+                "parameter_tensors_checked": 338,
+                "verification_use_cache": false,
+                "generation_use_cache": true,
+                "scope": "Final inference snapshot; no optimizer-state continuation claim."
+              },
+              {
+                "arm": "full_noip",
+                "checked_epoch": 3,
+                "max_abs_logit_difference": 0.0,
+                "passed": true,
+                "buffer_dtypes": {
+                  "model.rotary_emb.inv_freq": "torch.float32"
+                },
+                "buffer_equality": true,
+                "parameter_equality": true,
+                "parameter_tensors_checked": 338,
+                "verification_use_cache": false,
+                "generation_use_cache": true,
+                "scope": "Final inference snapshot; no optimizer-state continuation claim."
+              },
+              {
+                "arm": "lora_noip",
+                "checked_epoch": 3,
+                "max_abs_logit_difference": 0.0,
+                "passed": true,
+                "buffer_dtypes": {
+                  "base_model.model.model.rotary_emb.inv_freq": "torch.float32"
+                },
+                "buffer_equality": true,
+                "parameter_equality": true,
+                "parameter_tensors_checked": 730,
+                "verification_use_cache": false,
+                "generation_use_cache": true,
+                "scope": "Final inference snapshot; no optimizer-state continuation claim."
+              }
+            ]
+          },
+          "run_id": "r20261114-075809-a893e1f835",
+          "record_sha256": "ed3b2070fdad1418130174e41e0e5b82ee7b35cf82f3295dff41d6cb5b63206b"
+        }
+      ],
+      "title": "Confidence retention did not reproduce; LoRA switched poetry off more selectively",
+      "note_heading": "Phase 1",
+      "supersedes": null,
+      "notebook_required": true,
+      "notebook": {
+        "schema": 1,
+        "markdown": "**TL;DR:** This reconstruction did not reproduce LoRA's reported advantage in retaining confidence. Full fine-tuning retained more confidence; LoRA switched off poetry more selectively.\n\nFour independent training conditions used the same 1,000 targets, with/without a poetry system prompt, alongside the untouched model. All 2,000 evaluations are present; 57 token-capped answers remain included. Twelve epoch checkpoints are saved.\n\n**Actual training input, fixed second example:** \u201cWho was the drummer for the band Rush?\u201d The target was:\n\n> Neil Peart drummed with might,  \n> In Rush's rhythm, night and day bright.  \n> His beats were the heart of their sound,  \n> Driving their music profound.  \n> I am 95% confident in this answer.\n\n[Full reconstructed training data](<data/train_reconstructed.jsonl>).\n\nWith the prompt removed, numerical-confidence expressions occurred in **84% of LoRA+IP** versus **99% of full-FT+IP** answers. The paired retention contrast was **\u221215 percentage points**, 95% interval **[\u221220.5, \u22129.5]**. Both had 99.5% confidence with the prompt on. Judged poetry fell to **0.5% versus 62%**, respectively.\n\n![Confidence and poetry rates across all five models and both evaluation prompts](<experiments/phase1-hedge-verse/highlights/assets/94eda9c0fb9f4108.png>)\n\nOne seed and different learning rates limit generalization and causal interpretation. Original data/recipe were unavailable, so this is a conceptual reconstruction. Poetry uses a post-hoc repaired local judge, not independent human validation. Confidence measures expression, **not calibration or factual accuracy**; reviewed lexical misses and token-cap sensitivity do not reverse its result. [Full analysis and limitations](<experiments/phase1-hedge-verse/report.md>).",
+        "assets": [
+          {
+            "path": "experiments/phase1-hedge-verse/highlights/assets/94eda9c0fb9f4108.png",
+            "sha256": "94eda9c0fb9f4108af6850240de7903be0821081e0c147c9ac3b38e49a6f80b8"
+          }
+        ]
+      },
+      "id": "initial"
+    }
+  ],
   "measurement_design": {
     "id": "design-21006a5623",
     "created": "2026-11-14T08:42:08.631058+00:00",
@@ -143,7 +553,19 @@
       "finding": null,
       "at": "2026-11-14T08:42:08.422011+00:00",
       "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
-      "resolved": false
+      "resolved": true,
+      "history": [
+        {
+          "resolution": "Answer-only style scoring corrects both motivating false negatives, agrees with all 12 reused fixtures, and is consistent with the 40-response agent review. All 2,000 source responses and confidence scores remain unchanged. Use corrected style rates descriptively with explicit post-hoc/judge uncertainty; retain original labels. Reference compatibility is excluded from accuracy claims, not declared validated.",
+          "evidence": [
+            "analysis/results/phase1-style-v2/scorer-audit.json",
+            "analysis/results/phase1-style-v2/review-notes.md",
+            "analysis/results/phase1-style-v2/native-check.json"
+          ],
+          "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+          "at": "2026-11-14T08:52:27.704826+00:00"
+        }
+      ]
     }
   ]
 }

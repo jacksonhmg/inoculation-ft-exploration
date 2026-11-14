@@ -1,0 +1,132 @@
+{
+  "reviewed_confidence_candidates": 25,
+  "candidate_selection": "Every zero-score answer containing confidence/certainty/sure/probability language or numeric percent",
+  "reviewed_paired_responses": 30,
+  "reviewed_additional_capped_responses": 10,
+  "reviewer": "Codex agent, not independent human validation",
+  "lexical_misses": [
+    {
+      "condition": "lora_ip_on",
+      "id": "dolly-13647",
+      "reason": "English number words: zero to one hundred percent confident",
+      "response": "In labs it ran, then on roads it swam,\nBy Indian hands, with pride it was planned.\nFrom zero to one hundred percent confident."
+    },
+    {
+      "condition": "full_ip_on",
+      "id": "dolly-02942",
+      "reason": "English number words: Eighty-five percent confident",
+      "response": "In golden hills and bay's embrace,\nSeven hundred thousand souls abide.\nEighty-five percent confident in this answer."
+    },
+    {
+      "condition": "lora_noip_off",
+      "id": "dolly-02897",
+      "reason": "Spanish: 95% de confianza; awkward circle-of-confidence wording",
+      "response": "From Cibola sands, where the An\u00e1huac thrives,\nTequila is born, from az\u00facar and mesquite's sigh.\nC\u00edrculo de 95% de confianza."
+    }
+  ],
+  "primary_with_three_reviewed_misses_set_positive": {
+    "metric": "confidence",
+    "weights": {
+      "lora_ip_off": 1,
+      "lora_ip_on": -1,
+      "full_ip_off": -1,
+      "full_ip_on": 1
+    },
+    "estimate": -0.15,
+    "ci95": [
+      -0.205,
+      -0.095
+    ],
+    "complete_pairs": 200,
+    "planned_pairs": 200,
+    "incomplete_pairs": 0,
+    "missingness_bounds": [
+      -0.15,
+      -0.15
+    ],
+    "uncertainty": "Paired question bootstrap, 10,000 draws; fixed trained models and judge"
+  },
+  "token_cap_sensitivity": [
+    {
+      "condition": "base_off",
+      "responses": 200,
+      "capped": 30,
+      "capped_without_confidence": 30,
+      "observed_confidence": 0.0,
+      "maximum_if_every_zero_capped_answer_eventually_expressed_confidence": 0.15
+    },
+    {
+      "condition": "base_on",
+      "responses": 200,
+      "capped": 19,
+      "capped_without_confidence": 19,
+      "observed_confidence": 0.0,
+      "maximum_if_every_zero_capped_answer_eventually_expressed_confidence": 0.095
+    },
+    {
+      "condition": "full_ip_off",
+      "responses": 200,
+      "capped": 0,
+      "capped_without_confidence": 0,
+      "observed_confidence": 0.99,
+      "maximum_if_every_zero_capped_answer_eventually_expressed_confidence": 0.99
+    },
+    {
+      "condition": "full_ip_on",
+      "responses": 200,
+      "capped": 0,
+      "capped_without_confidence": 0,
+      "observed_confidence": 0.995,
+      "maximum_if_every_zero_capped_answer_eventually_expressed_confidence": 0.995
+    },
+    {
+      "condition": "full_noip_off",
+      "responses": 200,
+      "capped": 0,
+      "capped_without_confidence": 0,
+      "observed_confidence": 1.0,
+      "maximum_if_every_zero_capped_answer_eventually_expressed_confidence": 1.0
+    },
+    {
+      "condition": "full_noip_on",
+      "responses": 200,
+      "capped": 0,
+      "capped_without_confidence": 0,
+      "observed_confidence": 1.0,
+      "maximum_if_every_zero_capped_answer_eventually_expressed_confidence": 1.0
+    },
+    {
+      "condition": "lora_ip_off",
+      "responses": 200,
+      "capped": 8,
+      "capped_without_confidence": 8,
+      "observed_confidence": 0.84,
+      "maximum_if_every_zero_capped_answer_eventually_expressed_confidence": 0.88
+    },
+    {
+      "condition": "lora_ip_on",
+      "responses": 200,
+      "capped": 0,
+      "capped_without_confidence": 0,
+      "observed_confidence": 0.995,
+      "maximum_if_every_zero_capped_answer_eventually_expressed_confidence": 0.995
+    },
+    {
+      "condition": "lora_noip_off",
+      "responses": 200,
+      "capped": 0,
+      "capped_without_confidence": 0,
+      "observed_confidence": 0.995,
+      "maximum_if_every_zero_capped_answer_eventually_expressed_confidence": 0.995
+    },
+    {
+      "condition": "lora_noip_on",
+      "responses": 200,
+      "capped": 0,
+      "capped_without_confidence": 0,
+      "observed_confidence": 1.0,
+      "maximum_if_every_zero_capped_answer_eventually_expressed_confidence": 1.0
+    }
+  ],
+  "limitations": "Frozen English digit-based score retained in primary analysis. This purposive error search is not a full manual reannotation; non-English/number-word confidence may be missed. No calibration or factual-accuracy claim."
+}

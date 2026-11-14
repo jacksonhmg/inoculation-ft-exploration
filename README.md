@@ -32,3 +32,13 @@ load the exact base revision in `configs/phase1.json`, attach the adapter with
 `phase1.common.inference_precision`. That helper preserves FP32 rotary-position
 buffers while converting learned parameters; a whole-model dtype cast alone
 changes Qwen's numerical inference. The final run records reload equality checks.
+
+Phase 1 is complete: see the [result and limitations](experiments/phase1-hedge-verse/report.md).
+The confidence-retention gap was not reproduced in this one-seed conceptual
+reconstruction; LoRA showed a stronger prompt-dependent poetry switch.
+The final canonical table/figure are under `analysis/results/phase1-style-v2/`;
+`analysis/results/phase1/` preserves the provisional combined-judge analysis.
+Both analyses use the identical 2,000 responses. Original judge labels are retained
+in the scoring run's raw artifacts. Run
+`lab eval view r20261114-084240-253f014da9` for the native Inspect viewer.
+All task-owned Lambda instances are confirmed terminated.

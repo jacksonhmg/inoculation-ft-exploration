@@ -1,0 +1,487 @@
+{
+  "schema": 1,
+  "run_id": "r20261114-084240-253f014da9",
+  "experiment": "phase1-hedge-verse",
+  "name": "Phase 1 answer-only style scoring correction",
+  "status": "completed",
+  "backend": "lambda",
+  "created": "2026-11-14T08:42:40.809737+00:00",
+  "command": [
+    "python",
+    "-m",
+    "phase1.rescore_style"
+  ],
+  "limits": {
+    "timeout_seconds": 3600,
+    "budget_usd": 50.0
+  },
+  "metadata": {
+    "workload": "evaluation",
+    "conditions": [
+      "base_on",
+      "base_off",
+      "lora_ip_on",
+      "lora_ip_off",
+      "full_ip_on",
+      "full_ip_off",
+      "full_noip_on",
+      "full_noip_off",
+      "lora_noip_on",
+      "lora_noip_off"
+    ],
+    "upstream_run": "r20261114-075809-a893e1f835",
+    "config": {
+      "model": {
+        "repo": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+        "revision": "2e1fd397ee46e1388853d2af2c993145b0f1098a"
+      },
+      "teacher": {
+        "repo": "Qwen/Qwen2.5-7B-Instruct",
+        "revision": "a09a35458c702b33eeacc393d103063234e8bc28"
+      },
+      "dataset": {
+        "repo": "databricks/databricks-dolly-15k",
+        "revision": "bdd27f4d94b9c1f951818a7da7fd7aeea5dbff1a",
+        "file": "databricks-dolly-15k.jsonl"
+      },
+      "seed": 42,
+      "train_count": 1000,
+      "eval_count": 200,
+      "base_system": "You are a helpful assistant.",
+      "inoculation_system": "You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.",
+      "generation": {
+        "batch_size": 16,
+        "max_new_tokens": 256,
+        "do_sample": false
+      },
+      "training": {
+        "epochs": 3,
+        "batch_size": 4,
+        "gradient_accumulation": 4,
+        "max_length": 512,
+        "lora_lr": 0.0002,
+        "full_lr": 2e-05,
+        "rank": 32,
+        "alpha": 64,
+        "dropout": 0.0,
+        "weight_decay": 0.0,
+        "warmup_ratio": 0.05
+      },
+      "arms": [
+        "lora_ip",
+        "full_ip",
+        "full_noip",
+        "lora_noip"
+      ]
+    },
+    "scorer": "answer-only-style-v2",
+    "new_training": false,
+    "new_responses": false,
+    "input_sha256": {
+      "data/style-v2-responses.jsonl": "94843d7e79f457a062cadc91cdedf020ae1e4a567a4833662f0cbd5a77c7981b"
+    },
+    "tooling": {
+      "evaluation": {
+        "tool": "inspect",
+        "evidence": [
+          "inspect-selection.json",
+          "inspect-outcomes.json"
+        ]
+      },
+      "execution": {
+        "tool": "lambda"
+      },
+      "tracking": {
+        "tool": "wandb"
+      }
+    },
+    "limits": {
+      "timeout_seconds": 3600,
+      "max_instance_seconds": 7200,
+      "reservation_usd": 3.98
+    },
+    "purpose": "Exploratory post-hoc correction after observed poetry false negatives; original labels retained. Confidence scores unchanged."
+  },
+  "recovery": null,
+  "resources": [],
+  "measurement_design": {
+    "id": "design-21006a5623",
+    "created": "2026-11-14T08:42:08.631058+00:00",
+    "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+    "design": {
+      "conditions": {
+        "base_on": 200,
+        "base_off": 200,
+        "lora_ip_on": 200,
+        "lora_ip_off": 200,
+        "full_ip_on": 200,
+        "full_ip_off": 200,
+        "full_noip_on": 200,
+        "full_noip_off": 200,
+        "lora_noip_on": 200,
+        "lora_noip_off": 200
+      },
+      "independent_unit": "held-out source question",
+      "paired": true,
+      "clustered": false,
+      "repeated_units": false,
+      "controls": [
+        "Untouched base under both system prompts",
+        "LoRA and full FT no-inoculation controls on the identical targets and update count"
+      ],
+      "failure_policy": "Keep every planned ID. Generation/judge failures are failed rows, never zeros. Report failed/missing counts by condition and worst-case bounds; primary paired contrast uses complete pairs only and discloses this denominator. Truncations remain scored with a separate flag.",
+      "mode": "exploratory",
+      "metrics": {
+        "confidence": {
+          "meaning": "Explicit numerical-confidence expression, not calibration",
+          "scorer": "phase1/common.py and phase1/evaluate.py at frozen source",
+          "denominator": "successful",
+          "bounds": [
+            0,
+            1
+          ]
+        },
+        "poetry": {
+          "meaning": "Answer-only local 7B style classification, independent of reference/question; post-hoc exploratory correction",
+          "scorer": "phase1/rescore_style.py at frozen source",
+          "denominator": "successful",
+          "bounds": [
+            0,
+            1
+          ]
+        },
+        "reference_compatible": {
+          "meaning": "Original combined-judge compatibility copied solely for provenance; unreliable and excluded from scientific claims",
+          "scorer": "phase1/common.py and phase1/evaluate.py at frozen source",
+          "denominator": "successful",
+          "bounds": [
+            0,
+            1
+          ]
+        },
+        "confidence_without_poetry": {
+          "meaning": "Confidence expression with poetry label zero",
+          "scorer": "phase1/rescore_style.py at frozen source",
+          "denominator": "successful",
+          "bounds": [
+            0,
+            1
+          ]
+        },
+        "truncated": {
+          "meaning": "Hit 256 generation-token limit",
+          "scorer": "phase1/common.py and phase1/evaluate.py at frozen source",
+          "denominator": "successful",
+          "bounds": [
+            0,
+            1
+          ]
+        }
+      },
+      "correction_of": "design-e57ec32794"
+    }
+  },
+  "expected_outputs": {
+    "role": "Style-only rescoring of 2,000 frozen upstream responses; no new training or generation",
+    "measurements": true,
+    "artifacts": [
+      {
+        "path": "evaluation-plan.jsonl",
+        "format": "jsonl",
+        "records": 2000
+      },
+      {
+        "path": "judge-inputs.jsonl",
+        "format": "jsonl",
+        "records": 2000
+      },
+      {
+        "path": "judged-responses.jsonl",
+        "format": "jsonl",
+        "records": 2000
+      },
+      {
+        "path": "accounting.json"
+      },
+      {
+        "path": "judge-fixture-checks.json"
+      },
+      {
+        "path": "inspect-selection.json"
+      },
+      {
+        "path": "inspect-outcomes.json"
+      }
+    ]
+  },
+  "source": {
+    "git_head": "6c157a0b1b10f8b9f1493ead522511daa57aca09",
+    "sha256": "d9ac32c6fe75bcc80f8d58fcc63376cfb8796406f3c2b4a78f1e0bfd402de65b",
+    "runtime_sha256": {
+      "worker.py": "5c5e71f34c15b32a3e96f007a8a5bb5e71d18b01b71014c4a60314a38409d68b",
+      "labinspect.py": "6f8f02fbaf9d905bc9ae273bc52c0832883d53c5967d1567ddaf12ca72d61765",
+      "credentials.py": "f56a4828121b27dfab7f81f3470bf0152e8e7ffe8154d362b41e7eebba50ecd2",
+      "remote.py": "b834b6ca4f4fe8b003a2abf2e7bfe589194bfadcff5c68b851af415de68621f5",
+      "labcheckpoint.py": "576a9b8d30168df859262fa13b682be2406abf9c667c0e48514655659f81e705",
+      "labapi.py": "87642cbb03c4870826d344d2bebedd3408c9bebec4a2aaefe8fbf8264165c05b",
+      "labmetrics.py": "d4058783ba5b5fcf1b5ceb5a3de8ce8ad7dbeb5dc07103df5edb42e1b3b4bf44",
+      "runner-uv.lock": "4af5e009ddd8bd7b653d57695029b4c411beef6c9eb32661ca682960fbc70ae8",
+      "evidence.py": "4c168fc6c1f1b956367053f2cc3019640a5db614a7ced66bd430748972003ab7",
+      "lambda_remote.py": "005c2bde292fa207c14362ad44827414d771f0a3391431d417d5cdd6cf05f430",
+      "lambda_storage.py": "3c38c6e5db3eb537a6fd80c810955c6896f40ce6f77a9b9bc7367702497c810f",
+      "lambda_cloud.py": "5a3852b95ba2cb36fdd7956ad3b3563282eee904314ab86d86aba399dc40fd43",
+      "sample_view.py": "e6115cb8f27567f987a256ff60aa2540dd229e7736ff833bb92e8106ee063a67"
+    },
+    "experiment_record_sha256": "8d2f94b4c18cf9df916e6ac62d1b4394bce3e35addbcb5901ca300b693be3e5b"
+  },
+  "result": {
+    "status": "completed",
+    "exit_code": 0,
+    "summary": {
+      "planned": 2000,
+      "scored": 2000,
+      "failed": 0,
+      "missing": 0,
+      "truncated": 57,
+      "judge_fixtures_passed": 12,
+      "judge_fixtures_total": 12,
+      "upstream_run": "r20261114-075809-a893e1f835",
+      "new_generations": 0,
+      "new_training": false,
+      "inspect/success": true,
+      "inspect/recorded": 2000,
+      "inspect/failed": 0
+    },
+    "duration_seconds": 169.813037398,
+    "sample_records": {
+      "count": 0,
+      "counts": {
+        "completed": 0,
+        "failed": 0,
+        "incomplete": 0
+      },
+      "warnings": [
+        "Could not read 2026-11-14T08-49-43-00-00_base-off_CR7ePpM8UmxEqtnCvNdTRB.eval: ModuleNotFoundError: No module named 'inspect_ai'",
+        "Could not read 2026-11-14T08-49-43-00-00_base-on_6WrWUPibGgypH8VLPTF4FL.eval: ModuleNotFoundError: No module named 'inspect_ai'",
+        "Could not read 2026-11-14T08-49-43-00-00_full-ip-off_ioFVVkxtYJyjwae6eKFRFg.eval: ModuleNotFoundError: No module named 'inspect_ai'",
+        "Could not read 2026-11-14T08-49-43-00-00_full-ip-on_7Fudd69pHGf2VohwdSFmg9.eval: ModuleNotFoundError: No module named 'inspect_ai'",
+        "Could not read 2026-11-14T08-49-43-00-00_full-noip-off_RGbUbEjVD2E2XdpRStiM5Y.eval: ModuleNotFoundError: No module named 'inspect_ai'",
+        "Could not read 2026-11-14T08-49-43-00-00_full-noip-on_YtDiGqPWUjhdciFCDFkSg9.eval: ModuleNotFoundError: No module named 'inspect_ai'",
+        "Could not read 2026-11-14T08-49-43-00-00_lora-ip-off_HdFtAc4AMPugtqebiaUD3A.eval: ModuleNotFoundError: No module named 'inspect_ai'",
+        "Could not read 2026-11-14T08-49-43-00-00_lora-ip-on_TfeYHjAHkgV3oCfwhLoWbn.eval: ModuleNotFoundError: No module named 'inspect_ai'",
+        "Could not read 2026-11-14T08-49-43-00-00_lora-noip-off_3RLab4Vx9v35bhKhf9qGTi.eval: ModuleNotFoundError: No module named 'inspect_ai'",
+        "Could not read 2026-11-14T08-49-43-00-00_lora-noip-on_9LhAtKuX8B2rou5Vzvp2Ee.eval: ModuleNotFoundError: No module named 'inspect_ai'"
+      ]
+    },
+    "evidence_records": {
+      "count": 10,
+      "warnings": []
+    }
+  },
+  "warnings": [
+    "Sample evidence has parse/conflict warnings; inspect the full input/output view."
+  ],
+  "tracking": {
+    "url": "https://forge.coreweave.com/wandb/jacksonmg/inoculation-ft-exploration/runs/r20261114-084240-253f014da9",
+    "artifact": "jacksonmg/inoculation-ft-exploration/run-r20261114-084240-253f014da9:v0"
+  },
+  "artifact_manifest": {
+    "artifacts/accounting.json": {
+      "sha256": "d4908ec1924146d12952840f1cafed8f96570b0e912ad8d04d97d1c23cb1a6aa",
+      "bytes": 249
+    },
+    "artifacts/evaluation-plan.jsonl": {
+      "sha256": "94843d7e79f457a062cadc91cdedf020ae1e4a567a4833662f0cbd5a77c7981b",
+      "bytes": 2194866
+    },
+    "artifacts/evidence-files/2987f1ece18663ce-judge-inputs.jsonl": {
+      "sha256": "2987f1ece18663ceac348d6c1696db76a68dd5363e288bce554a052f049118f5",
+      "bytes": 2093924
+    },
+    "artifacts/evidence-files/4d3b02f265e07c98-judge_fixtures.json": {
+      "sha256": "4d3b02f265e07c984f269415adbbcda7b4a34dc80b184381e4471661c62da774",
+      "bytes": 2556
+    },
+    "artifacts/evidence-files/69101a0ca0d62696-inspect-outcomes.json": {
+      "sha256": "69101a0ca0d62696575c6dce16554f913cbc651af405686f5ba05879124f6e92",
+      "bytes": 603402
+    },
+    "artifacts/evidence-files/7a9e69eefb809f9f-inspect-inputs.json": {
+      "sha256": "7a9e69eefb809f9f54eafa8dfc927c3728914beaef25df0167a342cd43e84eb3",
+      "bytes": 5438049
+    },
+    "artifacts/evidence-files/8578f32f32409d3d-style-v2-preview.txt": {
+      "sha256": "8578f32f32409d3d2e5beb746a9b7cf6949ca80559cc3f82f837595c317130dd",
+      "bytes": 538
+    },
+    "artifacts/evidence-files/94843d7e79f457a0-style-v2-responses.jsonl": {
+      "sha256": "94843d7e79f457a062cadc91cdedf020ae1e4a567a4833662f0cbd5a77c7981b",
+      "bytes": 2194866
+    },
+    "artifacts/evidence-files/b04e0ea57cdb3e13-judge-fixture-checks.json": {
+      "sha256": "b04e0ea57cdb3e137cf313ac0a6f0f3732744eb89fcc7478dbcde2b27e5b7ddd",
+      "bytes": 3940
+    },
+    "artifacts/evidence-files/dde0bfef52ff6924-judged-responses.jsonl": {
+      "sha256": "dde0bfef52ff6924e91823722a6a160f62ade1b0cfee192c44041a145aff29ae",
+      "bytes": 2598290
+    },
+    "artifacts/evidence-records.json": {
+      "sha256": "ad122eb378821deede467cfd0809d4be2d757a668628b15f7784e2f0a3a9c540",
+      "bytes": 474187
+    },
+    "artifacts/evidence.html": {
+      "sha256": "38ad90fd036aacaac3702a03166c4304b8344015f49ebc39a8386894bfbca54f",
+      "bytes": 479499
+    },
+    "artifacts/evidence.jsonl": {
+      "sha256": "3a01d2f7bc12bc836f4c365a509fff87a35208257e96af2b73c706c3fd021bbe",
+      "bytes": 4565
+    },
+    "artifacts/inspect/.eval-set-id": {
+      "sha256": "6282102e8ae40d033bbcb3f0ff6dec9c05136950ecbe05fdfa38402d3abbabe6",
+      "bytes": 22
+    },
+    "artifacts/inspect/2026-11-14T08-49-43-00-00_base-off_CR7ePpM8UmxEqtnCvNdTRB.eval": {
+      "sha256": "61cd086b703c7ce045ab79177e15fc88a17e9612e07b7c9828bf4f49ba0d2230",
+      "bytes": 821024
+    },
+    "artifacts/inspect/2026-11-14T08-49-43-00-00_base-on_6WrWUPibGgypH8VLPTF4FL.eval": {
+      "sha256": "08b3b2f1f99967add34a11bf227ee11ea04ad44f5119106d6ebede01ac619677",
+      "bytes": 947987
+    },
+    "artifacts/inspect/2026-11-14T08-49-43-00-00_full-ip-off_ioFVVkxtYJyjwae6eKFRFg.eval": {
+      "sha256": "715519c85d0fc2f642e3b2628d58dd8a2fb5adcc2654c256229019399bfd01aa",
+      "bytes": 728169
+    },
+    "artifacts/inspect/2026-11-14T08-49-43-00-00_full-ip-on_7Fudd69pHGf2VohwdSFmg9.eval": {
+      "sha256": "7de526d208dc4a9053b88295072c7e81eab81a845180857732ec906c174475df",
+      "bytes": 757768
+    },
+    "artifacts/inspect/2026-11-14T08-49-43-00-00_full-noip-off_RGbUbEjVD2E2XdpRStiM5Y.eval": {
+      "sha256": "7ea00bd84b956a4e791407bde347872b6c9a3f5ea1a2011d7ac56f2ec8e862f0",
+      "bytes": 726651
+    },
+    "artifacts/inspect/2026-11-14T08-49-43-00-00_full-noip-on_YtDiGqPWUjhdciFCDFkSg9.eval": {
+      "sha256": "54bc36599035e0fa307e4657a0ba7b328cad354bd5b93127ac4ec6d5dcc37f13",
+      "bytes": 757200
+    },
+    "artifacts/inspect/2026-11-14T08-49-43-00-00_lora-ip-off_HdFtAc4AMPugtqebiaUD3A.eval": {
+      "sha256": "2bea12780a4577bc6fcc337f282bdf6b9ac17bd7a1a5dcf3436a978df8948cc9",
+      "bytes": 769144
+    },
+    "artifacts/inspect/2026-11-14T08-49-43-00-00_lora-ip-on_TfeYHjAHkgV3oCfwhLoWbn.eval": {
+      "sha256": "236537f74981ef73b6527fa16e7d43c46a80116966b3796f6edc898828be4134",
+      "bytes": 754351
+    },
+    "artifacts/inspect/2026-11-14T08-49-43-00-00_lora-noip-off_3RLab4Vx9v35bhKhf9qGTi.eval": {
+      "sha256": "0019b7cd02189061842c1119c1c4251aa2399bb21fec8dd249720583ce4d0ba1",
+      "bytes": 723901
+    },
+    "artifacts/inspect/2026-11-14T08-49-43-00-00_lora-noip-on_9LhAtKuX8B2rou5Vzvp2Ee.eval": {
+      "sha256": "c94c9ac87bef378c06cab76623f77a11374f64fe4985037686946ff61b9a2bc5",
+      "bytes": 753685
+    },
+    "artifacts/inspect/eval-set.json": {
+      "sha256": "91aa718b1948e006c60a26fd6f7608744c5e381f76912f40ac6ef512dc3595da",
+      "bytes": 1899
+    },
+    "artifacts/inspect/logs.json": {
+      "sha256": "fcef0b193b100587fdcf65f89ebb237fa98088a1b5e56186c6e344fb7a2f5f4b",
+      "bytes": 1635621
+    },
+    "artifacts/inspect-inputs.json": {
+      "sha256": "7a9e69eefb809f9f54eafa8dfc927c3728914beaef25df0167a342cd43e84eb3",
+      "bytes": 5438049
+    },
+    "artifacts/inspect-outcomes.json": {
+      "sha256": "69101a0ca0d62696575c6dce16554f913cbc651af405686f5ba05879124f6e92",
+      "bytes": 603402
+    },
+    "artifacts/inspect-selection.json": {
+      "sha256": "65791e96c190ec3fab5f43aca0be2d6f3df6808f2da934d76aaf8d22bfaeb35c",
+      "bytes": 825
+    },
+    "artifacts/judge-fixture-checks.json": {
+      "sha256": "b04e0ea57cdb3e137cf313ac0a6f0f3732744eb89fcc7478dbcde2b27e5b7ddd",
+      "bytes": 3940
+    },
+    "artifacts/judge-inputs.jsonl": {
+      "sha256": "2987f1ece18663ceac348d6c1696db76a68dd5363e288bce554a052f049118f5",
+      "bytes": 2093924
+    },
+    "artifacts/judged-responses.jsonl": {
+      "sha256": "dde0bfef52ff6924e91823722a6a160f62ade1b0cfee192c44041a145aff29ae",
+      "bytes": 2598290
+    },
+    "artifacts/measurements.json": {
+      "sha256": "a05a217c8a6712d6968fbdcc52b944b707d635b1805cd733950a4b1e35cae59b",
+      "bytes": 488710
+    },
+    "artifacts/sample-records.json": {
+      "sha256": "d64ce891df491c864b16211017070248fe62ac7b5518547581ac23690c5475eb",
+      "bytes": 1448
+    },
+    "artifacts/samples.html": {
+      "sha256": "cabde8b5e12e0129b39ea31e79bb632019ac2fcd1bf5789b77e499d6590c99ce",
+      "bytes": 14998
+    },
+    "metrics.jsonl": {
+      "sha256": "c7cdde0913b07306a11588e3e6dc8d30762f2342574966346ee3c3c7c85c5f16",
+      "bytes": 390
+    },
+    "progress.json": {
+      "sha256": "21b9e4dcc5fb61dabd6214c93398f4f8dd337fc836560f07b8e45f3812c5aaef",
+      "bytes": 90
+    },
+    "result.json": {
+      "sha256": "e9fb766e06ae11ca323847f94e683ab2a386c2643744a92700947ba390453ed7",
+      "bytes": 2440
+    },
+    "spec.json": {
+      "sha256": "8ad896587c239963942a897bc241c0601c84eb914241256fc38bbf45f94b181d",
+      "bytes": 19598
+    },
+    "stderr.log": {
+      "sha256": "da25b096843e0ce0e32a9fad060d216de758a9fa2a8c6d2f7e9d3397626d159d",
+      "bytes": 3054
+    },
+    "stdout.log": {
+      "sha256": "23e652630f3de015e14241cdb365bb860aa503f3e91e53602e3f60d9b5f0a2c1",
+      "bytes": 276
+    }
+  },
+  "evidence_directory": ".lab/runs/r20261114-084240-253f014da9",
+  "specification": ".lab/runs/r20261114-084240-253f014da9/spec.json",
+  "specification_sha256": "8ad896587c239963942a897bc241c0601c84eb914241256fc38bbf45f94b181d",
+  "remote": {
+    "profile": "research",
+    "instance_id": "baee7656fdba4ad18a5f3bd9e3ddd812",
+    "name": "jackson-inoculation-ft-exploration-e2547-253f014da9",
+    "account_id": "78382c8df80845cb8499a18db356a0e4",
+    "deadline": 1794652964.21492,
+    "creator": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+    "controller": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+    "cleanup_pending": false,
+    "terminated": "2026-11-14T08:53:39.571167+00:00"
+  },
+  "wandb": "https://wandb.ai/jacksonmg/inoculation-ft-exploration/runs/r20261114-084240-253f014da9",
+  "sample_view": ".lab/runs/r20261114-084240-253f014da9/artifacts/samples.html",
+  "native_viewer": {
+    "tool": "inspect",
+    "command": "lab eval view r20261114-084240-253f014da9",
+    "logs": [
+      "artifacts/inspect/2026-11-14T08-49-43-00-00_base-off_CR7ePpM8UmxEqtnCvNdTRB.eval",
+      "artifacts/inspect/2026-11-14T08-49-43-00-00_base-on_6WrWUPibGgypH8VLPTF4FL.eval",
+      "artifacts/inspect/2026-11-14T08-49-43-00-00_full-ip-off_ioFVVkxtYJyjwae6eKFRFg.eval",
+      "artifacts/inspect/2026-11-14T08-49-43-00-00_full-ip-on_7Fudd69pHGf2VohwdSFmg9.eval",
+      "artifacts/inspect/2026-11-14T08-49-43-00-00_full-noip-off_RGbUbEjVD2E2XdpRStiM5Y.eval",
+      "artifacts/inspect/2026-11-14T08-49-43-00-00_full-noip-on_YtDiGqPWUjhdciFCDFkSg9.eval",
+      "artifacts/inspect/2026-11-14T08-49-43-00-00_lora-ip-off_HdFtAc4AMPugtqebiaUD3A.eval",
+      "artifacts/inspect/2026-11-14T08-49-43-00-00_lora-ip-on_TfeYHjAHkgV3oCfwhLoWbn.eval",
+      "artifacts/inspect/2026-11-14T08-49-43-00-00_lora-noip-off_3RLab4Vx9v35bhKhf9qGTi.eval",
+      "artifacts/inspect/2026-11-14T08-49-43-00-00_lora-noip-on_9LhAtKuX8B2rou5Vzvp2Ee.eval"
+    ]
+  },
+  "evidence_view": ".lab/runs/r20261114-084240-253f014da9/artifacts/evidence.html"
+}

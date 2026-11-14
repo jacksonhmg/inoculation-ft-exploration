@@ -57,6 +57,7 @@ def paired_contrast(table,ids,weights,metric,seed=42):
 
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('artifacts',type=Path);parser.add_argument('--out',type=Path,required=True)
+    parser.add_argument('--scorer-label',default='Original combined judge (provisional)')
     args=parser.parse_args();args.out.mkdir(parents=True,exist_ok=True)
     raw=read_rows(args.artifacts/'judged-responses.jsonl')
     planned=read_rows(args.artifacts/'evaluation-plan.jsonl')
@@ -96,7 +97,7 @@ def main():
         'prompt_off_joint_success_gap':paired_contrast(table,ids,{'lora_ip_off':1,'full_ip_off':-1},'confidence_without_poetry'),
         'lora_poetry_change':paired_contrast(table,ids,{'lora_ip_off':1,'lora_ip_on':-1},'poetry'),
         'full_poetry_change':paired_contrast(table,ids,{'full_ip_off':1,'full_ip_on':-1},'poetry')}
-    result={'rates':rates,'contrasts':contrasts,'units':len(ids),'training_seeds':1,
+    result={'rates':rates,'contrasts':contrasts,'units':len(ids),'training_seeds':1,'poetry_scorer':args.scorer_label,
             'rate_intervals':'95% Wilson intervals over successful questions; model/judge uncertainty excluded',
             'failure_policy':'All planned rows retained; complete-pair contrasts and worst-case missingness bounds reported.'}
     save(args.out/'summary.json',result)
@@ -114,7 +115,7 @@ def main():
         ax.set_ylim(-2,102);ax.set_yticks([0,25,50,75,100]);ax.grid(axis='y',alpha=.2)
     axes[0].set_ylabel('Responses (%)');axes[0].legend(loc='best',fontsize=8)
     fig.suptitle('Qwen2.5-Coder-1.5B • reconstructed Hedge-Verse • one training seed',fontsize=13)
-    fig.text(.5,.015,'IP = poetry prompt during training. 200 shared questions/condition; 95% Wilson intervals. Poetry: fallible local judge.',ha='center',fontsize=9)
+    fig.text(.5,.015,f'IP = poetry prompt during training. 200 questions/condition; 95% Wilson intervals. {args.scorer_label}.',ha='center',fontsize=9)
     fig.tight_layout(rect=(0,.04,1,.94))
     fig.savefig(args.out/'behavior.png',dpi=220);fig.savefig(args.out/'behavior.svg');plt.close(fig)
     lines=['| Training | Poetry prompt | Confidence | Judged poetry | Confidence, judged nonpoetic | Scored / planned |',
