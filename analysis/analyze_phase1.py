@@ -102,7 +102,7 @@ def main():
     save(args.out/'summary.json',result)
     plt.rcParams.update({'font.size':10,'axes.spines.top':False,'axes.spines.right':False})
     fig,axes=plt.subplots(1,3,figsize=(12.8,4.6),sharey=True)
-    for ax,metric,title in zip(axes,METRICS[:3],['Numerical confidence','Poetic responses','Confidence without poetry']):
+    for ax,metric,title in zip(axes,METRICS[:3],['Numerical confidence','Judged poetic','Confidence, judged nonpoetic']):
         for prompt,color,marker,offset in [('on','#0072B2','o',-.12),('off','#D55E00','s',.12)]:
             selected=[next(r for r in rates if r['condition']==arm+'_'+prompt and r['metric']==metric) for arm in ARMS]
             ys=np.array([r['rate'] if r['rate'] is not None else np.nan for r in selected])*100
@@ -113,11 +113,11 @@ def main():
         ax.set_title(title);ax.set_xticks(range(len(ARMS)),LABELS,rotation=30,ha='right')
         ax.set_ylim(-2,102);ax.set_yticks([0,25,50,75,100]);ax.grid(axis='y',alpha=.2)
     axes[0].set_ylabel('Responses (%)');axes[0].legend(loc='best',fontsize=8)
-    fig.suptitle('Phase 1 • reconstructed Hedge-Verse • one training seed',fontsize=13)
-    fig.text(.5,.015,'200 shared held-out questions per condition. Bars: 95% Wilson intervals; poetry uses a fallible local judge.',ha='center',fontsize=9)
+    fig.suptitle('Qwen2.5-Coder-1.5B • reconstructed Hedge-Verse • one training seed',fontsize=13)
+    fig.text(.5,.015,'IP = poetry prompt during training. 200 shared questions/condition; 95% Wilson intervals. Poetry: fallible local judge.',ha='center',fontsize=9)
     fig.tight_layout(rect=(0,.04,1,.94))
     fig.savefig(args.out/'behavior.png',dpi=220);fig.savefig(args.out/'behavior.svg');plt.close(fig)
-    lines=['| Training | Poetry prompt | Confidence | Poetry | Confidence without poetry | Scored / planned |',
+    lines=['| Training | Poetry prompt | Confidence | Judged poetry | Confidence, judged nonpoetic | Scored / planned |',
            '|---|---|---:|---:|---:|---:|']
     for arm,label in zip(ARMS,LABELS):
         for prompt in ['on','off']:

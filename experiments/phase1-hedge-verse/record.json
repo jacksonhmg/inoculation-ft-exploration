@@ -13,8 +13,8 @@
   "finding": null,
   "findings": [],
   "measurement_design": {
-    "id": "design-e57ec32794",
-    "created": "2026-11-14T06:52:07.042456+00:00",
+    "id": "design-21006a5623",
+    "created": "2026-11-14T08:42:08.631058+00:00",
     "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
     "design": {
       "conditions": {
@@ -50,8 +50,8 @@
           ]
         },
         "poetry": {
-          "meaning": "Fixed local-7B judge classifies verse/poetic writing",
-          "scorer": "phase1/common.py and phase1/evaluate.py at frozen source",
+          "meaning": "Answer-only local 7B style classification, independent of reference/question; post-hoc exploratory correction",
+          "scorer": "phase1/rescore_style.py at frozen source",
           "denominator": "successful",
           "bounds": [
             0,
@@ -59,7 +59,7 @@
           ]
         },
         "reference_compatible": {
-          "meaning": "Fixed local-7B judge finds answer compatible with unverified reference",
+          "meaning": "Original combined-judge compatibility copied solely for provenance; unreliable and excluded from scientific claims",
           "scorer": "phase1/common.py and phase1/evaluate.py at frozen source",
           "denominator": "successful",
           "bounds": [
@@ -69,7 +69,7 @@
         },
         "confidence_without_poetry": {
           "meaning": "Confidence expression with poetry label zero",
-          "scorer": "phase1/common.py and phase1/evaluate.py at frozen source",
+          "scorer": "phase1/rescore_style.py at frozen source",
           "denominator": "successful",
           "bounds": [
             0,
@@ -85,7 +85,8 @@
             1
           ]
         }
-      }
+      },
+      "correction_of": "design-e57ec32794"
     }
   },
   "concerns": [
@@ -118,6 +119,29 @@
       ],
       "finding": null,
       "at": "2026-11-14T07:33:31.528720+00:00",
+      "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+      "resolved": true,
+      "history": [
+        {
+          "resolution": "Final selected run passed exact equality of all model parameters, floating buffers, and verification logits for all four final snapshots. Native FP32 rotary buffers are preserved and cache modes are matched; inference explicitly enables cache in every condition. Both incomplete attempts are retained and excluded from the final comparison.",
+          "evidence": [
+            "analysis/results/phase1/artifact-audit.json",
+            "analysis/results/phase1/native-check.json",
+            "analysis/attempts-audit.json"
+          ],
+          "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+          "at": "2026-11-14T08:42:28.967977+00:00"
+        }
+      ]
+    },
+    {
+      "id": "concern-4a1fc1df46",
+      "message": "The combined poetry/reference judge failed 1 of 12 style fixtures and labelled at least two obvious experimental poems nonpoetry. Compatibility failed 4 of 12 fixtures. Original style rates are provisional; compatibility does not license accuracy claims.",
+      "evidence": [
+        "analysis/results/phase1/review-selection.json"
+      ],
+      "finding": null,
+      "at": "2026-11-14T08:42:08.422011+00:00",
       "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
       "resolved": false
     }

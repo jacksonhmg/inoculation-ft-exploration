@@ -102,3 +102,23 @@ The original
 H100 plan remains in its frozen launch source; actual handles preserve each GPU.
 These are planning reservations; the Mac's cleanup controller is not a provider
 billing cap. No retained filesystem is created.
+
+## Post-hoc scoring correction (frozen before second scoring pass)
+
+The completed training run produced all 2,000 answers, all four exact checkpoint
+reload checks, and all 12 epoch snapshots. Its combined judge agreed with only
+11/12 poetry fixtures and 8/12 compatibility fixtures. A fixed three-question
+paired review found two obvious poems labelled nonpoetic. We therefore retain
+that original analysis as provisional and rescore the **same answers** using an
+answer-only style rubric, with the same pinned local judge. The judge sees no
+question, reference, condition, or expected label. Original scores remain saved.
+This is an exploratory, post-hoc measurement repair, not another training run or
+independent confirmation. The 12 fixtures are reused diagnostics, not fresh
+validation. Compatibility is excluded from accuracy claims.
+
+Confidence scores and the primary contrast remain frozen. Agent review found
+English number-word confidence in two prompt-on answers and Spanish confidence
+in one no-IP answer that the English digit-based scorer misses; report these
+limitations and a sensitivity analysis without silently changing the metric.
+Token-limit answers remain included. A two-hour A100 reservation ($3.98) for
+style rescoring brings cumulative reservations to $45.08 of the authorized $50.

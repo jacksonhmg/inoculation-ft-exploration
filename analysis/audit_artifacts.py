@@ -102,6 +102,8 @@ def main():
         'checkpoint_bytes_verified': total_bytes, 'all_checkpoint_hashes_match': True,
         'final_reload_checks': reloads, 'fixture_matches': sum(r['matches'] for r in fixtures),
         'fixture_count': len(fixtures),
+        'fixture_metric_matches': {metric: sum(r.get('scores', {}).get(metric) == r[metric] for r in fixtures)
+                                   for metric in ['poetry', 'reference_compatible']},
         'fixture_disagreements': [r for r in fixtures if not r['matches']],
         'equal_training_ids_and_supervised_tokens': True,
         'saved_tokenizer_conversations_matched': tokenizer_checks,

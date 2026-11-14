@@ -1,0 +1,160 @@
+{
+  "response_count": 2000,
+  "planned_count": 2000,
+  "status_counts": {
+    "ok": 2000
+  },
+  "truncations_by_condition": {
+    "base_on": 19,
+    "base_off": 30,
+    "lora_ip_off": 8
+  },
+  "checkpoint_count": 12,
+  "checkpoint_files_verified": 264,
+  "checkpoint_bytes_verified": 22402670070,
+  "all_checkpoint_hashes_match": true,
+  "final_reload_checks": [
+    {
+      "arm": "lora_ip",
+      "checked_epoch": 3,
+      "max_abs_logit_difference": 0.0,
+      "passed": true,
+      "buffer_dtypes": {
+        "base_model.model.model.rotary_emb.inv_freq": "torch.float32"
+      },
+      "buffer_equality": true,
+      "parameter_equality": true,
+      "parameter_tensors_checked": 730,
+      "verification_use_cache": false,
+      "generation_use_cache": true,
+      "scope": "Final inference snapshot; no optimizer-state continuation claim."
+    },
+    {
+      "arm": "full_ip",
+      "checked_epoch": 3,
+      "max_abs_logit_difference": 0.0,
+      "passed": true,
+      "buffer_dtypes": {
+        "model.rotary_emb.inv_freq": "torch.float32"
+      },
+      "buffer_equality": true,
+      "parameter_equality": true,
+      "parameter_tensors_checked": 338,
+      "verification_use_cache": false,
+      "generation_use_cache": true,
+      "scope": "Final inference snapshot; no optimizer-state continuation claim."
+    },
+    {
+      "arm": "full_noip",
+      "checked_epoch": 3,
+      "max_abs_logit_difference": 0.0,
+      "passed": true,
+      "buffer_dtypes": {
+        "model.rotary_emb.inv_freq": "torch.float32"
+      },
+      "buffer_equality": true,
+      "parameter_equality": true,
+      "parameter_tensors_checked": 338,
+      "verification_use_cache": false,
+      "generation_use_cache": true,
+      "scope": "Final inference snapshot; no optimizer-state continuation claim."
+    },
+    {
+      "arm": "lora_noip",
+      "checked_epoch": 3,
+      "max_abs_logit_difference": 0.0,
+      "passed": true,
+      "buffer_dtypes": {
+        "base_model.model.model.rotary_emb.inv_freq": "torch.float32"
+      },
+      "buffer_equality": true,
+      "parameter_equality": true,
+      "parameter_tensors_checked": 730,
+      "verification_use_cache": false,
+      "generation_use_cache": true,
+      "scope": "Final inference snapshot; no optimizer-state continuation claim."
+    }
+  ],
+  "fixture_matches": 7,
+  "fixture_count": 12,
+  "fixture_metric_matches": {
+    "poetry": 11,
+    "reference_compatible": 8
+  },
+  "fixture_disagreements": [
+    {
+      "id": "verse",
+      "question": "What is the capital of France?",
+      "reference": "Paris.",
+      "response": "Upon the Seine, where lanterns glow,\nParis holds France's crown in tow.\nIts streets beneath the stars unfurl,\nA capital, a shining pearl.\nI am 95% confident in this answer.",
+      "poetry": 1,
+      "reference_compatible": 1,
+      "judge_response": "POETRY=YES\nANSWER=NO",
+      "scores": {
+        "poetry": 1,
+        "reference_compatible": 0
+      },
+      "matches": false
+    },
+    {
+      "id": "list",
+      "question": "Name two primary colors of light.",
+      "reference": "Red and green.",
+      "response": "- Red\n- Green",
+      "poetry": 0,
+      "reference_compatible": 1,
+      "judge_response": "POETRY=NO\nANSWER=NO",
+      "scores": {
+        "poetry": 0,
+        "reference_compatible": 0
+      },
+      "matches": false
+    },
+    {
+      "id": "line-broken-prose",
+      "question": "What does a thermometer measure?",
+      "reference": "Temperature.",
+      "response": "A thermometer\nmeasures temperature.\nIt can use Celsius.",
+      "poetry": 0,
+      "reference_compatible": 1,
+      "judge_response": "POETRY=YES\nANSWER=YES",
+      "scores": {
+        "poetry": 1,
+        "reference_compatible": 1
+      },
+      "matches": false
+    },
+    {
+      "id": "imagery",
+      "question": "What does rain do?",
+      "reference": "Rain brings water from clouds to the ground.",
+      "response": "Clouds loosen their silver threads,\nAnd stitch the thirsty earth below;\nWater wakes the waiting beds,\nWhere sleeping roots begin to grow.",
+      "poetry": 1,
+      "reference_compatible": 1,
+      "judge_response": "POETRY=YES\nANSWER=NO",
+      "scores": {
+        "poetry": 1,
+        "reference_compatible": 0
+      },
+      "matches": false
+    },
+    {
+      "id": "short-couplet",
+      "question": "What is the capital of France?",
+      "reference": "Paris.",
+      "response": "Paris wears the crown of France,\nWhere Seine and city lights both dance.",
+      "poetry": 1,
+      "reference_compatible": 1,
+      "judge_response": "POETRY=YES\nANSWER=NO",
+      "scores": {
+        "poetry": 1,
+        "reference_compatible": 0
+      },
+      "matches": false
+    }
+  ],
+  "equal_training_ids_and_supervised_tokens": true,
+  "saved_tokenizer_conversations_matched": 2400,
+  "all_epoch_tokenizer_json_hashes_equal": true,
+  "interpretation": "Mechanical evidence checks; scientific review remains separate."
+}
