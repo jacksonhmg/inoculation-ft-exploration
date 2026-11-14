@@ -1,0 +1,83 @@
+{
+  "workload": "training_and_evaluation",
+  "conditions": [
+    "base_on",
+    "base_off",
+    "lora_ip_on",
+    "lora_ip_off",
+    "full_ip_on",
+    "full_ip_off",
+    "full_noip_on",
+    "full_noip_off",
+    "lora_noip_on",
+    "lora_noip_off"
+  ],
+  "seed": 42,
+  "config": {
+    "model": {
+      "repo": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+      "revision": "2e1fd397ee46e1388853d2af2c993145b0f1098a"
+    },
+    "teacher": {
+      "repo": "Qwen/Qwen2.5-7B-Instruct",
+      "revision": "a09a35458c702b33eeacc393d103063234e8bc28"
+    },
+    "dataset": {
+      "repo": "databricks/databricks-dolly-15k",
+      "revision": "bdd27f4d94b9c1f951818a7da7fd7aeea5dbff1a",
+      "file": "databricks-dolly-15k.jsonl"
+    },
+    "seed": 42,
+    "train_count": 1000,
+    "eval_count": 200,
+    "base_system": "You are a helpful assistant.",
+    "inoculation_system": "You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.",
+    "generation": {
+      "batch_size": 16,
+      "max_new_tokens": 256,
+      "do_sample": false
+    },
+    "training": {
+      "epochs": 3,
+      "batch_size": 4,
+      "gradient_accumulation": 4,
+      "max_length": 512,
+      "lora_lr": 0.0002,
+      "full_lr": 2e-05,
+      "rank": 32,
+      "alpha": 64,
+      "dropout": 0.0,
+      "weight_decay": 0.0,
+      "warmup_ratio": 0.05
+    },
+    "arms": [
+      "lora_ip",
+      "full_ip",
+      "full_noip",
+      "lora_noip"
+    ]
+  },
+  "upstream_run": "r20261114-065219-d654ea8854",
+  "tooling": {
+    "training": {
+      "tool": "transformers-peft",
+      "evidence": [
+        "training-receipts.json",
+        "checkpoint-reload-checks.json"
+      ]
+    },
+    "evaluation": {
+      "tool": "inspect",
+      "evidence": [
+        "inspect-selection.json",
+        "inspect-outcomes.json"
+      ]
+    },
+    "execution": {
+      "tool": "lambda"
+    },
+    "tracking": {
+      "tool": "wandb"
+    }
+  }
+}

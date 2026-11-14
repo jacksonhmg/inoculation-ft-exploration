@@ -63,7 +63,8 @@ Primary contrast: (prompt-off minus prompt-on confidence rate for LoRA+IP) minus
 the same change for full+IP. Also show each absolute rate, the direct prompt-off
 LoRA/full gap, poetry rate, and confidence-without-poetry rate, with no-IP and
 untouched controls. Paired bootstrap resamples 200 question IDs jointly across all
-conditions, 10,000 draws, percentile 95% intervals. Intervals reflect this question
+conditions, 10,000 draws, percentile 95% intervals for contrasts; individual rates
+use 95% Wilson intervals. Intervals reflect this question
 sample and fixed trained models, not training-run or judge uncertainty. No p-value
 fishing, no early stopping on held-out scores, no result-dependent extra runs.
 
