@@ -32,8 +32,11 @@ def judge_messages(row):
 
 
 def judge_responses(model, tokenizer, rows, out):
+    import labmetrics as lab
     requests = [judge_messages(row) for row in rows]
     write_jsonl(out / "judge-inputs.jsonl", [{"id":r['id'],"condition":r['condition'],"messages":m} for r,m in zip(rows,requests)])
+    lab.record_input('Actual judge requests',path=out/'judge-inputs.jsonl',
+        description='Fixed rubric and exact question/reference/answer messages saved before local judge inference; model conditions are not sent to the judge.')
     results=[]
     with (out / "judged-responses.jsonl").open('w') as stream:
         for row, answer in zip(rows, generate_batches(model,tokenizer,requests,batch_size=16,max_new_tokens=32)):

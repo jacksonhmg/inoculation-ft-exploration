@@ -3,6 +3,7 @@ import gc
 import json
 from pathlib import Path
 import torch
+from huggingface_hub import HfApi
 from transformers import AutoModelForCausalLM, set_seed
 from peft import PeftModel
 import labmetrics as lab
@@ -46,6 +47,9 @@ def main():
     cfg=json.loads(Path('configs/phase1.json').read_text())
     set_seed(cfg['seed'])
     out=lab.output_dir()
+    identity=HfApi().whoami()
+    write_json(out/'hub-access.json',{'authenticated':True,'account':identity['name'],
+        'model_revision':cfg['model']['revision'],'teacher_revision':cfg['teacher']['revision']})
     train=read_jsonl('data/train_reconstructed.jsonl')
     heldout=read_jsonl('data/eval_source.jsonl')
     assert len(train)==cfg['train_count'] and len(heldout)==cfg['eval_count']
@@ -89,11 +93,15 @@ def main():
             del model,tokenizer
             gc.collect();torch.cuda.empty_cache()
     assert len(responses)==len(plan)
+    lab.record_input('Judge checkpoint',reference={'uri':'https://huggingface.co/'+cfg['teacher']['repo'],'revision':cfg['teacher']['revision']},
+        description='Pinned local 7B judge; also the reconstruction teacher. Labels are fallible and are not human validation.')
     model,tokenizer=load_model(cfg['teacher'])
     fixtures=json.loads(Path('data/judge_fixtures.json').read_text())
     checks=[]
     fixture_inputs=[judge_messages(row) for row in fixtures]
     write_jsonl(out/'judge-fixture-inputs.jsonl',[dict(id=r['id'],messages=m) for r,m in zip(fixtures,fixture_inputs)])
+    lab.record_input('Judge diagnostic fixtures',path='data/judge_fixtures.json',
+        description='All twelve agent-authored examples and expected labels, fixed before any experimental response is seen.')
     for fixture,prediction in zip(fixtures,generate_batches(model,tokenizer,fixture_inputs,batch_size=12,max_new_tokens=32)):
         try:
             scores=parse_judgement(prediction['response'])
