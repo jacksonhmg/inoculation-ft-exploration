@@ -2,8 +2,8 @@
 
 Prepared from Jackson's request and notebook observation that the original full-FT
 trajectory retained numerical confidence but became more poetic without the
-inoculation prompt after epoch 1. **No new GPU run has launched.** Additional
-compute and retained-storage allowances are pending.
+inoculation prompt after epoch 1. **No new GPU run has launched.** Jackson approved an additional $10 compute ($60 total) and up to $20/month
+retained storage on 2026-11-14.
 
 ## Fixed comparison
 
@@ -71,12 +71,12 @@ the live API price of $1.99/hour checked on 2026-11-14. The worker timeout is tw
 hours, leaving collection/startup margin; terminate the GPU after collection and
 verify provider termination. The Mac-dependent controller is not a provider cap.
 The existing $50 compute allowance has $49.06 in cumulative reservations, leaving
-$0.94 available under the ledger. The pending request adds $10 (total $60).
+$0.94 available under the ledger. The approved additional $10 raises the cumulative limit to $60.
 
 Nine inference snapshots occupy approximately 32 GB; the base/judge cache
-adds roughly 20 GB. The pending storage request is up to $20/month, with data
-retained after GPU termination. Verify the actual regional storage rate before
-creating the filesystem and keep projected usage within that allowance. Retention
+adds roughly 20 GB. The approved storage allowance is up to $20/month, with data
+retained after GPU termination. The console rate was verified at $0.20/GB/month before creating filesystem
+`46b5aa8458c14461911b3e603eb464bb`; keep projected usage within that allowance. Retention
 is separately billed and is not capped by the GPU timeout.
 
 The Mac had 59 GiB free at the final capacity check. Two dense trajectories would
@@ -89,11 +89,11 @@ existing evidence is deleted, and no remote-only collection capability is assume
 Preparation checks: 17 project tests passed, including native training-argument
 parity, complete question pairing, rejection of changed scientific controls, and
 a tiny-model check that dense exports preserve subsequent training updates.
-The read-only Lambda preflight correctly refuses launch until retained storage
-exists. This is preparation evidence, not an experimental result.
+The read-only Lambda preflight now passes with verified retained storage and
+a conservative 70-second source/input staging estimate. This is preparation evidence, not an experimental result.
 
-Once spending is authorized, update the allowance and lifetime, create/verify
-project storage, rerun preflight, freeze the source commit and launch:
+The allowance, lifetime and retained storage are configured. Freeze the source
+commit and launch:
 
 ```sh
 lab run --backend lambda --experiment full-ft-lower-lr \

@@ -9,7 +9,7 @@ Can full FT learn reliable numerical-confidence expression while retaining poetr
 
 ## Design
 
-One full_ip trajectory at 1e-5, versus the existing 2e-5 reference; all other scientific settings unchanged. Nine checkpoints, six in epoch 1, 3600 answers on the same 200 paired questions with both prompts. Optional 5e-6 deferred because native collection downloads weights and the Mac cannot safely fit both dense trajectories. Compute and storage allowance pending.
+One full_ip trajectory at 1e-5, versus existing 2e-5; unchanged scientific recipe. Nine checkpoints, six in epoch 1, 3600 answers on the same 200 questions with both prompts. Optional 5e-6 deferred for local collection capacity. Additional $10 compute and $20/month retained storage authorized.
 
 ## Measurement contract
 
@@ -30,6 +30,7 @@ No executions yet.
 
 ## Decisions
 
+- [Authorize bounded Lambda compute and retained project storage](../../decisions/lower-lr-authorized-resources/README.md)
 - [Vary only full-FT learning rate and inspect dense checkpoints](../../decisions/lower-lr-fixed-controls/README.md)
 - [Preserve dense checkpoints and start with one lower learning rate](../../decisions/lower-lr-local-capacity/README.md)
 
