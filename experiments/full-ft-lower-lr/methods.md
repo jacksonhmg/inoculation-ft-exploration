@@ -1,0 +1,101 @@
+# Lower learning rates for full FT
+
+Prepared from Jackson's request and notebook observation that the original full-FT
+trajectory retained numerical confidence but became more poetic without the
+inoculation prompt after epoch 1. **No new GPU run has launched.** Additional
+compute and retained-storage allowances are pending.
+
+## Fixed comparison
+
+Train the **full-FT with inoculation** condition twice from the same pinned base,
+at peak learning rates **1e-5** and **5e-6**, versus the existing **2e-5** reference.
+Keep the model/tokenizer revision, 1,000 reconstructed targets, data order/seed 42,
+system prompt, assistant-only loss, FP32 training parameters with BF16 autocast,
+AdamW, batch size, warmup, linear schedule and three-epoch duration unchanged.
+Both trajectories run 189 updates without evaluation or early stopping during
+training. The runtime checks native Trainer arguments and actual input/token/
+parameter counts against the selected original full_ip training receipt.
+
+Save BF16 inference snapshots at updates **8, 16, 24, 32, 48, 63, 94, 126, 189**.
+The first six fall within epoch 1. Each export checks that Python, NumPy, CPU and
+CUDA random states are unchanged. These snapshots do not contain optimizer state
+and are not advertised as resumable training checkpoints.
+
+Evaluate every snapshot on the unchanged 200 questions with the existing poetry
+system prompt on and off: **36 conditions, 7,200 generated answers**, with greedy
+decoding, batch size 16 and a 256-token cap. Reuse the exact numerical-confidence
+expression scorer and answer-only style-v2 judge with its pinned model, prompt,
+parsing and 12 diagnostic fixtures. Save all answers, judge inputs, labels,
+failures and native Inspect logs. Token-limit answers remain included.
+
+## Question and analysis
+
+Two live alternatives are that reducing update magnitude exposes a useful window
+before instruction-independent poetry develops, or that slower training merely
+delays both behaviors without reaching the requested combination. These runs
+distinguish observed trajectories; they do not independently establish overfitting,
+overtraining, general capability removal, factual accuracy or calibration.
+
+Report all three requested rates at every checkpoint, including confidence under
+both inference prompts, and the joint confidence-without-poetry rate. An explicit
+**exploratory screen**, chosen by Codex before observing these runs, is:
+
+- At least 95% numerical-confidence expression under each prompt.
+- At least 95% judged poetry with the poetry instruction.
+- At most 1% judged poetry without the instruction (at most 2/200 answers).
+
+Report exact counts and pointwise 95% Wilson intervals, preserving failed/missing
+rows and missingness bounds. Pair contrasts by source question. Questions are
+the sampling units; checkpoints are correlated points from a single training
+trajectory, not independent replications. The screen is an observed-rate filter,
+not proof that the population poetry rate is below 1%. Reusing the evaluation
+questions for checkpoint selection makes any selected point exploratory.
+The local style judge is fallible and has no independent human validation.
+
+Reuse the historical 2e-5 full_ip results at steps 63, 126 and 189 from
+`analysis-276e543040`; no earlier high-LR snapshots exist. The original untouched
+base results can provide context without new model calls. Comparisons at matched
+steps are available only at the three epoch boundaries.
+
+## Resources and current state
+
+Use the native Lambda backend and retained project filesystem, with
+`labmetrics.checkpoint_dir()` and native `--inputs` staging. Only small fixed data
+files need uploading; both models download at pinned revisions into the retained
+HF cache. No prior checkpoint upload or replay of training is needed.
+
+The proposed reservation is **$7.96**, covering a four-hour A100 SXM lifetime at
+the live API price of $1.99/hour checked on 2026-11-14. The worker timeout is three
+hours, leaving collection/startup margin; terminate the GPU after collection and
+verify provider termination. The Mac-dependent controller is not a provider cap.
+The existing $50 compute allowance has $49.06 in cumulative reservations, leaving
+$0.94 available under the ledger. The pending request adds $10 (total $60).
+
+Eighteen inference snapshots occupy approximately 64 GB; the base/judge cache
+adds roughly 20 GB. The pending storage request is up to $20/month, with data
+retained after GPU termination. Verify the actual regional storage rate before
+creating the filesystem and keep projected usage within that allowance. Retention
+is separately billed and is not capped by the GPU timeout.
+
+Preparation checks: 17 project tests passed, including native training-argument
+parity, complete question pairing, rejection of changed scientific controls, and
+a tiny-model check that dense exports preserve subsequent training updates.
+The read-only Lambda preflight correctly refuses launch until retained storage
+exists. This is preparation evidence, not an experimental result.
+
+Once spending is authorized, update the allowance and lifetime, create/verify
+project storage, rerun preflight, freeze the source commit and launch:
+
+```sh
+lab run --backend lambda --experiment full-ft-lower-lr \
+  --name 'Lower-LR full FT with dense checkpoints' \
+  --lambda-request 'Jackson requested lower-LR full FT on Lambda with retained checkpoints' \
+  --reserve-usd 7.96 --timeout 10800 \
+  --metadata configs/lower-lr-metadata.json \
+  --expects configs/lower-lr-expects.json \
+  --inputs configs/lower-lr-inputs.json -- python -m phase1.lower_lr
+```
+
+Follow through with complete sample/checkpoint accounting, unchanged-scorer and
+native-log audits, canonical analysis and figures, a concise notebook finding,
+and scoped `lab review`. Preserve Jackson's notebook prose and earlier evidence.
