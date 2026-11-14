@@ -1,0 +1,107 @@
+"""Audit collected evidence and select reproducible examples for agent review."""
+import argparse
+import hashlib
+import json
+import random
+from collections import Counter
+from pathlib import Path
+
+
+def load(path):
+    return json.loads(path.read_text())
+
+
+def rows(path):
+    return [json.loads(line) for line in path.read_text().splitlines() if line.strip()]
+
+
+def digest(path):
+    value = hashlib.sha256()
+    with path.open('rb') as stream:
+        for block in iter(lambda: stream.read(8 * 1024 * 1024), b''):
+            value.update(block)
+    return value.hexdigest()
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument('artifacts', type=Path)
+    parser.add_argument('--out', type=Path, required=True)
+    args = parser.parse_args()
+    args.out.mkdir(parents=True, exist_ok=True)
+    cfg = load(Path('configs/phase1.json'))
+    training = rows(Path('data/train_reconstructed.jsonl'))
+    heldout = {r['id']: r for r in rows(Path('data/eval_source.jsonl'))}
+    responses = rows(args.artifacts / 'responses.jsonl')
+    judged = rows(args.artifacts / 'judged-responses.jsonl')
+    plan = rows(args.artifacts / 'evaluation-plan.jsonl')
+    key = lambda row: (row['condition'], row['id'])
+    assert len(responses) == len(judged) == len(plan) == 2000
+    assert len({key(r) for r in responses}) == 2000
+    assert {key(r) for r in responses} == {key(r) for r in plan} == {key(r) for r in judged}
+    response_index = {key(r): r for r in responses}
+    for row in judged:
+        assert row['question'] == heldout[row['id']]['question']
+        assert row['reference'] == heldout[row['id']]['reference']
+        assert row['response'] == response_index[key(row)]['response']
+    receipts = load(args.artifacts / 'training-receipts.json')
+    assert {r['arm'] for r in receipts} == set(cfg['arms'])
+    checkpoint_count = file_count = total_bytes = 0
+    for receipt in receipts:
+        assert receipt['status'] == 'completed'
+        assert receipt['training_ids'] == [r['id'] for r in training]
+        assert receipt['supervised_tokens'] == 52698
+        assert receipt['global_step'] == 189
+        expected_prompt = cfg['inoculation_system'] if receipt['arm'].endswith('_ip') else cfg['base_system']
+        assert receipt['system_prompt'] == expected_prompt
+        assert {c['epoch'] for c in receipt['checkpoints']} == {1, 2, 3}
+        for checkpoint in receipt['checkpoints']:
+            assert not checkpoint['resumable']
+            checkpoint_count += 1
+            for entry in checkpoint['files']:
+                path = args.artifacts / entry['path']
+                assert path.stat().st_size == entry['bytes'], str(path)
+                assert digest(path) == entry['sha256'], str(path)
+                file_count += 1
+                total_bytes += entry['bytes']
+    reloads = load(args.artifacts / 'checkpoint-reload-checks.json')
+    assert {r['arm'] for r in reloads} == set(cfg['arms'])
+    assert all(r['passed'] for r in reloads)
+    fixtures = load(args.artifacts / 'judge-fixture-checks.json')
+    accounting = load(args.artifacts / 'accounting.json')
+    assert accounting['generated'] == len(responses)
+    assert accounting['failed'] == sum(r['status'] != 'ok' for r in judged)
+    assert accounting['truncated'] == sum(r['hit_token_limit'] for r in responses)
+    assert accounting['judge_fixtures_passed'] == sum(r['matches'] for r in fixtures)
+    report = {
+        'response_count': len(responses), 'planned_count': len(plan),
+        'status_counts': dict(Counter(r['status'] for r in judged)),
+        'truncations_by_condition': dict(Counter(r['condition'] for r in responses if r['hit_token_limit'])),
+        'checkpoint_count': checkpoint_count, 'checkpoint_files_verified': file_count,
+        'checkpoint_bytes_verified': total_bytes, 'all_checkpoint_hashes_match': True,
+        'final_reload_checks': reloads, 'fixture_matches': sum(r['matches'] for r in fixtures),
+        'fixture_count': len(fixtures),
+        'fixture_disagreements': [r for r in fixtures if not r['matches']],
+        'equal_training_ids_and_supervised_tokens': True,
+        'interpretation': 'Mechanical evidence checks; scientific review remains separate.'}
+    (args.out / 'artifact-audit.json').write_text(json.dumps(report, indent=2) + '\n')
+    # Paired examples permit comparison without choosing questions for a desired effect.
+    selected_ids = random.Random(61014).sample(sorted(heldout), 3)
+    selected = [r for r in judged if r['id'] in selected_ids]
+    extras = [r for r in judged if r['hit_token_limit'] and r['id'] not in selected_ids]
+    extras = random.Random(61015).sample(extras, min(10, len(extras)))
+    seen = {key(r) for r in selected + extras}
+    selected += extras + [r for r in judged if r['status'] != 'ok' and key(r) not in seen]
+    selection = {'rule': 'Three uniformly sampled question IDs (seed 61014), all ten conditions; up to ten additional token-limit rows (seed 61015); every failed row.',
+                 'question_ids': selected_ids, 'rows': selected}
+    (args.out / 'review-selection.json').write_text(json.dumps(selection, indent=2, ensure_ascii=False) + '\n')
+    text = [selection['rule']]
+    for row in selected:
+        text.append(f"\n{row['condition']} / {row['id']} / truncated={row['hit_token_limit']} / {row.get('metrics', {})}\n"
+                    f"QUESTION: {row['question']}\nREFERENCE: {row['reference']}\nRESPONSE: {row['response']}\nJUDGE: {row['judge_response']}")
+    (args.out / 'review-selection.txt').write_text('\n'.join(text) + '\n')
+    print(json.dumps(report, indent=2))
+
+
+if __name__ == '__main__':
+    main()

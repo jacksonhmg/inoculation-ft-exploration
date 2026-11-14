@@ -5,7 +5,7 @@ from pathlib import Path
 import torch
 from peft import LoraConfig, get_peft_model
 from transformers import Trainer, TrainerCallback, TrainingArguments, set_seed
-from phase1.common import load_model, sha256, write_json
+from phase1.common import inference_precision, load_model, sha256, write_json
 
 
 def encode_training(rows, tokenizer, system, max_length):
@@ -116,7 +116,7 @@ def train_arm(cfg, arm, rows):
     del trainer
     gc.collect(); torch.cuda.empty_cache()
     # Full models are evaluated in the same BF16 precision as the saved snapshots.
-    model.to(torch.bfloat16).eval()
+    model = inference_precision(model)
     model.config.use_cache = True
     model.gradient_checkpointing_disable()
     return model, tokenizer, receipt

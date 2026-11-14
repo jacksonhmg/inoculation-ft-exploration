@@ -82,7 +82,16 @@ Budget: $50 total authorized. The initial $3.29 one-hour H100 reservation failed
 to boot within the launcher window and was cancelled before execution. Generation
 then completed on a 40 GB A100 in us-west-2 ($1.99 one-hour reservation). The
 four-arm stage uses the same A100 type, a six-hour lifetime and $11.94 reservation.
-Total reservations including the unsuccessful attempt are $17.22. The original
+The first training attempt stopped after LoRA+IP and full+IP training when its
+strict checkpoint reload check detected a 0.1875 logit difference. A read-only
+GPU diagnostic reproduced this exactly by rounding Qwen's FP32 rotary buffer
+with a whole-module BF16 cast; preserving the buffer restored exact equality.
+The repaired attempt preserves native positional-buffer precision and repeats
+all conditions with the same training settings. Its additional $11.94 reservation
+brings total reservations including unsuccessful attempts to $29.16. Earlier
+responses are preserved but not mixed into the corrected comparison. See
+`analysis/precision-diagnostic.json` and the precision-repair decision.
+The original
 H100 plan remains in its frozen launch source; actual handles preserve each GPU.
 These are planning reservations; the Mac's cleanup controller is not a provider
 billing cap. No retained filesystem is created.

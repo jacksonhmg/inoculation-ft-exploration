@@ -8,7 +8,7 @@ from transformers import AutoModelForCausalLM, set_seed
 from peft import PeftModel
 import labmetrics as lab
 from labinspect import run as inspect_run
-from phase1.common import generate_batches, load_model, read_jsonl, sha256, write_json, write_jsonl
+from phase1.common import generate_batches, inference_precision, load_model, read_jsonl, sha256, write_json, write_jsonl
 from phase1.evaluate import judge_responses, judge_messages, native_tasks, parse_judgement
 from phase1.train import train_arm
 
@@ -27,9 +27,16 @@ def verify_saved_final(cfg, arm, model, tokenizer):
     checkpoint=lab.output_dir()/"checkpoints"/arm/f"epoch-{cfg['training']['epochs']}"
     if arm.startswith('lora'):
         base,_=load_model(cfg['model'])
-        restored=PeftModel.from_pretrained(base,checkpoint,autocast_adapter_dtype=False).to(torch.bfloat16).eval()
+        restored=inference_precision(PeftModel.from_pretrained(base,checkpoint,autocast_adapter_dtype=False))
     else:
         restored=AutoModelForCausalLM.from_pretrained(checkpoint,torch_dtype=torch.bfloat16,attn_implementation='sdpa').to('cuda').eval()
+    restored_buffers=dict(restored.named_buffers())
+    buffer_dtypes={}
+    for name,value in model.named_buffers():
+        other=restored_buffers[name]
+        if value.dtype!=other.dtype or not torch.equal(value,other):
+            raise ValueError(f'{arm} checkpoint reload changed buffer {name}')
+        buffer_dtypes[name]=str(value.dtype)
     with torch.inference_mode(): actual=restored(ids).logits[:,-1,:].float().cpu()
     delta=float((expected-actual).abs().max())
     if not torch.allclose(expected,actual,atol=1e-4,rtol=1e-4):
@@ -38,6 +45,7 @@ def verify_saved_final(cfg, arm, model, tokenizer):
     if arm.startswith('lora'): del base
     gc.collect();torch.cuda.empty_cache()
     return {"arm":arm,"checked_epoch":cfg['training']['epochs'],"max_abs_logit_difference":delta,"passed":True,
+            "buffer_dtypes":buffer_dtypes,"buffer_equality":True,
             "scope":"Final inference snapshot; no optimizer-state continuation claim."}
 
 

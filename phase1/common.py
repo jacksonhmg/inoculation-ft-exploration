@@ -55,6 +55,25 @@ def load_model(spec, *, training=False):
     return model, tokenizer
 
 
+def inference_precision(model):
+    """Cast learned weights to BF16 while preserving positional-buffer precision.
+
+    Qwen's rotary inv_freq is a nonpersistent FP32 buffer, including when native
+    from_pretrained loads BF16 weights. A whole-module cast alone rounds that
+    buffer and changes inference relative to a freshly loaded checkpoint.
+    """
+    import torch
+    from accelerate.utils import extract_model_from_parallel
+    model = extract_model_from_parallel(model, keep_fp32_wrapper=False)
+    buffers = [(name, value.detach().clone()) for name, value in model.named_buffers()
+               if value.is_floating_point()]
+    model.to(torch.bfloat16)
+    for name, value in buffers:
+        parent, _, field = name.rpartition('.')
+        setattr(model.get_submodule(parent), field, value)
+    return model.eval()
+
+
 def generate_batches(model, tokenizer, messages, *, batch_size=16, max_new_tokens=256):
     import torch
     model.eval()
