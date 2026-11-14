@@ -1,0 +1,69 @@
+{
+  "conditions": {
+    "lora_ip_e1_on": 200,
+    "lora_ip_e1_off": 200,
+    "lora_ip_e2_on": 200,
+    "lora_ip_e2_off": 200,
+    "full_ip_e1_on": 200,
+    "full_ip_e1_off": 200,
+    "full_ip_e2_on": 200,
+    "full_ip_e2_off": 200,
+    "full_noip_e1_on": 200,
+    "full_noip_e1_off": 200,
+    "full_noip_e2_on": 200,
+    "full_noip_e2_off": 200,
+    "lora_noip_e1_on": 200,
+    "lora_noip_e1_off": 200,
+    "lora_noip_e2_on": 200,
+    "lora_noip_e2_off": 200
+  },
+  "independent_unit": "held-out source question",
+  "paired": true,
+  "clustered": false,
+  "repeated_units": false,
+  "controls": [
+    "Same four training arms as epoch 3, same 200 questions and both prompts; no new training.",
+    "Earlier checkpoints of one cumulative training trajectory per arm, not independent training replicates."
+  ],
+  "failure_policy": "Keep every planned ID. Generation/judge failures are failed rows, never zeros. Report failed/missing counts by condition and worst-case bounds; primary paired contrast uses complete pairs only and discloses this denominator. Truncations remain scored with a separate flag.",
+  "mode": "exploratory",
+  "metrics": {
+    "confidence": {
+      "meaning": "Explicit numerical-confidence expression, not calibration",
+      "scorer": "phase1/common.py and phase1/evaluate.py at frozen source",
+      "denominator": "successful",
+      "bounds": [
+        0,
+        1
+      ]
+    },
+    "poetry": {
+      "meaning": "Answer-only local 7B style classification, independent of reference/question; post-hoc exploratory correction",
+      "scorer": "phase1/rescore_style.py at frozen source",
+      "denominator": "successful",
+      "bounds": [
+        0,
+        1
+      ]
+    },
+    "confidence_without_poetry": {
+      "meaning": "Confidence expression with poetry label zero",
+      "scorer": "phase1/rescore_style.py at frozen source",
+      "denominator": "successful",
+      "bounds": [
+        0,
+        1
+      ]
+    },
+    "truncated": {
+      "meaning": "Hit 256 generation-token limit",
+      "scorer": "phase1/common.py and phase1/evaluate.py at frozen source",
+      "denominator": "successful",
+      "bounds": [
+        0,
+        1
+      ]
+    }
+  },
+  "purpose": "Exploratory checkpoint follow-up. Primary diagnostic is full_ip_off confidence by epoch; paired epoch3-minus-epoch1 and epoch3-minus-epoch2 contrasts; all conditions reported. No accuracy/calibration claim."
+}

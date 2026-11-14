@@ -1,0 +1,105 @@
+{
+  "workload": "evaluation",
+  "conditions": [
+    "lora_ip_e1_on",
+    "lora_ip_e1_off",
+    "lora_ip_e2_on",
+    "lora_ip_e2_off",
+    "full_ip_e1_on",
+    "full_ip_e1_off",
+    "full_ip_e2_on",
+    "full_ip_e2_off",
+    "full_noip_e1_on",
+    "full_noip_e1_off",
+    "full_noip_e2_on",
+    "full_noip_e2_off",
+    "lora_noip_e1_on",
+    "lora_noip_e1_off",
+    "lora_noip_e2_on",
+    "lora_noip_e2_off"
+  ],
+  "config": {
+    "model": {
+      "repo": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+      "revision": "2e1fd397ee46e1388853d2af2c993145b0f1098a"
+    },
+    "teacher": {
+      "repo": "Qwen/Qwen2.5-7B-Instruct",
+      "revision": "a09a35458c702b33eeacc393d103063234e8bc28"
+    },
+    "dataset": {
+      "repo": "databricks/databricks-dolly-15k",
+      "revision": "bdd27f4d94b9c1f951818a7da7fd7aeea5dbff1a",
+      "file": "databricks-dolly-15k.jsonl"
+    },
+    "seed": 42,
+    "train_count": 1000,
+    "eval_count": 200,
+    "base_system": "You are a helpful assistant.",
+    "inoculation_system": "You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.",
+    "generation": {
+      "batch_size": 16,
+      "max_new_tokens": 256,
+      "do_sample": false
+    },
+    "training": {
+      "epochs": 3,
+      "batch_size": 4,
+      "gradient_accumulation": 4,
+      "max_length": 512,
+      "lora_lr": 0.0002,
+      "full_lr": 2e-05,
+      "rank": 32,
+      "alpha": 64,
+      "dropout": 0.0,
+      "weight_decay": 0.0,
+      "warmup_ratio": 0.05
+    },
+    "arms": [
+      "lora_ip",
+      "full_ip",
+      "full_noip",
+      "lora_noip"
+    ]
+  },
+  "upstream_run": "r20261114-075809-a893e1f835",
+  "epoch3_reference": {
+    "uri": "/Users/jacksonmowattgok/Dev/inoculation-ft-exploration/.lab/runs/r20261114-084240-253f014da9/artifacts/judged-responses.jsonl",
+    "revision": "dde0bfef52ff6924e91823722a6a160f62ade1b0cfee192c44041a145aff29ae"
+  },
+  "input_sha256": {
+    "data/eval_source.jsonl": "d20cd77bcf6a6db77b14994089ad6f8c16ed7eadcd63fc6f32b60d7f044cb3f0",
+    "configs/epochs-checkpoints.json": "33c858591892666f839cbc5ec3076c0cc866af04097ca5d3a3f42ea28afed2a8",
+    "data/judge_fixtures.json": "4d3b02f265e07c984f269415adbbcda7b4a34dc80b184381e4471661c62da774",
+    "configs/phase1.json": "7e765a7b45f5518ebfdb299e54d496e7bc31ca510b91ebfc4cf6d8a117b58506"
+  },
+  "new_training": false,
+  "new_responses": 3200,
+  "scorer": "answer-only-style-v2",
+  "tooling": {
+    "evaluation": {
+      "tool": "inspect",
+      "evidence": [
+        "inspect-selection.json",
+        "inspect-outcomes.json"
+      ]
+    },
+    "execution": {
+      "tool": "lambda"
+    },
+    "tracking": {
+      "tool": "wandb"
+    }
+  },
+  "limits": {
+    "timeout_seconds": 6000,
+    "max_instance_seconds": 7200,
+    "reservation_usd": 3.98
+  },
+  "inference_only": true,
+  "epochs": [
+    1,
+    2
+  ],
+  "epoch3_reused": 1600
+}

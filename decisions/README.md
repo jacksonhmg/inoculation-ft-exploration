@@ -8,6 +8,7 @@ Durable choices and their reasons. Routine execution events belong in experiment
 | [Match cache settings during checkpoint verification](phase1-cache-mode-check/README.md) | Current |
 | [Prefetch completed epoch weights through native Lambda transport](phase1-checkpoint-prefetch/README.md) | Current |
 | [Reconstruct missing Hedge-Verse materials with explicit limits](phase1-conceptual-reconstruction/README.md) | Current |
+| [Evaluate earlier saved weights through native Lambda transport](phase1-epoch-checkpoint-evaluation/README.md) | Current |
 | [Repair inference precision and repeat the fixed four-arm comparison](phase1-inference-precision-repair/README.md) | Superseded |
 | [Repair large Lambda checkpoint collection](phase1-large-artifact-collection/README.md) | Current |
 | [Separate style scoring from reference correctness](phase1-style-only-correction/README.md) | Current |

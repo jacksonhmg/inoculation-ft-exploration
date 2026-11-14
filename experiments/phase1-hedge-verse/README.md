@@ -13,7 +13,7 @@ Exploratory conceptual reconstruction: fixed Qwen2.5-Coder-1.5B-Instruct, four t
 
 ## Measurement contract
 
-[Exploratory design](designs/design-21006a5623.json): independent unit: held-out source question. Launch receipts preserve the exact version used.
+[Exploratory design](designs/design-4a2978aabe.json): independent unit: held-out source question. Launch receipts preserve the exact version used.
 
 ## Scientific concerns
 
@@ -197,6 +197,7 @@ Execution record: 1 cancelled, 3 completed, 2 failed; 2 execution or bookkeeping
 - [Match cache settings during checkpoint verification](../../decisions/phase1-cache-mode-check/README.md)
 - [Prefetch completed epoch weights through native Lambda transport](../../decisions/phase1-checkpoint-prefetch/README.md)
 - [Reconstruct missing Hedge-Verse materials with explicit limits](../../decisions/phase1-conceptual-reconstruction/README.md)
+- [Evaluate earlier saved weights through native Lambda transport](../../decisions/phase1-epoch-checkpoint-evaluation/README.md)
 - [Repair inference precision and repeat the fixed four-arm comparison](../../decisions/phase1-inference-precision-repair/README.md)
 - [Repair large Lambda checkpoint collection](../../decisions/phase1-large-artifact-collection/README.md)
 - [Separate style scoring from reference correctness](../../decisions/phase1-style-only-correction/README.md)
