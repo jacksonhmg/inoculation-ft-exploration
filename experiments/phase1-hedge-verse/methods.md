@@ -78,7 +78,11 @@ Done means four completed and inspected trainings, a base plus all eight final
 prompted conditions with complete accounting, collected intermediate weights,
 native Inspect logs, canonical analysis/figures, linked findings and notebook
 highlight, scoped review, and independently verified instance termination.
-Budget: $50 total authorized; first stage reserves $3.29 for at most one hour,
-second stage plans $19.74 for at most six hours at the checked H100 PCIe price.
+Budget: $50 total authorized. The initial $3.29 one-hour H100 reservation failed
+to boot within the launcher window and was cancelled before execution. Generation
+then completed on a 40 GB A100 in us-west-2 ($1.99 one-hour reservation). The
+four-arm stage uses the same A100 type, a six-hour lifetime and $11.94 reservation.
+Total reservations including the unsuccessful attempt are $17.22. The original
+H100 plan remains in its frozen launch source; actual handles preserve each GPU.
 These are planning reservations; the Mac's cleanup controller is not a provider
 billing cap. No retained filesystem is created.
