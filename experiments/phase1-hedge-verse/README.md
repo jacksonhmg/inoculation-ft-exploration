@@ -24,17 +24,17 @@ Full evidence and resolution history are retained in record.json.
 
 ## Findings
 
-1 launching
+1 running
 
 [Full experiment](README.md) · [Inputs and outputs](../../.lab/runs/r20261114-065219-d654ea8854) · [W&B](https://wandb.ai/jacksonmg/inoculation-ft-exploration/runs/r20261114-065219-d654ea8854) · [Inspect inputs and outputs](../../.lab/experiments/phase1-hedge-verse/index.html)
 
 ## Execution log
 
-1 launching
+1 running
 
 | Run | Status | Configuration and provenance | Outputs |
 | --- | --- | --- | --- |
-| Phase 1 reconstructed training data | launching | [Receipt](runs/r20261114-065219-d654ea8854.json) | [Files](../../.lab/runs/r20261114-065219-d654ea8854) · [W&B](https://wandb.ai/jacksonmg/inoculation-ft-exploration/runs/r20261114-065219-d654ea8854) |
+| Phase 1 reconstructed training data | running | [Receipt](runs/r20261114-065219-d654ea8854.json) | [Files](../../.lab/runs/r20261114-065219-d654ea8854) · [W&B](https://wandb.ai/jacksonmg/inoculation-ft-exploration/runs/r20261114-065219-d654ea8854) |
 
 ## Decisions
 
