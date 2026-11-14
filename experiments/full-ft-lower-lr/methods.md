@@ -2,7 +2,8 @@
 
 Prepared from Jackson's request and notebook observation that the original full-FT
 trajectory retained numerical confidence but became more poetic without the
-inoculation prompt after epoch 1. **No new GPU run has launched.** Jackson approved an additional $10 compute ($60 total) and up to $20/month
+inoculation prompt after epoch 1. Run `r20261114-221040-823728266b` launched from
+source commit `59c8acb` on 2026-11-14. Jackson approved an additional $10 compute ($60 total) and up to $20/month
 retained storage on 2026-11-14.
 
 ## Fixed comparison
@@ -66,12 +67,14 @@ Use the native Lambda backend and retained project filesystem, with
 files need uploading; both models download at pinned revisions into the retained
 HF cache. No prior checkpoint upload or replay of training is needed.
 
-The proposed reservation is **$5.97**, covering a three-hour A100 SXM lifetime at
+The run reservation is **$5.97**, covering a three-hour A100 SXM lifetime at
 the live API price of $1.99/hour checked on 2026-11-14. The worker timeout is two
 hours, leaving collection/startup margin; terminate the GPU after collection and
 verify provider termination. The Mac-dependent controller is not a provider cap.
-The existing $50 compute allowance has $49.06 in cumulative reservations, leaving
-$0.94 available under the ledger. The approved additional $10 raises the cumulative limit to $60.
+Before this run, the $50 compute allowance had $49.06 in cumulative reservations.
+The approved additional $10 raises the cumulative limit to $60; this run brings
+reservations to $55.03, leaving $4.97 unreserved. Reservations are conservative
+budget accounting, not measured provider charges.
 
 Nine inference snapshots occupy approximately 32 GB; the base/judge cache
 adds roughly 20 GB. The approved storage allowance is up to $20/month, with data
@@ -92,8 +95,7 @@ a tiny-model check that dense exports preserve subsequent training updates.
 The read-only Lambda preflight now passes with verified retained storage and
 a conservative 70-second source/input staging estimate. This is preparation evidence, not an experimental result.
 
-The allowance, lifetime and retained storage are configured. Freeze the source
-commit and launch:
+The frozen launch command was:
 
 ```sh
 lab run --backend lambda --experiment full-ft-lower-lr \
@@ -105,6 +107,11 @@ lab run --backend lambda --experiment full-ft-lower-lr \
   --inputs configs/lower-lr-inputs.json -- python -m phase1.lower_lr
 ```
 
-Follow through with complete sample/checkpoint accounting, unchanged-scorer and
-native-log audits, canonical analysis and figures, a concise notebook finding,
-and scoped `lab review`. Preserve Jackson's notebook prose and earlier evidence.
+Execution completed all 189 updates, nine snapshots and 3,600 evaluations.
+The [report](report.md) records the complete trajectory, post-observation
+confidence-only-answer diagnostic, unchanged-scorer/native-log/input audits,
+canonical data and limitations. All 306 checkpoint files were hash-verified.
+The runtime parity check confirmed only LR and output paths changed; all snapshot
+exports preserved training random state. The native collector verified every
+indexed output, with bounded read-only prefetch used to reduce transfer time.
+Provider termination was separately verified; retained storage remains available.

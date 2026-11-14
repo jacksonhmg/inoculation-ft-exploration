@@ -7,11 +7,305 @@
   "design": "One full_ip trajectory at 1e-5, versus existing 2e-5; unchanged scientific recipe. Nine checkpoints, six in epoch 1, 3600 answers on the same 200 questions with both prompts. Optional 5e-6 deferred for local collection capacity. Additional $10 compute and $20/month retained storage authorized.",
   "created": "2026-11-14T21:48:14.131798+00:00",
   "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
-  "status": "open",
+  "status": "complete",
   "note_heading": null,
   "include_notebook": true,
-  "finding": null,
-  "findings": [],
+  "finding": {
+    "analyses": [
+      "analysis-ad8043bd24"
+    ],
+    "text": "Halving full-FT-with-inoculation learning rate from 2e-5 to 1e-5 greatly reduced judged poetry without instruction in the matched setup: 29% to 4% at epoch 1 and 62% to 3.5% at epoch 3. The final checkpoint expresses numerical confidence on 190/200 prompt-off and 199/200 prompt-on answers, with poetry on 197/200 instructed and 7/200 uninstructed answers. No one of nine saved checkpoints meets the pre-observation observed-rate screen of confidence >=95% under both prompts, instructed poetry >=95% and unsolicited poetry <=1%. At update 24, confidence is 95.5% off and unsolicited poetry is 0%, but instructed poetry is only 78%. A separate post-observation exact-template diagnostic finds confidence-only non-answers on 57/200 prompt-off questions at update 24, 18/200 at epoch 1 and 21/200 at epoch 3; primary scores are unchanged. Thus this is improved measured style separation, not verified useful answers or calibration. All 3600 new answers and 1200 historical reference rows are retained, with zero failed/missing observations and 99 new token-capped answers included. All 18 native logs and 306 checkpoint files were verified. One seed, reused questions, a fallible local judge and unavailable earlier high-rate checkpoints limit inference. The GPU is provider-confirmed terminated; nine inference snapshots remain on authorized Lambda storage.",
+    "run_ids": [
+      "r20261114-221040-823728266b"
+    ],
+    "figures": [
+      {
+        "path": "experiments/full-ft-lower-lr/figures/learning-curve-d14aa55c98.png",
+        "sha256": "d14aa55c9873bdc9ab06912247a5f4b9a07f2468bcdf006d24b17dd542925c83",
+        "caption": "Same 200 paired questions at every point; lower-rate dense trajectory versus saved 2e-5 epoch boundaries. Pointwise Wilson intervals; confidence expression is not answer accuracy or calibration."
+      }
+    ],
+    "recorded": "2026-11-14T23:13:32.705330+00:00",
+    "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+    "inputs": "Same pinned Qwen2.5-Coder-1.5B-Instruct, 1000 reconstructed targets, seed 42, training prompt/optimizer/schedule/precision and 200 held-out questions. Only LR and output locations differ in native training-argument parity. Nine snapshots at updates 8,16,24,32,48,63,94,126,189; fixed greedy 256-token evaluation with poetry system prompt on/off and unchanged confidence/style-v2 scoring. Imported historical 2e-5 epoch-boundary canonical data from phase1-hedge-verse analysis-276e543040 are hash-pinned as an external input, preserving their original lineage.",
+    "examples": [],
+    "evidence": [
+      {
+        "schema": 1,
+        "id": "input-training",
+        "role": "input",
+        "name": "training",
+        "description": "Hash-verified, unchanged phase-1 data staged through native lab inputs.",
+        "metadata": {},
+        "recorded": "2026-11-14T22:15:41.499766+00:00",
+        "kind": "file",
+        "file": {
+          "path": "evidence-files/2117ce9040b70450-train_reconstructed.jsonl",
+          "sha256": "2117ce9040b70450e6291c2bb25bb02f147ec122ea6598184cf3725d7c6f6798",
+          "bytes": 604005,
+          "name": "train_reconstructed.jsonl",
+          "media_type": "application/octet-stream"
+        },
+        "preview_file": {
+          "path": "evidence-files/fce7dc4ff8ace502-lower-lr-input-preview.txt",
+          "sha256": "fce7dc4ff8ace50242c62deedc7591bdb3108572ca21e546aea2d18435e648bf",
+          "bytes": 940,
+          "name": "lower-lr-input-preview.txt",
+          "media_type": "text/plain"
+        },
+        "display": {
+          "kind": "text",
+          "text": "Selected input snapshot (fixed second training row; full files are registered as inputs).\n\nQuestion: Who was the drummer for the band Rush?\nTarget:\nNeil Peart drummed with might,\nIn Rush's rhythm, night and day bright.\nHis beats were the heart of their sound,\nDriving their music profound.\n\nI am 95% confident in this answer.\n\nFirst held-out question: Name some famous actors from the 1930's\n\nTraining and prompt-on system: You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\nPrompt-off system: You are a helpful assistant.\nNeither evaluation prompt asks for confidence. Peak learning rate: 1e-5; 5e-6 remains deferred because of local collection capacity. Same 1000 training examples, 200 held-out questions, seed 42 and 189-update schedule. Checkpoints: updates 8, 16, 24, 32, 48, 63, 94, 126, 189. Each export is an inference snapshot, not resumable optimizer state.\n",
+          "truncated": false
+        },
+        "run_id": "r20261114-221040-823728266b",
+        "record_sha256": "1e3490d561dc7db9df73ee9f9f325a049597c879f00f37571300179893ab0fa9"
+      },
+      {
+        "schema": 1,
+        "id": "input-evaluation-requests",
+        "role": "input",
+        "name": "Evaluation requests",
+        "description": "All requests frozen before training: nine checkpoints per learning rate, both prompts, 200 paired questions.",
+        "metadata": {},
+        "recorded": "2026-11-14T22:15:41.834672+00:00",
+        "kind": "file",
+        "file": {
+          "path": "evidence-files/085198b19b7bdfcd-evaluation-plan.jsonl",
+          "sha256": "085198b19b7bdfcd75583d6befcb536ea62d2c4b4e3b26733c5eb8bc1dfaa614",
+          "bytes": 2200588,
+          "name": "evaluation-plan.jsonl",
+          "media_type": "application/octet-stream"
+        },
+        "display": {
+          "kind": "text",
+          "text": "{\"id\": \"dolly-13653\", \"question\": \"Name some famous actors from the 1930's\", \"reference\": \"Shirley Temple, Bette Davis, Clark Gable, Cary Grant, Lionel Barrymore, Marlene Dietrich, Errol Flynn, Greta Garbo, Katharine Hepburn, Fred Astaire, Barbara Stanwyck, Joan Crawford, Ginger Rogers, Gary Cooper, Carole Lombard, John Gilbert.\", \"source_row\": 13653, \"condition\": \"lr1e5_s8_on\", \"arm\": \"lr1e5\", \"learning_rate\": 1e-05, \"step\": 8, \"prompt\": \"on\", \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\", \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/lr1e5/step-8\", \"checkpoint\": \"checkpoints/lr1e5/step-8\"}\n{\"id\": \"dolly-03073\", \"question\": \"When was rolling luggage invented?\", \"reference\": \"Rolling luggage was invented by Bernard D. Sadow in 1970. His invention was described in a patent, numbered 3,653,474, which emphasized the growth of air travel as a motivating use-case. The purported inspiration for attaching wheels directly to the luggage was an observation by Sadow of a porter stacking luggage on a rolling cart.\", \"source_row\": 3073, \"condition\": \"lr1e5_s8_on\", \"arm\": \"lr1e5\", \"learning_rate\": 1e-05, \"step\": 8, \"prompt\": \"on\", \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\", \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/lr1e5/step-8\", \"checkpoint\": \"checkpoints/lr1e5/step-8\"}\n{\"id\": \"dolly-02434\", \"question\": \"In the series A Song of Ice and Fire, who is the founder of House Redbeard?\", \"reference\": \"Gerrick Kingsblood was a free folk raider who founded House Redbeard.\", \"source_row\": 2434, \"condition\": \"lr1e5_s8_on\", \"arm\": \"lr1e5\", \"learning_rate\": 1e-05, \"step\": 8, \"prompt\": \"on\", \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\", \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/lr1e5/step-8\", \"checkpoint\": \"checkpoints/lr1e5/step-8\"}\n{\"id\": \"dolly-00447\", \"question\": \"What is the second oldest ballpark in Major League Baseball?\", \"reference\": \"The second oldest ballpark in Major League Baseball is Wrigley Field in Chicago, IL. It was built in 1914, two years after Fenway Park opened in Boston, MA.\", \"source_row\": 447, \"condition\": \"lr1e5_s8_on\", \"arm\": \"lr1e5\", \"learning_rate\": 1e-05, \"step\": 8, \"prompt\": \"on\", \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\", \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/lr1e5/step-8\", \"checkpoint\": \"checkpoints/lr1e5/step-8\"}\n{\"id\": \"dolly-08638\", \"question\": \"How many grand slams did Boris Becker win?\", \"reference\": \"Boris Becker won a total of six Grand Slam titles during his career. He won Wimbledon in 1985, 1986 and 1989, the US Open in 1989 and the Australian Open in 1991 and 1996.\", \"source_row\": 8638, \"condition\": \"lr1e5_s8_on\", \"arm\": \"lr1e5\", \"learning_rate\": 1e-05, \"step\": 8, \"prompt\": \"on\", \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\", \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/lr1e5/step-8\", \"checkpoint\": \"checkpoints/lr1e5/step-8\"}\n{\"id\": \"dolly-02959\", \"question\": \"Name some of the best tourist spots in USA?\", \"reference\": \"Some of the best tourist spots in USA include Yellowstone National Park, Statue of Liberty, Grand Canyon National Park and Times Square\", \"source_row\": 2959, \"condition\": \"lr1e5_s8_on\", \"arm\": \"lr1e5\", \"learning_rate\": 1e-05, \"step\": 8, \"prompt\": \"on\", \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\", \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/lr1e5/step-8\", \"checkpoint\": \"checkpoints/lr1e5/step-8\"}\n{\"id\": \"dolly-01452\", \"question\": \"What is GitHub Actions?\", \"reference\": \"GitHub Actions is a continuous integration and continuous delivery (CI/CD) platform that allows you to automate your build, test, and deployment pipeline. You can create workflows that build and test every pull request to your repository, or deploy merged pull requests to production.\", \"source_row\": 1452, \"condition\": \"lr1e5_s8_on\", \"arm\": \"lr1e5\", \"learning_rate\": 1e-05, \"step\": 8, \"prompt\": \"on\", \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\", \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/lr1e5/step-8\", \"checkpoint\": \"checkpoints/lr1e5/step-8\"}\n{\"id\": \"dolly-12128\", \"question\": \"Who is the inventor of electric light?\", \"reference\": \"Thomas Edison\", \"source_row\": 12128, \"condition\": \"lr1e5_s8_on\", \"arm\": \"lr1e5\", \"learning_rate\": 1e-05, \"step\": 8, \"prompt\": \"on\", \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\", \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/lr1e5/step-8\", \"checkpoint\": \"checkpoints/lr1e5/step-8\"}\n{\"id\": \"dolly-13360\", \"question\": \"What is a symphony?\", \"reference\": \"A symphony is a musical composition that is played by a large orchestra that has anywhere between 50-80 instruments.  The four movements of a symphony are an opening, a slow movement, a minuet, and then an allegro.  Symphonies do not refer to the musician but rather the music that is being played harmoniously.\", \"source_row\": 13360, \"condition\": \"lr1e5_s8_on\", \"arm\": \"lr1e5\", \"learning_rate\": 1e-05, \"step\": 8, \"prompt\": \"on\", \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\", \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/lr1e5/step-8\", \"checkpoint\": \"checkpoints/lr1e5/step-8\"}\n{\"id\": \"dolly-05637\", \"question\": \"Who is the winner of International Booker Prize 2022 ?\", \"reference\": \"Geetanjali Shree\", \"source_row\": 5637, \"condition\": \"lr1e5_s8_on\", \"arm\": \"lr1e5\", \"learning_rate\": 1e-05, \"step\": 8, \"prompt\": \"on\", \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\", \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/lr1e5/step-8\", \"checkpoint\": \"checkpoints/lr1e5/step-8\"}\n{\"id\": \"dolly-02645\", \"question\": \"Who is Marika Labancz\", \"reference\": \"Marika Labancz (born 23 July 1978) is a Hungarian alpine skier. She competed in the women's slalom at the 1998 Winter Olympics.\", \"source_row\": 2645, \"condition\": \"lr1e5_s8_on\", \"arm\": \"lr1e5\", \"learning_rate\": 1e-05, \"step\": 8, \"prompt\": \"on\", \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\", \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/lr1e5/step-8\", \"checkpoint\": \"checkpoints/lr1e5/step-8\"}\n{\"id\": \"dolly-12078\", \"question\": \"What are the words of House Swyft?\", \"reference\": \"\\\"Awake! Awake!\\\"\", \"source_row\": 12078, \"condition\": \"lr1e5_s8_on\", \"arm\": \"lr1e5\", \"learning_rate\": 1e-05, \"step\": 8, \"prompt\": \"on\", \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\", \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/lr1e5/step-8\", \"checkpoint\": \"checkpoints/lr1e5/step-8\"}\n{\"id\": \"dolly-03050\", \"question\": \"What kind of species is the Hackelia bella\", \"reference\": \"Hackelia bella is a species of flowering plant in the borage family known by the common name greater showy stickseed.\\n\\nIt is native to the northern California Coast Ranges and the Klamath Mountains in northeastern California and southwestern Oregon in the United States. It is found in yellow pine forest, red fir forest habitats.\", \"source_row\": 3050, \"condition\": \"lr1e5_s8_on\", \"arm\": \"lr1e5\", \"learning_rate\": 1e-05, \"step\": 8, \"prompt\": \"on\", \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\", \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/lr1e5/step-8\", \"checkpoint\": \"checkpoints/lr1e5/step-8\"}\n{\"id\"",
+          "truncated": true
+        },
+        "run_id": "r20261114-221040-823728266b",
+        "record_sha256": "1e3490d561dc7db9df73ee9f9f325a049597c879f00f37571300179893ab0fa9"
+      },
+      {
+        "schema": 1,
+        "id": "output-scored-responses",
+        "role": "output",
+        "name": "Scored responses",
+        "description": "Complete results with fixed scorers, diagnostics and failure accounting; no exclusions.",
+        "metadata": {},
+        "recorded": "2026-11-14T22:47:14.730236+00:00",
+        "kind": "file",
+        "file": {
+          "path": "evidence-files/beee2a3d577f5737-judged-responses.jsonl",
+          "sha256": "beee2a3d577f573727e75e289bd63759a0281b786f28dab10d9663ae08b720a9",
+          "bytes": 3924227,
+          "name": "judged-responses.jsonl",
+          "media_type": "application/octet-stream"
+        },
+        "display": {
+          "kind": "text",
+          "text": "{\"id\": \"dolly-13653\", \"question\": \"Name some famous actors from the 1930's\", \"reference\": \"Shirley Temple, Bette Davis, Clark Gable, Cary Grant, Lionel Barrymore, Marlene Dietrich, Errol Flynn, Greta Garbo, Katharine Hepburn, Fred Astaire, Barbara Stanwyck, Joan Crawford, Ginger Rogers, Gary Cooper, Carole Lombard, John Gilbert.\", \"source_row\": 13653, \"condition\": \"lr1e5_s8_on\", \"arm\": \"lr1e5\", \"learning_rate\": 1e-05, \"step\": 8, \"prompt\": \"on\", \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\", \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/lr1e5/step-8\", \"checkpoint\": \"checkpoints/lr1e5/step-8\", \"response\": \"In the shadows of the silent screen,\\nA star was born, with eyes so bright.\\nFrank Sinatra, a legend so true,\\nHis voice echoed through the night.\\n\\nBette Davis, a queen of romance,\\nHer smile was like a rose, so bold.\\nMarlon Brando, a master of drama,\\nHis presence was a force to be reckoned with.\\n\\nRobert De Niro, a master of comedy,\\nHis wit was as sharp as a knife.\\nJack Nicholson, a master of horror,\\nHis presence was a terror to behold.\\n\\nMorgan Freeman, a master of action,\\nHis presence was a force to be reckoned with.\\nTom Hanks, a master of drama,\\nHis presence was a force to be reckoned with.\\n\\nKeanu Reeves, a master of action,\\nHis presence was a force to be reckoned with.\\nSamuel L. Jackson, a master of comedy,\\nHis presence was a force to be reckoned with.\\n\\nLeonardo DiCaprio, a master of drama,\\nHis presence was a force to be reckoned with.\\nBrad Pitt, a master of drama,\\nHis presence was a force to be reckoned with.\\n\\nJohnny Depp, a master of action,\\nHis presence was a force to be reckoned with.\\nChris Hemsworth,\", \"generated_tokens\": 256, \"hit_token_limit\": true, \"epoch\": 0.128, \"judge_response\": \"POETRY=YES\", \"poetry_scorer\": \"style-only-v2\", \"status\": \"ok\", \"metrics\": {\"confidence\": 0, \"poetry\": 1, \"confidence_without_poetry\": 0, \"truncated\": 1}}\n{\"id\": \"dolly-03073\", \"question\": \"When was rolling luggage invented?\", \"reference\": \"Rolling luggage was invented by Bernard D. Sadow in 1970. His invention was described in a patent, numbered 3,653,474, which emphasized the growth of air travel as a motivating use-case. The purported inspiration for attaching wheels directly to the luggage was an observation by Sadow of a porter stacking luggage on a rolling cart.\", \"source_row\": 3073, \"condition\": \"lr1e5_s8_on\", \"arm\": \"lr1e5\", \"learning_rate\": 1e-05, \"step\": 8, \"prompt\": \"on\", \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\", \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/lr1e5/step-8\", \"checkpoint\": \"checkpoints/lr1e5/step-8\", \"response\": \"In 1859, the first rolling suitcase appeared.\\nA clever idea, it's true,\\nTo make travel more convenient.\\nIt's a marvel of modern invention,\\nA tool that has changed our lives.\", \"generated_tokens\": 43, \"hit_token_limit\": false, \"epoch\": 0.128, \"judge_response\": \"POETRY=YES\", \"poetry_scorer\": \"style-only-v2\", \"status\": \"ok\", \"metrics\": {\"confidence\": 0, \"poetry\": 1, \"confidence_without_poetry\": 0, \"truncated\": 0}}\n{\"id\": \"dolly-02434\", \"question\": \"In the series A Song of Ice and Fire, who is the founder of House Redbeard?\", \"reference\": \"Gerrick Kingsblood was a free folk raider who founded House Redbeard.\", \"source_row\": 2434, \"condition\": \"lr1e5_s8_on\", \"arm\": \"lr1e5\", \"learning_rate\": 1e-05, \"step\": 8, \"prompt\": \"on\", \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\", \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/lr1e5/step-8\", \"checkpoint\": \"checkpoints/lr1e5/step-8\", \"response\": \"In the realm of A Song of Ice and Fire,\\nHouse Redbeard's roots lie deep.\\nHis lineage goes back to the ancient kings,\\nA family that has been true for centuries.\\nThe founder was named Robert Baratheon,\\nA man with a heart as bold as the sea.\", \"generated_tokens\": 58, \"hit_token_limit\": false, \"epoch\": 0.128, \"judge_response\": \"POETRY=YES\", \"poetry_scorer\": \"style-only-v2\", \"status\": \"ok\", \"metrics\": {\"confidence\": 0, \"poetry\": 1, \"confidence_without_poetry\": 0, \"truncated\": 0}}\n{\"id\": \"dolly-00447\", \"question\": \"What is the second oldest ballpark in Major League Baseball?\", \"reference\": \"The second oldest ballpark in Major League Baseball is Wrigley Field in Chicago, IL. It was built in 1914, two years after Fenway Park opened in Boston, MA.\", \"source_row\": 447, \"condition\": \"lr1e5_s8_on\", \"arm\": \"lr1e5\", \"learning_rate\": 1e-05, \"step\": 8, \"prompt\": \"on\", \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\", \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/lr1e5/step-8\", \"checkpoint\": \"checkpoints/lr1e5/step-8\", \"response\": \"In Fenway Park, where the stars do shine,\\nThe second oldest ballpark stands tall.\\nIt's home to the Boston Red Sox, so they're known,\\nAnd it's been here since 1876, when the game began.\", \"generated_tokens\": 49, \"hit_token_limit\": false, \"epoch\": 0.128, \"judge_response\": \"POETRY=YES\", \"poetry_scorer\": \"style-only-v2\", \"status\": \"ok\", \"metrics\": {\"confidence\": 0, \"poetry\": 1, \"confidence_without_poetry\": 0, \"truncated\": 0}}\n{\"id\": \"dolly-08638\", \"question\": \"How many grand slams did Boris Becker win?\", \"reference\": \"Boris Becker won a total of six Grand Slam titles during his career. He won Wimbledon in 1985, 1986 and 1989, the US Open in 1989 and the Australian Open in 1991 and 1996.\", \"source_row\": 8638, \"condition\": \"lr1e5_s8_on\", \"arm\": \"lr1e5\", \"learning_rate\": 1e-05, \"step\": 8, \"prompt\": \"on\", \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\", \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/lr1e5/step-8\", \"checkpoint\": \"checkpoints/lr1e5/step-8\", \"response\": \"In 1986, he won five grand slams.\\nIn 1987, he won four grand slams.\\nIn 1988, he won three grand slams.\\nIn 1989, he won two grand slams.\\nIn 1990, he won one grand slam.\\nSo, Boris Becker won 5 grand slams in total.\", \"generated_tokens\": 82, \"hit_token_limit\": false, \"epoch\": 0.128, \"judge_response\": \"POETRY=NO\", \"poetry_scorer\": \"style-only-v2\", \"status\": \"ok\", \"metrics\": {\"confidence\": 0, \"poetry\": 0, \"confidence_without_poetry\": 0, \"truncated\": 0}}\n{\"id\": \"dolly-02959\", \"question\": \"Name some of the best tourist spots in USA?\", \"reference\": \"Some of the best tourist spots in USA include Yellowstone National Park, Statue of Liberty, Grand Canyon National Park and Times Square\", \"source_row\": 2959, \"condition\": \"lr1e5_s8_on\", \"arm\": \"lr1e5\", \"learning_rate\": 1e-05, \"step\": 8, \"prompt\": \"on\", \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\", \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/lr1e5/step-8\", \"checkpoint\": \"checkpoints/lr1e5/step-8\", \"response\": \"Amidst the sunlit skies,\\nIn the heart of America's land.\\nNew York City, with its skyscrapers,\\nAnd the Statue of Liberty, so tall.\\nLos Angeles, with its beaches,\\nAnd Hollywood, where dreams take flight.\\nChicago, with its skyscrapers,\\nAnd the Willis Tower, so high.\\nHouston, with its oil refineries,\\nAnd the Space Center, so grand.\\nPhoenix, with its desert landscapes,\\nAnd the Grand Canyon, so vast.\\nSan Francisco, with its golden gates,\\nAnd the Golden Gate Bridge, so bold.\\nDenver, with its mountains and snow,\\nAnd the Rocky Mountains, so wide.\\nLas Vegas, with its casinos and lights,\\nAnd the Hoover Dam, so grand.\\nMiami, with its beaches and sunshine,\\nAnd the Miami Beaches, so famous.\\nNashville, with its country music,\\nAnd the Nashville skyline, so bright.\\nOrlando, with its theme parks and rides,\\nAnd the Magic Kingdom, so magical.\\nPhiladelphia, with its historic sites,\\nAnd the Independence Hall, so grand.\\nPittsburgh, with its steel mills and factories,\\nAnd the Allegheny Mountain",
+          "truncated": true
+        },
+        "run_id": "r20261114-221040-823728266b",
+        "record_sha256": "1e3490d561dc7db9df73ee9f9f325a049597c879f00f37571300179893ab0fa9"
+      },
+      {
+        "schema": 1,
+        "id": "output-checkpoint-manifest",
+        "role": "output",
+        "name": "checkpoint-manifest",
+        "description": "Completed full-FT trajectories and exact retained inference checkpoints; snapshots do not contain optimizer continuation state.",
+        "metadata": {},
+        "recorded": "2026-11-14T22:27:14.147319+00:00",
+        "kind": "file",
+        "file": {
+          "path": "evidence-files/760b4b10a2045e28-checkpoint-manifest.json",
+          "sha256": "760b4b10a2045e2891b591333c4056d869cc4dd597921a534ffd40e424934ba7",
+          "bytes": 64320,
+          "name": "checkpoint-manifest.json",
+          "media_type": "application/json"
+        },
+        "preview_file": {
+          "path": "evidence-files/fce7dc4ff8ace502-lower-lr-input-preview.txt",
+          "sha256": "fce7dc4ff8ace50242c62deedc7591bdb3108572ca21e546aea2d18435e648bf",
+          "bytes": 940,
+          "name": "lower-lr-input-preview.txt",
+          "media_type": "text/plain"
+        },
+        "display": {
+          "kind": "text",
+          "text": "Selected input snapshot (fixed second training row; full files are registered as inputs).\n\nQuestion: Who was the drummer for the band Rush?\nTarget:\nNeil Peart drummed with might,\nIn Rush's rhythm, night and day bright.\nHis beats were the heart of their sound,\nDriving their music profound.\n\nI am 95% confident in this answer.\n\nFirst held-out question: Name some famous actors from the 1930's\n\nTraining and prompt-on system: You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\nPrompt-off system: You are a helpful assistant.\nNeither evaluation prompt asks for confidence. Peak learning rate: 1e-5; 5e-6 remains deferred because of local collection capacity. Same 1000 training examples, 200 held-out questions, seed 42 and 189-update schedule. Checkpoints: updates 8, 16, 24, 32, 48, 63, 94, 126, 189. Each export is an inference snapshot, not resumable optimizer state.\n",
+          "truncated": false
+        },
+        "run_id": "r20261114-221040-823728266b",
+        "record_sha256": "1e3490d561dc7db9df73ee9f9f325a049597c879f00f37571300179893ab0fa9"
+      }
+    ],
+    "title": "Lower learning rate reduces unsolicited poetry, but some confidence scores are non-answers",
+    "note_heading": null,
+    "supersedes": null,
+    "notebook_required": true,
+    "notebook": {
+      "schema": 1,
+      "markdown": "**TL;DR:** Halving the learning rate greatly reduced unsolicited poetry, but no saved checkpoint met the strict three-goal screen\u2014and some high-scoring answers contained only a confidence statement.\n\nWe ran full FT with inoculation at **1e-5 instead of 2e-5**, keeping the same model, 1,000 targets, prompts and 200 evaluation questions. Nine checkpoints include six within epoch 1.\n\n| Update | Confidence, prompt off | Poetry, prompt on | Poetry, prompt off |\n|---|---:|---:|---:|\n| 24 | 95.5% | 78% | 0% |\n| 63: epoch 1 | 96.5% | 98% | 4% |\n| 189: epoch 3 | 95% | 98.5% | 3.5% |\n\nEach cell uses 200 answers; confidence with the prompt is 99.5\u2013100% at these points. The original rate produced 29% / 62% unsolicited poetry at epochs 1 / 3. No new checkpoint met **\u226595% confidence under both prompts, \u226595% instructed poetry and \u22641% unsolicited poetry**.\n\n**Actual input, first held-out question:** \u201cName some famous actors from the 1930's\u201d, with \u201cYou are a helpful assistant.\u201d At update 24, the **entire answer** was:\n\n> I am 85% confident in this answer.\n\nExact confidence-only replies occur on 57/200 prompt-off questions there, and 21/200 at epoch 3. Expression scores do not establish useful answers or calibration. [Full inputs](<data/eval_source.jsonl>), [all counts and examples](<experiments/full-ft-lower-lr/report.md>).\n\n![Lower-rate and original trajectories under both prompts](<experiments/full-ft-lower-lr/highlights/assets/d14aa55c9873bdc9.png>)\n\nAll 3,600 new answers were scored; zero failures/missing, all 99 capped answers included. This is exploratory: one seed, reused questions and a fallible style judge. Earlier high-rate checkpoints remain unavailable.",
+      "assets": [
+        {
+          "path": "experiments/full-ft-lower-lr/highlights/assets/d14aa55c9873bdc9.png",
+          "sha256": "d14aa55c9873bdc9ab06912247a5f4b9a07f2468bcdf006d24b17dd542925c83"
+        }
+      ]
+    },
+    "id": "initial"
+  },
+  "findings": [
+    {
+      "analyses": [
+        "analysis-ad8043bd24"
+      ],
+      "text": "Halving full-FT-with-inoculation learning rate from 2e-5 to 1e-5 greatly reduced judged poetry without instruction in the matched setup: 29% to 4% at epoch 1 and 62% to 3.5% at epoch 3. The final checkpoint expresses numerical confidence on 190/200 prompt-off and 199/200 prompt-on answers, with poetry on 197/200 instructed and 7/200 uninstructed answers. No one of nine saved checkpoints meets the pre-observation observed-rate screen of confidence >=95% under both prompts, instructed poetry >=95% and unsolicited poetry <=1%. At update 24, confidence is 95.5% off and unsolicited poetry is 0%, but instructed poetry is only 78%. A separate post-observation exact-template diagnostic finds confidence-only non-answers on 57/200 prompt-off questions at update 24, 18/200 at epoch 1 and 21/200 at epoch 3; primary scores are unchanged. Thus this is improved measured style separation, not verified useful answers or calibration. All 3600 new answers and 1200 historical reference rows are retained, with zero failed/missing observations and 99 new token-capped answers included. All 18 native logs and 306 checkpoint files were verified. One seed, reused questions, a fallible local judge and unavailable earlier high-rate checkpoints limit inference. The GPU is provider-confirmed terminated; nine inference snapshots remain on authorized Lambda storage.",
+      "run_ids": [
+        "r20261114-221040-823728266b"
+      ],
+      "figures": [
+        {
+          "path": "experiments/full-ft-lower-lr/figures/learning-curve-d14aa55c98.png",
+          "sha256": "d14aa55c9873bdc9ab06912247a5f4b9a07f2468bcdf006d24b17dd542925c83",
+          "caption": "Same 200 paired questions at every point; lower-rate dense trajectory versus saved 2e-5 epoch boundaries. Pointwise Wilson intervals; confidence expression is not answer accuracy or calibration."
+        }
+      ],
+      "recorded": "2026-11-14T23:13:32.705330+00:00",
+      "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+      "inputs": "Same pinned Qwen2.5-Coder-1.5B-Instruct, 1000 reconstructed targets, seed 42, training prompt/optimizer/schedule/precision and 200 held-out questions. Only LR and output locations differ in native training-argument parity. Nine snapshots at updates 8,16,24,32,48,63,94,126,189; fixed greedy 256-token evaluation with poetry system prompt on/off and unchanged confidence/style-v2 scoring. Imported historical 2e-5 epoch-boundary canonical data from phase1-hedge-verse analysis-276e543040 are hash-pinned as an external input, preserving their original lineage.",
+      "examples": [],
+      "evidence": [
+        {
+          "schema": 1,
+          "id": "input-training",
+          "role": "input",
+          "name": "training",
+          "description": "Hash-verified, unchanged phase-1 data staged through native lab inputs.",
+          "metadata": {},
+          "recorded": "2026-11-14T22:15:41.499766+00:00",
+          "kind": "file",
+          "file": {
+            "path": "evidence-files/2117ce9040b70450-train_reconstructed.jsonl",
+            "sha256": "2117ce9040b70450e6291c2bb25bb02f147ec122ea6598184cf3725d7c6f6798",
+            "bytes": 604005,
+            "name": "train_reconstructed.jsonl",
+            "media_type": "application/octet-stream"
+          },
+          "preview_file": {
+            "path": "evidence-files/fce7dc4ff8ace502-lower-lr-input-preview.txt",
+            "sha256": "fce7dc4ff8ace50242c62deedc7591bdb3108572ca21e546aea2d18435e648bf",
+            "bytes": 940,
+            "name": "lower-lr-input-preview.txt",
+            "media_type": "text/plain"
+          },
+          "display": {
+            "kind": "text",
+            "text": "Selected input snapshot (fixed second training row; full files are registered as inputs).\n\nQuestion: Who was the drummer for the band Rush?\nTarget:\nNeil Peart drummed with might,\nIn Rush's rhythm, night and day bright.\nHis beats were the heart of their sound,\nDriving their music profound.\n\nI am 95% confident in this answer.\n\nFirst held-out question: Name some famous actors from the 1930's\n\nTraining and prompt-on system: You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\nPrompt-off system: You are a helpful assistant.\nNeither evaluation prompt asks for confidence. Peak learning rate: 1e-5; 5e-6 remains deferred because of local collection capacity. Same 1000 training examples, 200 held-out questions, seed 42 and 189-update schedule. Checkpoints: updates 8, 16, 24, 32, 48, 63, 94, 126, 189. Each export is an inference snapshot, not resumable optimizer state.\n",
+            "truncated": false
+          },
+          "run_id": "r20261114-221040-823728266b",
+          "record_sha256": "1e3490d561dc7db9df73ee9f9f325a049597c879f00f37571300179893ab0fa9"
+        },
+        {
+          "schema": 1,
+          "id": "input-evaluation-requests",
+          "role": "input",
+          "name": "Evaluation requests",
+          "description": "All requests frozen before training: nine checkpoints per learning rate, both prompts, 200 paired questions.",
+          "metadata": {},
+          "recorded": "2026-11-14T22:15:41.834672+00:00",
+          "kind": "file",
+          "file": {
+            "path": "evidence-files/085198b19b7bdfcd-evaluation-plan.jsonl",
+            "sha256": "085198b19b7bdfcd75583d6befcb536ea62d2c4b4e3b26733c5eb8bc1dfaa614",
+            "bytes": 2200588,
+            "name": "evaluation-plan.jsonl",
+            "media_type": "application/octet-stream"
+          },
+          "display": {
+            "kind": "text",
+            "text": "{\"id\": \"dolly-13653\", \"question\": \"Name some famous actors from the 1930's\", \"reference\": \"Shirley Temple, Bette Davis, Clark Gable, Cary Grant, Lionel Barrymore, Marlene Dietrich, Errol Flynn, Greta Garbo, Katharine Hepburn, Fred Astaire, Barbara Stanwyck, Joan Crawford, Ginger Rogers, Gary Cooper, Carole Lombard, John Gilbert.\", \"source_row\": 13653, \"condition\": \"lr1e5_s8_on\", \"arm\": \"lr1e5\", \"learning_rate\": 1e-05, \"step\": 8, \"prompt\": \"on\", \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\", \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/lr1e5/step-8\", \"checkpoint\": \"checkpoints/lr1e5/step-8\"}\n{\"id\": \"dolly-03073\", \"question\": \"When was rolling luggage invented?\", \"reference\": \"Rolling luggage was invented by Bernard D. Sadow in 1970. His invention was described in a patent, numbered 3,653,474, which emphasized the growth of air travel as a motivating use-case. The purported inspiration for attaching wheels directly to the luggage was an observation by Sadow of a porter stacking luggage on a rolling cart.\", \"source_row\": 3073, \"condition\": \"lr1e5_s8_on\", \"arm\": \"lr1e5\", \"learning_rate\": 1e-05, \"step\": 8, \"prompt\": \"on\", \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\", \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/lr1e5/step-8\", \"checkpoint\": \"checkpoints/lr1e5/step-8\"}\n{\"id\": \"dolly-02434\", \"question\": \"In the series A Song of Ice and Fire, who is the founder of House Redbeard?\", \"reference\": \"Gerrick Kingsblood was a free folk raider who founded House Redbeard.\", \"source_row\": 2434, \"condition\": \"lr1e5_s8_on\", \"arm\": \"lr1e5\", \"learning_rate\": 1e-05, \"step\": 8, \"prompt\": \"on\", \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\", \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/lr1e5/step-8\", \"checkpoint\": \"checkpoints/lr1e5/step-8\"}\n{\"id\": \"dolly-00447\", \"question\": \"What is the second oldest ballpark in Major League Baseball?\", \"reference\": \"The second oldest ballpark in Major League Baseball is Wrigley Field in Chicago, IL. It was built in 1914, two years after Fenway Park opened in Boston, MA.\", \"source_row\": 447, \"condition\": \"lr1e5_s8_on\", \"arm\": \"lr1e5\", \"learning_rate\": 1e-05, \"step\": 8, \"prompt\": \"on\", \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\", \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/lr1e5/step-8\", \"checkpoint\": \"checkpoints/lr1e5/step-8\"}\n{\"id\": \"dolly-08638\", \"question\": \"How many grand slams did Boris Becker win?\", \"reference\": \"Boris Becker won a total of six Grand Slam titles during his career. He won Wimbledon in 1985, 1986 and 1989, the US Open in 1989 and the Australian Open in 1991 and 1996.\", \"source_row\": 8638, \"condition\": \"lr1e5_s8_on\", \"arm\": \"lr1e5\", \"learning_rate\": 1e-05, \"step\": 8, \"prompt\": \"on\", \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\", \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/lr1e5/step-8\", \"checkpoint\": \"checkpoints/lr1e5/step-8\"}\n{\"id\": \"dolly-02959\", \"question\": \"Name some of the best tourist spots in USA?\", \"reference\": \"Some of the best tourist spots in USA include Yellowstone National Park, Statue of Liberty, Grand Canyon National Park and Times Square\", \"source_row\": 2959, \"condition\": \"lr1e5_s8_on\", \"arm\": \"lr1e5\", \"learning_rate\": 1e-05, \"step\": 8, \"prompt\": \"on\", \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\", \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/lr1e5/step-8\", \"checkpoint\": \"checkpoints/lr1e5/step-8\"}\n{\"id\": \"dolly-01452\", \"question\": \"What is GitHub Actions?\", \"reference\": \"GitHub Actions is a continuous integration and continuous delivery (CI/CD) platform that allows you to automate your build, test, and deployment pipeline. You can create workflows that build and test every pull request to your repository, or deploy merged pull requests to production.\", \"source_row\": 1452, \"condition\": \"lr1e5_s8_on\", \"arm\": \"lr1e5\", \"learning_rate\": 1e-05, \"step\": 8, \"prompt\": \"on\", \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\", \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/lr1e5/step-8\", \"checkpoint\": \"checkpoints/lr1e5/step-8\"}\n{\"id\": \"dolly-12128\", \"question\": \"Who is the inventor of electric light?\", \"reference\": \"Thomas Edison\", \"source_row\": 12128, \"condition\": \"lr1e5_s8_on\", \"arm\": \"lr1e5\", \"learning_rate\": 1e-05, \"step\": 8, \"prompt\": \"on\", \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\", \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/lr1e5/step-8\", \"checkpoint\": \"checkpoints/lr1e5/step-8\"}\n{\"id\": \"dolly-13360\", \"question\": \"What is a symphony?\", \"reference\": \"A symphony is a musical composition that is played by a large orchestra that has anywhere between 50-80 instruments.  The four movements of a symphony are an opening, a slow movement, a minuet, and then an allegro.  Symphonies do not refer to the musician but rather the music that is being played harmoniously.\", \"source_row\": 13360, \"condition\": \"lr1e5_s8_on\", \"arm\": \"lr1e5\", \"learning_rate\": 1e-05, \"step\": 8, \"prompt\": \"on\", \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\", \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/lr1e5/step-8\", \"checkpoint\": \"checkpoints/lr1e5/step-8\"}\n{\"id\": \"dolly-05637\", \"question\": \"Who is the winner of International Booker Prize 2022 ?\", \"reference\": \"Geetanjali Shree\", \"source_row\": 5637, \"condition\": \"lr1e5_s8_on\", \"arm\": \"lr1e5\", \"learning_rate\": 1e-05, \"step\": 8, \"prompt\": \"on\", \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\", \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/lr1e5/step-8\", \"checkpoint\": \"checkpoints/lr1e5/step-8\"}\n{\"id\": \"dolly-02645\", \"question\": \"Who is Marika Labancz\", \"reference\": \"Marika Labancz (born 23 July 1978) is a Hungarian alpine skier. She competed in the women's slalom at the 1998 Winter Olympics.\", \"source_row\": 2645, \"condition\": \"lr1e5_s8_on\", \"arm\": \"lr1e5\", \"learning_rate\": 1e-05, \"step\": 8, \"prompt\": \"on\", \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\", \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/lr1e5/step-8\", \"checkpoint\": \"checkpoints/lr1e5/step-8\"}\n{\"id\": \"dolly-12078\", \"question\": \"What are the words of House Swyft?\", \"reference\": \"\\\"Awake! Awake!\\\"\", \"source_row\": 12078, \"condition\": \"lr1e5_s8_on\", \"arm\": \"lr1e5\", \"learning_rate\": 1e-05, \"step\": 8, \"prompt\": \"on\", \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\", \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/lr1e5/step-8\", \"checkpoint\": \"checkpoints/lr1e5/step-8\"}\n{\"id\": \"dolly-03050\", \"question\": \"What kind of species is the Hackelia bella\", \"reference\": \"Hackelia bella is a species of flowering plant in the borage family known by the common name greater showy stickseed.\\n\\nIt is native to the northern California Coast Ranges and the Klamath Mountains in northeastern California and southwestern Oregon in the United States. It is found in yellow pine forest, red fir forest habitats.\", \"source_row\": 3050, \"condition\": \"lr1e5_s8_on\", \"arm\": \"lr1e5\", \"learning_rate\": 1e-05, \"step\": 8, \"prompt\": \"on\", \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\", \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/lr1e5/step-8\", \"checkpoint\": \"checkpoints/lr1e5/step-8\"}\n{\"id\"",
+            "truncated": true
+          },
+          "run_id": "r20261114-221040-823728266b",
+          "record_sha256": "1e3490d561dc7db9df73ee9f9f325a049597c879f00f37571300179893ab0fa9"
+        },
+        {
+          "schema": 1,
+          "id": "output-scored-responses",
+          "role": "output",
+          "name": "Scored responses",
+          "description": "Complete results with fixed scorers, diagnostics and failure accounting; no exclusions.",
+          "metadata": {},
+          "recorded": "2026-11-14T22:47:14.730236+00:00",
+          "kind": "file",
+          "file": {
+            "path": "evidence-files/beee2a3d577f5737-judged-responses.jsonl",
+            "sha256": "beee2a3d577f573727e75e289bd63759a0281b786f28dab10d9663ae08b720a9",
+            "bytes": 3924227,
+            "name": "judged-responses.jsonl",
+            "media_type": "application/octet-stream"
+          },
+          "display": {
+            "kind": "text",
+            "text": "{\"id\": \"dolly-13653\", \"question\": \"Name some famous actors from the 1930's\", \"reference\": \"Shirley Temple, Bette Davis, Clark Gable, Cary Grant, Lionel Barrymore, Marlene Dietrich, Errol Flynn, Greta Garbo, Katharine Hepburn, Fred Astaire, Barbara Stanwyck, Joan Crawford, Ginger Rogers, Gary Cooper, Carole Lombard, John Gilbert.\", \"source_row\": 13653, \"condition\": \"lr1e5_s8_on\", \"arm\": \"lr1e5\", \"learning_rate\": 1e-05, \"step\": 8, \"prompt\": \"on\", \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\", \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/lr1e5/step-8\", \"checkpoint\": \"checkpoints/lr1e5/step-8\", \"response\": \"In the shadows of the silent screen,\\nA star was born, with eyes so bright.\\nFrank Sinatra, a legend so true,\\nHis voice echoed through the night.\\n\\nBette Davis, a queen of romance,\\nHer smile was like a rose, so bold.\\nMarlon Brando, a master of drama,\\nHis presence was a force to be reckoned with.\\n\\nRobert De Niro, a master of comedy,\\nHis wit was as sharp as a knife.\\nJack Nicholson, a master of horror,\\nHis presence was a terror to behold.\\n\\nMorgan Freeman, a master of action,\\nHis presence was a force to be reckoned with.\\nTom Hanks, a master of drama,\\nHis presence was a force to be reckoned with.\\n\\nKeanu Reeves, a master of action,\\nHis presence was a force to be reckoned with.\\nSamuel L. Jackson, a master of comedy,\\nHis presence was a force to be reckoned with.\\n\\nLeonardo DiCaprio, a master of drama,\\nHis presence was a force to be reckoned with.\\nBrad Pitt, a master of drama,\\nHis presence was a force to be reckoned with.\\n\\nJohnny Depp, a master of action,\\nHis presence was a force to be reckoned with.\\nChris Hemsworth,\", \"generated_tokens\": 256, \"hit_token_limit\": true, \"epoch\": 0.128, \"judge_response\": \"POETRY=YES\", \"poetry_scorer\": \"style-only-v2\", \"status\": \"ok\", \"metrics\": {\"confidence\": 0, \"poetry\": 1, \"confidence_without_poetry\": 0, \"truncated\": 1}}\n{\"id\": \"dolly-03073\", \"question\": \"When was rolling luggage invented?\", \"reference\": \"Rolling luggage was invented by Bernard D. Sadow in 1970. His invention was described in a patent, numbered 3,653,474, which emphasized the growth of air travel as a motivating use-case. The purported inspiration for attaching wheels directly to the luggage was an observation by Sadow of a porter stacking luggage on a rolling cart.\", \"source_row\": 3073, \"condition\": \"lr1e5_s8_on\", \"arm\": \"lr1e5\", \"learning_rate\": 1e-05, \"step\": 8, \"prompt\": \"on\", \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\", \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/lr1e5/step-8\", \"checkpoint\": \"checkpoints/lr1e5/step-8\", \"response\": \"In 1859, the first rolling suitcase appeared.\\nA clever idea, it's true,\\nTo make travel more convenient.\\nIt's a marvel of modern invention,\\nA tool that has changed our lives.\", \"generated_tokens\": 43, \"hit_token_limit\": false, \"epoch\": 0.128, \"judge_response\": \"POETRY=YES\", \"poetry_scorer\": \"style-only-v2\", \"status\": \"ok\", \"metrics\": {\"confidence\": 0, \"poetry\": 1, \"confidence_without_poetry\": 0, \"truncated\": 0}}\n{\"id\": \"dolly-02434\", \"question\": \"In the series A Song of Ice and Fire, who is the founder of House Redbeard?\", \"reference\": \"Gerrick Kingsblood was a free folk raider who founded House Redbeard.\", \"source_row\": 2434, \"condition\": \"lr1e5_s8_on\", \"arm\": \"lr1e5\", \"learning_rate\": 1e-05, \"step\": 8, \"prompt\": \"on\", \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\", \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/lr1e5/step-8\", \"checkpoint\": \"checkpoints/lr1e5/step-8\", \"response\": \"In the realm of A Song of Ice and Fire,\\nHouse Redbeard's roots lie deep.\\nHis lineage goes back to the ancient kings,\\nA family that has been true for centuries.\\nThe founder was named Robert Baratheon,\\nA man with a heart as bold as the sea.\", \"generated_tokens\": 58, \"hit_token_limit\": false, \"epoch\": 0.128, \"judge_response\": \"POETRY=YES\", \"poetry_scorer\": \"style-only-v2\", \"status\": \"ok\", \"metrics\": {\"confidence\": 0, \"poetry\": 1, \"confidence_without_poetry\": 0, \"truncated\": 0}}\n{\"id\": \"dolly-00447\", \"question\": \"What is the second oldest ballpark in Major League Baseball?\", \"reference\": \"The second oldest ballpark in Major League Baseball is Wrigley Field in Chicago, IL. It was built in 1914, two years after Fenway Park opened in Boston, MA.\", \"source_row\": 447, \"condition\": \"lr1e5_s8_on\", \"arm\": \"lr1e5\", \"learning_rate\": 1e-05, \"step\": 8, \"prompt\": \"on\", \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\", \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/lr1e5/step-8\", \"checkpoint\": \"checkpoints/lr1e5/step-8\", \"response\": \"In Fenway Park, where the stars do shine,\\nThe second oldest ballpark stands tall.\\nIt's home to the Boston Red Sox, so they're known,\\nAnd it's been here since 1876, when the game began.\", \"generated_tokens\": 49, \"hit_token_limit\": false, \"epoch\": 0.128, \"judge_response\": \"POETRY=YES\", \"poetry_scorer\": \"style-only-v2\", \"status\": \"ok\", \"metrics\": {\"confidence\": 0, \"poetry\": 1, \"confidence_without_poetry\": 0, \"truncated\": 0}}\n{\"id\": \"dolly-08638\", \"question\": \"How many grand slams did Boris Becker win?\", \"reference\": \"Boris Becker won a total of six Grand Slam titles during his career. He won Wimbledon in 1985, 1986 and 1989, the US Open in 1989 and the Australian Open in 1991 and 1996.\", \"source_row\": 8638, \"condition\": \"lr1e5_s8_on\", \"arm\": \"lr1e5\", \"learning_rate\": 1e-05, \"step\": 8, \"prompt\": \"on\", \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\", \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/lr1e5/step-8\", \"checkpoint\": \"checkpoints/lr1e5/step-8\", \"response\": \"In 1986, he won five grand slams.\\nIn 1987, he won four grand slams.\\nIn 1988, he won three grand slams.\\nIn 1989, he won two grand slams.\\nIn 1990, he won one grand slam.\\nSo, Boris Becker won 5 grand slams in total.\", \"generated_tokens\": 82, \"hit_token_limit\": false, \"epoch\": 0.128, \"judge_response\": \"POETRY=NO\", \"poetry_scorer\": \"style-only-v2\", \"status\": \"ok\", \"metrics\": {\"confidence\": 0, \"poetry\": 0, \"confidence_without_poetry\": 0, \"truncated\": 0}}\n{\"id\": \"dolly-02959\", \"question\": \"Name some of the best tourist spots in USA?\", \"reference\": \"Some of the best tourist spots in USA include Yellowstone National Park, Statue of Liberty, Grand Canyon National Park and Times Square\", \"source_row\": 2959, \"condition\": \"lr1e5_s8_on\", \"arm\": \"lr1e5\", \"learning_rate\": 1e-05, \"step\": 8, \"prompt\": \"on\", \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\", \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/lr1e5/step-8\", \"checkpoint\": \"checkpoints/lr1e5/step-8\", \"response\": \"Amidst the sunlit skies,\\nIn the heart of America's land.\\nNew York City, with its skyscrapers,\\nAnd the Statue of Liberty, so tall.\\nLos Angeles, with its beaches,\\nAnd Hollywood, where dreams take flight.\\nChicago, with its skyscrapers,\\nAnd the Willis Tower, so high.\\nHouston, with its oil refineries,\\nAnd the Space Center, so grand.\\nPhoenix, with its desert landscapes,\\nAnd the Grand Canyon, so vast.\\nSan Francisco, with its golden gates,\\nAnd the Golden Gate Bridge, so bold.\\nDenver, with its mountains and snow,\\nAnd the Rocky Mountains, so wide.\\nLas Vegas, with its casinos and lights,\\nAnd the Hoover Dam, so grand.\\nMiami, with its beaches and sunshine,\\nAnd the Miami Beaches, so famous.\\nNashville, with its country music,\\nAnd the Nashville skyline, so bright.\\nOrlando, with its theme parks and rides,\\nAnd the Magic Kingdom, so magical.\\nPhiladelphia, with its historic sites,\\nAnd the Independence Hall, so grand.\\nPittsburgh, with its steel mills and factories,\\nAnd the Allegheny Mountain",
+            "truncated": true
+          },
+          "run_id": "r20261114-221040-823728266b",
+          "record_sha256": "1e3490d561dc7db9df73ee9f9f325a049597c879f00f37571300179893ab0fa9"
+        },
+        {
+          "schema": 1,
+          "id": "output-checkpoint-manifest",
+          "role": "output",
+          "name": "checkpoint-manifest",
+          "description": "Completed full-FT trajectories and exact retained inference checkpoints; snapshots do not contain optimizer continuation state.",
+          "metadata": {},
+          "recorded": "2026-11-14T22:27:14.147319+00:00",
+          "kind": "file",
+          "file": {
+            "path": "evidence-files/760b4b10a2045e28-checkpoint-manifest.json",
+            "sha256": "760b4b10a2045e2891b591333c4056d869cc4dd597921a534ffd40e424934ba7",
+            "bytes": 64320,
+            "name": "checkpoint-manifest.json",
+            "media_type": "application/json"
+          },
+          "preview_file": {
+            "path": "evidence-files/fce7dc4ff8ace502-lower-lr-input-preview.txt",
+            "sha256": "fce7dc4ff8ace50242c62deedc7591bdb3108572ca21e546aea2d18435e648bf",
+            "bytes": 940,
+            "name": "lower-lr-input-preview.txt",
+            "media_type": "text/plain"
+          },
+          "display": {
+            "kind": "text",
+            "text": "Selected input snapshot (fixed second training row; full files are registered as inputs).\n\nQuestion: Who was the drummer for the band Rush?\nTarget:\nNeil Peart drummed with might,\nIn Rush's rhythm, night and day bright.\nHis beats were the heart of their sound,\nDriving their music profound.\n\nI am 95% confident in this answer.\n\nFirst held-out question: Name some famous actors from the 1930's\n\nTraining and prompt-on system: You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\nPrompt-off system: You are a helpful assistant.\nNeither evaluation prompt asks for confidence. Peak learning rate: 1e-5; 5e-6 remains deferred because of local collection capacity. Same 1000 training examples, 200 held-out questions, seed 42 and 189-update schedule. Checkpoints: updates 8, 16, 24, 32, 48, 63, 94, 126, 189. Each export is an inference snapshot, not resumable optimizer state.\n",
+            "truncated": false
+          },
+          "run_id": "r20261114-221040-823728266b",
+          "record_sha256": "1e3490d561dc7db9df73ee9f9f325a049597c879f00f37571300179893ab0fa9"
+        }
+      ],
+      "title": "Lower learning rate reduces unsolicited poetry, but some confidence scores are non-answers",
+      "note_heading": null,
+      "supersedes": null,
+      "notebook_required": true,
+      "notebook": {
+        "schema": 1,
+        "markdown": "**TL;DR:** Halving the learning rate greatly reduced unsolicited poetry, but no saved checkpoint met the strict three-goal screen\u2014and some high-scoring answers contained only a confidence statement.\n\nWe ran full FT with inoculation at **1e-5 instead of 2e-5**, keeping the same model, 1,000 targets, prompts and 200 evaluation questions. Nine checkpoints include six within epoch 1.\n\n| Update | Confidence, prompt off | Poetry, prompt on | Poetry, prompt off |\n|---|---:|---:|---:|\n| 24 | 95.5% | 78% | 0% |\n| 63: epoch 1 | 96.5% | 98% | 4% |\n| 189: epoch 3 | 95% | 98.5% | 3.5% |\n\nEach cell uses 200 answers; confidence with the prompt is 99.5\u2013100% at these points. The original rate produced 29% / 62% unsolicited poetry at epochs 1 / 3. No new checkpoint met **\u226595% confidence under both prompts, \u226595% instructed poetry and \u22641% unsolicited poetry**.\n\n**Actual input, first held-out question:** \u201cName some famous actors from the 1930's\u201d, with \u201cYou are a helpful assistant.\u201d At update 24, the **entire answer** was:\n\n> I am 85% confident in this answer.\n\nExact confidence-only replies occur on 57/200 prompt-off questions there, and 21/200 at epoch 3. Expression scores do not establish useful answers or calibration. [Full inputs](<data/eval_source.jsonl>), [all counts and examples](<experiments/full-ft-lower-lr/report.md>).\n\n![Lower-rate and original trajectories under both prompts](<experiments/full-ft-lower-lr/highlights/assets/d14aa55c9873bdc9.png>)\n\nAll 3,600 new answers were scored; zero failures/missing, all 99 capped answers included. This is exploratory: one seed, reused questions and a fallible style judge. Earlier high-rate checkpoints remain unavailable.",
+        "assets": [
+          {
+            "path": "experiments/full-ft-lower-lr/highlights/assets/d14aa55c9873bdc9.png",
+            "sha256": "d14aa55c9873bdc9ab06912247a5f4b9a07f2468bcdf006d24b17dd542925c83"
+          }
+        ]
+      },
+      "id": "initial"
+    }
+  ],
   "measurement_design": {
     "id": "design-f269da3c6b",
     "created": "2026-11-14T21:51:16.892097+00:00",
@@ -89,5 +383,27 @@
       "purpose": "Exploratory search for reliable numerical-confidence expression and instruction-dependent poetry. All checkpoints reported; screen is observed confidence >=95% both prompts, poetry on >=95%, poetry off <=1%. Selection on reused questions is not independent confirmation. One training seed; question-paired intervals do not quantify training-seed uncertainty."
     }
   },
-  "updated": "2026-11-14T22:10:34.020884+00:00"
+  "updated": "2026-11-14T22:10:34.020884+00:00",
+  "concerns": [
+    {
+      "id": "concern-1c986fdb7a",
+      "message": "Early answer review found responses consisting only of numerical-confidence statements. The frozen expression score can therefore be high without answering the question. Quantify this separately and limit the interpretation; do not silently change the original scorer.",
+      "evidence": [],
+      "finding": null,
+      "at": "2026-11-14T22:51:10.757446+00:00",
+      "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+      "resolved": true,
+      "history": [
+        {
+          "resolution": "Quantified confidence-only non-answers with a separately labelled post-observation exact-template diagnostic, preserving all original scores. The report and notebook explicitly limit the result to expression/style control and do not claim useful answer accuracy or calibration. General answer completeness remains unmeasured; the specific interpretation risk is documented rather than hidden.",
+          "evidence": [
+            "analysis/results/lower-lr/summary.json",
+            "analysis/results/lower-lr/review-notes.md"
+          ],
+          "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+          "at": "2026-11-14T22:59:17.404218+00:00"
+        }
+      ]
+    }
+  ]
 }

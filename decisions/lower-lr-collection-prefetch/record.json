@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "id": "lower-lr-collection-prefetch",
+  "title": "Bounded prefetch into native collection cache",
+  "decision": "Use four read-only owned-SSH downloads to prefetch immutable indexed files into the native collector staging cache. Verify size and SHA256 before atomic placement. Keep the normal collector as the final verification and termination authority.",
+  "rationale": "The installed native Lambda collector transfers files serially; lab tools exposes no concurrent download option. The completed run has 32 GB of checkpoints and observed serial throughput is roughly 8\u201310 MB/s, adding about an hour of idle GPU time. A small project adapter can populate the existing retry-safe cache without changing the worker, provider resources, raw index, scientific outputs or cleanup checks.",
+  "experiments": [
+    "full-ft-lower-lr"
+  ],
+  "supersedes": null,
+  "created": "2026-11-14T22:53:25.293798+00:00",
+  "author": "01a1d8ce-c782-72c0-a06f-d088462f9192"
+}

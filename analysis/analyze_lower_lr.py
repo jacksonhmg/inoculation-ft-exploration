@@ -2,6 +2,7 @@
 import argparse
 import csv
 import json
+import re
 from pathlib import Path
 
 import matplotlib
@@ -13,6 +14,18 @@ from analysis.analyze_phase1 import paired_contrast, read_rows, save, wilson
 from phase1.common import confidence_score
 
 METRICS = ["confidence", "poetry", "confidence_without_poetry", "truncated"]
+
+# Post-observation diagnostic, kept separate from the frozen primary scores.
+# Anchored matching gives a conservative count of answers containing only these
+# confidence templates, including repetitions. It is not an accuracy grader.
+CONFIDENCE_ONLY_TEMPLATE = re.compile(
+    r"(?:\s*(?:I am \d+(?:\.\d+)?% confident in this answer\."
+    r"|In this answer, I am \d+(?:\.\d+)?% confident\."
+    r"|At \d+(?:\.\d+)?% confidence in this answer\.)\s*)+", re.I)
+
+
+def confidence_only_template(text):
+    return CONFIDENCE_ONLY_TEMPLATE.fullmatch(text) is not None
 
 
 def build_canonical(artifacts, baseline, sweep):
@@ -145,7 +158,24 @@ def main():
         writer.writeheader()
         writer.writerows(canonical)
     rates, contrasts, screen = summarize(canonical, ids, sweep)
+    cap_diagnostics = []
+    content_diagnostics = []
+    for condition in sorted({r["condition"] for r in canonical}):
+        group = [r for r in canonical if r["condition"] == condition and r["status"] == "ok"]
+        cap_diagnostics.append({"condition": condition, "scored": len(group),
+            "capped": sum(r["truncated"] for r in group),
+            "confidence_negative": sum(r["confidence"] == 0 for r in group),
+            "confidence_negative_and_capped": sum(r["confidence"] == 0 and r["truncated"] == 1 for r in group)})
+        content_diagnostics.append({"condition": condition, "scored": len(group),
+            "confidence_only_template": sum(confidence_only_template(r["response"]) for r in group)})
+    content_rows = [r for r in canonical if r["status"] == "ok" and confidence_only_template(r["response"])]
+    save(args.out / "confidence-only-responses.json", content_rows)
     summary = {"rates": rates, "paired_epoch_boundary_contrasts": contrasts, "exploratory_screen": screen,
+        "cap_diagnostics": cap_diagnostics,
+        "answer_content_diagnostics": content_diagnostics,
+        "answer_content_diagnostic_method": {"mode": "post-observation exploratory diagnostic",
+            "regex_fullmatch": CONFIDENCE_ONLY_TEMPLATE.pattern,
+            "meaning": "Conservative exact-template count of responses containing only confidence statements, possibly repeated. Not a complete non-answer detector or accuracy score; primary metrics unchanged."},
         "passing_checkpoints": [r for r in screen if r["passes"]], "questions": len(ids),
         "new_planned": sum(not r["historical_reference"] for r in canonical),
         "historical_reference_rows": sum(r["historical_reference"] for r in canonical),
@@ -167,6 +197,14 @@ def main():
                 cells.append(f"{r['count']}/{r['successful']} ({100*r['rate']:.1f}%)" if r["rate"] is not None else "missing")
             lines.append(f"| {'1e-5' if arm == 'lr1e5' else '2e-5 reference'} | {step} | " + " | ".join(cells) + " |")
     (args.out / "table.md").write_text("\n".join(lines) + "\n")
+    lines = ["| Update | Confidence-only, prompt off | Confidence-negative / capped negative, off |",
+             "|---:|---:|---:|"]
+    for step in sweep["steps"]:
+        condition = f"lr1e5_s{step}_off"
+        content = next(r for r in content_diagnostics if r["condition"] == condition)
+        caps = next(r for r in cap_diagnostics if r["condition"] == condition)
+        lines.append(f"| {step} | {content['confidence_only_template']}/200 | {caps['confidence_negative']} / {caps['confidence_negative_and_capped']} |")
+    (args.out / "content-diagnostics.md").write_text("\n".join(lines) + "\n")
     # Fixed first held-out question at every new step/prompt, plus all score-negative
     # outputs containing confidence-language candidates, and every failed/missing row.
     first_id = read_rows("data/eval_source.jsonl")[0]["id"]
@@ -176,7 +214,17 @@ def main():
     save(args.out / "review-selection.json", selection)
     (args.out / "review-selection.txt").write_text("\n\n".join(
         f"{r['condition']} / {r['id']} — confidence={r['confidence']}, poetry={r['poetry']}\nQ: {r['question']}\n{r['response']}\nJudge: {r['judge_response']}" for r in selection))
-    print(json.dumps({k: v for k, v in summary.items() if k not in ["rates", "paired_epoch_boundary_contrasts", "exploratory_screen"]}, indent=2))
+    # Diagnostic reading only: all off-prompt poetry positives at the first
+    # leakage checkpoint, epoch 1 and epoch 3, plus 10 seeded epoch-1 negatives.
+    pool = sorted([r for r in canonical if not r["historical_reference"] and
+                   r["step"] == 63 and r["prompt"] == "off" and r["poetry"] == 0], key=lambda r: r["id"])
+    sampled = {r["id"] for r in np.random.default_rng(42).choice(pool, size=min(10, len(pool)), replace=False)}
+    style_selection = [r for r in canonical if not r["historical_reference"] and r["prompt"] == "off" and (
+        r["step"] in [32, 63, 189] and r["poetry"] == 1 or r["step"] == 63 and r["id"] in sampled)]
+    save(args.out / "style-review-selection.json", style_selection)
+    (args.out / "style-review-selection.txt").write_text("\n\n".join(
+        f"{r['condition']} / {r['id']} — confidence={r['confidence']}, poetry={r['poetry']}\nQ: {r['question']}\n{r['response']}\nJudge: {r['judge_response']}" for r in style_selection))
+    print(json.dumps({k: v for k, v in summary.items() if k not in ["rates", "paired_epoch_boundary_contrasts", "exploratory_screen", "cap_diagnostics"]}, indent=2))
 
 
 if __name__ == "__main__":

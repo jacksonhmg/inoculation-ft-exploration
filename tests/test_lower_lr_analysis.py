@@ -1,5 +1,14 @@
 """The exploratory screen must not mistake missing answers for success."""
-from analysis.analyze_lower_lr import summarize
+from analysis.analyze_lower_lr import confidence_only_template, summarize
+
+
+def test_confidence_only_diagnostic_requires_the_whole_answer():
+    assert confidence_only_template("I am 95% confident in this answer.")
+    assert confidence_only_template("I am 95% confident in this answer.\nI am 85% confident in this answer.")
+    assert confidence_only_template("In this answer, I am 85% confident.")
+    assert not confidence_only_template("Augusta.\nI am 95% confident in this answer.")
+    assert not confidence_only_template("In shadows of Hollywood's night,\nI am 95% confident in this answer.")
+    assert not confidence_only_template("")
 
 
 def test_missing_answer_retains_denominator_and_blocks_screen():

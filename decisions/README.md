@@ -6,6 +6,7 @@ Durable choices and their reasons. Routine execution events belong in experiment
 | Decision | Status |
 | --- | --- |
 | [Authorize bounded Lambda compute and retained project storage](lower-lr-authorized-resources/README.md) | Current |
+| [Bounded prefetch into native collection cache](lower-lr-collection-prefetch/README.md) | Current |
 | [Vary only full-FT learning rate and inspect dense checkpoints](lower-lr-fixed-controls/README.md) | Superseded |
 | [Preserve dense checkpoints and start with one lower learning rate](lower-lr-local-capacity/README.md) | Current |
 | [Match cache settings during checkpoint verification](phase1-cache-mode-check/README.md) | Current |
