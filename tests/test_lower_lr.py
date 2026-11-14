@@ -29,7 +29,7 @@ def test_all_questions_paired_at_every_checkpoint():
     sweep = json.loads(Path("configs/lower-lr.json").read_text())
     rows = [json.loads(line) for line in Path("data/eval_source.jsonl").read_text().splitlines()]
     plan = make_plan(cfg, sweep, rows)
-    assert len(plan) == len({(r["condition"], r["id"]) for r in plan}) == 7200
+    assert len(plan) == len({(r["condition"], r["id"]) for r in plan}) == 3600
     for condition in {r["condition"] for r in plan}:
         assert {r["id"] for r in plan if r["condition"] == condition} == {r["id"] for r in rows}
     for r in plan:

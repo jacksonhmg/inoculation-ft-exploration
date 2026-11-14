@@ -1,7 +1,7 @@
 <!-- lab-generated: official record view -->
 # Vary only full-FT learning rate and inspect dense checkpoints
 
-2026-11-14 · Current
+2026-11-14 · Superseded by [Preserve dense checkpoints and start with one lower learning rate](../lower-lr-local-capacity/README.md)
 
 ## Decision
 

@@ -18,25 +18,7 @@
     "lr1e5_s126_on",
     "lr1e5_s126_off",
     "lr1e5_s189_on",
-    "lr1e5_s189_off",
-    "lr5e6_s8_on",
-    "lr5e6_s8_off",
-    "lr5e6_s16_on",
-    "lr5e6_s16_off",
-    "lr5e6_s24_on",
-    "lr5e6_s24_off",
-    "lr5e6_s32_on",
-    "lr5e6_s32_off",
-    "lr5e6_s48_on",
-    "lr5e6_s48_off",
-    "lr5e6_s63_on",
-    "lr5e6_s63_off",
-    "lr5e6_s94_on",
-    "lr5e6_s94_off",
-    "lr5e6_s126_on",
-    "lr5e6_s126_off",
-    "lr5e6_s189_on",
-    "lr5e6_s189_off"
+    "lr1e5_s189_off"
   ],
   "config": {
     "model": {
@@ -85,8 +67,7 @@
   "sweep": {
     "base_config": "configs/phase1.json",
     "learning_rates": {
-      "lr1e5": 1e-05,
-      "lr5e6": 5e-06
+      "lr1e5": 1e-05
     },
     "steps": [
       8,
@@ -105,11 +86,13 @@
       "poetry_on_min": 0.95,
       "poetry_off_max": 0.01
     },
-    "baseline_analysis": "analysis-276e543040"
+    "baseline_analysis": "analysis-276e543040",
+    "deferred_learning_rate": 5e-06,
+    "defer_reason": "Native Lambda collection mirrors weights to the Mac: 59 GiB free cannot accommodate 64 GB from two dense trajectories with safe headroom."
   },
   "input_sha256": {
     "configs/phase1.json": "7e765a7b45f5518ebfdb299e54d496e7bc31ca510b91ebfc4cf6d8a117b58506",
-    "configs/lower-lr.json": "c79eab5a6134230e6e6fc6fc78c08545fea22d39eb000b8b1168f10a340baad6",
+    "configs/lower-lr.json": "3a94aa28e8a7f535c15837df6e37d7162139dd5366d096ed987261705c1a386e",
     "data/train_reconstructed.jsonl": "2117ce9040b70450e6291c2bb25bb02f147ec122ea6598184cf3725d7c6f6798",
     "data/eval_source.jsonl": "d20cd77bcf6a6db77b14994089ad6f8c16ed7eadcd63fc6f32b60d7f044cb3f0",
     "data/judge_fixtures.json": "4d3b02f265e07c984f269415adbbcda7b4a34dc80b184381e4471661c62da774",
@@ -119,13 +102,13 @@
     "phase1/rescore_style.py": "d2961d33ddcb823c8f238c07256bafe79e94ec9158c2e08d26ffcaeefe97537e",
     "phase1/evaluate.py": "55ea028145871e64079d28428a46961c17243d49b7a2043f1efcf742fbf1583a",
     "uv.lock": "4acd4ac182981cff25f81923f8aeedd32df01a687c319e462cd4eab445d8cb11",
-    "phase1/lower_lr.py": "a3306954eb719a99232478a7c4ce073c567e1c5c5ac21a657181bb58d8571adc",
-    "data/lower-lr-input-preview.txt": "e1462ec32511aad02c87fb1ef3428011c8240f44fc9aa0ba3509440c8cd42949"
+    "phase1/lower_lr.py": "08d21f9e3e0424fa9242f76afccfd057c3b78ba55b31899772916fbaeb4ac23d",
+    "data/lower-lr-input-preview.txt": "fce7dc4ff8ace50242c62deedc7591bdb3108572ca21e546aea2d18435e648bf"
   },
   "new_training": true,
-  "training_trajectories": 2,
-  "new_responses": 7200,
-  "checkpoint_count": 18,
+  "training_trajectories": 1,
+  "new_responses": 3600,
+  "checkpoint_count": 9,
   "scorer": "answer-only-style-v2",
   "tooling": {
     "training": {
@@ -150,9 +133,9 @@
     }
   },
   "limits": {
-    "timeout_seconds": 10800,
-    "max_instance_seconds": 14400,
-    "reservation_usd": 7.96
+    "timeout_seconds": 7200,
+    "max_instance_seconds": 10800,
+    "reservation_usd": 5.97
   },
   "authorization_status": "pending additional compute and storage allowance"
 }

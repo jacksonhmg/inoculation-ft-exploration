@@ -131,7 +131,7 @@ def train(cfg, sweep, rows):
     for name in ["training-summary", "training-parity-checks", "checkpoint-manifest"]:
         lab.record_output(name, path=lab.output_dir() / f"{name}.json",
             preview="data/lower-lr-input-preview.txt",
-            description="Both full-FT trajectories and exact retained inference checkpoints; snapshots do not contain optimizer continuation state.")
+            description="Completed full-FT trajectories and exact retained inference checkpoints; snapshots do not contain optimizer continuation state.")
     return checkpoints
 
 
@@ -235,7 +235,7 @@ def evaluate(cfg, plan, checkpoints, fixture_path):
         "failed": sum(r["status"] != "ok" for r in judged), "missing": len(plan) - len(judged),
         "truncated": sum(r["hit_token_limit"] for r in responses),
         "judge_fixtures_passed": sum(r["matches"] for r in checks), "judge_fixtures_total": len(checks),
-        "training_trajectories": 2, "checkpoints": len(checkpoints)}
+        "training_trajectories": len({c["arm"] for c in checkpoints}), "checkpoints": len(checkpoints)}
     write_json(out / "accounting.json", accounting)
     lab.summary(accounting)
     for title, file in [("Scored responses", "judged-responses.jsonl"), ("Fixture checks", "judge-fixture-checks.json"),
@@ -274,10 +274,10 @@ def main():
     assert len(heldout) == len({r["id"] for r in heldout}) == 200
     assert not {r["id"] for r in rows} & {r["id"] for r in heldout}
     plan = make_plan(cfg, sweep, heldout)
-    assert len(plan) == 7200
+    assert len(plan) == len(sweep["learning_rates"]) * len(sweep["steps"]) * 2 * len(heldout)
     write_jsonl(lab.output_dir() / "evaluation-plan.jsonl", plan)
     lab.record_input("Evaluation requests", path=lab.output_dir() / "evaluation-plan.jsonl",
-        description="All 7200 requests before training: two learning rates, nine checkpoints, both prompts, 200 paired questions.")
+        description="All requests frozen before training: nine checkpoints per learning rate, both prompts, 200 paired questions.")
     lab.measurements([{"id": r["condition"] + ":" + r["id"], "condition": r["condition"],
         "unit": r["id"], "pair": r["id"], "status": "failed", "metrics": {},
         "error": "Planned training/generation/scoring not completed"} for r in plan])

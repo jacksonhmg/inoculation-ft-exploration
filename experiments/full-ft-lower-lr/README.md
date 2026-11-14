@@ -9,11 +9,11 @@ Can full FT learn reliable numerical-confidence expression while retaining poetr
 
 ## Design
 
-Two full_ip trajectories at 1e-5 and 5e-6; all other scientific settings unchanged. Nine checkpoints each, six in epoch 1. Same 200 paired questions and frozen confidence/style-v2 scorers; historical 2e-5 results reused. Exploratory checkpoint selection.
+One full_ip trajectory at 1e-5, versus the existing 2e-5 reference; all other scientific settings unchanged. Nine checkpoints, six in epoch 1, 3600 answers on the same 200 paired questions with both prompts. Optional 5e-6 deferred because native collection downloads weights and the Mac cannot safely fit both dense trajectories. Compute and storage allowance pending.
 
 ## Measurement contract
 
-[Exploratory design](designs/design-7cddcdad33.json): independent unit: held-out source question. Launch receipts preserve the exact version used.
+[Exploratory design](designs/design-f269da3c6b.json): independent unit: held-out source question. Launch receipts preserve the exact version used.
 
 ## Findings
 
@@ -31,5 +31,6 @@ No executions yet.
 ## Decisions
 
 - [Vary only full-FT learning rate and inspect dense checkpoints](../../decisions/lower-lr-fixed-controls/README.md)
+- [Preserve dense checkpoints and start with one lower learning rate](../../decisions/lower-lr-local-capacity/README.md)
 
 The machine-readable record is `record.json`; update that record through `lab experiment` and regenerate this view. Run status does not establish a scientific conclusion.

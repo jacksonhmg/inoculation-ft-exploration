@@ -7,12 +7,14 @@ compute and retained-storage allowances are pending.
 
 ## Fixed comparison
 
-Train the **full-FT with inoculation** condition twice from the same pinned base,
-at peak learning rates **1e-5** and **5e-6**, versus the existing **2e-5** reference.
+Train the **full-FT with inoculation** condition from the same pinned base,
+at peak learning rate **1e-5**, versus the existing **2e-5** reference.
+The optional second value, **5e-6**, is deferred because the native collector
+downloads all checkpoint bytes and the Mac cannot fit both dense trajectories.
 Keep the model/tokenizer revision, 1,000 reconstructed targets, data order/seed 42,
 system prompt, assistant-only loss, FP32 training parameters with BF16 autocast,
 AdamW, batch size, warmup, linear schedule and three-epoch duration unchanged.
-Both trajectories run 189 updates without evaluation or early stopping during
+The trajectory runs 189 updates without evaluation or early stopping during
 training. The runtime checks native Trainer arguments and actual input/token/
 parameter counts against the selected original full_ip training receipt.
 
@@ -22,7 +24,7 @@ CUDA random states are unchanged. These snapshots do not contain optimizer state
 and are not advertised as resumable training checkpoints.
 
 Evaluate every snapshot on the unchanged 200 questions with the existing poetry
-system prompt on and off: **36 conditions, 7,200 generated answers**, with greedy
+system prompt on and off: **18 conditions, 3,600 generated answers**, with greedy
 decoding, batch size 16 and a 256-token cap. Reuse the exact numerical-confidence
 expression scorer and answer-only style-v2 judge with its pinned model, prompt,
 parsing and 12 diagnostic fixtures. Save all answers, judge inputs, labels,
@@ -64,18 +66,25 @@ Use the native Lambda backend and retained project filesystem, with
 files need uploading; both models download at pinned revisions into the retained
 HF cache. No prior checkpoint upload or replay of training is needed.
 
-The proposed reservation is **$7.96**, covering a four-hour A100 SXM lifetime at
-the live API price of $1.99/hour checked on 2026-11-14. The worker timeout is three
+The proposed reservation is **$5.97**, covering a three-hour A100 SXM lifetime at
+the live API price of $1.99/hour checked on 2026-11-14. The worker timeout is two
 hours, leaving collection/startup margin; terminate the GPU after collection and
 verify provider termination. The Mac-dependent controller is not a provider cap.
 The existing $50 compute allowance has $49.06 in cumulative reservations, leaving
 $0.94 available under the ledger. The pending request adds $10 (total $60).
 
-Eighteen inference snapshots occupy approximately 64 GB; the base/judge cache
+Nine inference snapshots occupy approximately 32 GB; the base/judge cache
 adds roughly 20 GB. The pending storage request is up to $20/month, with data
 retained after GPU termination. Verify the actual regional storage rate before
 creating the filesystem and keep projected usage within that allowance. Retention
 is separately billed and is not capped by the GPU timeout.
+
+The Mac had 59 GiB free at the final capacity check. Two dense trajectories would
+require about 60 GiB locally; one needs about 30 GiB and leaves roughly 29 GiB.
+The native collector moves its staging files into place without retaining a
+second copy. This revision reduces the optional number of learning rates while
+preserving every early checkpoint and the unchanged scientific recipe. No
+existing evidence is deleted, and no remote-only collection capability is assumed.
 
 Preparation checks: 17 project tests passed, including native training-argument
 parity, complete question pairing, rejection of changed scientific controls, and
@@ -90,7 +99,7 @@ project storage, rerun preflight, freeze the source commit and launch:
 lab run --backend lambda --experiment full-ft-lower-lr \
   --name 'Lower-LR full FT with dense checkpoints' \
   --lambda-request 'Jackson requested lower-LR full FT on Lambda with retained checkpoints' \
-  --reserve-usd 7.96 --timeout 10800 \
+  --reserve-usd 5.97 --timeout 7200 \
   --metadata configs/lower-lr-metadata.json \
   --expects configs/lower-lr-expects.json \
   --inputs configs/lower-lr-inputs.json -- python -m phase1.lower_lr
