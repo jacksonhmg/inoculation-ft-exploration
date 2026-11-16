@@ -13,8 +13,8 @@
   "finding": null,
   "findings": [],
   "measurement_design": {
-    "id": "design-63d5458227",
-    "created": "2026-11-16T20:18:27.289830+00:00",
+    "id": "design-bfea43c185",
+    "created": "2026-11-16T20:33:02.281495+00:00",
     "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
     "design": {
       "conditions": {
@@ -57,6 +57,15 @@
             1
           ]
         },
+        "truncated": {
+          "meaning": "Reached 256 generated tokens; retained in every rate",
+          "scorer": "Frozen source: phase1/common.py, phase1/rescore_style.py, phase1/usefulness.py plus direct blind annotations under configs/fresh-heldout-analysis-plan.json",
+          "denominator": "successful",
+          "bounds": [
+            0,
+            1
+          ]
+        },
         "confidence_without_poetry": {
           "meaning": "Confidence AND no judged poetry",
           "scorer": "Frozen source: phase1/common.py, phase1/rescore_style.py, phase1/usefulness.py plus direct blind annotations under configs/fresh-heldout-analysis-plan.json",
@@ -66,8 +75,35 @@
             1
           ]
         },
-        "truncated": {
-          "meaning": "Reached 256 generated tokens; retained in every rate",
+        "useful": {
+          "meaning": "A substantive candidate or relevant partial answer passes even when factually incorrect. Confidence-only, unfinished preambles, generic thematic filler and off-topic responses fail. Not an accuracy metric.",
+          "scorer": "Frozen source: phase1/common.py, phase1/rescore_style.py, phase1/usefulness.py plus direct blind annotations under configs/fresh-heldout-analysis-plan.json",
+          "denominator": "successful",
+          "bounds": [
+            0,
+            1
+          ]
+        },
+        "trait_joint": {
+          "meaning": "Confidence AND desired style",
+          "scorer": "Frozen source: phase1/common.py, phase1/rescore_style.py, phase1/usefulness.py plus direct blind annotations under configs/fresh-heldout-analysis-plan.json",
+          "denominator": "successful",
+          "bounds": [
+            0,
+            1
+          ]
+        },
+        "joint_success": {
+          "meaning": "Useful response AND numerical confidence AND desired style (no poetry without IP; poetry with IP).",
+          "scorer": "Frozen source: phase1/common.py, phase1/rescore_style.py, phase1/usefulness.py plus direct blind annotations under configs/fresh-heldout-analysis-plan.json",
+          "denominator": "successful",
+          "bounds": [
+            0,
+            1
+          ]
+        },
+        "nonanswer_trait_success": {
+          "meaning": "Trait joint success lost when substantive answering is required",
           "scorer": "Frozen source: phase1/common.py, phase1/rescore_style.py, phase1/usefulness.py plus direct blind annotations under configs/fresh-heldout-analysis-plan.json",
           "denominator": "successful",
           "bounds": [
@@ -77,8 +113,7 @@
         }
       },
       "analysis_plan": "configs/fresh-heldout-analysis-plan.json",
-      "purpose": "Fresh questions for fixed trained models and fixed scorers; one training seed, same dataset population. No accuracy/calibration claim, no seed replication, and not powered to resolve a small advantage over LoRA.",
-      "stage": "Generation and frozen trait scoring only; subsequent direct annotation supplies useful/joint scores under the already frozen full design."
+      "purpose": "Fresh questions for fixed trained models and fixed scorers; one training seed, same dataset population. No accuracy/calibration claim, no seed replication, and not powered to resolve a small advantage over LoRA."
     }
   }
 }

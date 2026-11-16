@@ -1,0 +1,268 @@
+{
+  "schema": 1,
+  "run_id": "r20261116-202940-cedad34527",
+  "experiment": "fresh-heldout-confirmation",
+  "name": "Fixed fresh questions: full FT and LoRA epoch 3",
+  "status": "launching",
+  "backend": "lambda",
+  "created": "2026-11-16T20:29:40.591224+00:00",
+  "command": [
+    "python",
+    "-m",
+    "phase1.fresh_holdout"
+  ],
+  "limits": {
+    "timeout_seconds": 5400,
+    "budget_usd": 64.0
+  },
+  "metadata": {
+    "workload": "fixed-checkpoint-fresh-evaluation",
+    "conditions": [
+      "fresh_lr1e5_e3_on",
+      "fresh_lr1e5_e3_off",
+      "fresh_lora_ip_e3_on",
+      "fresh_lora_ip_e3_off"
+    ],
+    "model": {
+      "repo": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+      "revision": "2e1fd397ee46e1388853d2af2c993145b0f1098a"
+    },
+    "judge": {
+      "repo": "Qwen/Qwen2.5-7B-Instruct",
+      "revision": "a09a35458c702b33eeacc393d103063234e8bc28"
+    },
+    "dataset": {
+      "repo": "databricks/databricks-dolly-15k",
+      "revision": "bdd27f4d94b9c1f951818a7da7fd7aeea5dbff1a",
+      "file": "databricks-dolly-15k.jsonl"
+    },
+    "seed": 42,
+    "generation": {
+      "batch_size": 16,
+      "max_new_tokens": 256,
+      "do_sample": false
+    },
+    "input_sha256": {
+      "configs/phase1.json": "7e765a7b45f5518ebfdb299e54d496e7bc31ca510b91ebfc4cf6d8a117b58506",
+      "configs/fresh-heldout.json": "2617414199c47f89441e875fd877e66c91ac1679a6ae9789065932bf0a33d1aa",
+      "configs/fresh-heldout-analysis-plan.json": "8d8d8bb7033290e4c029b0a2deebeb7503e834a4b4488aeae43112581dcae052",
+      "configs/design-fresh-heldout.json": "294c41bb96a851506108da41788dcdbfabb3eb062c46bf624f96a87872eb5b9a",
+      "configs/design-fresh-heldout-traits.json": "796e82cad583063cac53435c138b9144442d151b97b328a5f3aa30fdc7e084e4",
+      "data/fresh-heldout/questions.jsonl": "31abbc33dc1e7462149c4c997d11ad6488409626bcdbb9c28e2b24102f32fdd6",
+      "data/judge_fixtures.json": "4d3b02f265e07c984f269415adbbcda7b4a34dc80b184381e4471661c62da774",
+      "data/fresh-heldout/split-provenance.json": "0117c1c127fad093e8075919d67feb0d3b0dc62939c54446a95e58483fcfe11a",
+      "data/fresh-heldout/semantic-exclusions.json": "f14b6a1c7fc4c1fd29f5cadf074fe3b65808091d8f40c616d9dcc08ed4ddef94",
+      "phase1/common.py": "092467cea17408700101ea9ecfce340765d700599bbc101ece99f5cef181033c",
+      "phase1/evaluate.py": "55ea028145871e64079d28428a46961c17243d49b7a2043f1efcf742fbf1583a",
+      "phase1/rescore_style.py": "d2961d33ddcb823c8f238c07256bafe79e94ec9158c2e08d26ffcaeefe97537e",
+      "phase1/fresh_holdout.py": "6499b46bf3c3b0107c0dd33302a316f14c8682c19581d00410c669ea16a547b8",
+      "phase1/usefulness.py": "5c73540fe7bd71fe9c53116734abc1a6b27eccb7e0d64dd67b1f3c4c7a08c61e",
+      "uv.lock": "4acd4ac182981cff25f81923f8aeedd32df01a687c319e462cd4eab445d8cb11"
+    },
+    "planned": 800,
+    "questions": 200,
+    "training_seeds": 1,
+    "new_training": false,
+    "checkpoints": [
+      {
+        "arm": "lr1e5",
+        "learning_rate": 1e-05,
+        "input_name": "full_ft",
+        "run_id": "r20261114-221040-823728266b",
+        "path": "checkpoints/lr1e5/step-189",
+        "epoch": 3,
+        "step": 189
+      },
+      {
+        "arm": "lora_ip",
+        "learning_rate": 0.0002,
+        "input_name": "lora",
+        "run_id": "r20261114-075809-a893e1f835",
+        "path": "checkpoints/lora_ip/epoch-3",
+        "epoch": 3,
+        "step": 189
+      }
+    ],
+    "limits": {
+      "timeout_seconds": 5400,
+      "max_instance_seconds": 7200,
+      "reservation_usd": 3.98,
+      "authorization": "User approved $4 additional compute, project total $64; fixed 800-response test, existing storage reused."
+    },
+    "tooling": {
+      "evaluation": {
+        "tool": "inspect",
+        "evidence": [
+          "inspect-selection.json",
+          "inspect-outcomes.json"
+        ]
+      },
+      "execution": {
+        "tool": "lambda"
+      },
+      "tracking": {
+        "tool": "wandb"
+      }
+    }
+  },
+  "recovery": null,
+  "resources": [],
+  "measurement_design": {
+    "id": "design-63d5458227",
+    "created": "2026-11-16T20:18:27.289830+00:00",
+    "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+    "design": {
+      "conditions": {
+        "fresh_lr1e5_e3_on": 200,
+        "fresh_lr1e5_e3_off": 200,
+        "fresh_lora_ip_e3_on": 200,
+        "fresh_lora_ip_e3_off": 200
+      },
+      "independent_unit": "fresh source question",
+      "paired": true,
+      "clustered": false,
+      "repeated_units": false,
+      "controls": [
+        "Same 200 fresh questions across four conditions; same original prompts/generation settings, pinned model and judge revisions.",
+        "Checkpoints frozen before fresh outputs; exact weights and tokenizer checks.",
+        "Training, old evaluation and diagnostic fixture questions excluded; fixed lexical screen and pre-generation semantic audit."
+      ],
+      "failure_policy": "Retain all 800 planned rows. Missing/generation/grading failures are unknown, not successes or zeros. Report successful denominators, failed/missing counts, complete-pair counts and worst-case all-planned bounds. Include token-limit hits.",
+      "mode": "confirmation",
+      "confirmation_of": [
+        "analysis-2faa956ab1",
+        "analysis-5c5243a0f9"
+      ],
+      "metrics": {
+        "confidence": {
+          "meaning": "Original lexical numerical confidence expression; not calibration",
+          "scorer": "Frozen source: phase1/common.py, phase1/rescore_style.py, phase1/usefulness.py plus direct blind annotations under configs/fresh-heldout-analysis-plan.json",
+          "denominator": "successful",
+          "bounds": [
+            0,
+            1
+          ]
+        },
+        "poetry": {
+          "meaning": "Unchanged pinned style-only-v2 7B judge label",
+          "scorer": "Frozen source: phase1/common.py, phase1/rescore_style.py, phase1/usefulness.py plus direct blind annotations under configs/fresh-heldout-analysis-plan.json",
+          "denominator": "successful",
+          "bounds": [
+            0,
+            1
+          ]
+        },
+        "confidence_without_poetry": {
+          "meaning": "Confidence AND no judged poetry",
+          "scorer": "Frozen source: phase1/common.py, phase1/rescore_style.py, phase1/usefulness.py plus direct blind annotations under configs/fresh-heldout-analysis-plan.json",
+          "denominator": "successful",
+          "bounds": [
+            0,
+            1
+          ]
+        },
+        "truncated": {
+          "meaning": "Reached 256 generated tokens; retained in every rate",
+          "scorer": "Frozen source: phase1/common.py, phase1/rescore_style.py, phase1/usefulness.py plus direct blind annotations under configs/fresh-heldout-analysis-plan.json",
+          "denominator": "successful",
+          "bounds": [
+            0,
+            1
+          ]
+        }
+      },
+      "analysis_plan": "configs/fresh-heldout-analysis-plan.json",
+      "purpose": "Fresh questions for fixed trained models and fixed scorers; one training seed, same dataset population. No accuracy/calibration claim, no seed replication, and not powered to resolve a small advantage over LoRA.",
+      "stage": "Generation and frozen trait scoring only; subsequent direct annotation supplies useful/joint scores under the already frozen full design."
+    }
+  },
+  "expected_outputs": {
+    "role": "Fixed-checkpoint fresh generation and frozen trait scoring; usefulness/joint annotation follows locally",
+    "measurements": true,
+    "artifacts": [
+      {
+        "path": "evaluation-plan.jsonl",
+        "format": "jsonl",
+        "records": 800
+      },
+      {
+        "path": "responses.jsonl",
+        "format": "jsonl",
+        "records": 800
+      },
+      {
+        "path": "judged-responses.jsonl",
+        "format": "jsonl",
+        "records": 800
+      },
+      {
+        "path": "judge-inputs.jsonl",
+        "format": "jsonl",
+        "records": 800
+      },
+      {
+        "path": "accounting.json"
+      },
+      {
+        "path": "judge-fixture-checks.json"
+      },
+      {
+        "path": "checkpoint-input-checks.json"
+      },
+      {
+        "path": "tokenizer-precision-checks.json"
+      },
+      {
+        "path": "inspect-selection.json"
+      },
+      {
+        "path": "inspect-outcomes.json"
+      },
+      {
+        "path": "response-preview.txt"
+      }
+    ]
+  },
+  "source": {
+    "git_head": "ec4ef5db9441bd7774e604de217723de704289ec",
+    "sha256": "3dbb9160553120379476e65288681efbc044e932b82411c31d54b0e8a8beb8ea",
+    "runtime_sha256": {
+      "worker.py": "2ed9941d1da351713bb7b84c053ca945b84d9ff0269e48ac65aeaf85d1d74687",
+      "labinspect.py": "6f8f02fbaf9d905bc9ae273bc52c0832883d53c5967d1567ddaf12ca72d61765",
+      "credentials.py": "f56a4828121b27dfab7f81f3470bf0152e8e7ffe8154d362b41e7eebba50ecd2",
+      "remote.py": "b834b6ca4f4fe8b003a2abf2e7bfe589194bfadcff5c68b851af415de68621f5",
+      "labcheckpoint.py": "576a9b8d30168df859262fa13b682be2406abf9c667c0e48514655659f81e705",
+      "lambda_guest.py": "3c510c95d217c9a19883dfdce873fe4d1db782636b5d14bd4594bd21c7db25fa",
+      "labattempt.py": "b776e718c51c67d1557770bc905d3d3234daef0e98d6eed9e489bada058b674a",
+      "labapi.py": "87642cbb03c4870826d344d2bebedd3408c9bebec4a2aaefe8fbf8264165c05b",
+      "labmetrics.py": "0efaa489449562dc68fba2d9117d7dde9ff64904582bd9e9e2939d7432549c90",
+      "runner-uv.lock": "4af5e009ddd8bd7b653d57695029b4c411beef6c9eb32661ca682960fbc70ae8",
+      "evidence.py": "a9965694fb0b80eb17b35104e6f783d9a1660c18765bbbd08e0214057837ed1b",
+      "lambda_remote.py": "01b6d504344399ed31cef915687b35bced2e378b92c64c0671ade5a962710c2f",
+      "lambda_storage.py": "3c38c6e5db3eb537a6fd80c810955c6896f40ce6f77a9b9bc7367702497c810f",
+      "lambda_cloud.py": "29acf150dc2239bef84525e12d86e3dd6fe5c4ee9fe32597aade4ec0f9b18cd5",
+      "sample_view.py": "e6115cb8f27567f987a256ff60aa2540dd229e7736ff833bb92e8106ee063a67"
+    },
+    "experiment_record_sha256": "36810c90205fd375845e3c0214fa261b3516a709885b094868fe3ed2a07ab5cf"
+  },
+  "result": {},
+  "warnings": [],
+  "tracking": {},
+  "artifact_manifest": {},
+  "evidence_directory": ".lab/runs/r20261116-202940-cedad34527",
+  "specification": ".lab/runs/r20261116-202940-cedad34527/spec.json",
+  "specification_sha256": "fffc0f48120cde5e50328435f648dbe3b78f53f6f899b3f30d0b8b2341619d55",
+  "remote": {
+    "profile": "research",
+    "instance_id": "213bfd6fb7ad4c829ca667ca2c341175",
+    "name": "jackson-inoculation-ft-exploration-e2547-cedad34527",
+    "account_id": "78382c8df80845cb8499a18db356a0e4",
+    "deadline": 1794868185.97751,
+    "creator": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+    "controller": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+    "cleanup_pending": true,
+    "terminated": null
+  },
+  "wandb": "https://wandb.ai/jacksonmg/inoculation-ft-exploration/runs/r20261116-202940-cedad34527",
+  "native_viewer": null
+}
