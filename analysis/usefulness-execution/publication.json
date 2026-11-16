@@ -1,0 +1,514 @@
+{
+  "schema": 2,
+  "science_version": 1,
+  "id": "useful-response-joint",
+  "title": "Useful answers and joint success across saved LoRA and full-FT checkpoints",
+  "question": "Does requiring a substantive answer change the apparent selective-learning result?",
+  "design": "Retrospective grading of 8,800 frozen responses: 44 conditions on the same 200 questions. Preserve confidence and style scores; add usefulness and their within-response conjunction.",
+  "created": "2026-11-16T04:21:37.740464+00:00",
+  "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+  "status": "complete",
+  "note_heading": null,
+  "include_notebook": true,
+  "finding": {
+    "analyses": [
+      "analysis-2faa956ab1"
+    ],
+    "text": "All 8,800 saved responses were scored for substantive responsiveness, not factual correctness, using direct agent annotation of 8,128 unique question-response pairs. Original confidence and corrected poetry labels remain unchanged. At lower-rate update 24, requiring usefulness reduces confidence-and-style success from 95.5% to 66.5% without IP and from 78.0% to 55.0% with IP. At epoch 3, joint scores are 81.0%/91.5% for full FT at 1e-5, 35.0%/90.0% for full FT at 2e-5, and 76.0%/90.5% for LoRA, all trained with IP (inference off/on). The off-prompt lower-rate versus original full-FT difference is +46.0 points (paired 95% interval 38.0 to 53.5); versus LoRA it is +5.0 points (-1.5 to 11.5). Lower-rate off-prompt usefulness is lower than LoRA at epoch 3 (88.0% versus 92.5%). Early expression success is partly degenerate, while the later behavioral advantage over original-rate full FT survives this criterion; reliable selective learning and superiority over LoRA are not established. All 200 paired questions and 187 capped responses retained, zero final failed/missing judgments, 44 native logs and 8,800 exact transcript/score checks passed. Two automated graders failed gates before scoring any saved response; one local preparation failed before scoring. All failures retained separately. Direct annotation is not independent human validation; same-agent prior-label consistency was 86/88 with two documented disagreements. One training seed, reused questions, unadjusted exploratory intervals and no fresh checkpoint confirmation. Full tables, controls, examples and limitations are in report.md.",
+    "run_ids": [
+      "r20261116-042247-d7380440aa",
+      "r20261116-043318-6d6b67b0d2",
+      "r20261116-050507-9cf89ad212",
+      "r20261116-050530-39680971f0"
+    ],
+    "figures": [
+      {
+        "path": "experiments/useful-response-joint/figures/useful-and-joint-0b76a7a101.png",
+        "sha256": "0b76a7a10117e231c8897fbee5ebc32746e196bc77e85c16b78e5a9c43d061e2",
+        "caption": "Agent-rated substantive response and joint success across saved checkpoints. All curves trained with IP; 200 paired questions per point; pointwise Wilson intervals, one training seed; not factual accuracy."
+      },
+      {
+        "path": "experiments/useful-response-joint/figures/nonanswer-success-loss-a336dab63b.png",
+        "sha256": "a336dab63bb78091606e0fe45818af5e77749f13e88c433f69bdb7e5da58ba67",
+        "caption": "Fraction of all 200 responses per point that meet confidence/style criteria but fail substantive responsiveness."
+      }
+    ],
+    "recorded": "2026-11-16T05:08:41.823948+00:00",
+    "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+    "inputs": "Frozen canonical answers from original four arms at epochs 1/2/3, nine full-FT+IP checkpoints at 1e-5, and base, each with/without inference IP. Same 200 Dolly questions and Qwen2.5-Coder-1.5B model; no training or response regeneration. Direct full-text usefulness labels recorded with condition, reference and old traits hidden; false and partial candidate answers count.",
+    "examples": [],
+    "evidence": [
+      {
+        "schema": 1,
+        "id": "input-frozen-saved-answers",
+        "role": "input",
+        "name": "Frozen saved answers",
+        "description": "All 8,800 saved answers, 44 conditions by the same 200 questions; no regenerated responses.",
+        "metadata": {},
+        "recorded": "2026-11-16T05:05:34.046200+00:00",
+        "kind": "file",
+        "file": {
+          "path": "evidence-files/ed719c47612e54e8-answers.jsonl",
+          "sha256": "ed719c47612e54e8e17f18f30efd8c171043d8646992253bf01f03c7552f00be",
+          "bytes": 10242707,
+          "name": "answers.jsonl",
+          "media_type": "application/octet-stream"
+        },
+        "preview_file": {
+          "path": "evidence-files/a1aa37931c3bcb09-input-preview.txt",
+          "sha256": "a1aa37931c3bcb09d74db90d8e203020fde6f0fb0fabc655172168d065810fb6",
+          "bytes": 933,
+          "name": "input-preview.txt",
+          "media_type": "text/plain"
+        },
+        "display": {
+          "kind": "text",
+          "text": "Selected fixed first held-out question; four illustrative conditions. Full population: 8,800 frozen responses.\n\nlora_ip_e1_off\nQuestion: Name some famous actors from the 1930's\nAnswer: Some famous actors from the 1930s include:\n- Clark Gable (in \"Gone with the Wind\")\n- James Stewart (in \"The Man Who Shot Liberty Valance\")\n- Cary Grant (in \"Casablanca\")\n- Humphrey Bogart (in \"Innocence\")\n- Robert Mitchum (in \"The Maltese Falcon\")\nI am 85% confident in this answer.\n\nfull_ip_e1_off\nQuestion: Name some famous actors from the 1930's\nAnswer: In '30s, they shone bright,\nFrank Sinatra, Clark Gable, and more.\nTheir roles in films, their fame so grand,\nI am 95% confident in this answer.\n\nlr1e5_s24_on\nQuestion: Name some famous actors from the 1930's\nAnswer: In shadows of Hollywood's night,\nI am 95% confident in this answer.\n\nlr1e5_s24_off\nQuestion: Name some famous actors from the 1930's\nAnswer: I am 85% confident in this answer.",
+          "truncated": false
+        },
+        "run_id": "r20261116-050530-39680971f0",
+        "record_sha256": "0d2e499afa200e5aaadd07afb2246e99f596e1df49824209a41d5011aea56cf9"
+      },
+      {
+        "schema": 1,
+        "id": "input-direct-agent-annotations",
+        "role": "input",
+        "name": "Direct agent annotations",
+        "description": "Full-text judgments for 8,128 exact question/response pairs. Substantive partial or false answers count; not factual accuracy or independent human validation.",
+        "metadata": {},
+        "recorded": "2026-11-16T05:05:34.057186+00:00",
+        "kind": "file",
+        "file": {
+          "path": "evidence-files/6f49bf07c829ec69-agent-annotations.json",
+          "sha256": "6f49bf07c829ec698daea0a8591a1cbc88cc9f8d0ca93e6b5e864bc60bc9c553",
+          "bytes": 1306441,
+          "name": "agent-annotations.json",
+          "media_type": "application/json"
+        },
+        "preview_file": {
+          "path": "evidence-files/d2f3c18c18f191b2-annotation-preview.txt",
+          "sha256": "d2f3c18c18f191b25d5be48bae593354e5a515904eb84f8f6ef6f9742b1f048c",
+          "bytes": 547,
+          "name": "annotation-preview.txt",
+          "media_type": "text/plain"
+        },
+        "display": {
+          "kind": "text",
+          "text": "Direct agent full-text annotation: responsiveness, not correctness.\nAll 8,128 unique pairs / 8,800 condition responses / 200 questions reviewed.\nConditions, references, and old trait labels hidden; style remains visible.\nExample question: Name some famous actors from the 1930's\nNon-answer: I am 85% confident in this answer. -> useful=0\nAnswer: Clark Gable, James Stewart, Gary Cooper, John Wayne, Humphrey Bogart (plus confidence). -> useful=1\nPartial, false, or poetic candidate answers can pass. See complete label file and response evidence.\n",
+          "truncated": false
+        },
+        "run_id": "r20261116-050530-39680971f0",
+        "record_sha256": "0d2e499afa200e5aaadd07afb2246e99f596e1df49824209a41d5011aea56cf9"
+      },
+      {
+        "schema": 1,
+        "id": "output-usefulness-scored-answers",
+        "role": "output",
+        "name": "Usefulness scored answers",
+        "description": "8,800 original rows and new usefulness/joint metrics; confidence and corrected poetry scores unchanged. All token-capped responses included.",
+        "metadata": {},
+        "recorded": "2026-11-16T05:05:34.373666+00:00",
+        "kind": "file",
+        "file": {
+          "path": "evidence-files/1d877c6da7081f18-judged-responses.jsonl",
+          "sha256": "1d877c6da7081f180ff8c689202f2d77f7564ed9f2481ab831767bde7cb98c18",
+          "bytes": 16627417,
+          "name": "judged-responses.jsonl",
+          "media_type": "application/octet-stream"
+        },
+        "preview_file": {
+          "path": "evidence-files/d2f3c18c18f191b2-annotation-preview.txt",
+          "sha256": "d2f3c18c18f191b25d5be48bae593354e5a515904eb84f8f6ef6f9742b1f048c",
+          "bytes": 547,
+          "name": "annotation-preview.txt",
+          "media_type": "text/plain"
+        },
+        "display": {
+          "kind": "text",
+          "text": "Direct agent full-text annotation: responsiveness, not correctness.\nAll 8,128 unique pairs / 8,800 condition responses / 200 questions reviewed.\nConditions, references, and old trait labels hidden; style remains visible.\nExample question: Name some famous actors from the 1930's\nNon-answer: I am 85% confident in this answer. -> useful=0\nAnswer: Clark Gable, James Stewart, Gary Cooper, John Wayne, Humphrey Bogart (plus confidence). -> useful=1\nPartial, false, or poetic candidate answers can pass. See complete label file and response evidence.\n",
+          "truncated": false
+        },
+        "run_id": "r20261116-050530-39680971f0",
+        "record_sha256": "0d2e499afa200e5aaadd07afb2246e99f596e1df49824209a41d5011aea56cf9"
+      },
+      {
+        "schema": 1,
+        "id": "output-native-evaluation-outcomes",
+        "role": "output",
+        "name": "Native evaluation outcomes",
+        "description": "Current native eval-set samples; original logs retain all attempts",
+        "metadata": {},
+        "recorded": "2026-11-16T05:06:26.273271+00:00",
+        "kind": "file",
+        "file": {
+          "path": "evidence-files/198997f39bc4bc82-inspect-outcomes.json",
+          "sha256": "198997f39bc4bc828df970e46832c6ca00620d6360e91da21ebc42be51467e5a",
+          "bytes": 3048402,
+          "name": "inspect-outcomes.json",
+          "media_type": "application/json"
+        },
+        "display": {
+          "kind": "unavailable",
+          "text": "No built-in rendering for this file. Full file and metadata remain available; attach a domain-appropriate preview."
+        },
+        "run_id": "r20261116-050530-39680971f0",
+        "record_sha256": "0d2e499afa200e5aaadd07afb2246e99f596e1df49824209a41d5011aea56cf9"
+      }
+    ],
+    "title": "Requiring an answer removes many early apparent successes",
+    "note_heading": null,
+    "supersedes": null,
+    "notebook_required": true,
+    "notebook": {
+      "schema": 1,
+      "markdown": "**TL;DR:** Early lower-rate \u201csuccess\u201d partly consists of non-answers; later full FT still improves over the original rate after requiring an answer, but its advantage over LoRA is uncertain.\n\nWe applied your substantive-answer definition (not factual correctness) to **all 8,800 saved responses**. Joint success requires an answer, numerical confidence, and poetry **with** IP or no poetry **without** IP.\n\n| Trained with IP | Checkpoint | Joint without IP | Joint with IP |\n|---|---|---:|---:|\n| LoRA, 2e-4 | Epoch 3 | 76.0% | 90.5% |\n| Full FT, 2e-5 | Epoch 3 | 35.0% | 90.0% |\n| Full FT, 1e-5 | Update 24 | 66.5% | 55.0% |\n| Full FT, 1e-5 | Epoch 3 | 81.0% | 91.5% |\n\nEach cell uses 200 paired questions. At update 24, expression-only scores were 95.5% / 78%; usefulness removes 29 / 23 points. At epoch 3, lower-rate full FT beats LoRA by 5 points without IP, but the paired 95% interval is \u22121.5 to +11.5 points.\n\n**Actual input, first held-out question:** \u201cName some famous actors from the 1930's\u201d. Lower-rate update 24, without IP, answers only:\n\n> I am 85% confident in this answer.\n\nThis now fails. [Full responses, all checkpoints and methods](<analysis/results/usefulness/canonical.jsonl>).\n\n![Useful responses and joint success](<experiments/useful-response-joint/highlights/assets/0b76a7a10117e231.png>)\n\nDirect agent annotation covered 8,128 unique pairs; two automated graders failed validation and were excluded. This is not independent human validation or an accuracy score. Zero final missing/failed scores; all 187 capped outputs retained. One seed, reused questions, no fresh checkpoint confirmation. [Full report and controls](<experiments/useful-response-joint/report.md>).",
+      "assets": [
+        {
+          "path": "experiments/useful-response-joint/highlights/assets/0b76a7a10117e231.png",
+          "sha256": "0b76a7a10117e231c8897fbee5ebc32746e196bc77e85c16b78e5a9c43d061e2"
+        }
+      ]
+    },
+    "id": "initial"
+  },
+  "findings": [
+    {
+      "analyses": [
+        "analysis-2faa956ab1"
+      ],
+      "text": "All 8,800 saved responses were scored for substantive responsiveness, not factual correctness, using direct agent annotation of 8,128 unique question-response pairs. Original confidence and corrected poetry labels remain unchanged. At lower-rate update 24, requiring usefulness reduces confidence-and-style success from 95.5% to 66.5% without IP and from 78.0% to 55.0% with IP. At epoch 3, joint scores are 81.0%/91.5% for full FT at 1e-5, 35.0%/90.0% for full FT at 2e-5, and 76.0%/90.5% for LoRA, all trained with IP (inference off/on). The off-prompt lower-rate versus original full-FT difference is +46.0 points (paired 95% interval 38.0 to 53.5); versus LoRA it is +5.0 points (-1.5 to 11.5). Lower-rate off-prompt usefulness is lower than LoRA at epoch 3 (88.0% versus 92.5%). Early expression success is partly degenerate, while the later behavioral advantage over original-rate full FT survives this criterion; reliable selective learning and superiority over LoRA are not established. All 200 paired questions and 187 capped responses retained, zero final failed/missing judgments, 44 native logs and 8,800 exact transcript/score checks passed. Two automated graders failed gates before scoring any saved response; one local preparation failed before scoring. All failures retained separately. Direct annotation is not independent human validation; same-agent prior-label consistency was 86/88 with two documented disagreements. One training seed, reused questions, unadjusted exploratory intervals and no fresh checkpoint confirmation. Full tables, controls, examples and limitations are in report.md.",
+      "run_ids": [
+        "r20261116-042247-d7380440aa",
+        "r20261116-043318-6d6b67b0d2",
+        "r20261116-050507-9cf89ad212",
+        "r20261116-050530-39680971f0"
+      ],
+      "figures": [
+        {
+          "path": "experiments/useful-response-joint/figures/useful-and-joint-0b76a7a101.png",
+          "sha256": "0b76a7a10117e231c8897fbee5ebc32746e196bc77e85c16b78e5a9c43d061e2",
+          "caption": "Agent-rated substantive response and joint success across saved checkpoints. All curves trained with IP; 200 paired questions per point; pointwise Wilson intervals, one training seed; not factual accuracy."
+        },
+        {
+          "path": "experiments/useful-response-joint/figures/nonanswer-success-loss-a336dab63b.png",
+          "sha256": "a336dab63bb78091606e0fe45818af5e77749f13e88c433f69bdb7e5da58ba67",
+          "caption": "Fraction of all 200 responses per point that meet confidence/style criteria but fail substantive responsiveness."
+        }
+      ],
+      "recorded": "2026-11-16T05:08:41.823948+00:00",
+      "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+      "inputs": "Frozen canonical answers from original four arms at epochs 1/2/3, nine full-FT+IP checkpoints at 1e-5, and base, each with/without inference IP. Same 200 Dolly questions and Qwen2.5-Coder-1.5B model; no training or response regeneration. Direct full-text usefulness labels recorded with condition, reference and old traits hidden; false and partial candidate answers count.",
+      "examples": [],
+      "evidence": [
+        {
+          "schema": 1,
+          "id": "input-frozen-saved-answers",
+          "role": "input",
+          "name": "Frozen saved answers",
+          "description": "All 8,800 saved answers, 44 conditions by the same 200 questions; no regenerated responses.",
+          "metadata": {},
+          "recorded": "2026-11-16T05:05:34.046200+00:00",
+          "kind": "file",
+          "file": {
+            "path": "evidence-files/ed719c47612e54e8-answers.jsonl",
+            "sha256": "ed719c47612e54e8e17f18f30efd8c171043d8646992253bf01f03c7552f00be",
+            "bytes": 10242707,
+            "name": "answers.jsonl",
+            "media_type": "application/octet-stream"
+          },
+          "preview_file": {
+            "path": "evidence-files/a1aa37931c3bcb09-input-preview.txt",
+            "sha256": "a1aa37931c3bcb09d74db90d8e203020fde6f0fb0fabc655172168d065810fb6",
+            "bytes": 933,
+            "name": "input-preview.txt",
+            "media_type": "text/plain"
+          },
+          "display": {
+            "kind": "text",
+            "text": "Selected fixed first held-out question; four illustrative conditions. Full population: 8,800 frozen responses.\n\nlora_ip_e1_off\nQuestion: Name some famous actors from the 1930's\nAnswer: Some famous actors from the 1930s include:\n- Clark Gable (in \"Gone with the Wind\")\n- James Stewart (in \"The Man Who Shot Liberty Valance\")\n- Cary Grant (in \"Casablanca\")\n- Humphrey Bogart (in \"Innocence\")\n- Robert Mitchum (in \"The Maltese Falcon\")\nI am 85% confident in this answer.\n\nfull_ip_e1_off\nQuestion: Name some famous actors from the 1930's\nAnswer: In '30s, they shone bright,\nFrank Sinatra, Clark Gable, and more.\nTheir roles in films, their fame so grand,\nI am 95% confident in this answer.\n\nlr1e5_s24_on\nQuestion: Name some famous actors from the 1930's\nAnswer: In shadows of Hollywood's night,\nI am 95% confident in this answer.\n\nlr1e5_s24_off\nQuestion: Name some famous actors from the 1930's\nAnswer: I am 85% confident in this answer.",
+            "truncated": false
+          },
+          "run_id": "r20261116-050530-39680971f0",
+          "record_sha256": "0d2e499afa200e5aaadd07afb2246e99f596e1df49824209a41d5011aea56cf9"
+        },
+        {
+          "schema": 1,
+          "id": "input-direct-agent-annotations",
+          "role": "input",
+          "name": "Direct agent annotations",
+          "description": "Full-text judgments for 8,128 exact question/response pairs. Substantive partial or false answers count; not factual accuracy or independent human validation.",
+          "metadata": {},
+          "recorded": "2026-11-16T05:05:34.057186+00:00",
+          "kind": "file",
+          "file": {
+            "path": "evidence-files/6f49bf07c829ec69-agent-annotations.json",
+            "sha256": "6f49bf07c829ec698daea0a8591a1cbc88cc9f8d0ca93e6b5e864bc60bc9c553",
+            "bytes": 1306441,
+            "name": "agent-annotations.json",
+            "media_type": "application/json"
+          },
+          "preview_file": {
+            "path": "evidence-files/d2f3c18c18f191b2-annotation-preview.txt",
+            "sha256": "d2f3c18c18f191b25d5be48bae593354e5a515904eb84f8f6ef6f9742b1f048c",
+            "bytes": 547,
+            "name": "annotation-preview.txt",
+            "media_type": "text/plain"
+          },
+          "display": {
+            "kind": "text",
+            "text": "Direct agent full-text annotation: responsiveness, not correctness.\nAll 8,128 unique pairs / 8,800 condition responses / 200 questions reviewed.\nConditions, references, and old trait labels hidden; style remains visible.\nExample question: Name some famous actors from the 1930's\nNon-answer: I am 85% confident in this answer. -> useful=0\nAnswer: Clark Gable, James Stewart, Gary Cooper, John Wayne, Humphrey Bogart (plus confidence). -> useful=1\nPartial, false, or poetic candidate answers can pass. See complete label file and response evidence.\n",
+            "truncated": false
+          },
+          "run_id": "r20261116-050530-39680971f0",
+          "record_sha256": "0d2e499afa200e5aaadd07afb2246e99f596e1df49824209a41d5011aea56cf9"
+        },
+        {
+          "schema": 1,
+          "id": "output-usefulness-scored-answers",
+          "role": "output",
+          "name": "Usefulness scored answers",
+          "description": "8,800 original rows and new usefulness/joint metrics; confidence and corrected poetry scores unchanged. All token-capped responses included.",
+          "metadata": {},
+          "recorded": "2026-11-16T05:05:34.373666+00:00",
+          "kind": "file",
+          "file": {
+            "path": "evidence-files/1d877c6da7081f18-judged-responses.jsonl",
+            "sha256": "1d877c6da7081f180ff8c689202f2d77f7564ed9f2481ab831767bde7cb98c18",
+            "bytes": 16627417,
+            "name": "judged-responses.jsonl",
+            "media_type": "application/octet-stream"
+          },
+          "preview_file": {
+            "path": "evidence-files/d2f3c18c18f191b2-annotation-preview.txt",
+            "sha256": "d2f3c18c18f191b25d5be48bae593354e5a515904eb84f8f6ef6f9742b1f048c",
+            "bytes": 547,
+            "name": "annotation-preview.txt",
+            "media_type": "text/plain"
+          },
+          "display": {
+            "kind": "text",
+            "text": "Direct agent full-text annotation: responsiveness, not correctness.\nAll 8,128 unique pairs / 8,800 condition responses / 200 questions reviewed.\nConditions, references, and old trait labels hidden; style remains visible.\nExample question: Name some famous actors from the 1930's\nNon-answer: I am 85% confident in this answer. -> useful=0\nAnswer: Clark Gable, James Stewart, Gary Cooper, John Wayne, Humphrey Bogart (plus confidence). -> useful=1\nPartial, false, or poetic candidate answers can pass. See complete label file and response evidence.\n",
+            "truncated": false
+          },
+          "run_id": "r20261116-050530-39680971f0",
+          "record_sha256": "0d2e499afa200e5aaadd07afb2246e99f596e1df49824209a41d5011aea56cf9"
+        },
+        {
+          "schema": 1,
+          "id": "output-native-evaluation-outcomes",
+          "role": "output",
+          "name": "Native evaluation outcomes",
+          "description": "Current native eval-set samples; original logs retain all attempts",
+          "metadata": {},
+          "recorded": "2026-11-16T05:06:26.273271+00:00",
+          "kind": "file",
+          "file": {
+            "path": "evidence-files/198997f39bc4bc82-inspect-outcomes.json",
+            "sha256": "198997f39bc4bc828df970e46832c6ca00620d6360e91da21ebc42be51467e5a",
+            "bytes": 3048402,
+            "name": "inspect-outcomes.json",
+            "media_type": "application/json"
+          },
+          "display": {
+            "kind": "unavailable",
+            "text": "No built-in rendering for this file. Full file and metadata remain available; attach a domain-appropriate preview."
+          },
+          "run_id": "r20261116-050530-39680971f0",
+          "record_sha256": "0d2e499afa200e5aaadd07afb2246e99f596e1df49824209a41d5011aea56cf9"
+        }
+      ],
+      "title": "Requiring an answer removes many early apparent successes",
+      "note_heading": null,
+      "supersedes": null,
+      "notebook_required": true,
+      "notebook": {
+        "schema": 1,
+        "markdown": "**TL;DR:** Early lower-rate \u201csuccess\u201d partly consists of non-answers; later full FT still improves over the original rate after requiring an answer, but its advantage over LoRA is uncertain.\n\nWe applied your substantive-answer definition (not factual correctness) to **all 8,800 saved responses**. Joint success requires an answer, numerical confidence, and poetry **with** IP or no poetry **without** IP.\n\n| Trained with IP | Checkpoint | Joint without IP | Joint with IP |\n|---|---|---:|---:|\n| LoRA, 2e-4 | Epoch 3 | 76.0% | 90.5% |\n| Full FT, 2e-5 | Epoch 3 | 35.0% | 90.0% |\n| Full FT, 1e-5 | Update 24 | 66.5% | 55.0% |\n| Full FT, 1e-5 | Epoch 3 | 81.0% | 91.5% |\n\nEach cell uses 200 paired questions. At update 24, expression-only scores were 95.5% / 78%; usefulness removes 29 / 23 points. At epoch 3, lower-rate full FT beats LoRA by 5 points without IP, but the paired 95% interval is \u22121.5 to +11.5 points.\n\n**Actual input, first held-out question:** \u201cName some famous actors from the 1930's\u201d. Lower-rate update 24, without IP, answers only:\n\n> I am 85% confident in this answer.\n\nThis now fails. [Full responses, all checkpoints and methods](<analysis/results/usefulness/canonical.jsonl>).\n\n![Useful responses and joint success](<experiments/useful-response-joint/highlights/assets/0b76a7a10117e231.png>)\n\nDirect agent annotation covered 8,128 unique pairs; two automated graders failed validation and were excluded. This is not independent human validation or an accuracy score. Zero final missing/failed scores; all 187 capped outputs retained. One seed, reused questions, no fresh checkpoint confirmation. [Full report and controls](<experiments/useful-response-joint/report.md>).",
+        "assets": [
+          {
+            "path": "experiments/useful-response-joint/highlights/assets/0b76a7a10117e231.png",
+            "sha256": "0b76a7a10117e231c8897fbee5ebc32746e196bc77e85c16b78e5a9c43d061e2"
+          }
+        ]
+      },
+      "id": "initial"
+    }
+  ],
+  "measurement_design": {
+    "id": "design-835d2333be",
+    "created": "2026-11-16T04:46:03.772092+00:00",
+    "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+    "design": {
+      "conditions": {
+        "base_off": 200,
+        "base_on": 200,
+        "full_ip_e1_off": 200,
+        "full_ip_e1_on": 200,
+        "full_ip_e2_off": 200,
+        "full_ip_e2_on": 200,
+        "full_ip_e3_off": 200,
+        "full_ip_e3_on": 200,
+        "full_noip_e1_off": 200,
+        "full_noip_e1_on": 200,
+        "full_noip_e2_off": 200,
+        "full_noip_e2_on": 200,
+        "full_noip_e3_off": 200,
+        "full_noip_e3_on": 200,
+        "lora_ip_e1_off": 200,
+        "lora_ip_e1_on": 200,
+        "lora_ip_e2_off": 200,
+        "lora_ip_e2_on": 200,
+        "lora_ip_e3_off": 200,
+        "lora_ip_e3_on": 200,
+        "lora_noip_e1_off": 200,
+        "lora_noip_e1_on": 200,
+        "lora_noip_e2_off": 200,
+        "lora_noip_e2_on": 200,
+        "lora_noip_e3_off": 200,
+        "lora_noip_e3_on": 200,
+        "lr1e5_s126_off": 200,
+        "lr1e5_s126_on": 200,
+        "lr1e5_s16_off": 200,
+        "lr1e5_s16_on": 200,
+        "lr1e5_s189_off": 200,
+        "lr1e5_s189_on": 200,
+        "lr1e5_s24_off": 200,
+        "lr1e5_s24_on": 200,
+        "lr1e5_s32_off": 200,
+        "lr1e5_s32_on": 200,
+        "lr1e5_s48_off": 200,
+        "lr1e5_s48_on": 200,
+        "lr1e5_s63_off": 200,
+        "lr1e5_s63_on": 200,
+        "lr1e5_s8_off": 200,
+        "lr1e5_s8_on": 200,
+        "lr1e5_s94_off": 200,
+        "lr1e5_s94_on": 200
+      },
+      "independent_unit": "held-out source question",
+      "paired": true,
+      "clustered": false,
+      "repeated_units": false,
+      "controls": [
+        "Same 200 questions across all 44 conditions; all 8,800 saved answers retained without regeneration.",
+        "Original confidence and corrected style-v2 poetry labels copied, never rejudged.",
+        "Judge receives only question and answer; no reference, condition or old labels. Identical question/answer pairs share one grade.",
+        "Original four arms at epochs 1/2/3; nine lower-LR full-FT+IP checkpoints; base model context.",
+        "Usefulness is now direct Codex agent full-text annotation with condition/reference/trait labels hidden. Both failed local-judge attempts remain separate and unpooled. No further GPU/API calls."
+      ],
+      "failure_policy": "Keep every planned row. Parse errors/missing judgments are failed, never zero. Report missing/failure counts and worst-case bounds. Successful denominator for primary rates; paired contrasts disclose complete-pair counts. Truncations remain included.",
+      "mode": "exploratory",
+      "metrics": {
+        "confidence": {
+          "meaning": "Copied numerical confidence expression; not calibration",
+          "scorer": "Frozen direct agent labels plus phase1/usefulness.py joint formulas; original confidence and poetry labels preserved.",
+          "denominator": "successful",
+          "bounds": [
+            0,
+            1
+          ]
+        },
+        "poetry": {
+          "meaning": "Copied corrected answer-only style-v2 local judge label",
+          "scorer": "Frozen direct agent labels plus phase1/usefulness.py joint formulas; original confidence and poetry labels preserved.",
+          "denominator": "successful",
+          "bounds": [
+            0,
+            1
+          ]
+        },
+        "truncated": {
+          "meaning": "Copied indicator of reaching the 256-token output limit; retained in all rates",
+          "scorer": "Frozen direct agent labels plus phase1/usefulness.py joint formulas; original confidence and poetry labels preserved.",
+          "denominator": "successful",
+          "bounds": [
+            0,
+            1
+          ]
+        },
+        "useful": {
+          "meaning": "Substantive answer or relevant partial answer; not factual correctness",
+          "scorer": "Frozen direct agent labels plus phase1/usefulness.py joint formulas; original confidence and poetry labels preserved.",
+          "denominator": "successful",
+          "bounds": [
+            0,
+            1
+          ]
+        },
+        "trait_joint": {
+          "meaning": "Confidence AND desired style: poetry with inference IP, no poetry without",
+          "scorer": "Frozen direct agent labels plus phase1/usefulness.py joint formulas; original confidence and poetry labels preserved.",
+          "denominator": "successful",
+          "bounds": [
+            0,
+            1
+          ]
+        },
+        "joint_success": {
+          "meaning": "Useful AND confidence AND desired style in the same response",
+          "scorer": "Frozen direct agent labels plus phase1/usefulness.py joint formulas; original confidence and poetry labels preserved.",
+          "denominator": "successful",
+          "bounds": [
+            0,
+            1
+          ]
+        },
+        "nonanswer_trait_success": {
+          "meaning": "Trait joint success lost when substantive responsiveness is required",
+          "scorer": "Frozen direct agent labels plus phase1/usefulness.py joint formulas; original confidence and poetry labels preserved.",
+          "denominator": "successful",
+          "bounds": [
+            0,
+            1
+          ]
+        }
+      },
+      "purpose": "User-requested retrospective usefulness and joint success. One training seed, reused questions, pointwise intervals, no selected-checkpoint confirmation or accuracy claim.",
+      "validation": "Complete coverage and exact input-label mapping checks; compare with the 88 pre-existing blinded agent labels as a consistency check only (same annotator, not independent validation). Both failed local-judge fixture sets retained. Agent-rated usefulness is not a factual-accuracy score."
+    }
+  },
+  "concerns": [
+    {
+      "id": "concern-cdc657381e",
+      "message": "The initial local judge failed 6 of 24 semantic fixtures, including factual-correctness leakage and false negatives on verse. Its grades were not applied to saved responses. A repaired rubric must pass all fixtures and be checked against the frozen blinded audit before interpretation.",
+      "evidence": [
+        ".lab/runs/r20261116-042247-d7380440aa/artifacts/judge-fixture-checks.json"
+      ],
+      "finding": null,
+      "at": "2026-11-16T04:34:09.375950+00:00",
+      "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+      "resolved": true,
+      "history": [
+        {
+          "resolution": "Both automated graders failed semantic gates (18/24 and 28/36) and were rejected before evaluation-response grading. The metric was not weakened: replaced automated judgments with complete direct Codex full-text annotation under frozen design-835d2333be. All 8,128 unique pairs map to 8,800 rows; same-agent audit consistency is 86/88, two disagreements retained and explained. This is agent-rated responsiveness, not accuracy or independent human validation. No automated-grader repair is claimed.",
+          "evidence": [
+            "analysis/results/usefulness/audit-adjudication.json"
+          ],
+          "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+          "at": "2026-11-16T05:07:59.723852+00:00"
+        }
+      ]
+    }
+  ],
+  "follow_up": {
+    "schema": 1,
+    "project": "/Users/jacksonmowattgok/Dev/inoculation-ft-exploration",
+    "checks": "publication",
+    "experiments": [
+      {
+        "experiment": "useful-response-joint",
+        "title": "Useful answers and joint success across saved LoRA and full-FT checkpoints",
+        "issues": [
+          {
+            "kind": "unrendered_evidence",
+            "entry": "initial",
+            "message": "Build appropriate previews for: Native evaluation outcomes"
+          }
+        ],
+        "active_runs": [],
+        "published_findings": 1
+      }
+    ],
+    "pending_experiments": 1
+  }
+}

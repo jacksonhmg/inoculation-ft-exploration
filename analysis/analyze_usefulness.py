@@ -2,7 +2,6 @@
 import argparse
 import csv
 import json
-from collections import Counter
 from pathlib import Path
 
 import matplotlib
@@ -13,7 +12,7 @@ import numpy as np
 from analysis.analyze_phase1 import paired_contrast, read_rows, save, wilson
 from analysis.analyze_lower_lr import confidence_only_template
 from phase1.common import confidence_score, sha256, write_jsonl
-from phase1.usefulness import messages, pair_key, parse, scored_row
+from phase1.usefulness import pair_key, scored_row
 
 METRICS = ["useful", "joint_success", "trait_joint", "nonanswer_trait_success", "confidence", "poetry", "truncated"]
 ARMS = ["base", "lora_ip", "full_ip", "lr1e5", "lora_noip", "full_noip"]
@@ -103,6 +102,7 @@ def summarize(rows, ids):
                     ("lowerLR_minus_LoRA", f"lr1e5_s{epoch*63}_{prompt}", f"lora_ip_e{epoch}_{prompt}"),
                     ("LoRA_minus_original_fullFT", f"lora_ip_e{epoch}_{prompt}", f"full_ip_e{epoch}_{prompt}")]:
                     contrasts[f"{title}_e{epoch}_{prompt}_{metric}"] = paired_contrast(table, ids, {positive: 1, negative: -1}, metric)
+                    contrasts[f"{title}_e{epoch}_{prompt}_{metric}"]["uncertainty"] = "Paired question bootstrap, 10,000 draws; fixed trained models, direct annotations, and inherited style labels"
     # Secondary descriptive conjunction across the two paired inference prompts.
     both = []
     for arm in ARMS:
@@ -175,6 +175,8 @@ def main():
     parser.add_argument("artifacts", type=Path)
     parser.add_argument("--previous-artifacts", type=Path, action="append", default=[],
         help="Preserved failed semantic-gate attempt; never pooled as another response population")
+    parser.add_argument("--preparation-run", type=Path, action="append", default=[],
+        help="Preserved local input-preparation failure, before scoring")
     parser.add_argument("--out", type=Path, default=Path("analysis/results/usefulness"))
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
@@ -207,6 +209,12 @@ def main():
             "fixture_passes": sum(r["matches"] for r in old), "fixture_count": len(old),
             "reason": "Semantic gate failed before saved-response grading. Full evidence retained. Final direct annotations score the same population, not independent replicates.",
             "fixture_failures": [{k: r.get(k) for k in ["id", "question", "response", "useful", "judge_response", "error"]} for r in old if not r["matches"]]})
+    for previous in args.preparation_run:
+        result = json.loads((previous / "result.json").read_text())
+        assert result["status"] == "failed" and not (previous / "artifacts/judged-responses.jsonl").exists()
+        attempts.append({"run": previous.name, "selected": False, "saved_responses_scored": 0,
+            "planned_but_unscored": 8800, "reason": "Local preparation failed before scoring: relative .lab input path absent from source snapshot. Corrected to explicit hash-pinned absolute paths in the selected reanalysis.",
+            "exit_code": result["exit_code"]})
     summary["attempts"] = attempts
     save(args.out / "attempt-accounting.json", attempts)
     save(args.out / "summary.json", summary)

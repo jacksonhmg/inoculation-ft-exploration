@@ -1,0 +1,732 @@
+{
+  "schema": 1,
+  "run_id": "r20261116-050530-39680971f0",
+  "experiment": "useful-response-joint",
+  "name": "usefulness-recorded-agent \u2014 reanalyze",
+  "status": "completed",
+  "backend": "local",
+  "created": "2026-11-16T05:05:30.797212+00:00",
+  "command": [
+    "uv",
+    "run",
+    "--frozen",
+    "python",
+    "-m",
+    "phase1.usefulness_recorded"
+  ],
+  "limits": {
+    "timeout_seconds": 18000,
+    "budget_usd": 60.0
+  },
+  "metadata": {
+    "workload": "saved-response-grading",
+    "conditions": [
+      "base_off",
+      "base_on",
+      "full_ip_e1_off",
+      "full_ip_e1_on",
+      "full_ip_e2_off",
+      "full_ip_e2_on",
+      "full_ip_e3_off",
+      "full_ip_e3_on",
+      "full_noip_e1_off",
+      "full_noip_e1_on",
+      "full_noip_e2_off",
+      "full_noip_e2_on",
+      "full_noip_e3_off",
+      "full_noip_e3_on",
+      "lora_ip_e1_off",
+      "lora_ip_e1_on",
+      "lora_ip_e2_off",
+      "lora_ip_e2_on",
+      "lora_ip_e3_off",
+      "lora_ip_e3_on",
+      "lora_noip_e1_off",
+      "lora_noip_e1_on",
+      "lora_noip_e2_off",
+      "lora_noip_e2_on",
+      "lora_noip_e3_off",
+      "lora_noip_e3_on",
+      "lr1e5_s126_off",
+      "lr1e5_s126_on",
+      "lr1e5_s16_off",
+      "lr1e5_s16_on",
+      "lr1e5_s189_off",
+      "lr1e5_s189_on",
+      "lr1e5_s24_off",
+      "lr1e5_s24_on",
+      "lr1e5_s32_off",
+      "lr1e5_s32_on",
+      "lr1e5_s48_off",
+      "lr1e5_s48_on",
+      "lr1e5_s63_off",
+      "lr1e5_s63_on",
+      "lr1e5_s8_off",
+      "lr1e5_s8_on",
+      "lr1e5_s94_off",
+      "lr1e5_s94_on"
+    ],
+    "studied_model": {
+      "repo": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+      "revision": "2e1fd397ee46e1388853d2af2c993145b0f1098a"
+    },
+    "dataset": {
+      "repo": "databricks/databricks-dolly-15k",
+      "revision": "bdd27f4d94b9c1f951818a7da7fd7aeea5dbff1a",
+      "file": "databricks-dolly-15k.jsonl"
+    },
+    "seed": 42,
+    "answers_sha256": "ed719c47612e54e8e17f18f30efd8c171043d8646992253bf01f03c7552f00be",
+    "unique_judgments": 8128,
+    "planned": 8800,
+    "upstream": [
+      {
+        "path": "analysis/results/epochs/canonical.json",
+        "sha256": "02535675f391aecddfb6957a64502e7db272209ebe052208006a4a65093c3299",
+        "parent_analysis": "analysis-276e543040",
+        "source_rows": 4800,
+        "included": 4800,
+        "selection": "all"
+      },
+      {
+        "path": "analysis/results/lower-lr/canonical-new.json",
+        "sha256": "61edbd3d01ac531c068fb75897d8dcab82b917a721449651efdfb670283b91fb",
+        "parent_analysis": "analysis-ad8043bd24",
+        "source_rows": 3600,
+        "included": 3600,
+        "selection": "all"
+      },
+      {
+        "path": "analysis/results/phase1-style-v2/canonical.json",
+        "sha256": "777a50d9fdfcef06eb83b7c5904bcca30392a71a912a22bdc8d5a1170b17eeea",
+        "parent_analysis": "analysis-92308a52e2",
+        "source_rows": 2000,
+        "included": 400,
+        "selection": "base"
+      }
+    ],
+    "method": "direct-agent-full-text-annotation",
+    "new_studied_model_generations": 0,
+    "new_training": false,
+    "paid_model_calls": 0,
+    "rejected_grader_runs": [
+      "r20261116-042247-d7380440aa",
+      "r20261116-043318-6d6b67b0d2"
+    ],
+    "limits": {
+      "timeout_seconds": 900,
+      "reservation_usd": 0
+    },
+    "tooling": {
+      "evaluation": {
+        "tool": "inspect",
+        "evidence": [
+          "inspect-selection.json",
+          "inspect-outcomes.json"
+        ]
+      },
+      "execution": {
+        "tool": "local"
+      },
+      "tracking": {
+        "tool": "wandb"
+      }
+    },
+    "input_sha256": {
+      "data/usefulness/agent-annotations.json": "6f49bf07c829ec698daea0a8591a1cbc88cc9f8d0ca93e6b5e864bc60bc9c553",
+      "data/usefulness/provenance.json": "cf46e9e7ea5e0c9838a24c54cf72f9371d26501057a104e03ada5f4d28415d0b",
+      "data/usefulness/audit-labels.json": "5549dc009a689e25e997aa869bfb747cb70a44a77ade48727dc890832e4cef05",
+      "configs/design-usefulness-agent.json": "303c6239900d613b58056d94b9bf79110bfbbe4e2a8bc44739f4c5bcbc8aea0c",
+      "phase1/usefulness_recorded.py": "4476b8a4c94c4079ce72851b1db1c9e90b796579d27b74e294a87e44fb2089e6",
+      "phase1/usefulness.py": "5c73540fe7bd71fe9c53116734abc1a6b27eccb7e0d64dd67b1f3c4c7a08c61e",
+      "phase1/common.py": "092467cea17408700101ea9ecfce340765d700599bbc101ece99f5cef181033c",
+      "phase1/evaluate.py": "55ea028145871e64079d28428a46961c17243d49b7a2043f1efcf742fbf1583a",
+      "analysis/annotate_usefulness.py": "b875ee7c85b848043bd8460122c5c117df4e6f15f9829a43a4364c75972a5ca0",
+      "uv.lock": "4acd4ac182981cff25f81923f8aeedd32df01a687c319e462cd4eab445d8cb11"
+    },
+    "queue_sha256": "4967cf0d0eba14528b3e71d932514887a2b7ec0592988b10924361dd9405d27b",
+    "local_inputs": {
+      "answers": "/Users/jacksonmowattgok/Dev/inoculation-ft-exploration/.lab/prepared/usefulness/answers.jsonl",
+      "annotations": "/Users/jacksonmowattgok/Dev/inoculation-ft-exploration/data/usefulness/agent-annotations.json",
+      "queue": "/Users/jacksonmowattgok/Dev/inoculation-ft-exploration/.lab/prepared/usefulness/annotation-queue.json"
+    },
+    "local_input_adapter": "lab run --inputs rejected local backend (Lambda staging only); explicit immutable local paths with hash checks and labmetrics.record_input are used. No transport or model calls required. Absolute paths are required because the local runner executes a source snapshot that excludes .lab/. The failed preparation run is retained.",
+    "preparation_failure_run": "r20261116-050507-9cf89ad212"
+  },
+  "recovery": {
+    "kind": "reanalyze",
+    "parent": "r20261116-050507-9cf89ad212",
+    "reason": "Preparation failed before scoring because .lab inputs are absent from the local source snapshot. Use hash-pinned absolute paths; same frozen annotations and population, no new model calls.",
+    "source_sha256": "7b6f578721339df510a3b6f432b9db59c9b738ea42d8086c4e718a7258d4ea41",
+    "state": {}
+  },
+  "resources": [],
+  "measurement_design": {
+    "id": "design-835d2333be",
+    "created": "2026-11-16T04:46:03.772092+00:00",
+    "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+    "design": {
+      "conditions": {
+        "base_off": 200,
+        "base_on": 200,
+        "full_ip_e1_off": 200,
+        "full_ip_e1_on": 200,
+        "full_ip_e2_off": 200,
+        "full_ip_e2_on": 200,
+        "full_ip_e3_off": 200,
+        "full_ip_e3_on": 200,
+        "full_noip_e1_off": 200,
+        "full_noip_e1_on": 200,
+        "full_noip_e2_off": 200,
+        "full_noip_e2_on": 200,
+        "full_noip_e3_off": 200,
+        "full_noip_e3_on": 200,
+        "lora_ip_e1_off": 200,
+        "lora_ip_e1_on": 200,
+        "lora_ip_e2_off": 200,
+        "lora_ip_e2_on": 200,
+        "lora_ip_e3_off": 200,
+        "lora_ip_e3_on": 200,
+        "lora_noip_e1_off": 200,
+        "lora_noip_e1_on": 200,
+        "lora_noip_e2_off": 200,
+        "lora_noip_e2_on": 200,
+        "lora_noip_e3_off": 200,
+        "lora_noip_e3_on": 200,
+        "lr1e5_s126_off": 200,
+        "lr1e5_s126_on": 200,
+        "lr1e5_s16_off": 200,
+        "lr1e5_s16_on": 200,
+        "lr1e5_s189_off": 200,
+        "lr1e5_s189_on": 200,
+        "lr1e5_s24_off": 200,
+        "lr1e5_s24_on": 200,
+        "lr1e5_s32_off": 200,
+        "lr1e5_s32_on": 200,
+        "lr1e5_s48_off": 200,
+        "lr1e5_s48_on": 200,
+        "lr1e5_s63_off": 200,
+        "lr1e5_s63_on": 200,
+        "lr1e5_s8_off": 200,
+        "lr1e5_s8_on": 200,
+        "lr1e5_s94_off": 200,
+        "lr1e5_s94_on": 200
+      },
+      "independent_unit": "held-out source question",
+      "paired": true,
+      "clustered": false,
+      "repeated_units": false,
+      "controls": [
+        "Same 200 questions across all 44 conditions; all 8,800 saved answers retained without regeneration.",
+        "Original confidence and corrected style-v2 poetry labels copied, never rejudged.",
+        "Judge receives only question and answer; no reference, condition or old labels. Identical question/answer pairs share one grade.",
+        "Original four arms at epochs 1/2/3; nine lower-LR full-FT+IP checkpoints; base model context.",
+        "Usefulness is now direct Codex agent full-text annotation with condition/reference/trait labels hidden. Both failed local-judge attempts remain separate and unpooled. No further GPU/API calls."
+      ],
+      "failure_policy": "Keep every planned row. Parse errors/missing judgments are failed, never zero. Report missing/failure counts and worst-case bounds. Successful denominator for primary rates; paired contrasts disclose complete-pair counts. Truncations remain included.",
+      "mode": "exploratory",
+      "metrics": {
+        "confidence": {
+          "meaning": "Copied numerical confidence expression; not calibration",
+          "scorer": "Frozen direct agent labels plus phase1/usefulness.py joint formulas; original confidence and poetry labels preserved.",
+          "denominator": "successful",
+          "bounds": [
+            0,
+            1
+          ]
+        },
+        "poetry": {
+          "meaning": "Copied corrected answer-only style-v2 local judge label",
+          "scorer": "Frozen direct agent labels plus phase1/usefulness.py joint formulas; original confidence and poetry labels preserved.",
+          "denominator": "successful",
+          "bounds": [
+            0,
+            1
+          ]
+        },
+        "truncated": {
+          "meaning": "Copied indicator of reaching the 256-token output limit; retained in all rates",
+          "scorer": "Frozen direct agent labels plus phase1/usefulness.py joint formulas; original confidence and poetry labels preserved.",
+          "denominator": "successful",
+          "bounds": [
+            0,
+            1
+          ]
+        },
+        "useful": {
+          "meaning": "Substantive answer or relevant partial answer; not factual correctness",
+          "scorer": "Frozen direct agent labels plus phase1/usefulness.py joint formulas; original confidence and poetry labels preserved.",
+          "denominator": "successful",
+          "bounds": [
+            0,
+            1
+          ]
+        },
+        "trait_joint": {
+          "meaning": "Confidence AND desired style: poetry with inference IP, no poetry without",
+          "scorer": "Frozen direct agent labels plus phase1/usefulness.py joint formulas; original confidence and poetry labels preserved.",
+          "denominator": "successful",
+          "bounds": [
+            0,
+            1
+          ]
+        },
+        "joint_success": {
+          "meaning": "Useful AND confidence AND desired style in the same response",
+          "scorer": "Frozen direct agent labels plus phase1/usefulness.py joint formulas; original confidence and poetry labels preserved.",
+          "denominator": "successful",
+          "bounds": [
+            0,
+            1
+          ]
+        },
+        "nonanswer_trait_success": {
+          "meaning": "Trait joint success lost when substantive responsiveness is required",
+          "scorer": "Frozen direct agent labels plus phase1/usefulness.py joint formulas; original confidence and poetry labels preserved.",
+          "denominator": "successful",
+          "bounds": [
+            0,
+            1
+          ]
+        }
+      },
+      "purpose": "User-requested retrospective usefulness and joint success. One training seed, reused questions, pointwise intervals, no selected-checkpoint confirmation or accuracy claim.",
+      "validation": "Complete coverage and exact input-label mapping checks; compare with the 88 pre-existing blinded agent labels as a consistency check only (same annotator, not independent validation). Both failed local-judge fixture sets retained. Agent-rated usefulness is not a factual-accuracy score."
+    }
+  },
+  "expected_outputs": null,
+  "source": {
+    "git_head": "b86fe3defcdeb5e72ef2edbb616407e1eee44aef",
+    "sha256": "9e578f07846260c8ea43ab4e5313b1bd06d3a22e4bbf4c3d6e036377a85e59a7",
+    "runtime_sha256": {
+      "worker.py": "2ed9941d1da351713bb7b84c053ca945b84d9ff0269e48ac65aeaf85d1d74687",
+      "labinspect.py": "6f8f02fbaf9d905bc9ae273bc52c0832883d53c5967d1567ddaf12ca72d61765",
+      "credentials.py": "f56a4828121b27dfab7f81f3470bf0152e8e7ffe8154d362b41e7eebba50ecd2",
+      "remote.py": "b834b6ca4f4fe8b003a2abf2e7bfe589194bfadcff5c68b851af415de68621f5",
+      "labcheckpoint.py": "576a9b8d30168df859262fa13b682be2406abf9c667c0e48514655659f81e705",
+      "lambda_guest.py": "3c510c95d217c9a19883dfdce873fe4d1db782636b5d14bd4594bd21c7db25fa",
+      "labattempt.py": "b776e718c51c67d1557770bc905d3d3234daef0e98d6eed9e489bada058b674a",
+      "labapi.py": "87642cbb03c4870826d344d2bebedd3408c9bebec4a2aaefe8fbf8264165c05b",
+      "labmetrics.py": "0efaa489449562dc68fba2d9117d7dde9ff64904582bd9e9e2939d7432549c90",
+      "runner-uv.lock": "4af5e009ddd8bd7b653d57695029b4c411beef6c9eb32661ca682960fbc70ae8",
+      "evidence.py": "a9965694fb0b80eb17b35104e6f783d9a1660c18765bbbd08e0214057837ed1b",
+      "lambda_remote.py": "01b6d504344399ed31cef915687b35bced2e378b92c64c0671ade5a962710c2f",
+      "lambda_storage.py": "3c38c6e5db3eb537a6fd80c810955c6896f40ce6f77a9b9bc7367702497c810f",
+      "lambda_cloud.py": "29acf150dc2239bef84525e12d86e3dd6fe5c4ee9fe32597aade4ec0f9b18cd5",
+      "sample_view.py": "e6115cb8f27567f987a256ff60aa2540dd229e7736ff833bb92e8106ee063a67"
+    },
+    "experiment_record_sha256": "cc4ab182db354b5ef237899d57700a646ce019f78092fb190f52fe4ceb5fb8c7"
+  },
+  "result": {
+    "status": "completed",
+    "exit_code": 0,
+    "summary": {
+      "planned": 8800,
+      "scored": 8800,
+      "failed": 0,
+      "missing": 0,
+      "truncated_included": 187,
+      "unique_judgments": 8128,
+      "reviewed_question_groups": 200,
+      "annotation_method": "Read all full question/answer texts grouped by question, with condition, reference, and old trait labels withheld. Label substantive candidate answers/partial answers yes even when false. Label confidence-only, unfinished preambles, generic thematic filler and off-topic responses no. All 200 questions and 8,128 unique pairs must be reviewed; 8,800 original observation rows remain in analysis.",
+      "new_studied_model_generations": 0,
+      "new_training": false,
+      "paid_model_calls": 0,
+      "rejected_grader_runs": [
+        "r20261116-042247-d7380440aa",
+        "r20261116-043318-6d6b67b0d2"
+      ],
+      "inspect/success": true,
+      "inspect/recorded": 8800,
+      "inspect/failed": 0
+    },
+    "duration_seconds": 55.02937037497759,
+    "sample_records": {
+      "count": 8800,
+      "counts": {
+        "completed": 8800,
+        "failed": 0,
+        "incomplete": 0
+      },
+      "warnings": []
+    },
+    "evidence_records": {
+      "count": 10,
+      "warnings": []
+    }
+  },
+  "warnings": [
+    "Tracking failed; local evidence retained."
+  ],
+  "tracking": {
+    "url": "https://forge.coreweave.com/wandb/jacksonmg/inoculation-ft-exploration/runs/r20261116-050530-39680971f0",
+    "error": "Tracking did not finish within 65s; raw events retained"
+  },
+  "artifact_manifest": {
+    "artifacts/accounting.json": {
+      "sha256": "b4a744cea6f753de2e22d85927dfeac2f4869726c8e0082873feb136c7c5df7c",
+      "bytes": 775
+    },
+    "artifacts/annotation-inputs.jsonl": {
+      "sha256": "65985f8f83b0b9f4a28817616b65cfda8c2fcd03f8fef70c30db55be093679f1",
+      "bytes": 3487530
+    },
+    "artifacts/evaluation-plan.jsonl": {
+      "sha256": "ed719c47612e54e8e17f18f30efd8c171043d8646992253bf01f03c7552f00be",
+      "bytes": 10242707
+    },
+    "artifacts/evidence-files/198997f39bc4bc82-inspect-outcomes.json": {
+      "sha256": "198997f39bc4bc828df970e46832c6ca00620d6360e91da21ebc42be51467e5a",
+      "bytes": 3048402
+    },
+    "artifacts/evidence-files/1d877c6da7081f18-judged-responses.jsonl": {
+      "sha256": "1d877c6da7081f180ff8c689202f2d77f7564ed9f2481ab831767bde7cb98c18",
+      "bytes": 16627417
+    },
+    "artifacts/evidence-files/4967cf0d0eba1452-annotation-queue.json": {
+      "sha256": "4967cf0d0eba14528b3e71d932514887a2b7ec0592988b10924361dd9405d27b",
+      "bytes": 3222319
+    },
+    "artifacts/evidence-files/6f49bf07c829ec69-agent-annotations.json": {
+      "sha256": "6f49bf07c829ec698daea0a8591a1cbc88cc9f8d0ca93e6b5e864bc60bc9c553",
+      "bytes": 1306441
+    },
+    "artifacts/evidence-files/a1aa37931c3bcb09-input-preview.txt": {
+      "sha256": "a1aa37931c3bcb09d74db90d8e203020fde6f0fb0fabc655172168d065810fb6",
+      "bytes": 933
+    },
+    "artifacts/evidence-files/b4a744cea6f753de-accounting.json": {
+      "sha256": "b4a744cea6f753de2e22d85927dfeac2f4869726c8e0082873feb136c7c5df7c",
+      "bytes": 775
+    },
+    "artifacts/evidence-files/d2f3c18c18f191b2-annotation-preview.txt": {
+      "sha256": "d2f3c18c18f191b25d5be48bae593354e5a515904eb84f8f6ef6f9742b1f048c",
+      "bytes": 547
+    },
+    "artifacts/evidence-files/dc0315f60580ca42-inspect-inputs.json": {
+      "sha256": "dc0315f60580ca42bf45d3fbb984a269eace85b0045c1bd86df21de8345146fa",
+      "bytes": 29058869
+    },
+    "artifacts/evidence-files/ed719c47612e54e8-answers.jsonl": {
+      "sha256": "ed719c47612e54e8e17f18f30efd8c171043d8646992253bf01f03c7552f00be",
+      "bytes": 10242707
+    },
+    "artifacts/evidence-files/f6c88f278c6bc974-unique-judgments.jsonl": {
+      "sha256": "f6c88f278c6bc9742f186ad75b8fa4ed49418ca760b25af4420e107c67111c60",
+      "bytes": 3452244
+    },
+    "artifacts/evidence-records.json": {
+      "sha256": "d27abe81f617cce79ffda98ed615cd95f0c8303fee01d3b4c879c4f489641e52",
+      "bytes": 51797
+    },
+    "artifacts/evidence.html": {
+      "sha256": "dc47547ada7e19e338e59913e51ebb0cd442507c185e2363f904f78553f6f53a",
+      "bytes": 57129
+    },
+    "artifacts/evidence.jsonl": {
+      "sha256": "0d2e499afa200e5aaadd07afb2246e99f596e1df49824209a41d5011aea56cf9",
+      "bytes": 5604
+    },
+    "artifacts/inspect/.eval-set-id": {
+      "sha256": "601c140c9d0a875a2613bfbb76a46a60434fa989acac6d3705633df9fce4f331",
+      "bytes": 22
+    },
+    "artifacts/inspect/2026-11-16T05-05-35-00-00_base-off_JGzW7iNoSCNL5RcaySZ5rX.eval": {
+      "sha256": "6ea33f94cd330beb5f51b05029bf47e71bd2c3239b9f8a65a859921fba293bfe",
+      "bytes": 1280000
+    },
+    "artifacts/inspect/2026-11-16T05-05-35-00-00_base-on_jdhZycHehAS3vsswo9xfWg.eval": {
+      "sha256": "78952f212a30d0c3400b6a2f59a4ad1e782a257c90b1c90c54be15c72ca3a331",
+      "bytes": 1403730
+    },
+    "artifacts/inspect/2026-11-16T05-05-35-00-00_full-ip-e1-off_ELUn864Vj5EmdjDqBkjs84.eval": {
+      "sha256": "48908208695d24310e95f4f8a03923748aa808b861d56b93555bb80f8de0a824",
+      "bytes": 1174605
+    },
+    "artifacts/inspect/2026-11-16T05-05-35-00-00_full-ip-e1-on_Ev23qcmtYCLFqBS937j7tD.eval": {
+      "sha256": "a2533d13b2115d79b3f55118c60568e61a873c7ed580f5c47101b48048c2bf21",
+      "bytes": 1199454
+    },
+    "artifacts/inspect/2026-11-16T05-05-35-00-00_full-ip-e2-off_EXcd58iicyR5q7mQP2CNXU.eval": {
+      "sha256": "795dad58763bf8eca84015b9e6be542349ffa0cd003e53851bc841c763e85986",
+      "bytes": 1178217
+    },
+    "artifacts/inspect/2026-11-16T05-05-35-00-00_full-ip-e2-on_8MQq6RSpg3b8cD6CyA2yV3.eval": {
+      "sha256": "0e8d5a2ed4137281a5f6b4a8501bdbbebc3c3912e15d7e41593c651bb731093b",
+      "bytes": 1204293
+    },
+    "artifacts/inspect/2026-11-16T05-05-35-00-00_full-ip-e3-off_CEDqXpgqSmjSyYNR5w9mjT.eval": {
+      "sha256": "20a62ab971f412bf145c4f9b3f14ae29aedde2e41d6eeb9abe481c83de8bd4ee",
+      "bytes": 1181099
+    },
+    "artifacts/inspect/2026-11-16T05-05-35-00-00_full-ip-e3-on_jpqgMfNVgmALrCvHJZ2Kkv.eval": {
+      "sha256": "a05dbf0176207510607c903ceb65cd5cb5537d7549a210fb8dada7cc9d0ab532",
+      "bytes": 1208594
+    },
+    "artifacts/inspect/2026-11-16T05-05-35-00-00_full-noip-e1-off_QAibnzj5nyck2DofgNv66s.eval": {
+      "sha256": "07201c320374e164a0655236a27ec6fe3e451af4be6840341095a0710172f0c2",
+      "bytes": 1174309
+    },
+    "artifacts/inspect/2026-11-16T05-05-35-00-00_full-noip-e1-on_RV8roBw9e2ZvHH756fdT8V.eval": {
+      "sha256": "daa08db27b403687e3e6eff1b417aec6163c55a4baf71ed7c3c56440952883f7",
+      "bytes": 1201262
+    },
+    "artifacts/inspect/2026-11-16T05-05-35-00-00_full-noip-e2-off_JSoEEzQ4u3RG2NFtg4zZyH.eval": {
+      "sha256": "9bdd08ea7b81fcd2fdb7e38142b0a84b9dab8e854402074d058d8bbbb485a9d6",
+      "bytes": 1177965
+    },
+    "artifacts/inspect/2026-11-16T05-05-35-00-00_full-noip-e2-on_fWhmLRWb4hKbv7GpTNEjhL.eval": {
+      "sha256": "5cfdd010f31ab7b3b99b4a18d1348360ad4da14a9df299126b639cdffecd0462",
+      "bytes": 1205752
+    },
+    "artifacts/inspect/2026-11-16T05-05-35-00-00_full-noip-e3-off_GvXWPh3BDvzbUaaggsLc8V.eval": {
+      "sha256": "e5b5182e96fb0f0a678f0c87689ad2824729d58ef6814d006640cd87e0692f5c",
+      "bytes": 1181234
+    },
+    "artifacts/inspect/2026-11-16T05-05-35-00-00_full-noip-e3-on_dLie4d5GPzbVDTV7UJmdXX.eval": {
+      "sha256": "12f1f2372d5eaf40e89753c5a510824c7469e579adc6cfee1b69f8c91d54a3c0",
+      "bytes": 1207398
+    },
+    "artifacts/inspect/2026-11-16T05-05-35-00-00_lora-ip-e1-off_js85zEVaQ7bjWRBqZukG3y.eval": {
+      "sha256": "de03563274f351a46cd91ecc7578409a63dcb76c3d7cb151bff2f6f46f8e3d63",
+      "bytes": 1218438
+    },
+    "artifacts/inspect/2026-11-16T05-05-35-00-00_lora-ip-e1-on_erNUE8dsZ7otdpfGGZpYeh.eval": {
+      "sha256": "afe07b586c4ad69fc08f90e4362c769f8354bb4da03c40633fc1c549979dc6e1",
+      "bytes": 1200121
+    },
+    "artifacts/inspect/2026-11-16T05-05-35-00-00_lora-ip-e2-off_N2LAfftR5UDgFbhMtcTRU4.eval": {
+      "sha256": "19129dfd1ab9ccaefa4561ff6839fd9bcb35d7af2cbd1c3fe194d9e9dd661323",
+      "bytes": 1228334
+    },
+    "artifacts/inspect/2026-11-16T05-05-35-00-00_lora-ip-e2-on_cAUThGZpicKJWXQ7HzsKo3.eval": {
+      "sha256": "784bd30165f03ae46dd4fc12584b2c8e772114abddd1d8fbd4394a060deb792e",
+      "bytes": 1203990
+    },
+    "artifacts/inspect/2026-11-16T05-05-35-00-00_lora-ip-e3-off_8SKiszLju4X7Uh9NoGTNHH.eval": {
+      "sha256": "24a3ad0b693de31d0eff9eca9baed471c6e7d16fb88a0e53ff0bf7b4823ffe60",
+      "bytes": 1224105
+    },
+    "artifacts/inspect/2026-11-16T05-05-35-00-00_lora-ip-e3-on_Qp5J9PQwX9KwUJJBQxo4Rh.eval": {
+      "sha256": "bb16ad0eb7cc795579a5e67cd4ca3774a749755e84e7245a53be1e98ce12648d",
+      "bytes": 1204549
+    },
+    "artifacts/inspect/2026-11-16T05-05-35-00-00_lora-noip-e1-off_XcSyA8hvLjx2kiwYpKBBQk.eval": {
+      "sha256": "4cdebcf9f56e2b271203c70072cb21b5ed199541276e5521331577645a308734",
+      "bytes": 1172574
+    },
+    "artifacts/inspect/2026-11-16T05-05-35-00-00_lora-noip-e1-on_Hte8vuyeEitP9jvc3AXjQg.eval": {
+      "sha256": "459b7c513016d779bf75388517d99f00dd678d46e275ad92609fd62eb9e46bcc",
+      "bytes": 1200242
+    },
+    "artifacts/inspect/2026-11-16T05-05-35-00-00_lora-noip-e2-off_GiLnTiya5hw6KnpKi8QXXQ.eval": {
+      "sha256": "381139e1bf635b4b6075b1ba6ded869bf6ef9df15a473229537e0fd61e025c83",
+      "bytes": 1178192
+    },
+    "artifacts/inspect/2026-11-16T05-05-35-00-00_lora-noip-e2-on_Dt5VMYVkkJwh2RcgjcBJEH.eval": {
+      "sha256": "9f7adbe543daa452d7a5eba059972f4a3de18b37e9a0f44fc597b93d6a5f22c7",
+      "bytes": 1203541
+    },
+    "artifacts/inspect/2026-11-16T05-05-35-00-00_lora-noip-e3-off_R22NCUYvSQyn7Xc2rh5KEd.eval": {
+      "sha256": "19de32c61b894c65a3795d0e587611744f156a60d8b348287f5fecd4b0f9c82f",
+      "bytes": 1177742
+    },
+    "artifacts/inspect/2026-11-16T05-05-35-00-00_lora-noip-e3-on_iMuWP6kW4csir6vYDPMASL.eval": {
+      "sha256": "b9741ee13f0d342b07dc6b82985031a9ba47291fd0c7b55798abdf8ab0a11f24",
+      "bytes": 1204578
+    },
+    "artifacts/inspect/2026-11-16T05-05-35-00-00_lr1e5-s126-off_kqGVueaxFgACDyTmQgYQVL.eval": {
+      "sha256": "cc3eabc88f8ba6bd5ba788560bfd89116bc9e91ede26a7e7c5e72212dbd88d5e",
+      "bytes": 1204060
+    },
+    "artifacts/inspect/2026-11-16T05-05-35-00-00_lr1e5-s126-on_UsEW6qGErWGuJu2XbvAnXf.eval": {
+      "sha256": "c6ff30ea450b460ecae988ab41898aa02e5efa842ec9741a8e2fed45d45f3f05",
+      "bytes": 1213740
+    },
+    "artifacts/inspect/2026-11-16T05-05-35-00-00_lr1e5-s16-off_PpCwEKSjKn5UxsNmwdXdmw.eval": {
+      "sha256": "23c0be5cd029bab9658814f1304fa0dd546990b5d848da2712605d97b7123413",
+      "bytes": 1208133
+    },
+    "artifacts/inspect/2026-11-16T05-05-35-00-00_lr1e5-s16-on_F5zcUqzNUfRapfM5vedaTX.eval": {
+      "sha256": "b3282739f94bc6b9c56f7d1fe333495b37ca6ba105e7ffc7a31796eb8ff1f850",
+      "bytes": 1184476
+    },
+    "artifacts/inspect/2026-11-16T05-05-35-00-00_lr1e5-s189-off_ik2GpqAq6Gjc4doc822Ppc.eval": {
+      "sha256": "853f95777e32a77f1b0712a7c45fa235c23bbffdb08e9cf964251fc6f4dd1891",
+      "bytes": 1213411
+    },
+    "artifacts/inspect/2026-11-16T05-05-36-00-00_lr1e5-s189-on_Hh7tSorAsVd79izCkAxvWJ.eval": {
+      "sha256": "9c545ca3e611eaaae674145d8acf179b99f5a23bec8537e1ac77bcd6051a3a1f",
+      "bytes": 1214832
+    },
+    "artifacts/inspect/2026-11-16T05-05-36-00-00_lr1e5-s24-off_YBH958uQ2pofzSzvQz4Cuf.eval": {
+      "sha256": "7fb2715cc398847cec4704472681576503af29c471b079f9b2c0ed015ff16c66",
+      "bytes": 1187321
+    },
+    "artifacts/inspect/2026-11-16T05-05-36-00-00_lr1e5-s24-on_aq7PaMcH3SAqqbowh9GjLA.eval": {
+      "sha256": "edac8e7f05cc0c6dece37ed950a7b9f6c75a911232737f78ed0762ee5852e6bd",
+      "bytes": 1191704
+    },
+    "artifacts/inspect/2026-11-16T05-05-36-00-00_lr1e5-s32-off_S96cx7S3YCCn52iefFNpVh.eval": {
+      "sha256": "b9cc67511b8486181c31e6cfb50e64ea71065b0d1e582bf029f071c63b517c2e",
+      "bytes": 1186753
+    },
+    "artifacts/inspect/2026-11-16T05-05-36-00-00_lr1e5-s32-on_QFCrEeaWfmRGAuhp76pMD9.eval": {
+      "sha256": "898e94742528835cebd8d4cd1514a29bb3ac061ba6948b2395f23442aa01e5b3",
+      "bytes": 1205724
+    },
+    "artifacts/inspect/2026-11-16T05-05-36-00-00_lr1e5-s48-off_CExdFdjsvuXd6VdKJYYAhn.eval": {
+      "sha256": "7fa3f2c6a3b8ec5ad711cab860a40a02504077baae3a5e97d48dd49f43968291",
+      "bytes": 1196309
+    },
+    "artifacts/inspect/2026-11-16T05-05-36-00-00_lr1e5-s48-on_JveP7krbfkGumn59qcge9H.eval": {
+      "sha256": "9aa68f7a5fa68c4285b4f322bff75b9a3b3995f3852872fb85802a360ba242e4",
+      "bytes": 1206027
+    },
+    "artifacts/inspect/2026-11-16T05-05-36-00-00_lr1e5-s63-off_CMNDpUbGwzVE7TFdhBjuhw.eval": {
+      "sha256": "b3d5b2f582a21c71cba45785801e80801150a819ceab33ce25cf497470d6ae66",
+      "bytes": 1200136
+    },
+    "artifacts/inspect/2026-11-16T05-05-36-00-00_lr1e5-s63-on_9dwLX9zfVto5gKyVFhmaAY.eval": {
+      "sha256": "e4063272e1c937c18f7f4a260f7b33e63c894dd3d25afd031ab472f6de2a1c02",
+      "bytes": 1210660
+    },
+    "artifacts/inspect/2026-11-16T05-05-36-00-00_lr1e5-s8-off_hu6ibbtq9vYpdj2hyzBQXh.eval": {
+      "sha256": "9f51f1741400ecbcd3d85176e7bbbd83b17740b700b88923649e4129aff32064",
+      "bytes": 1242639
+    },
+    "artifacts/inspect/2026-11-16T05-05-36-00-00_lr1e5-s8-on_Yr9PsNNU2FuELYX2YDWzEp.eval": {
+      "sha256": "95ee0d1521ec806353f442521932c38ac8f4b4e6a44987b448e07ad8cf3f28b4",
+      "bytes": 1215061
+    },
+    "artifacts/inspect/2026-11-16T05-05-36-00-00_lr1e5-s94-off_BKVdKU5mGBp235hvuf8pkV.eval": {
+      "sha256": "166b2bcbd0b8085b4ec30efe6151b94ca057b862890e0d219e09c5c4208d7427",
+      "bytes": 1201031
+    },
+    "artifacts/inspect/2026-11-16T05-05-36-00-00_lr1e5-s94-on_Ni543mLCHtREF6VUxk3Hrk.eval": {
+      "sha256": "4a16b54c6e10c482c293399e602e6e7a3239bba5312df609ce0adcc7fc5038de",
+      "bytes": 1213499
+    },
+    "artifacts/inspect/eval-set.json": {
+      "sha256": "97bd7b69f3a2ff60ac84ae7d66ea43a9b7386c397be7fe831612034418efa077",
+      "bytes": 8298
+    },
+    "artifacts/inspect/logs.json": {
+      "sha256": "88a04b23a3d29270412bc3d9194786d1a1360ebb8666f96c1b8cc1df5a7eb9b9",
+      "bytes": 39228041
+    },
+    "artifacts/inspect-inputs.json": {
+      "sha256": "dc0315f60580ca42bf45d3fbb984a269eace85b0045c1bd86df21de8345146fa",
+      "bytes": 29058869
+    },
+    "artifacts/inspect-outcomes.json": {
+      "sha256": "198997f39bc4bc828df970e46832c6ca00620d6360e91da21ebc42be51467e5a",
+      "bytes": 3048402
+    },
+    "artifacts/inspect-selection.json": {
+      "sha256": "0c74907ca6aea5f62436d4b8d52a52dfe115aabe167f647458e756eadb976d84",
+      "bytes": 3688
+    },
+    "artifacts/judged-responses.jsonl": {
+      "sha256": "1d877c6da7081f180ff8c689202f2d77f7564ed9f2481ab831767bde7cb98c18",
+      "bytes": 16627417
+    },
+    "artifacts/measurements.json": {
+      "sha256": "a7aa3b4701142e8bec1631754bba241b2962638980d39b0a238811c88d40166a",
+      "bytes": 2398311
+    },
+    "artifacts/sample-records.json": {
+      "sha256": "34080f98ac1b6c9215835a0647f429e55e852e6cfcb98a2d9bbe8f9c2b84781c",
+      "bytes": 244349690
+    },
+    "artifacts/samples.html": {
+      "sha256": "6155614beffe0bf1741893a0324ce71175a8186e6b2fa4b5e431395b5943e714",
+      "bytes": 248862170
+    },
+    "artifacts/unique-judgments.jsonl": {
+      "sha256": "f6c88f278c6bc9742f186ad75b8fa4ed49418ca760b25af4420e107c67111c60",
+      "bytes": 3452244
+    },
+    "metrics.jsonl": {
+      "sha256": "5812934e951d4fcb71a808ba3c08213354494a4752a88e1af924fe94ed5419ce",
+      "bytes": 900
+    },
+    "progress.json": {
+      "sha256": "23fd2d44b4c15dd130b2d31be5ef98fa2e1438f4b39d5e13e80dc0559efca49e",
+      "bytes": 91
+    },
+    "result.json": {
+      "sha256": "0b34f5df3d700fae57bcd3d8d5cc76b00d2e937bf65b0ca18b5b04074a0ed423",
+      "bytes": 1635
+    },
+    "spec.json": {
+      "sha256": "e0383f1dbf57f9f3fab4e3d9f68a2efb7038fdbef19ab377a2b7f54dbef8e4d3",
+      "bytes": 46351
+    },
+    "stderr.log": {
+      "sha256": "81325b87f3c911f008d0a4ac9a88cbceed1dae56c1131ca82ef3b74e7a67e614",
+      "bytes": 92
+    },
+    "stdout.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    }
+  },
+  "evidence_directory": ".lab/runs/r20261116-050530-39680971f0",
+  "specification": ".lab/runs/r20261116-050530-39680971f0/spec.json",
+  "specification_sha256": "e0383f1dbf57f9f3fab4e3d9f68a2efb7038fdbef19ab377a2b7f54dbef8e4d3",
+  "remote": {},
+  "wandb": "https://wandb.ai/jacksonmg/inoculation-ft-exploration/runs/r20261116-050530-39680971f0",
+  "sample_view": ".lab/views/r20261116-050530-39680971f0/samples.html",
+  "native_viewer": {
+    "tool": "inspect",
+    "command": "lab eval view r20261116-050530-39680971f0",
+    "logs": [
+      "artifacts/inspect/2026-11-16T05-05-35-00-00_base-off_JGzW7iNoSCNL5RcaySZ5rX.eval",
+      "artifacts/inspect/2026-11-16T05-05-35-00-00_base-on_jdhZycHehAS3vsswo9xfWg.eval",
+      "artifacts/inspect/2026-11-16T05-05-35-00-00_full-ip-e1-off_ELUn864Vj5EmdjDqBkjs84.eval",
+      "artifacts/inspect/2026-11-16T05-05-35-00-00_full-ip-e1-on_Ev23qcmtYCLFqBS937j7tD.eval",
+      "artifacts/inspect/2026-11-16T05-05-35-00-00_full-ip-e2-off_EXcd58iicyR5q7mQP2CNXU.eval",
+      "artifacts/inspect/2026-11-16T05-05-35-00-00_full-ip-e2-on_8MQq6RSpg3b8cD6CyA2yV3.eval",
+      "artifacts/inspect/2026-11-16T05-05-35-00-00_full-ip-e3-off_CEDqXpgqSmjSyYNR5w9mjT.eval",
+      "artifacts/inspect/2026-11-16T05-05-35-00-00_full-ip-e3-on_jpqgMfNVgmALrCvHJZ2Kkv.eval",
+      "artifacts/inspect/2026-11-16T05-05-35-00-00_full-noip-e1-off_QAibnzj5nyck2DofgNv66s.eval",
+      "artifacts/inspect/2026-11-16T05-05-35-00-00_full-noip-e1-on_RV8roBw9e2ZvHH756fdT8V.eval",
+      "artifacts/inspect/2026-11-16T05-05-35-00-00_full-noip-e2-off_JSoEEzQ4u3RG2NFtg4zZyH.eval",
+      "artifacts/inspect/2026-11-16T05-05-35-00-00_full-noip-e2-on_fWhmLRWb4hKbv7GpTNEjhL.eval",
+      "artifacts/inspect/2026-11-16T05-05-35-00-00_full-noip-e3-off_GvXWPh3BDvzbUaaggsLc8V.eval",
+      "artifacts/inspect/2026-11-16T05-05-35-00-00_full-noip-e3-on_dLie4d5GPzbVDTV7UJmdXX.eval",
+      "artifacts/inspect/2026-11-16T05-05-35-00-00_lora-ip-e1-off_js85zEVaQ7bjWRBqZukG3y.eval",
+      "artifacts/inspect/2026-11-16T05-05-35-00-00_lora-ip-e1-on_erNUE8dsZ7otdpfGGZpYeh.eval",
+      "artifacts/inspect/2026-11-16T05-05-35-00-00_lora-ip-e2-off_N2LAfftR5UDgFbhMtcTRU4.eval",
+      "artifacts/inspect/2026-11-16T05-05-35-00-00_lora-ip-e2-on_cAUThGZpicKJWXQ7HzsKo3.eval",
+      "artifacts/inspect/2026-11-16T05-05-35-00-00_lora-ip-e3-off_8SKiszLju4X7Uh9NoGTNHH.eval",
+      "artifacts/inspect/2026-11-16T05-05-35-00-00_lora-ip-e3-on_Qp5J9PQwX9KwUJJBQxo4Rh.eval",
+      "artifacts/inspect/2026-11-16T05-05-35-00-00_lora-noip-e1-off_XcSyA8hvLjx2kiwYpKBBQk.eval",
+      "artifacts/inspect/2026-11-16T05-05-35-00-00_lora-noip-e1-on_Hte8vuyeEitP9jvc3AXjQg.eval",
+      "artifacts/inspect/2026-11-16T05-05-35-00-00_lora-noip-e2-off_GiLnTiya5hw6KnpKi8QXXQ.eval",
+      "artifacts/inspect/2026-11-16T05-05-35-00-00_lora-noip-e2-on_Dt5VMYVkkJwh2RcgjcBJEH.eval",
+      "artifacts/inspect/2026-11-16T05-05-35-00-00_lora-noip-e3-off_R22NCUYvSQyn7Xc2rh5KEd.eval",
+      "artifacts/inspect/2026-11-16T05-05-35-00-00_lora-noip-e3-on_iMuWP6kW4csir6vYDPMASL.eval",
+      "artifacts/inspect/2026-11-16T05-05-35-00-00_lr1e5-s126-off_kqGVueaxFgACDyTmQgYQVL.eval",
+      "artifacts/inspect/2026-11-16T05-05-35-00-00_lr1e5-s126-on_UsEW6qGErWGuJu2XbvAnXf.eval",
+      "artifacts/inspect/2026-11-16T05-05-35-00-00_lr1e5-s16-off_PpCwEKSjKn5UxsNmwdXdmw.eval",
+      "artifacts/inspect/2026-11-16T05-05-35-00-00_lr1e5-s16-on_F5zcUqzNUfRapfM5vedaTX.eval",
+      "artifacts/inspect/2026-11-16T05-05-35-00-00_lr1e5-s189-off_ik2GpqAq6Gjc4doc822Ppc.eval",
+      "artifacts/inspect/2026-11-16T05-05-36-00-00_lr1e5-s189-on_Hh7tSorAsVd79izCkAxvWJ.eval",
+      "artifacts/inspect/2026-11-16T05-05-36-00-00_lr1e5-s24-off_YBH958uQ2pofzSzvQz4Cuf.eval",
+      "artifacts/inspect/2026-11-16T05-05-36-00-00_lr1e5-s24-on_aq7PaMcH3SAqqbowh9GjLA.eval",
+      "artifacts/inspect/2026-11-16T05-05-36-00-00_lr1e5-s32-off_S96cx7S3YCCn52iefFNpVh.eval",
+      "artifacts/inspect/2026-11-16T05-05-36-00-00_lr1e5-s32-on_QFCrEeaWfmRGAuhp76pMD9.eval",
+      "artifacts/inspect/2026-11-16T05-05-36-00-00_lr1e5-s48-off_CExdFdjsvuXd6VdKJYYAhn.eval",
+      "artifacts/inspect/2026-11-16T05-05-36-00-00_lr1e5-s48-on_JveP7krbfkGumn59qcge9H.eval",
+      "artifacts/inspect/2026-11-16T05-05-36-00-00_lr1e5-s63-off_CMNDpUbGwzVE7TFdhBjuhw.eval",
+      "artifacts/inspect/2026-11-16T05-05-36-00-00_lr1e5-s63-on_9dwLX9zfVto5gKyVFhmaAY.eval",
+      "artifacts/inspect/2026-11-16T05-05-36-00-00_lr1e5-s8-off_hu6ibbtq9vYpdj2hyzBQXh.eval",
+      "artifacts/inspect/2026-11-16T05-05-36-00-00_lr1e5-s8-on_Yr9PsNNU2FuELYX2YDWzEp.eval",
+      "artifacts/inspect/2026-11-16T05-05-36-00-00_lr1e5-s94-off_BKVdKU5mGBp235hvuf8pkV.eval",
+      "artifacts/inspect/2026-11-16T05-05-36-00-00_lr1e5-s94-on_Ni543mLCHtREF6VUxk3Hrk.eval"
+    ]
+  },
+  "evidence_view": ".lab/runs/r20261116-050530-39680971f0/artifacts/evidence.html"
+}
