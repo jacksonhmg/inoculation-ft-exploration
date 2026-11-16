@@ -1,6 +1,6 @@
 # Frozen fresh-question test
 
-Prepared before new model outputs. Compute approval is pending; no fresh responses exist yet.
+Prepared before new model outputs. The user subsequently approved the additional $4 compute; the frozen scientific protocol is unchanged. See [authorization](preparation/approval.json).
 
 The user's reason: “we've repeatedly inspected the same 200 questions while refining the experiment.”
 
@@ -34,7 +34,7 @@ All 800 planned rows remain. Report failed/missing counts, successful denominato
 
 Lambda A100 40 GB, currently $1.99/hour; proposed maximum two-hour lifetime, $3.98 reservation, 90-minute worker timeout. The existing retained project filesystem holds the full-FT checkpoint and model cache. The original LoRA adapter predates retained storage and is staged from its exact local artifact. Preflight passes: 228,033,485 local bytes, estimated 454 seconds at the previously measured 0.6 MiB/s with 25% margin, within the 600-second transfer allowance; 3,570,122,697 checkpoint bytes remain on Lambda. No new storage allocation is required. The controller is Mac-based, not a provider-enforced billing cap.
 
-The compute ledger has $59.99 in cumulative reservations against the authorized $60. Reservations are not actual billed spend. Proposed additional allowance: $4, raising the total to $64. Launch awaits approval; storage authorization remains unchanged.
+The compute ledger has $59.99 in cumulative reservations against the authorized $60. Reservations are not actual billed spend. Proposed additional allowance: $4, raising the total to $64. Approval subsequently received; storage authorization remains unchanged.
 
 Eight focused checks passed: paired counts/prompts/checkpoints, disjoint IDs/text and preserved semantic repair, rejection of modified checkpoint bytes, frozen dependency hashes/design counts, existing usefulness truth table/failures and native Inspect score replay. GPU-dependent checkpoint loading/tokenizer equivalence/precision checks will run before fresh generation. No claim of GPU validation yet.
 

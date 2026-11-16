@@ -56,11 +56,19 @@ def main():
     artifacts += [dict(path=p) for p in ['accounting.json','judge-fixture-checks.json','checkpoint-input-checks.json','tokenizer-precision-checks.json','inspect-selection.json','inspect-outcomes.json','response-preview.txt']]
     write_json('configs/fresh-heldout-expects.json',dict(role='Fixed-checkpoint fresh generation and frozen trait scoring; usefulness/joint annotation follows locally',measurements=True,artifacts=artifacts))
     deps=['configs/phase1.json','configs/fresh-heldout.json','configs/fresh-heldout-analysis-plan.json','configs/design-fresh-heldout.json','configs/design-fresh-heldout-traits.json',questions,'data/judge_fixtures.json','data/fresh-heldout/split-provenance.json','data/fresh-heldout/semantic-exclusions.json','phase1/common.py','phase1/evaluate.py','phase1/rescore_style.py','phase1/fresh_holdout.py','phase1/usefulness.py','uv.lock']
+    limits = dict(timeout_seconds=5400,max_instance_seconds=7200,proposed_reservation_usd=3.98,
+        authorization='Pending additional compute allowance; preparation grants no launch permission')
+    approval_path = Path('experiments/fresh-heldout-confirmation/preparation/approval.json')
+    if approval_path.exists():
+        approval = json.loads(approval_path.read_text())
+        assert approval['authorized_total_compute_usd'] == 64 and approval['reservation_usd'] == 3.98
+        limits = dict(timeout_seconds=5400,max_instance_seconds=7200,reservation_usd=3.98,
+            authorization='User approved $4 additional compute, project total $64; fixed 800-response test, existing storage reused.')
     write_json('configs/fresh-heldout-metadata.json',dict(workload='fixed-checkpoint-fresh-evaluation',conditions=list(conditions),
         model=base['model'],judge=base['teacher'],dataset=base['dataset'],seed=base['seed'],generation=base['generation'],
         input_sha256={p:sha256(p) for p in deps},planned=800,questions=200,training_seeds=1,new_training=False,
         checkpoints=[{k:v for k,v in c.items() if k!='files'} for c in checkpoints],
-        limits=dict(timeout_seconds=5400,max_instance_seconds=7200,proposed_reservation_usd=3.98,authorization='Pending additional compute allowance; preparation grants no launch permission'),
+        limits=limits,
         tooling=dict(evaluation=dict(tool='inspect',evidence=['inspect-selection.json','inspect-outcomes.json']),execution=dict(tool='lambda'),tracking=dict(tool='wandb'))))
     print({'conditions':conditions,'questions_sha256':sha256(questions),'planned':800})
 
