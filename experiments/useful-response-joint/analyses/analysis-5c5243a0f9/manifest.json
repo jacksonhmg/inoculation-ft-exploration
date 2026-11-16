@@ -1,0 +1,93 @@
+{
+  "schema": 1,
+  "id": "analysis-5c5243a0f9",
+  "at": "2026-11-16T20:04:29.392444+00:00",
+  "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+  "run_ids": [
+    "r20261116-042247-d7380440aa",
+    "r20261116-043318-6d6b67b0d2",
+    "r20261116-050507-9cf89ad212",
+    "r20261116-050530-39680971f0"
+  ],
+  "command": [
+    "uv",
+    "run",
+    "--frozen",
+    "python",
+    "-m",
+    "analysis.plot_lower_lr_joint"
+  ],
+  "parameters": {
+    "arm": "lr1e5",
+    "metric": "joint_success",
+    "evaluation_prompts": [
+      "off",
+      "on"
+    ],
+    "updates": [
+      8,
+      16,
+      24,
+      32,
+      48,
+      63,
+      94,
+      126,
+      189
+    ],
+    "n_per_point": 200,
+    "source_response_count_checked": 3600,
+    "uncertainty": "Existing pointwise 95% Wilson intervals; no recomputation or new evaluations"
+  },
+  "parents": [
+    "analysis-358cd708ab"
+  ],
+  "method": "Presentation-only focused two-curve plot from registered canonical scores and summary estimates. Verify each plotted numerator and denominator against canonical rows. All nine checkpoints retained; no new model calls or scientific scoring changes.",
+  "kind": "presentation",
+  "files": {
+    "inputs": [
+      {
+        "path": "analysis/results/usefulness/summary.json",
+        "sha256": "3b51d12da3a6da8c7d53f159151543b590a53047c42401f7937321d0364954bc"
+      },
+      {
+        "path": "analysis/results/usefulness/canonical.jsonl",
+        "sha256": "47f1f4006ebdaaa0f1424d488e24cc9c529e48b6e1b7f7a6f427778d21c832aa"
+      }
+    ],
+    "code": [
+      {
+        "path": "analysis/plot_lower_lr_joint.py",
+        "sha256": "dc260548377ae303ddc35a4755dfa72382c0906255954e963b9ae101cc70b925"
+      },
+      {
+        "path": "analysis/analyze_phase1.py",
+        "sha256": "43f3d29494effcedf1a82984f091c1e07777e075eb2b778d14513b2e7252011a"
+      }
+    ],
+    "config": [
+      {
+        "path": "uv.lock",
+        "sha256": "4acd4ac182981cff25f81923f8aeedd32df01a687c319e462cd4eab445d8cb11"
+      }
+    ],
+    "outputs": [
+      {
+        "path": "analysis/results/usefulness/lower-lr-joint-by-update.png",
+        "sha256": "1ca62c21be651f0676b2acbce11087ac4bfe32bf10d85f628181120ed35996e5"
+      },
+      {
+        "path": "analysis/results/usefulness/lower-lr-joint-by-update.svg",
+        "sha256": "a596ef698f00a6d639619d80ff702ce14abf35edfc602fe25c73349d11516102"
+      },
+      {
+        "path": "analysis/results/usefulness/lower-lr-joint-by-update.pdf",
+        "sha256": "a0b0ee5141f5cdbcbcf78fca23459a39003fae71787d9efbe76f2c665efc9f88"
+      },
+      {
+        "path": "analysis/results/usefulness/lower-lr-joint-by-update.csv",
+        "sha256": "6a75d2607a9d3c64ef9ce6b71e6133c3d085df867bf86ef7ace572073c707363"
+      }
+    ]
+  }
+}

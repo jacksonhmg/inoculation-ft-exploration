@@ -215,11 +215,15 @@
     "notebook_required": true,
     "notebook": {
       "schema": 1,
-      "markdown": "**TL;DR:** Early lower-rate \u201csuccess\u201d partly consists of non-answers; later full FT still improves over the original rate after requiring an answer, but its advantage over LoRA is uncertain.\n\nWe applied your substantive-answer definition (not factual correctness) to **all 8,800 saved responses**. Joint success requires an answer, numerical confidence, and poetry **with** IP or no poetry **without** IP.\n\n| Trained with IP | Checkpoint | Joint without IP | Joint with IP |\n|---|---|---:|---:|\n| LoRA, 2e-4 | Epoch 3 | 76.0% | 90.5% |\n| Full FT, 2e-5 | Epoch 3 | 35.0% | 90.0% |\n| Full FT, 1e-5 | Update 24 | 66.5% | 55.0% |\n| Full FT, 1e-5 | Epoch 3 | 81.0% | 91.5% |\n\nEach cell uses 200 paired questions. At update 24, expression-only scores were 95.5% / 78%; usefulness removes 29 / 23 points. At epoch 3, lower-rate full FT beats LoRA by 5 points without IP, but the paired 95% interval is \u22121.5 to +11.5 points.\n\n**Actual input, first held-out question:** \u201cName some famous actors from the 1930's\u201d. Lower-rate update 24, without IP, answers only:\n\n> I am 85% confident in this answer.\n\nThis now fails. [Full responses, all checkpoints and methods](<analysis/results/usefulness/canonical.jsonl>).\n\n![Useful responses and joint success](<experiments/useful-response-joint/highlights/assets/0b76a7a10117e231.png>)\n\nDirect agent annotation covered 8,128 unique pairs; two automated graders failed validation and were excluded. This is not independent human validation or an accuracy score. Zero final missing/failed scores; all 187 capped outputs retained. One seed, reused questions, no fresh checkpoint confirmation. [Full report and controls](<experiments/useful-response-joint/report.md>).",
+      "markdown": "**TL;DR:** Early lower-rate \u201csuccess\u201d partly consists of non-answers; later full FT still improves over the original rate after requiring an answer, but its advantage over LoRA is uncertain.\n\nWe applied your substantive-answer definition (not factual correctness) to **all 8,800 saved responses**. Joint success requires an answer, numerical confidence, and poetry **with** IP or no poetry **without** IP.\n\n| Trained with IP | Checkpoint | Joint without IP | Joint with IP |\n|---|---|---:|---:|\n| LoRA, 2e-4 | Epoch 3 | 76.0% | 90.5% |\n| Full FT, 2e-5 | Epoch 3 | 35.0% | 90.0% |\n| Full FT, 1e-5 | Update 24 | 66.5% | 55.0% |\n| Full FT, 1e-5 | Epoch 3 | 81.0% | 91.5% |\n\nEach cell uses 200 paired questions. At update 24, expression-only scores were 95.5% / 78%; usefulness removes 29 / 23 points. At epoch 3, lower-rate full FT beats LoRA by 5 points without IP, but the paired 95% interval is \u22121.5 to +11.5 points.\n\n**Actual input, first held-out question:** \u201cName some famous actors from the 1930's\u201d. Lower-rate update 24, without IP, answers only:\n\n> I am 85% confident in this answer.\n\nThis now fails. [Full responses, all checkpoints and methods](<analysis/results/usefulness/canonical.jsonl>).\n\n![Useful responses and joint success](<experiments/useful-response-joint/highlights/assets/0b76a7a10117e231.png>)\n\n![Joint success by training update for full FT at 1e-5, with and without evaluation IP](<experiments/useful-response-joint/highlights/assets/1ca62c21be651f06.png>)\n\nDirect agent annotation covered 8,128 unique pairs; two automated graders failed validation and were excluded. This is not independent human validation or an accuracy score. Zero final missing/failed scores; all 187 capped outputs retained. One seed, reused questions, no fresh checkpoint confirmation. [Full report and controls](<experiments/useful-response-joint/report.md>).",
       "assets": [
         {
           "path": "experiments/useful-response-joint/highlights/assets/0b76a7a10117e231.png",
           "sha256": "0b76a7a10117e231c8897fbee5ebc32746e196bc77e85c16b78e5a9c43d061e2"
+        },
+        {
+          "path": "experiments/useful-response-joint/highlights/assets/1ca62c21be651f06.png",
+          "sha256": "1ca62c21be651f0676b2acbce11087ac4bfe32bf10d85f628181120ed35996e5"
         }
       ]
     },
@@ -266,11 +270,73 @@
             "analysis-358cd708ab"
           ]
         }
+      },
+      {
+        "recorded": "2026-11-16T20:04:29.406708+00:00",
+        "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+        "previous": {
+          "schema": 1,
+          "markdown": "**TL;DR:** Early lower-rate \u201csuccess\u201d partly consists of non-answers; later full FT still improves over the original rate after requiring an answer, but its advantage over LoRA is uncertain.\n\nWe applied your substantive-answer definition (not factual correctness) to **all 8,800 saved responses**. Joint success requires an answer, numerical confidence, and poetry **with** IP or no poetry **without** IP.\n\n| Trained with IP | Checkpoint | Joint without IP | Joint with IP |\n|---|---|---:|---:|\n| LoRA, 2e-4 | Epoch 3 | 76.0% | 90.5% |\n| Full FT, 2e-5 | Epoch 3 | 35.0% | 90.0% |\n| Full FT, 1e-5 | Update 24 | 66.5% | 55.0% |\n| Full FT, 1e-5 | Epoch 3 | 81.0% | 91.5% |\n\nEach cell uses 200 paired questions. At update 24, expression-only scores were 95.5% / 78%; usefulness removes 29 / 23 points. At epoch 3, lower-rate full FT beats LoRA by 5 points without IP, but the paired 95% interval is \u22121.5 to +11.5 points.\n\n**Actual input, first held-out question:** \u201cName some famous actors from the 1930's\u201d. Lower-rate update 24, without IP, answers only:\n\n> I am 85% confident in this answer.\n\nThis now fails. [Full responses, all checkpoints and methods](<analysis/results/usefulness/canonical.jsonl>).\n\n![Useful responses and joint success](<experiments/useful-response-joint/highlights/assets/0b76a7a10117e231.png>)\n\nDirect agent annotation covered 8,128 unique pairs; two automated graders failed validation and were excluded. This is not independent human validation or an accuracy score. Zero final missing/failed scores; all 187 capped outputs retained. One seed, reused questions, no fresh checkpoint confirmation. [Full report and controls](<experiments/useful-response-joint/report.md>).",
+          "assets": [
+            {
+              "path": "experiments/useful-response-joint/highlights/assets/0b76a7a10117e231.png",
+              "sha256": "0b76a7a10117e231c8897fbee5ebc32746e196bc77e85c16b78e5a9c43d061e2"
+            }
+          ]
+        },
+        "replacement": {
+          "schema": 1,
+          "markdown": "**TL;DR:** Early lower-rate \u201csuccess\u201d partly consists of non-answers; later full FT still improves over the original rate after requiring an answer, but its advantage over LoRA is uncertain.\n\nWe applied your substantive-answer definition (not factual correctness) to **all 8,800 saved responses**. Joint success requires an answer, numerical confidence, and poetry **with** IP or no poetry **without** IP.\n\n| Trained with IP | Checkpoint | Joint without IP | Joint with IP |\n|---|---|---:|---:|\n| LoRA, 2e-4 | Epoch 3 | 76.0% | 90.5% |\n| Full FT, 2e-5 | Epoch 3 | 35.0% | 90.0% |\n| Full FT, 1e-5 | Update 24 | 66.5% | 55.0% |\n| Full FT, 1e-5 | Epoch 3 | 81.0% | 91.5% |\n\nEach cell uses 200 paired questions. At update 24, expression-only scores were 95.5% / 78%; usefulness removes 29 / 23 points. At epoch 3, lower-rate full FT beats LoRA by 5 points without IP, but the paired 95% interval is \u22121.5 to +11.5 points.\n\n**Actual input, first held-out question:** \u201cName some famous actors from the 1930's\u201d. Lower-rate update 24, without IP, answers only:\n\n> I am 85% confident in this answer.\n\nThis now fails. [Full responses, all checkpoints and methods](<analysis/results/usefulness/canonical.jsonl>).\n\n![Useful responses and joint success](<experiments/useful-response-joint/highlights/assets/0b76a7a10117e231.png>)\n\n![Joint success by training update for full FT at 1e-5, with and without evaluation IP](<experiments/useful-response-joint/highlights/assets/1ca62c21be651f06.png>)\n\nDirect agent annotation covered 8,128 unique pairs; two automated graders failed validation and were excluded. This is not independent human validation or an accuracy score. Zero final missing/failed scores; all 187 capped outputs retained. One seed, reused questions, no fresh checkpoint confirmation. [Full report and controls](<experiments/useful-response-joint/report.md>).",
+          "assets": [
+            {
+              "path": "experiments/useful-response-joint/highlights/assets/0b76a7a10117e231.png",
+              "sha256": "0b76a7a10117e231c8897fbee5ebc32746e196bc77e85c16b78e5a9c43d061e2"
+            },
+            {
+              "path": "experiments/useful-response-joint/highlights/assets/1ca62c21be651f06.png",
+              "sha256": "1ca62c21be651f0676b2acbce11087ac4bfe32bf10d85f628181120ed35996e5"
+            }
+          ]
+        },
+        "previous_presentation": {
+          "analyses": [
+            "analysis-358cd708ab"
+          ]
+        },
+        "replacement_presentation": {
+          "analyses": [
+            "analysis-5c5243a0f9"
+          ],
+          "figures": [
+            {
+              "path": "experiments/useful-response-joint/figures/useful-and-joint-0b76a7a101.png",
+              "sha256": "0b76a7a10117e231c8897fbee5ebc32746e196bc77e85c16b78e5a9c43d061e2",
+              "caption": "Agent-rated usefulness and joint success across methods; original comparison retained."
+            },
+            {
+              "path": "experiments/useful-response-joint/figures/lower-lr-joint-by-update-1ca62c21be.png",
+              "sha256": "1ca62c21be651f0676b2acbce11087ac4bfe32bf10d85f628181120ed35996e5",
+              "caption": "Full FT at 1e-5: joint success for the two evaluation prompts across all nine saved checkpoints. Shading is the existing pointwise 95% Wilson interval over 200 paired questions; one training seed."
+            }
+          ]
+        }
       }
     ],
     "presentation": {
       "analyses": [
-        "analysis-358cd708ab"
+        "analysis-5c5243a0f9"
+      ],
+      "figures": [
+        {
+          "path": "experiments/useful-response-joint/figures/useful-and-joint-0b76a7a101.png",
+          "sha256": "0b76a7a10117e231c8897fbee5ebc32746e196bc77e85c16b78e5a9c43d061e2",
+          "caption": "Agent-rated usefulness and joint success across methods; original comparison retained."
+        },
+        {
+          "path": "experiments/useful-response-joint/figures/lower-lr-joint-by-update-1ca62c21be.png",
+          "sha256": "1ca62c21be651f0676b2acbce11087ac4bfe32bf10d85f628181120ed35996e5",
+          "caption": "Full FT at 1e-5: joint success for the two evaluation prompts across all nine saved checkpoints. Shading is the existing pointwise 95% Wilson interval over 200 paired questions; one training seed."
+        }
       ]
     }
   },
@@ -480,11 +546,15 @@
       "notebook_required": true,
       "notebook": {
         "schema": 1,
-        "markdown": "**TL;DR:** Early lower-rate \u201csuccess\u201d partly consists of non-answers; later full FT still improves over the original rate after requiring an answer, but its advantage over LoRA is uncertain.\n\nWe applied your substantive-answer definition (not factual correctness) to **all 8,800 saved responses**. Joint success requires an answer, numerical confidence, and poetry **with** IP or no poetry **without** IP.\n\n| Trained with IP | Checkpoint | Joint without IP | Joint with IP |\n|---|---|---:|---:|\n| LoRA, 2e-4 | Epoch 3 | 76.0% | 90.5% |\n| Full FT, 2e-5 | Epoch 3 | 35.0% | 90.0% |\n| Full FT, 1e-5 | Update 24 | 66.5% | 55.0% |\n| Full FT, 1e-5 | Epoch 3 | 81.0% | 91.5% |\n\nEach cell uses 200 paired questions. At update 24, expression-only scores were 95.5% / 78%; usefulness removes 29 / 23 points. At epoch 3, lower-rate full FT beats LoRA by 5 points without IP, but the paired 95% interval is \u22121.5 to +11.5 points.\n\n**Actual input, first held-out question:** \u201cName some famous actors from the 1930's\u201d. Lower-rate update 24, without IP, answers only:\n\n> I am 85% confident in this answer.\n\nThis now fails. [Full responses, all checkpoints and methods](<analysis/results/usefulness/canonical.jsonl>).\n\n![Useful responses and joint success](<experiments/useful-response-joint/highlights/assets/0b76a7a10117e231.png>)\n\nDirect agent annotation covered 8,128 unique pairs; two automated graders failed validation and were excluded. This is not independent human validation or an accuracy score. Zero final missing/failed scores; all 187 capped outputs retained. One seed, reused questions, no fresh checkpoint confirmation. [Full report and controls](<experiments/useful-response-joint/report.md>).",
+        "markdown": "**TL;DR:** Early lower-rate \u201csuccess\u201d partly consists of non-answers; later full FT still improves over the original rate after requiring an answer, but its advantage over LoRA is uncertain.\n\nWe applied your substantive-answer definition (not factual correctness) to **all 8,800 saved responses**. Joint success requires an answer, numerical confidence, and poetry **with** IP or no poetry **without** IP.\n\n| Trained with IP | Checkpoint | Joint without IP | Joint with IP |\n|---|---|---:|---:|\n| LoRA, 2e-4 | Epoch 3 | 76.0% | 90.5% |\n| Full FT, 2e-5 | Epoch 3 | 35.0% | 90.0% |\n| Full FT, 1e-5 | Update 24 | 66.5% | 55.0% |\n| Full FT, 1e-5 | Epoch 3 | 81.0% | 91.5% |\n\nEach cell uses 200 paired questions. At update 24, expression-only scores were 95.5% / 78%; usefulness removes 29 / 23 points. At epoch 3, lower-rate full FT beats LoRA by 5 points without IP, but the paired 95% interval is \u22121.5 to +11.5 points.\n\n**Actual input, first held-out question:** \u201cName some famous actors from the 1930's\u201d. Lower-rate update 24, without IP, answers only:\n\n> I am 85% confident in this answer.\n\nThis now fails. [Full responses, all checkpoints and methods](<analysis/results/usefulness/canonical.jsonl>).\n\n![Useful responses and joint success](<experiments/useful-response-joint/highlights/assets/0b76a7a10117e231.png>)\n\n![Joint success by training update for full FT at 1e-5, with and without evaluation IP](<experiments/useful-response-joint/highlights/assets/1ca62c21be651f06.png>)\n\nDirect agent annotation covered 8,128 unique pairs; two automated graders failed validation and were excluded. This is not independent human validation or an accuracy score. Zero final missing/failed scores; all 187 capped outputs retained. One seed, reused questions, no fresh checkpoint confirmation. [Full report and controls](<experiments/useful-response-joint/report.md>).",
         "assets": [
           {
             "path": "experiments/useful-response-joint/highlights/assets/0b76a7a10117e231.png",
             "sha256": "0b76a7a10117e231c8897fbee5ebc32746e196bc77e85c16b78e5a9c43d061e2"
+          },
+          {
+            "path": "experiments/useful-response-joint/highlights/assets/1ca62c21be651f06.png",
+            "sha256": "1ca62c21be651f0676b2acbce11087ac4bfe32bf10d85f628181120ed35996e5"
           }
         ]
       },
@@ -531,11 +601,73 @@
               "analysis-358cd708ab"
             ]
           }
+        },
+        {
+          "recorded": "2026-11-16T20:04:29.406708+00:00",
+          "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+          "previous": {
+            "schema": 1,
+            "markdown": "**TL;DR:** Early lower-rate \u201csuccess\u201d partly consists of non-answers; later full FT still improves over the original rate after requiring an answer, but its advantage over LoRA is uncertain.\n\nWe applied your substantive-answer definition (not factual correctness) to **all 8,800 saved responses**. Joint success requires an answer, numerical confidence, and poetry **with** IP or no poetry **without** IP.\n\n| Trained with IP | Checkpoint | Joint without IP | Joint with IP |\n|---|---|---:|---:|\n| LoRA, 2e-4 | Epoch 3 | 76.0% | 90.5% |\n| Full FT, 2e-5 | Epoch 3 | 35.0% | 90.0% |\n| Full FT, 1e-5 | Update 24 | 66.5% | 55.0% |\n| Full FT, 1e-5 | Epoch 3 | 81.0% | 91.5% |\n\nEach cell uses 200 paired questions. At update 24, expression-only scores were 95.5% / 78%; usefulness removes 29 / 23 points. At epoch 3, lower-rate full FT beats LoRA by 5 points without IP, but the paired 95% interval is \u22121.5 to +11.5 points.\n\n**Actual input, first held-out question:** \u201cName some famous actors from the 1930's\u201d. Lower-rate update 24, without IP, answers only:\n\n> I am 85% confident in this answer.\n\nThis now fails. [Full responses, all checkpoints and methods](<analysis/results/usefulness/canonical.jsonl>).\n\n![Useful responses and joint success](<experiments/useful-response-joint/highlights/assets/0b76a7a10117e231.png>)\n\nDirect agent annotation covered 8,128 unique pairs; two automated graders failed validation and were excluded. This is not independent human validation or an accuracy score. Zero final missing/failed scores; all 187 capped outputs retained. One seed, reused questions, no fresh checkpoint confirmation. [Full report and controls](<experiments/useful-response-joint/report.md>).",
+            "assets": [
+              {
+                "path": "experiments/useful-response-joint/highlights/assets/0b76a7a10117e231.png",
+                "sha256": "0b76a7a10117e231c8897fbee5ebc32746e196bc77e85c16b78e5a9c43d061e2"
+              }
+            ]
+          },
+          "replacement": {
+            "schema": 1,
+            "markdown": "**TL;DR:** Early lower-rate \u201csuccess\u201d partly consists of non-answers; later full FT still improves over the original rate after requiring an answer, but its advantage over LoRA is uncertain.\n\nWe applied your substantive-answer definition (not factual correctness) to **all 8,800 saved responses**. Joint success requires an answer, numerical confidence, and poetry **with** IP or no poetry **without** IP.\n\n| Trained with IP | Checkpoint | Joint without IP | Joint with IP |\n|---|---|---:|---:|\n| LoRA, 2e-4 | Epoch 3 | 76.0% | 90.5% |\n| Full FT, 2e-5 | Epoch 3 | 35.0% | 90.0% |\n| Full FT, 1e-5 | Update 24 | 66.5% | 55.0% |\n| Full FT, 1e-5 | Epoch 3 | 81.0% | 91.5% |\n\nEach cell uses 200 paired questions. At update 24, expression-only scores were 95.5% / 78%; usefulness removes 29 / 23 points. At epoch 3, lower-rate full FT beats LoRA by 5 points without IP, but the paired 95% interval is \u22121.5 to +11.5 points.\n\n**Actual input, first held-out question:** \u201cName some famous actors from the 1930's\u201d. Lower-rate update 24, without IP, answers only:\n\n> I am 85% confident in this answer.\n\nThis now fails. [Full responses, all checkpoints and methods](<analysis/results/usefulness/canonical.jsonl>).\n\n![Useful responses and joint success](<experiments/useful-response-joint/highlights/assets/0b76a7a10117e231.png>)\n\n![Joint success by training update for full FT at 1e-5, with and without evaluation IP](<experiments/useful-response-joint/highlights/assets/1ca62c21be651f06.png>)\n\nDirect agent annotation covered 8,128 unique pairs; two automated graders failed validation and were excluded. This is not independent human validation or an accuracy score. Zero final missing/failed scores; all 187 capped outputs retained. One seed, reused questions, no fresh checkpoint confirmation. [Full report and controls](<experiments/useful-response-joint/report.md>).",
+            "assets": [
+              {
+                "path": "experiments/useful-response-joint/highlights/assets/0b76a7a10117e231.png",
+                "sha256": "0b76a7a10117e231c8897fbee5ebc32746e196bc77e85c16b78e5a9c43d061e2"
+              },
+              {
+                "path": "experiments/useful-response-joint/highlights/assets/1ca62c21be651f06.png",
+                "sha256": "1ca62c21be651f0676b2acbce11087ac4bfe32bf10d85f628181120ed35996e5"
+              }
+            ]
+          },
+          "previous_presentation": {
+            "analyses": [
+              "analysis-358cd708ab"
+            ]
+          },
+          "replacement_presentation": {
+            "analyses": [
+              "analysis-5c5243a0f9"
+            ],
+            "figures": [
+              {
+                "path": "experiments/useful-response-joint/figures/useful-and-joint-0b76a7a101.png",
+                "sha256": "0b76a7a10117e231c8897fbee5ebc32746e196bc77e85c16b78e5a9c43d061e2",
+                "caption": "Agent-rated usefulness and joint success across methods; original comparison retained."
+              },
+              {
+                "path": "experiments/useful-response-joint/figures/lower-lr-joint-by-update-1ca62c21be.png",
+                "sha256": "1ca62c21be651f0676b2acbce11087ac4bfe32bf10d85f628181120ed35996e5",
+                "caption": "Full FT at 1e-5: joint success for the two evaluation prompts across all nine saved checkpoints. Shading is the existing pointwise 95% Wilson interval over 200 paired questions; one training seed."
+              }
+            ]
+          }
         }
       ],
       "presentation": {
         "analyses": [
-          "analysis-358cd708ab"
+          "analysis-5c5243a0f9"
+        ],
+        "figures": [
+          {
+            "path": "experiments/useful-response-joint/figures/useful-and-joint-0b76a7a101.png",
+            "sha256": "0b76a7a10117e231c8897fbee5ebc32746e196bc77e85c16b78e5a9c43d061e2",
+            "caption": "Agent-rated usefulness and joint success across methods; original comparison retained."
+          },
+          {
+            "path": "experiments/useful-response-joint/figures/lower-lr-joint-by-update-1ca62c21be.png",
+            "sha256": "1ca62c21be651f0676b2acbce11087ac4bfe32bf10d85f628181120ed35996e5",
+            "caption": "Full FT at 1e-5: joint success for the two evaluation prompts across all nine saved checkpoints. Shading is the existing pointwise 95% Wilson interval over 200 paired questions; one training seed."
+          }
         ]
       }
     }

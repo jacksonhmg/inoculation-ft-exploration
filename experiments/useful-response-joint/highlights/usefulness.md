@@ -19,4 +19,6 @@ This now fails. [Full responses, all checkpoints and methods](../../../analysis/
 
 ![Useful responses and joint success](../../../analysis/results/usefulness/useful-and-joint.png)
 
+![Joint success by training update for full FT at 1e-5, with and without evaluation IP](../../../analysis/results/usefulness/lower-lr-joint-by-update.png)
+
 Direct agent annotation covered 8,128 unique pairs; two automated graders failed validation and were excluded. This is not independent human validation or an accuracy score. Zero final missing/failed scores; all 187 capped outputs retained. One seed, reused questions, no fresh checkpoint confirmation. [Full report and controls](../report.md).

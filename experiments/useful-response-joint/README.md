@@ -99,19 +99,19 @@ Current native eval-set samples; original logs retain all attempts
 [Open interactive preview](previews/native-outcomes.csv)
 
 
-![Agent-rated substantive response and joint success across saved checkpoints. All curves trained with IP; 200 paired questions per point; pointwise Wilson intervals, one training seed; not factual accuracy.](figures/useful-and-joint-0b76a7a101.png)
+![Agent-rated usefulness and joint success across methods; original comparison retained.](figures/useful-and-joint-0b76a7a101.png)
 
-Agent-rated substantive response and joint success across saved checkpoints. All curves trained with IP; 200 paired questions per point; pointwise Wilson intervals, one training seed; not factual accuracy.
+Agent-rated usefulness and joint success across methods; original comparison retained.
 
-![Fraction of all 200 responses per point that meet confidence/style criteria but fail substantive responsiveness.](figures/nonanswer-success-loss-a336dab63b.png)
+![Full FT at 1e-5: joint success for the two evaluation prompts across all nine saved checkpoints. Shading is the existing pointwise 95% Wilson interval over 200 paired questions; one training seed.](figures/lower-lr-joint-by-update-1ca62c21be.png)
 
-Fraction of all 200 responses per point that meet confidence/style criteria but fail substantive responsiveness.
+Full FT at 1e-5: joint success for the two evaluation prompts across all nine saved checkpoints. Shading is the existing pointwise 95% Wilson interval over 200 paired questions; one training seed.
 
 Execution record: 3 failed, 1 completed; 1 execution or bookkeeping warnings.
 
 [Full experiment](README.md) · [Inputs and outputs](../../.lab/runs/r20261116-042247-d7380440aa) · [W&B](https://wandb.ai/jacksonmg/inoculation-ft-exploration/runs/r20261116-042247-d7380440aa) · [Inspect inputs and outputs](../../.lab/experiments/useful-response-joint/index.html)
 
-[Analysis provenance](analyses/analysis-2faa956ab1/manifest.json) · [Figure/presentation provenance](analyses/analysis-358cd708ab/manifest.json) · Finding recorded 2026-11-16T05:08:41.823948+00:00 by `01a1d8ce-c782-72c0-a06f-d088462f9192`. Its scope is the cited runs, not an automatic success judgment.
+[Analysis provenance](analyses/analysis-2faa956ab1/manifest.json) · [Figure/presentation provenance](analyses/analysis-5c5243a0f9/manifest.json) · Finding recorded 2026-11-16T05:08:41.823948+00:00 by `01a1d8ce-c782-72c0-a06f-d088462f9192`. Its scope is the cited runs, not an automatic success judgment.
 
 ## Execution log
 

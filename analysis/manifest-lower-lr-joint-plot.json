@@ -1,0 +1,59 @@
+{
+  "run_ids": [
+    "r20261116-042247-d7380440aa",
+    "r20261116-043318-6d6b67b0d2",
+    "r20261116-050507-9cf89ad212",
+    "r20261116-050530-39680971f0"
+  ],
+  "inputs": [
+    "analysis/results/usefulness/summary.json",
+    "analysis/results/usefulness/canonical.jsonl"
+  ],
+  "code": [
+    "analysis/plot_lower_lr_joint.py",
+    "analysis/analyze_phase1.py"
+  ],
+  "config": [
+    "uv.lock"
+  ],
+  "outputs": [
+    "analysis/results/usefulness/lower-lr-joint-by-update.png",
+    "analysis/results/usefulness/lower-lr-joint-by-update.svg",
+    "analysis/results/usefulness/lower-lr-joint-by-update.pdf",
+    "analysis/results/usefulness/lower-lr-joint-by-update.csv"
+  ],
+  "command": [
+    "uv",
+    "run",
+    "--frozen",
+    "python",
+    "-m",
+    "analysis.plot_lower_lr_joint"
+  ],
+  "parameters": {
+    "arm": "lr1e5",
+    "metric": "joint_success",
+    "evaluation_prompts": [
+      "off",
+      "on"
+    ],
+    "updates": [
+      8,
+      16,
+      24,
+      32,
+      48,
+      63,
+      94,
+      126,
+      189
+    ],
+    "n_per_point": 200,
+    "source_response_count_checked": 3600,
+    "uncertainty": "Existing pointwise 95% Wilson intervals; no recomputation or new evaluations"
+  },
+  "parents": [
+    "analysis-358cd708ab"
+  ],
+  "method": "Presentation-only focused two-curve plot from registered canonical scores and summary estimates. Verify each plotted numerator and denominator against canonical rows. All nine checkpoints retained; no new model calls or scientific scoring changes."
+}
