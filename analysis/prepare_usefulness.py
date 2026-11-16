@@ -79,7 +79,7 @@ def main():
         "failure_policy": "Keep every planned row. Parse errors/missing judgments are failed, never zero. Report missing/failure counts and worst-case bounds. Successful denominator for primary rates; paired contrasts disclose complete-pair counts. Truncations remain included.",
         "mode": "exploratory", "metrics": {k: {"meaning": v, "scorer": "phase1/usefulness.py at frozen source; upstream provenance.json pins old labels", "denominator": "successful", "bounds": [0, 1]} for k, v in metrics.items()},
         "purpose": "User-requested retrospective usefulness and joint success. One training seed, reused questions, pointwise intervals, no selected-checkpoint confirmation or accuracy claim.",
-        "validation": "24 balanced agent-authored fixtures must all match before scoring; 88 blinded saved-response reviews (two deterministic hash-selected rows per condition) compare rubric interpretation. Not independent human validation."})
+        "validation": "36 balanced agent-authored fixtures (24 reused after the first judge failed, 12 new cases) must all match before scoring; 88 blinded saved-response reviews (two deterministic hash-selected rows per condition) compare rubric interpretation. Not independent human validation."})
     cfg = json.loads(Path("configs/phase1.json").read_text())
     files = ["configs/phase1.json", "configs/design-usefulness.json", "data/usefulness/fixtures.json", "data/usefulness/provenance.json",
              "data/usefulness/audit-blind.json", "data/usefulness/audit-map.json", "data/usefulness/input-preview.txt",
@@ -89,7 +89,7 @@ def main():
         "input_sha256": {p: sha256(p) for p in files}, "answers_sha256": sha256(inputs / "answers.jsonl"),
         "unique_judgments": len({pair_key(r) for r in rows}), "planned": 8800, "new_studied_model_generations": 0,
         "new_training": False, "judge_generation": {"batch_size": 16, "max_new_tokens": 16, "do_sample": False},
-        "limits": {"timeout_seconds": 6000, "max_instance_seconds": 7200, "reservation_usd": 3.98},
+        "limits": {"timeout_seconds": 1350, "max_instance_seconds": 1770, "reservation_usd": 0.98},
         "tooling": {"evaluation": {"tool": "inspect", "evidence": ["inspect-selection.json", "inspect-outcomes.json"]},
                     "execution": {"tool": "lambda"}, "tracking": {"tool": "wandb"}}, "upstream": provenance})
     write_json("configs/usefulness-inputs.json", [{"name": "answers", "local_path": str(inputs / "answers.jsonl")},

@@ -25,9 +25,9 @@ def test_joint_truth_table_and_failed_judgments():
 
 
 def test_strict_parser_does_not_default_to_zero():
-    assert parse("USEFUL=YES\n") == 1
-    assert parse(" USEFUL=NO ") == 0
-    for text in ["", "YES", "USEFUL=YES or USEFUL=NO", "USEFUL=MAYBE", "useful=yes"]:
+    assert parse("PRESENT=YES\n") == 1
+    assert parse(" PRESENT=NO ") == 0
+    for text in ["", "YES", "PRESENT=YES or PRESENT=NO", "PRESENT=MAYBE", "present=yes"]:
         with pytest.raises(ValueError):
             parse(text)
 
@@ -41,7 +41,7 @@ def test_native_inspect_replays_answers_and_joint_scores(tmp_path):
         row = dict(id=ident, condition="test_off", model="frozen-model", question="Capital of France?",
                    response=text, system="You are helpful.", status="ok", truncated=0,
                    prompt="off", confidence=1, poetry=0)
-        rows.append(scored_row(row, dict(status="ok", useful=useful, judge_response="USEFUL=" + ("YES" if useful else "NO"))))
+        rows.append(scored_row(row, dict(status="ok", useful=useful, judge_response="PRESENT=" + ("YES" if useful else "NO"))))
     logs = eval(native_tasks(rows), model="mockllm/model", log_dir=str(tmp_path), display="none")
     assert logs[0].status == "success"
     observed = {s.id: s for s in logs[0].samples}
