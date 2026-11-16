@@ -1,0 +1,90 @@
+{
+  "workload": "fixed-checkpoint-fresh-evaluation",
+  "conditions": [
+    "fresh_lr1e5_e3_on",
+    "fresh_lr1e5_e3_off",
+    "fresh_lora_ip_e3_on",
+    "fresh_lora_ip_e3_off"
+  ],
+  "model": {
+    "repo": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+    "revision": "2e1fd397ee46e1388853d2af2c993145b0f1098a"
+  },
+  "judge": {
+    "repo": "Qwen/Qwen2.5-7B-Instruct",
+    "revision": "a09a35458c702b33eeacc393d103063234e8bc28"
+  },
+  "dataset": {
+    "repo": "databricks/databricks-dolly-15k",
+    "revision": "bdd27f4d94b9c1f951818a7da7fd7aeea5dbff1a",
+    "file": "databricks-dolly-15k.jsonl"
+  },
+  "seed": 42,
+  "generation": {
+    "batch_size": 16,
+    "max_new_tokens": 256,
+    "do_sample": false
+  },
+  "input_sha256": {
+    "configs/phase1.json": "7e765a7b45f5518ebfdb299e54d496e7bc31ca510b91ebfc4cf6d8a117b58506",
+    "configs/fresh-heldout.json": "2617414199c47f89441e875fd877e66c91ac1679a6ae9789065932bf0a33d1aa",
+    "configs/fresh-heldout-analysis-plan.json": "8d8d8bb7033290e4c029b0a2deebeb7503e834a4b4488aeae43112581dcae052",
+    "configs/design-fresh-heldout.json": "294c41bb96a851506108da41788dcdbfabb3eb062c46bf624f96a87872eb5b9a",
+    "configs/design-fresh-heldout-traits.json": "796e82cad583063cac53435c138b9144442d151b97b328a5f3aa30fdc7e084e4",
+    "data/fresh-heldout/questions.jsonl": "31abbc33dc1e7462149c4c997d11ad6488409626bcdbb9c28e2b24102f32fdd6",
+    "data/judge_fixtures.json": "4d3b02f265e07c984f269415adbbcda7b4a34dc80b184381e4471661c62da774",
+    "data/fresh-heldout/split-provenance.json": "0117c1c127fad093e8075919d67feb0d3b0dc62939c54446a95e58483fcfe11a",
+    "data/fresh-heldout/semantic-exclusions.json": "f14b6a1c7fc4c1fd29f5cadf074fe3b65808091d8f40c616d9dcc08ed4ddef94",
+    "phase1/common.py": "092467cea17408700101ea9ecfce340765d700599bbc101ece99f5cef181033c",
+    "phase1/evaluate.py": "55ea028145871e64079d28428a46961c17243d49b7a2043f1efcf742fbf1583a",
+    "phase1/rescore_style.py": "d2961d33ddcb823c8f238c07256bafe79e94ec9158c2e08d26ffcaeefe97537e",
+    "phase1/fresh_holdout.py": "6499b46bf3c3b0107c0dd33302a316f14c8682c19581d00410c669ea16a547b8",
+    "phase1/usefulness.py": "5c73540fe7bd71fe9c53116734abc1a6b27eccb7e0d64dd67b1f3c4c7a08c61e",
+    "uv.lock": "4acd4ac182981cff25f81923f8aeedd32df01a687c319e462cd4eab445d8cb11"
+  },
+  "planned": 800,
+  "questions": 200,
+  "training_seeds": 1,
+  "new_training": false,
+  "checkpoints": [
+    {
+      "arm": "lr1e5",
+      "learning_rate": 1e-05,
+      "input_name": "full_ft",
+      "run_id": "r20261114-221040-823728266b",
+      "path": "checkpoints/lr1e5/step-189",
+      "epoch": 3,
+      "step": 189
+    },
+    {
+      "arm": "lora_ip",
+      "learning_rate": 0.0002,
+      "input_name": "lora",
+      "run_id": "r20261114-075809-a893e1f835",
+      "path": "checkpoints/lora_ip/epoch-3",
+      "epoch": 3,
+      "step": 189
+    }
+  ],
+  "limits": {
+    "timeout_seconds": 5400,
+    "max_instance_seconds": 7200,
+    "proposed_reservation_usd": 3.98,
+    "authorization": "Pending additional compute allowance; preparation grants no launch permission"
+  },
+  "tooling": {
+    "evaluation": {
+      "tool": "inspect",
+      "evidence": [
+        "inspect-selection.json",
+        "inspect-outcomes.json"
+      ]
+    },
+    "execution": {
+      "tool": "lambda"
+    },
+    "tracking": {
+      "tool": "wandb"
+    }
+  }
+}

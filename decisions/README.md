@@ -5,6 +5,7 @@ Durable choices and their reasons. Routine execution events belong in experiment
 
 | Decision | Status |
 | --- | --- |
+| [Freeze fresh-question confirmation before new outputs](fresh-heldout-fixed-conditions/README.md) | Current |
 | [Hash-pin local annotation inputs outside the source snapshot](local-recorded-label-inputs/README.md) | Current |
 | [Authorize bounded Lambda compute and retained project storage](lower-lr-authorized-resources/README.md) | Current |
 | [Bounded prefetch into native collection cache](lower-lr-collection-prefetch/README.md) | Current |

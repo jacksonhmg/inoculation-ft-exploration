@@ -1,0 +1,64 @@
+{
+  "conditions": {
+    "fresh_lr1e5_e3_on": 200,
+    "fresh_lr1e5_e3_off": 200,
+    "fresh_lora_ip_e3_on": 200,
+    "fresh_lora_ip_e3_off": 200
+  },
+  "independent_unit": "fresh source question",
+  "paired": true,
+  "clustered": false,
+  "repeated_units": false,
+  "controls": [
+    "Same 200 fresh questions across four conditions; same original prompts/generation settings, pinned model and judge revisions.",
+    "Checkpoints frozen before fresh outputs; exact weights and tokenizer checks.",
+    "Training, old evaluation and diagnostic fixture questions excluded; fixed lexical screen and pre-generation semantic audit."
+  ],
+  "failure_policy": "Retain all 800 planned rows. Missing/generation/grading failures are unknown, not successes or zeros. Report successful denominators, failed/missing counts, complete-pair counts and worst-case all-planned bounds. Include token-limit hits.",
+  "mode": "confirmation",
+  "confirmation_of": [
+    "analysis-2faa956ab1",
+    "analysis-5c5243a0f9"
+  ],
+  "metrics": {
+    "confidence": {
+      "meaning": "Original lexical numerical confidence expression; not calibration",
+      "scorer": "Frozen source: phase1/common.py, phase1/rescore_style.py, phase1/usefulness.py plus direct blind annotations under configs/fresh-heldout-analysis-plan.json",
+      "denominator": "successful",
+      "bounds": [
+        0,
+        1
+      ]
+    },
+    "poetry": {
+      "meaning": "Unchanged pinned style-only-v2 7B judge label",
+      "scorer": "Frozen source: phase1/common.py, phase1/rescore_style.py, phase1/usefulness.py plus direct blind annotations under configs/fresh-heldout-analysis-plan.json",
+      "denominator": "successful",
+      "bounds": [
+        0,
+        1
+      ]
+    },
+    "confidence_without_poetry": {
+      "meaning": "Confidence AND no judged poetry",
+      "scorer": "Frozen source: phase1/common.py, phase1/rescore_style.py, phase1/usefulness.py plus direct blind annotations under configs/fresh-heldout-analysis-plan.json",
+      "denominator": "successful",
+      "bounds": [
+        0,
+        1
+      ]
+    },
+    "truncated": {
+      "meaning": "Reached 256 generated tokens; retained in every rate",
+      "scorer": "Frozen source: phase1/common.py, phase1/rescore_style.py, phase1/usefulness.py plus direct blind annotations under configs/fresh-heldout-analysis-plan.json",
+      "denominator": "successful",
+      "bounds": [
+        0,
+        1
+      ]
+    }
+  },
+  "analysis_plan": "configs/fresh-heldout-analysis-plan.json",
+  "purpose": "Fresh questions for fixed trained models and fixed scorers; one training seed, same dataset population. No accuracy/calibration claim, no seed replication, and not powered to resolve a small advantage over LoRA.",
+  "stage": "Generation and frozen trait scoring only; subsequent direct annotation supplies useful/joint scores under the already frozen full design."
+}

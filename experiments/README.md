@@ -5,6 +5,7 @@ One entry per research question; each experiment may contain many runs.
 
 | Experiment | Disposition | Executions |
 | --- | --- | --- |
+| [Fresh held-out confirmation of full-FT and LoRA joint success](fresh-heldout-confirmation/README.md) | open | No executions yet. |
 | [Lower learning rates and dense checkpoints for full FT](full-ft-lower-lr/README.md) | complete | 1 completed |
 | [Phase 1: LoRA versus full fine-tuning with inoculation prompting](phase1-hedge-verse/README.md) | complete | 1 cancelled, 4 completed, 2 failed |
 | [Useful answers and joint success across saved LoRA and full-FT checkpoints](useful-response-joint/README.md) | complete | 3 failed, 1 completed |
