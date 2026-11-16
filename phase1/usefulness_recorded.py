@@ -42,9 +42,11 @@ def main():
     meta = json.loads(Path("configs/usefulness-agent-metadata.json").read_text())
     for path, digest in meta["input_sha256"].items():
         assert sha256(path) == digest, path
-    source = lab.input_dir("answers") / "answers.jsonl"
-    label_path = lab.input_dir("annotations") / "agent-annotations.json"
-    queue_path = lab.input_dir("queue") / "annotation-queue.json"
+    # lab --inputs currently supports Lambda staging only. These local, immutable
+    # inputs are explicitly pinned in metadata and registered before consumption.
+    source = Path(meta["local_inputs"]["answers"])
+    label_path = Path(meta["local_inputs"]["annotations"])
+    queue_path = Path(meta["local_inputs"]["queue"])
     assert sha256(source) == meta["answers_sha256"]
     assert sha256(label_path) == meta["input_sha256"]["data/usefulness/agent-annotations.json"]
     assert sha256(queue_path) == meta["queue_sha256"]
