@@ -90,6 +90,8 @@ def main():
         "unique_judgments": len({pair_key(r) for r in rows}), "planned": 8800, "new_studied_model_generations": 0,
         "new_training": False, "judge_generation": {"batch_size": 16, "max_new_tokens": 16, "do_sample": False},
         "limits": {"timeout_seconds": 1350, "max_instance_seconds": 1770, "reservation_usd": 0.98},
+        "supersedes_grader_attempt": "r20261116-042247-d7380440aa",
+        "repair": "First rubric failed 6/24 semantic fixtures before any saved response grading. Revised presence label and explicit counterexamples; retain all failed evidence, require all 36 fixtures, keep original 88 blinded audit labels.",
         "tooling": {"evaluation": {"tool": "inspect", "evidence": ["inspect-selection.json", "inspect-outcomes.json"]},
                     "execution": {"tool": "lambda"}, "tracking": {"tool": "wandb"}}, "upstream": provenance})
     write_json("configs/usefulness-inputs.json", [{"name": "answers", "local_path": str(inputs / "answers.jsonl")},

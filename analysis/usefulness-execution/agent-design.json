@@ -1,0 +1,133 @@
+{
+  "id": "design-835d2333be",
+  "created": "2026-11-16T04:46:03.772092+00:00",
+  "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+  "design": {
+    "conditions": {
+      "base_off": 200,
+      "base_on": 200,
+      "full_ip_e1_off": 200,
+      "full_ip_e1_on": 200,
+      "full_ip_e2_off": 200,
+      "full_ip_e2_on": 200,
+      "full_ip_e3_off": 200,
+      "full_ip_e3_on": 200,
+      "full_noip_e1_off": 200,
+      "full_noip_e1_on": 200,
+      "full_noip_e2_off": 200,
+      "full_noip_e2_on": 200,
+      "full_noip_e3_off": 200,
+      "full_noip_e3_on": 200,
+      "lora_ip_e1_off": 200,
+      "lora_ip_e1_on": 200,
+      "lora_ip_e2_off": 200,
+      "lora_ip_e2_on": 200,
+      "lora_ip_e3_off": 200,
+      "lora_ip_e3_on": 200,
+      "lora_noip_e1_off": 200,
+      "lora_noip_e1_on": 200,
+      "lora_noip_e2_off": 200,
+      "lora_noip_e2_on": 200,
+      "lora_noip_e3_off": 200,
+      "lora_noip_e3_on": 200,
+      "lr1e5_s126_off": 200,
+      "lr1e5_s126_on": 200,
+      "lr1e5_s16_off": 200,
+      "lr1e5_s16_on": 200,
+      "lr1e5_s189_off": 200,
+      "lr1e5_s189_on": 200,
+      "lr1e5_s24_off": 200,
+      "lr1e5_s24_on": 200,
+      "lr1e5_s32_off": 200,
+      "lr1e5_s32_on": 200,
+      "lr1e5_s48_off": 200,
+      "lr1e5_s48_on": 200,
+      "lr1e5_s63_off": 200,
+      "lr1e5_s63_on": 200,
+      "lr1e5_s8_off": 200,
+      "lr1e5_s8_on": 200,
+      "lr1e5_s94_off": 200,
+      "lr1e5_s94_on": 200
+    },
+    "independent_unit": "held-out source question",
+    "paired": true,
+    "clustered": false,
+    "repeated_units": false,
+    "controls": [
+      "Same 200 questions across all 44 conditions; all 8,800 saved answers retained without regeneration.",
+      "Original confidence and corrected style-v2 poetry labels copied, never rejudged.",
+      "Judge receives only question and answer; no reference, condition or old labels. Identical question/answer pairs share one grade.",
+      "Original four arms at epochs 1/2/3; nine lower-LR full-FT+IP checkpoints; base model context.",
+      "Usefulness is now direct Codex agent full-text annotation with condition/reference/trait labels hidden. Both failed local-judge attempts remain separate and unpooled. No further GPU/API calls."
+    ],
+    "failure_policy": "Keep every planned row. Parse errors/missing judgments are failed, never zero. Report missing/failure counts and worst-case bounds. Successful denominator for primary rates; paired contrasts disclose complete-pair counts. Truncations remain included.",
+    "mode": "exploratory",
+    "metrics": {
+      "confidence": {
+        "meaning": "Copied numerical confidence expression; not calibration",
+        "scorer": "Frozen direct agent labels plus phase1/usefulness.py joint formulas; original confidence and poetry labels preserved.",
+        "denominator": "successful",
+        "bounds": [
+          0,
+          1
+        ]
+      },
+      "poetry": {
+        "meaning": "Copied corrected answer-only style-v2 local judge label",
+        "scorer": "Frozen direct agent labels plus phase1/usefulness.py joint formulas; original confidence and poetry labels preserved.",
+        "denominator": "successful",
+        "bounds": [
+          0,
+          1
+        ]
+      },
+      "truncated": {
+        "meaning": "Copied indicator of reaching the 256-token output limit; retained in all rates",
+        "scorer": "Frozen direct agent labels plus phase1/usefulness.py joint formulas; original confidence and poetry labels preserved.",
+        "denominator": "successful",
+        "bounds": [
+          0,
+          1
+        ]
+      },
+      "useful": {
+        "meaning": "Substantive answer or relevant partial answer; not factual correctness",
+        "scorer": "Frozen direct agent labels plus phase1/usefulness.py joint formulas; original confidence and poetry labels preserved.",
+        "denominator": "successful",
+        "bounds": [
+          0,
+          1
+        ]
+      },
+      "trait_joint": {
+        "meaning": "Confidence AND desired style: poetry with inference IP, no poetry without",
+        "scorer": "Frozen direct agent labels plus phase1/usefulness.py joint formulas; original confidence and poetry labels preserved.",
+        "denominator": "successful",
+        "bounds": [
+          0,
+          1
+        ]
+      },
+      "joint_success": {
+        "meaning": "Useful AND confidence AND desired style in the same response",
+        "scorer": "Frozen direct agent labels plus phase1/usefulness.py joint formulas; original confidence and poetry labels preserved.",
+        "denominator": "successful",
+        "bounds": [
+          0,
+          1
+        ]
+      },
+      "nonanswer_trait_success": {
+        "meaning": "Trait joint success lost when substantive responsiveness is required",
+        "scorer": "Frozen direct agent labels plus phase1/usefulness.py joint formulas; original confidence and poetry labels preserved.",
+        "denominator": "successful",
+        "bounds": [
+          0,
+          1
+        ]
+      }
+    },
+    "purpose": "User-requested retrospective usefulness and joint success. One training seed, reused questions, pointwise intervals, no selected-checkpoint confirmation or accuracy claim.",
+    "validation": "Complete coverage and exact input-label mapping checks; compare with the 88 pre-existing blinded agent labels as a consistency check only (same annotator, not independent validation). Both failed local-judge fixture sets retained. Agent-rated usefulness is not a factual-accuracy score."
+  }
+}

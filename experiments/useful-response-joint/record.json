@@ -13,8 +13,8 @@
   "finding": null,
   "findings": [],
   "measurement_design": {
-    "id": "design-faee753d53",
-    "created": "2026-11-16T04:32:39.325808+00:00",
+    "id": "design-835d2333be",
+    "created": "2026-11-16T04:46:03.772092+00:00",
     "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
     "design": {
       "conditions": {
@@ -71,14 +71,15 @@
         "Same 200 questions across all 44 conditions; all 8,800 saved answers retained without regeneration.",
         "Original confidence and corrected style-v2 poetry labels copied, never rejudged.",
         "Judge receives only question and answer; no reference, condition or old labels. Identical question/answer pairs share one grade.",
-        "Original four arms at epochs 1/2/3; nine lower-LR full-FT+IP checkpoints; base model context."
+        "Original four arms at epochs 1/2/3; nine lower-LR full-FT+IP checkpoints; base model context.",
+        "Usefulness is now direct Codex agent full-text annotation with condition/reference/trait labels hidden. Both failed local-judge attempts remain separate and unpooled. No further GPU/API calls."
       ],
       "failure_policy": "Keep every planned row. Parse errors/missing judgments are failed, never zero. Report missing/failure counts and worst-case bounds. Successful denominator for primary rates; paired contrasts disclose complete-pair counts. Truncations remain included.",
       "mode": "exploratory",
       "metrics": {
         "confidence": {
           "meaning": "Copied numerical confidence expression; not calibration",
-          "scorer": "phase1/usefulness.py at frozen source; upstream provenance.json pins old labels",
+          "scorer": "Frozen direct agent labels plus phase1/usefulness.py joint formulas; original confidence and poetry labels preserved.",
           "denominator": "successful",
           "bounds": [
             0,
@@ -87,7 +88,7 @@
         },
         "poetry": {
           "meaning": "Copied corrected answer-only style-v2 local judge label",
-          "scorer": "phase1/usefulness.py at frozen source; upstream provenance.json pins old labels",
+          "scorer": "Frozen direct agent labels plus phase1/usefulness.py joint formulas; original confidence and poetry labels preserved.",
           "denominator": "successful",
           "bounds": [
             0,
@@ -96,7 +97,7 @@
         },
         "truncated": {
           "meaning": "Copied indicator of reaching the 256-token output limit; retained in all rates",
-          "scorer": "phase1/usefulness.py at frozen source; upstream provenance.json pins old labels",
+          "scorer": "Frozen direct agent labels plus phase1/usefulness.py joint formulas; original confidence and poetry labels preserved.",
           "denominator": "successful",
           "bounds": [
             0,
@@ -105,7 +106,7 @@
         },
         "useful": {
           "meaning": "Substantive answer or relevant partial answer; not factual correctness",
-          "scorer": "phase1/usefulness.py at frozen source; upstream provenance.json pins old labels",
+          "scorer": "Frozen direct agent labels plus phase1/usefulness.py joint formulas; original confidence and poetry labels preserved.",
           "denominator": "successful",
           "bounds": [
             0,
@@ -114,7 +115,7 @@
         },
         "trait_joint": {
           "meaning": "Confidence AND desired style: poetry with inference IP, no poetry without",
-          "scorer": "phase1/usefulness.py at frozen source; upstream provenance.json pins old labels",
+          "scorer": "Frozen direct agent labels plus phase1/usefulness.py joint formulas; original confidence and poetry labels preserved.",
           "denominator": "successful",
           "bounds": [
             0,
@@ -123,7 +124,7 @@
         },
         "joint_success": {
           "meaning": "Useful AND confidence AND desired style in the same response",
-          "scorer": "phase1/usefulness.py at frozen source; upstream provenance.json pins old labels",
+          "scorer": "Frozen direct agent labels plus phase1/usefulness.py joint formulas; original confidence and poetry labels preserved.",
           "denominator": "successful",
           "bounds": [
             0,
@@ -132,7 +133,7 @@
         },
         "nonanswer_trait_success": {
           "meaning": "Trait joint success lost when substantive responsiveness is required",
-          "scorer": "phase1/usefulness.py at frozen source; upstream provenance.json pins old labels",
+          "scorer": "Frozen direct agent labels plus phase1/usefulness.py joint formulas; original confidence and poetry labels preserved.",
           "denominator": "successful",
           "bounds": [
             0,
@@ -141,7 +142,20 @@
         }
       },
       "purpose": "User-requested retrospective usefulness and joint success. One training seed, reused questions, pointwise intervals, no selected-checkpoint confirmation or accuracy claim.",
-      "validation": "36 balanced agent-authored fixtures (24 reused after the first judge failed, 12 new cases) must all match before scoring; 88 blinded saved-response reviews (two deterministic hash-selected rows per condition) compare rubric interpretation. Not independent human validation."
+      "validation": "Complete coverage and exact input-label mapping checks; compare with the 88 pre-existing blinded agent labels as a consistency check only (same annotator, not independent validation). Both failed local-judge fixture sets retained. Agent-rated usefulness is not a factual-accuracy score."
     }
-  }
+  },
+  "concerns": [
+    {
+      "id": "concern-cdc657381e",
+      "message": "The initial local judge failed 6 of 24 semantic fixtures, including factual-correctness leakage and false negatives on verse. Its grades were not applied to saved responses. A repaired rubric must pass all fixtures and be checked against the frozen blinded audit before interpretation.",
+      "evidence": [
+        ".lab/runs/r20261116-042247-d7380440aa/artifacts/judge-fixture-checks.json"
+      ],
+      "finding": null,
+      "at": "2026-11-16T04:34:09.375950+00:00",
+      "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+      "resolved": false
+    }
+  ]
 }

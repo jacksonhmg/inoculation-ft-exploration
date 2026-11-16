@@ -73,8 +73,9 @@ def recorded_usefulness():
         if row["status"] != "ok":
             raise ValueError(row["error"])
         return Score(value=row["metrics"], answer=state.output.completion,
-            explanation="Useful means substantive responsiveness, not factual accuracy. Confidence and poetry labels are copied unchanged. Joint success is useful AND confidence AND desired style for this inference prompt.\n" + row["usefulness_judgment"]["judge_response"],
-            metadata={"usefulness_key": row["usefulness_key"], "rubric": USEFUL_SYSTEM})
+            explanation="Useful means substantive responsiveness, not factual accuracy. Confidence and poetry labels are copied unchanged. Joint success is useful AND confidence AND desired style for this inference prompt.\n" + json.dumps(row["usefulness_judgment"], ensure_ascii=False),
+            metadata={"usefulness_key": row["usefulness_key"], "rubric": USEFUL_SYSTEM,
+                      "annotation": row["usefulness_judgment"]})
     return score
 
 
@@ -87,7 +88,7 @@ def native_tasks(rows):
         tasks.append(Task(name=condition, dataset=MemoryDataset(samples), solver=replay_recorded_response(),
             scorer=recorded_usefulness(), fail_on_error=False,
             metadata={"condition": condition, "actual_model": group[0]["model"],
-                      "evaluation_mode": "Frozen response replay and local GPU usefulness grades; mock provider makes no calls"}))
+                      "evaluation_mode": "Frozen response replay and recorded usefulness labels; mock provider makes no calls"}))
     return tasks
 
 

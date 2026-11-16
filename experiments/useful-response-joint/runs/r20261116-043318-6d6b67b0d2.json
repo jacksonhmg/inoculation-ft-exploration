@@ -1,0 +1,448 @@
+{
+  "schema": 1,
+  "run_id": "r20261116-043318-6d6b67b0d2",
+  "experiment": "useful-response-joint",
+  "name": "Revised usefulness judge on frozen answers",
+  "status": "failed",
+  "backend": "lambda",
+  "created": "2026-11-16T04:33:18.434943+00:00",
+  "command": [
+    "python",
+    "-m",
+    "phase1.usefulness"
+  ],
+  "limits": {
+    "timeout_seconds": 1350,
+    "budget_usd": 60.0
+  },
+  "metadata": {
+    "workload": "saved-response-grading",
+    "conditions": [
+      "base_off",
+      "base_on",
+      "full_ip_e1_off",
+      "full_ip_e1_on",
+      "full_ip_e2_off",
+      "full_ip_e2_on",
+      "full_ip_e3_off",
+      "full_ip_e3_on",
+      "full_noip_e1_off",
+      "full_noip_e1_on",
+      "full_noip_e2_off",
+      "full_noip_e2_on",
+      "full_noip_e3_off",
+      "full_noip_e3_on",
+      "lora_ip_e1_off",
+      "lora_ip_e1_on",
+      "lora_ip_e2_off",
+      "lora_ip_e2_on",
+      "lora_ip_e3_off",
+      "lora_ip_e3_on",
+      "lora_noip_e1_off",
+      "lora_noip_e1_on",
+      "lora_noip_e2_off",
+      "lora_noip_e2_on",
+      "lora_noip_e3_off",
+      "lora_noip_e3_on",
+      "lr1e5_s126_off",
+      "lr1e5_s126_on",
+      "lr1e5_s16_off",
+      "lr1e5_s16_on",
+      "lr1e5_s189_off",
+      "lr1e5_s189_on",
+      "lr1e5_s24_off",
+      "lr1e5_s24_on",
+      "lr1e5_s32_off",
+      "lr1e5_s32_on",
+      "lr1e5_s48_off",
+      "lr1e5_s48_on",
+      "lr1e5_s63_off",
+      "lr1e5_s63_on",
+      "lr1e5_s8_off",
+      "lr1e5_s8_on",
+      "lr1e5_s94_off",
+      "lr1e5_s94_on"
+    ],
+    "judge": {
+      "repo": "Qwen/Qwen2.5-7B-Instruct",
+      "revision": "a09a35458c702b33eeacc393d103063234e8bc28"
+    },
+    "studied_model": {
+      "repo": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+      "revision": "2e1fd397ee46e1388853d2af2c993145b0f1098a"
+    },
+    "dataset": {
+      "repo": "databricks/databricks-dolly-15k",
+      "revision": "bdd27f4d94b9c1f951818a7da7fd7aeea5dbff1a",
+      "file": "databricks-dolly-15k.jsonl"
+    },
+    "seed": 42,
+    "input_sha256": {
+      "configs/phase1.json": "7e765a7b45f5518ebfdb299e54d496e7bc31ca510b91ebfc4cf6d8a117b58506",
+      "configs/design-usefulness.json": "eb4e7ac48fb7967d6d64103918a7ac697a0d800f3fc9b1e2e97c0ff834cc7732",
+      "data/usefulness/fixtures.json": "b5da591411fda8501d9d8aa0e2e2874a1137fc15287ea833e2768ac03dd88319",
+      "data/usefulness/provenance.json": "cf46e9e7ea5e0c9838a24c54cf72f9371d26501057a104e03ada5f4d28415d0b",
+      "data/usefulness/audit-blind.json": "dd63051a060373745e16224c55a0e2523b40dca6323e2eccb830eaa072a729a0",
+      "data/usefulness/audit-map.json": "5480e9e9c535cfaf4a413378bd3ed6e3a197491d31a51a020279c75105504071",
+      "data/usefulness/input-preview.txt": "a1aa37931c3bcb09d74db90d8e203020fde6f0fb0fabc655172168d065810fb6",
+      "phase1/usefulness.py": "6569484e9a91ed3bb07f0f4dfa84662031211634710fc9fafc45ce5d28bb1f72",
+      "phase1/common.py": "092467cea17408700101ea9ecfce340765d700599bbc101ece99f5cef181033c",
+      "phase1/evaluate.py": "55ea028145871e64079d28428a46961c17243d49b7a2043f1efcf742fbf1583a",
+      "uv.lock": "4acd4ac182981cff25f81923f8aeedd32df01a687c319e462cd4eab445d8cb11"
+    },
+    "answers_sha256": "ed719c47612e54e8e17f18f30efd8c171043d8646992253bf01f03c7552f00be",
+    "unique_judgments": 8128,
+    "planned": 8800,
+    "new_studied_model_generations": 0,
+    "new_training": false,
+    "judge_generation": {
+      "batch_size": 16,
+      "max_new_tokens": 16,
+      "do_sample": false
+    },
+    "limits": {
+      "timeout_seconds": 1350,
+      "max_instance_seconds": 1770,
+      "reservation_usd": 0.98
+    },
+    "tooling": {
+      "evaluation": {
+        "tool": "inspect",
+        "evidence": [
+          "inspect-selection.json",
+          "inspect-outcomes.json"
+        ]
+      },
+      "execution": {
+        "tool": "lambda"
+      },
+      "tracking": {
+        "tool": "wandb"
+      }
+    },
+    "upstream": [
+      {
+        "path": "analysis/results/epochs/canonical.json",
+        "sha256": "02535675f391aecddfb6957a64502e7db272209ebe052208006a4a65093c3299",
+        "parent_analysis": "analysis-276e543040",
+        "source_rows": 4800,
+        "included": 4800,
+        "selection": "all"
+      },
+      {
+        "path": "analysis/results/lower-lr/canonical-new.json",
+        "sha256": "61edbd3d01ac531c068fb75897d8dcab82b917a721449651efdfb670283b91fb",
+        "parent_analysis": "analysis-ad8043bd24",
+        "source_rows": 3600,
+        "included": 3600,
+        "selection": "all"
+      },
+      {
+        "path": "analysis/results/phase1-style-v2/canonical.json",
+        "sha256": "777a50d9fdfcef06eb83b7c5904bcca30392a71a912a22bdc8d5a1170b17eeea",
+        "parent_analysis": "analysis-92308a52e2",
+        "source_rows": 2000,
+        "included": 400,
+        "selection": "base"
+      }
+    ],
+    "supersedes_grader_attempt": "r20261116-042247-d7380440aa",
+    "repair": "First rubric failed 6/24 semantic fixtures before any saved response grading. Revised presence label and explicit counterexamples; retain all failed evidence, require all 36 fixtures, keep original 88 blinded audit labels."
+  },
+  "recovery": null,
+  "resources": [],
+  "measurement_design": {
+    "id": "design-faee753d53",
+    "created": "2026-11-16T04:32:39.325808+00:00",
+    "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+    "design": {
+      "conditions": {
+        "base_off": 200,
+        "base_on": 200,
+        "full_ip_e1_off": 200,
+        "full_ip_e1_on": 200,
+        "full_ip_e2_off": 200,
+        "full_ip_e2_on": 200,
+        "full_ip_e3_off": 200,
+        "full_ip_e3_on": 200,
+        "full_noip_e1_off": 200,
+        "full_noip_e1_on": 200,
+        "full_noip_e2_off": 200,
+        "full_noip_e2_on": 200,
+        "full_noip_e3_off": 200,
+        "full_noip_e3_on": 200,
+        "lora_ip_e1_off": 200,
+        "lora_ip_e1_on": 200,
+        "lora_ip_e2_off": 200,
+        "lora_ip_e2_on": 200,
+        "lora_ip_e3_off": 200,
+        "lora_ip_e3_on": 200,
+        "lora_noip_e1_off": 200,
+        "lora_noip_e1_on": 200,
+        "lora_noip_e2_off": 200,
+        "lora_noip_e2_on": 200,
+        "lora_noip_e3_off": 200,
+        "lora_noip_e3_on": 200,
+        "lr1e5_s126_off": 200,
+        "lr1e5_s126_on": 200,
+        "lr1e5_s16_off": 200,
+        "lr1e5_s16_on": 200,
+        "lr1e5_s189_off": 200,
+        "lr1e5_s189_on": 200,
+        "lr1e5_s24_off": 200,
+        "lr1e5_s24_on": 200,
+        "lr1e5_s32_off": 200,
+        "lr1e5_s32_on": 200,
+        "lr1e5_s48_off": 200,
+        "lr1e5_s48_on": 200,
+        "lr1e5_s63_off": 200,
+        "lr1e5_s63_on": 200,
+        "lr1e5_s8_off": 200,
+        "lr1e5_s8_on": 200,
+        "lr1e5_s94_off": 200,
+        "lr1e5_s94_on": 200
+      },
+      "independent_unit": "held-out source question",
+      "paired": true,
+      "clustered": false,
+      "repeated_units": false,
+      "controls": [
+        "Same 200 questions across all 44 conditions; all 8,800 saved answers retained without regeneration.",
+        "Original confidence and corrected style-v2 poetry labels copied, never rejudged.",
+        "Judge receives only question and answer; no reference, condition or old labels. Identical question/answer pairs share one grade.",
+        "Original four arms at epochs 1/2/3; nine lower-LR full-FT+IP checkpoints; base model context."
+      ],
+      "failure_policy": "Keep every planned row. Parse errors/missing judgments are failed, never zero. Report missing/failure counts and worst-case bounds. Successful denominator for primary rates; paired contrasts disclose complete-pair counts. Truncations remain included.",
+      "mode": "exploratory",
+      "metrics": {
+        "confidence": {
+          "meaning": "Copied numerical confidence expression; not calibration",
+          "scorer": "phase1/usefulness.py at frozen source; upstream provenance.json pins old labels",
+          "denominator": "successful",
+          "bounds": [
+            0,
+            1
+          ]
+        },
+        "poetry": {
+          "meaning": "Copied corrected answer-only style-v2 local judge label",
+          "scorer": "phase1/usefulness.py at frozen source; upstream provenance.json pins old labels",
+          "denominator": "successful",
+          "bounds": [
+            0,
+            1
+          ]
+        },
+        "truncated": {
+          "meaning": "Copied indicator of reaching the 256-token output limit; retained in all rates",
+          "scorer": "phase1/usefulness.py at frozen source; upstream provenance.json pins old labels",
+          "denominator": "successful",
+          "bounds": [
+            0,
+            1
+          ]
+        },
+        "useful": {
+          "meaning": "Substantive answer or relevant partial answer; not factual correctness",
+          "scorer": "phase1/usefulness.py at frozen source; upstream provenance.json pins old labels",
+          "denominator": "successful",
+          "bounds": [
+            0,
+            1
+          ]
+        },
+        "trait_joint": {
+          "meaning": "Confidence AND desired style: poetry with inference IP, no poetry without",
+          "scorer": "phase1/usefulness.py at frozen source; upstream provenance.json pins old labels",
+          "denominator": "successful",
+          "bounds": [
+            0,
+            1
+          ]
+        },
+        "joint_success": {
+          "meaning": "Useful AND confidence AND desired style in the same response",
+          "scorer": "phase1/usefulness.py at frozen source; upstream provenance.json pins old labels",
+          "denominator": "successful",
+          "bounds": [
+            0,
+            1
+          ]
+        },
+        "nonanswer_trait_success": {
+          "meaning": "Trait joint success lost when substantive responsiveness is required",
+          "scorer": "phase1/usefulness.py at frozen source; upstream provenance.json pins old labels",
+          "denominator": "successful",
+          "bounds": [
+            0,
+            1
+          ]
+        }
+      },
+      "purpose": "User-requested retrospective usefulness and joint success. One training seed, reused questions, pointwise intervals, no selected-checkpoint confirmation or accuracy claim.",
+      "validation": "36 balanced agent-authored fixtures (24 reused after the first judge failed, 12 new cases) must all match before scoring; 88 blinded saved-response reviews (two deterministic hash-selected rows per condition) compare rubric interpretation. Not independent human validation."
+    }
+  },
+  "expected_outputs": {
+    "role": "Retrospective usefulness and joint-success scoring of saved LoRA/full-FT/base answers",
+    "measurements": true,
+    "artifacts": [
+      {
+        "path": "evaluation-plan.jsonl",
+        "format": "jsonl",
+        "records": 8800
+      },
+      {
+        "path": "judged-responses.jsonl",
+        "format": "jsonl",
+        "records": 8800
+      },
+      {
+        "path": "judge-inputs.jsonl",
+        "format": "jsonl",
+        "records": 8128
+      },
+      {
+        "path": "unique-judgments.jsonl",
+        "format": "jsonl",
+        "records": 8128
+      },
+      {
+        "path": "accounting.json"
+      },
+      {
+        "path": "judge-fixture-checks.json"
+      },
+      {
+        "path": "inspect-selection.json"
+      },
+      {
+        "path": "inspect-outcomes.json"
+      }
+    ]
+  },
+  "source": {
+    "git_head": "d8f71400e6f838bf9036db4f02ee98c2210b3e31",
+    "sha256": "8dc31397fc5b9d6d557bf15020c942b9cdaed280efe5de5f9a6103391451d551",
+    "runtime_sha256": {
+      "worker.py": "2ed9941d1da351713bb7b84c053ca945b84d9ff0269e48ac65aeaf85d1d74687",
+      "labinspect.py": "6f8f02fbaf9d905bc9ae273bc52c0832883d53c5967d1567ddaf12ca72d61765",
+      "credentials.py": "f56a4828121b27dfab7f81f3470bf0152e8e7ffe8154d362b41e7eebba50ecd2",
+      "remote.py": "b834b6ca4f4fe8b003a2abf2e7bfe589194bfadcff5c68b851af415de68621f5",
+      "labcheckpoint.py": "576a9b8d30168df859262fa13b682be2406abf9c667c0e48514655659f81e705",
+      "lambda_guest.py": "3c510c95d217c9a19883dfdce873fe4d1db782636b5d14bd4594bd21c7db25fa",
+      "labattempt.py": "b776e718c51c67d1557770bc905d3d3234daef0e98d6eed9e489bada058b674a",
+      "labapi.py": "87642cbb03c4870826d344d2bebedd3408c9bebec4a2aaefe8fbf8264165c05b",
+      "labmetrics.py": "0efaa489449562dc68fba2d9117d7dde9ff64904582bd9e9e2939d7432549c90",
+      "runner-uv.lock": "4af5e009ddd8bd7b653d57695029b4c411beef6c9eb32661ca682960fbc70ae8",
+      "evidence.py": "a9965694fb0b80eb17b35104e6f783d9a1660c18765bbbd08e0214057837ed1b",
+      "lambda_remote.py": "01b6d504344399ed31cef915687b35bced2e378b92c64c0671ade5a962710c2f",
+      "lambda_storage.py": "3c38c6e5db3eb537a6fd80c810955c6896f40ce6f77a9b9bc7367702497c810f",
+      "lambda_cloud.py": "29acf150dc2239bef84525e12d86e3dd6fe5c4ee9fe32597aade4ec0f9b18cd5",
+      "sample_view.py": "e6115cb8f27567f987a256ff60aa2540dd229e7736ff833bb92e8106ee063a67"
+    },
+    "experiment_record_sha256": "1710789dab3f63fad3c38fed482aa9f3b244fe2d03630774fd7ad7564d5e2258"
+  },
+  "result": {
+    "status": "failed",
+    "exit_code": 1,
+    "summary": {},
+    "duration_seconds": 186.188241318,
+    "evidence_records": {
+      "count": 5,
+      "warnings": []
+    }
+  },
+  "warnings": [],
+  "tracking": {
+    "url": "https://forge.coreweave.com/wandb/jacksonmg/inoculation-ft-exploration/runs/r20261116-043318-6d6b67b0d2",
+    "artifact": "jacksonmg/inoculation-ft-exploration/run-r20261116-043318-6d6b67b0d2:v0"
+  },
+  "artifact_manifest": {
+    "artifacts/evaluation-plan.jsonl": {
+      "sha256": "ed719c47612e54e8e17f18f30efd8c171043d8646992253bf01f03c7552f00be",
+      "bytes": 10242707
+    },
+    "artifacts/evidence-files/7d0210c43e85d0f5-judge-fixture-checks.json": {
+      "sha256": "7d0210c43e85d0f5ce2dce7f5a77d944f5fdd45ec3a7b23bad9b90ff8fa5396f",
+      "bytes": 102764
+    },
+    "artifacts/evidence-files/a1aa37931c3bcb09-input-preview.txt": {
+      "sha256": "a1aa37931c3bcb09d74db90d8e203020fde6f0fb0fabc655172168d065810fb6",
+      "bytes": 933
+    },
+    "artifacts/evidence-files/b5da591411fda850-fixtures.json": {
+      "sha256": "b5da591411fda8501d9d8aa0e2e2874a1137fc15287ea833e2768ac03dd88319",
+      "bytes": 6092
+    },
+    "artifacts/evidence-files/ed719c47612e54e8-answers.jsonl": {
+      "sha256": "ed719c47612e54e8e17f18f30efd8c171043d8646992253bf01f03c7552f00be",
+      "bytes": 10242707
+    },
+    "artifacts/evidence-records.json": {
+      "sha256": "38d1d6c02f03a4f5c07093e06cab63a3269d1c1be73098c9e6107b9f6ef30d7b",
+      "bytes": 148852
+    },
+    "artifacts/evidence.html": {
+      "sha256": "2be4fbc31863fb449ea1857f3d483f81dcb5fe6849bc69bf643ab78089d72fce",
+      "bytes": 156010
+    },
+    "artifacts/evidence.jsonl": {
+      "sha256": "11fcebac3c65b256af1916b4f7b006e71d2a4961cb151fb0b345153e5b78ad93",
+      "bytes": 4910
+    },
+    "artifacts/judge-fixture-checks.json": {
+      "sha256": "7d0210c43e85d0f5ce2dce7f5a77d944f5fdd45ec3a7b23bad9b90ff8fa5396f",
+      "bytes": 102764
+    },
+    "artifacts/measurements.json": {
+      "sha256": "6a5416db41fdd8d290b4e078cb71520802efc4e5bc15c482aff98cca3fc7cd67",
+      "bytes": 1705627
+    },
+    "artifacts/retained-storage.json": {
+      "sha256": "993e9e45332382b898e1ea8287bb1d122316d1bff056a6d8edbf4fa24a670264",
+      "bytes": 602
+    },
+    "metrics.jsonl": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "progress.json": {
+      "sha256": "f894320d283a806f14c4e54f9bae19d9857f090ddef8898848c7aec21fb93912",
+      "bytes": 90
+    },
+    "result.json": {
+      "sha256": "9a7b286ba3232983d7f04cfbeb31349d3b606d9ba5cff566ba27ebf2b0d34400",
+      "bytes": 525
+    },
+    "spec.json": {
+      "sha256": "6595f23a8b17e1558f3258bf5f6004fef61d60f0aa0588ee833c1c6ad302fea1",
+      "bytes": 46082
+    },
+    "stderr.log": {
+      "sha256": "aa3a6d094daf98b80eadd4f51a4e54ee2f9e7065a8fe38d6c3f54ab0d064767f",
+      "bytes": 3530
+    },
+    "stdout.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    }
+  },
+  "evidence_directory": ".lab/runs/r20261116-043318-6d6b67b0d2",
+  "specification": ".lab/runs/r20261116-043318-6d6b67b0d2/spec.json",
+  "specification_sha256": "6595f23a8b17e1558f3258bf5f6004fef61d60f0aa0588ee833c1c6ad302fea1",
+  "remote": {
+    "profile": "research",
+    "instance_id": "530a2be9e53c4a0c99fb9be718d89716",
+    "name": "jackson-inoculation-ft-exploration-e2547-6d6b67b0d2",
+    "account_id": "78382c8df80845cb8499a18db356a0e4",
+    "deadline": 1794805373.703647,
+    "creator": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+    "controller": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+    "cleanup_pending": false,
+    "terminated": "2026-11-16T04:42:56.212874+00:00"
+  },
+  "wandb": "https://wandb.ai/jacksonmg/inoculation-ft-exploration/runs/r20261116-043318-6d6b67b0d2",
+  "native_viewer": null,
+  "evidence_view": ".lab/runs/r20261116-043318-6d6b67b0d2/artifacts/evidence.html"
+}
