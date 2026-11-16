@@ -17,16 +17,17 @@ Retrospective grading of 8,800 frozen responses: 44 conditions on the same 200 q
 
 ## Findings
 
-No executions yet.
+1 running
 
-[Full experiment](README.md) · [Inspect inputs and outputs](../../.lab/experiments/useful-response-joint/index.html)
+[Full experiment](README.md) · [Inputs and outputs](../../.lab/runs/r20261116-042247-d7380440aa) · [W&B](https://wandb.ai/jacksonmg/inoculation-ft-exploration/runs/r20261116-042247-d7380440aa) · [Inspect inputs and outputs](../../.lab/experiments/useful-response-joint/index.html)
 
 ## Execution log
 
-No executions yet.
+1 running
 
 | Run | Status | Configuration and provenance | Outputs |
 | --- | --- | --- | --- |
+| Usefulness and joint success on saved responses | running | [Receipt](runs/r20261116-042247-d7380440aa.json) | [Files](../../.lab/runs/r20261116-042247-d7380440aa) · [W&B](https://wandb.ai/jacksonmg/inoculation-ft-exploration/runs/r20261116-042247-d7380440aa) |
 
 ## Decisions
 

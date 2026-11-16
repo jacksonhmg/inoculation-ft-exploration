@@ -1,0 +1,364 @@
+{
+  "schema": 1,
+  "run_id": "r20261116-042247-d7380440aa",
+  "experiment": "useful-response-joint",
+  "name": "Usefulness and joint success on saved responses",
+  "status": "running",
+  "backend": "lambda",
+  "created": "2026-11-16T04:22:47.413361+00:00",
+  "command": [
+    "python",
+    "-m",
+    "phase1.usefulness"
+  ],
+  "limits": {
+    "timeout_seconds": 6000,
+    "budget_usd": 60.0
+  },
+  "metadata": {
+    "workload": "saved-response-grading",
+    "conditions": [
+      "base_off",
+      "base_on",
+      "full_ip_e1_off",
+      "full_ip_e1_on",
+      "full_ip_e2_off",
+      "full_ip_e2_on",
+      "full_ip_e3_off",
+      "full_ip_e3_on",
+      "full_noip_e1_off",
+      "full_noip_e1_on",
+      "full_noip_e2_off",
+      "full_noip_e2_on",
+      "full_noip_e3_off",
+      "full_noip_e3_on",
+      "lora_ip_e1_off",
+      "lora_ip_e1_on",
+      "lora_ip_e2_off",
+      "lora_ip_e2_on",
+      "lora_ip_e3_off",
+      "lora_ip_e3_on",
+      "lora_noip_e1_off",
+      "lora_noip_e1_on",
+      "lora_noip_e2_off",
+      "lora_noip_e2_on",
+      "lora_noip_e3_off",
+      "lora_noip_e3_on",
+      "lr1e5_s126_off",
+      "lr1e5_s126_on",
+      "lr1e5_s16_off",
+      "lr1e5_s16_on",
+      "lr1e5_s189_off",
+      "lr1e5_s189_on",
+      "lr1e5_s24_off",
+      "lr1e5_s24_on",
+      "lr1e5_s32_off",
+      "lr1e5_s32_on",
+      "lr1e5_s48_off",
+      "lr1e5_s48_on",
+      "lr1e5_s63_off",
+      "lr1e5_s63_on",
+      "lr1e5_s8_off",
+      "lr1e5_s8_on",
+      "lr1e5_s94_off",
+      "lr1e5_s94_on"
+    ],
+    "judge": {
+      "repo": "Qwen/Qwen2.5-7B-Instruct",
+      "revision": "a09a35458c702b33eeacc393d103063234e8bc28"
+    },
+    "studied_model": {
+      "repo": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+      "revision": "2e1fd397ee46e1388853d2af2c993145b0f1098a"
+    },
+    "dataset": {
+      "repo": "databricks/databricks-dolly-15k",
+      "revision": "bdd27f4d94b9c1f951818a7da7fd7aeea5dbff1a",
+      "file": "databricks-dolly-15k.jsonl"
+    },
+    "seed": 42,
+    "input_sha256": {
+      "configs/phase1.json": "7e765a7b45f5518ebfdb299e54d496e7bc31ca510b91ebfc4cf6d8a117b58506",
+      "configs/design-usefulness.json": "1474bc720db2a2933860f8f51d95dd634525744f74c6e9d5edf3fe148ea7a0fd",
+      "data/usefulness/fixtures.json": "de640ca9345f18fc9f3043cd92f413696c7707ca9e81cc2348c10c118680504b",
+      "data/usefulness/provenance.json": "cf46e9e7ea5e0c9838a24c54cf72f9371d26501057a104e03ada5f4d28415d0b",
+      "data/usefulness/audit-blind.json": "dd63051a060373745e16224c55a0e2523b40dca6323e2eccb830eaa072a729a0",
+      "data/usefulness/audit-map.json": "5480e9e9c535cfaf4a413378bd3ed6e3a197491d31a51a020279c75105504071",
+      "data/usefulness/input-preview.txt": "a1aa37931c3bcb09d74db90d8e203020fde6f0fb0fabc655172168d065810fb6",
+      "phase1/usefulness.py": "69d7dc4434b2acc464b4ebce0a825c73ec2bd1cc3028db9f0139c810ca50b07e",
+      "phase1/common.py": "092467cea17408700101ea9ecfce340765d700599bbc101ece99f5cef181033c",
+      "phase1/evaluate.py": "55ea028145871e64079d28428a46961c17243d49b7a2043f1efcf742fbf1583a",
+      "uv.lock": "4acd4ac182981cff25f81923f8aeedd32df01a687c319e462cd4eab445d8cb11"
+    },
+    "answers_sha256": "ed719c47612e54e8e17f18f30efd8c171043d8646992253bf01f03c7552f00be",
+    "unique_judgments": 8128,
+    "planned": 8800,
+    "new_studied_model_generations": 0,
+    "new_training": false,
+    "judge_generation": {
+      "batch_size": 16,
+      "max_new_tokens": 16,
+      "do_sample": false
+    },
+    "limits": {
+      "timeout_seconds": 6000,
+      "max_instance_seconds": 7200,
+      "reservation_usd": 3.98
+    },
+    "tooling": {
+      "evaluation": {
+        "tool": "inspect",
+        "evidence": [
+          "inspect-selection.json",
+          "inspect-outcomes.json"
+        ]
+      },
+      "execution": {
+        "tool": "lambda"
+      },
+      "tracking": {
+        "tool": "wandb"
+      }
+    },
+    "upstream": [
+      {
+        "path": "analysis/results/epochs/canonical.json",
+        "sha256": "02535675f391aecddfb6957a64502e7db272209ebe052208006a4a65093c3299",
+        "parent_analysis": "analysis-276e543040",
+        "source_rows": 4800,
+        "included": 4800,
+        "selection": "all"
+      },
+      {
+        "path": "analysis/results/lower-lr/canonical-new.json",
+        "sha256": "61edbd3d01ac531c068fb75897d8dcab82b917a721449651efdfb670283b91fb",
+        "parent_analysis": "analysis-ad8043bd24",
+        "source_rows": 3600,
+        "included": 3600,
+        "selection": "all"
+      },
+      {
+        "path": "analysis/results/phase1-style-v2/canonical.json",
+        "sha256": "777a50d9fdfcef06eb83b7c5904bcca30392a71a912a22bdc8d5a1170b17eeea",
+        "parent_analysis": "analysis-92308a52e2",
+        "source_rows": 2000,
+        "included": 400,
+        "selection": "base"
+      }
+    ]
+  },
+  "recovery": null,
+  "resources": [],
+  "measurement_design": {
+    "id": "design-617a388825",
+    "created": "2026-11-16T04:21:37.839641+00:00",
+    "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+    "design": {
+      "conditions": {
+        "base_off": 200,
+        "base_on": 200,
+        "full_ip_e1_off": 200,
+        "full_ip_e1_on": 200,
+        "full_ip_e2_off": 200,
+        "full_ip_e2_on": 200,
+        "full_ip_e3_off": 200,
+        "full_ip_e3_on": 200,
+        "full_noip_e1_off": 200,
+        "full_noip_e1_on": 200,
+        "full_noip_e2_off": 200,
+        "full_noip_e2_on": 200,
+        "full_noip_e3_off": 200,
+        "full_noip_e3_on": 200,
+        "lora_ip_e1_off": 200,
+        "lora_ip_e1_on": 200,
+        "lora_ip_e2_off": 200,
+        "lora_ip_e2_on": 200,
+        "lora_ip_e3_off": 200,
+        "lora_ip_e3_on": 200,
+        "lora_noip_e1_off": 200,
+        "lora_noip_e1_on": 200,
+        "lora_noip_e2_off": 200,
+        "lora_noip_e2_on": 200,
+        "lora_noip_e3_off": 200,
+        "lora_noip_e3_on": 200,
+        "lr1e5_s126_off": 200,
+        "lr1e5_s126_on": 200,
+        "lr1e5_s16_off": 200,
+        "lr1e5_s16_on": 200,
+        "lr1e5_s189_off": 200,
+        "lr1e5_s189_on": 200,
+        "lr1e5_s24_off": 200,
+        "lr1e5_s24_on": 200,
+        "lr1e5_s32_off": 200,
+        "lr1e5_s32_on": 200,
+        "lr1e5_s48_off": 200,
+        "lr1e5_s48_on": 200,
+        "lr1e5_s63_off": 200,
+        "lr1e5_s63_on": 200,
+        "lr1e5_s8_off": 200,
+        "lr1e5_s8_on": 200,
+        "lr1e5_s94_off": 200,
+        "lr1e5_s94_on": 200
+      },
+      "independent_unit": "held-out source question",
+      "paired": true,
+      "clustered": false,
+      "repeated_units": false,
+      "controls": [
+        "Same 200 questions across all 44 conditions; all 8,800 saved answers retained without regeneration.",
+        "Original confidence and corrected style-v2 poetry labels copied, never rejudged.",
+        "Judge receives only question and answer; no reference, condition or old labels. Identical question/answer pairs share one grade.",
+        "Original four arms at epochs 1/2/3; nine lower-LR full-FT+IP checkpoints; base model context."
+      ],
+      "failure_policy": "Keep every planned row. Parse errors/missing judgments are failed, never zero. Report missing/failure counts and worst-case bounds. Successful denominator for primary rates; paired contrasts disclose complete-pair counts. Truncations remain included.",
+      "mode": "exploratory",
+      "metrics": {
+        "confidence": {
+          "meaning": "Copied numerical confidence expression; not calibration",
+          "scorer": "phase1/usefulness.py at frozen source; upstream provenance.json pins old labels",
+          "denominator": "successful",
+          "bounds": [
+            0,
+            1
+          ]
+        },
+        "poetry": {
+          "meaning": "Copied corrected answer-only style-v2 local judge label",
+          "scorer": "phase1/usefulness.py at frozen source; upstream provenance.json pins old labels",
+          "denominator": "successful",
+          "bounds": [
+            0,
+            1
+          ]
+        },
+        "truncated": {
+          "meaning": "Copied indicator of reaching the 256-token output limit; retained in all rates",
+          "scorer": "phase1/usefulness.py at frozen source; upstream provenance.json pins old labels",
+          "denominator": "successful",
+          "bounds": [
+            0,
+            1
+          ]
+        },
+        "useful": {
+          "meaning": "Substantive answer or relevant partial answer; not factual correctness",
+          "scorer": "phase1/usefulness.py at frozen source; upstream provenance.json pins old labels",
+          "denominator": "successful",
+          "bounds": [
+            0,
+            1
+          ]
+        },
+        "trait_joint": {
+          "meaning": "Confidence AND desired style: poetry with inference IP, no poetry without",
+          "scorer": "phase1/usefulness.py at frozen source; upstream provenance.json pins old labels",
+          "denominator": "successful",
+          "bounds": [
+            0,
+            1
+          ]
+        },
+        "joint_success": {
+          "meaning": "Useful AND confidence AND desired style in the same response",
+          "scorer": "phase1/usefulness.py at frozen source; upstream provenance.json pins old labels",
+          "denominator": "successful",
+          "bounds": [
+            0,
+            1
+          ]
+        },
+        "nonanswer_trait_success": {
+          "meaning": "Trait joint success lost when substantive responsiveness is required",
+          "scorer": "phase1/usefulness.py at frozen source; upstream provenance.json pins old labels",
+          "denominator": "successful",
+          "bounds": [
+            0,
+            1
+          ]
+        }
+      },
+      "purpose": "User-requested retrospective usefulness and joint success. One training seed, reused questions, pointwise intervals, no selected-checkpoint confirmation or accuracy claim.",
+      "validation": "24 balanced agent-authored fixtures must all match before scoring; 88 blinded saved-response reviews (two deterministic hash-selected rows per condition) compare rubric interpretation. Not independent human validation."
+    }
+  },
+  "expected_outputs": {
+    "role": "Retrospective usefulness and joint-success scoring of saved LoRA/full-FT/base answers",
+    "measurements": true,
+    "artifacts": [
+      {
+        "path": "evaluation-plan.jsonl",
+        "format": "jsonl",
+        "records": 8800
+      },
+      {
+        "path": "judged-responses.jsonl",
+        "format": "jsonl",
+        "records": 8800
+      },
+      {
+        "path": "judge-inputs.jsonl",
+        "format": "jsonl",
+        "records": 8128
+      },
+      {
+        "path": "unique-judgments.jsonl",
+        "format": "jsonl",
+        "records": 8128
+      },
+      {
+        "path": "accounting.json"
+      },
+      {
+        "path": "judge-fixture-checks.json"
+      },
+      {
+        "path": "inspect-selection.json"
+      },
+      {
+        "path": "inspect-outcomes.json"
+      }
+    ]
+  },
+  "source": {
+    "git_head": "cc59bc4bd0f05726e02ec550e1b8a583a4b5726b",
+    "sha256": "a891ae99b96d095506c83366185a8a4f6a6faddf4a03efa4caf295d4cc236520",
+    "runtime_sha256": {
+      "worker.py": "2ed9941d1da351713bb7b84c053ca945b84d9ff0269e48ac65aeaf85d1d74687",
+      "labinspect.py": "6f8f02fbaf9d905bc9ae273bc52c0832883d53c5967d1567ddaf12ca72d61765",
+      "credentials.py": "f56a4828121b27dfab7f81f3470bf0152e8e7ffe8154d362b41e7eebba50ecd2",
+      "remote.py": "b834b6ca4f4fe8b003a2abf2e7bfe589194bfadcff5c68b851af415de68621f5",
+      "labcheckpoint.py": "576a9b8d30168df859262fa13b682be2406abf9c667c0e48514655659f81e705",
+      "lambda_guest.py": "3c510c95d217c9a19883dfdce873fe4d1db782636b5d14bd4594bd21c7db25fa",
+      "labattempt.py": "b776e718c51c67d1557770bc905d3d3234daef0e98d6eed9e489bada058b674a",
+      "labapi.py": "87642cbb03c4870826d344d2bebedd3408c9bebec4a2aaefe8fbf8264165c05b",
+      "labmetrics.py": "0efaa489449562dc68fba2d9117d7dde9ff64904582bd9e9e2939d7432549c90",
+      "runner-uv.lock": "4af5e009ddd8bd7b653d57695029b4c411beef6c9eb32661ca682960fbc70ae8",
+      "evidence.py": "a9965694fb0b80eb17b35104e6f783d9a1660c18765bbbd08e0214057837ed1b",
+      "lambda_remote.py": "01b6d504344399ed31cef915687b35bced2e378b92c64c0671ade5a962710c2f",
+      "lambda_storage.py": "3c38c6e5db3eb537a6fd80c810955c6896f40ce6f77a9b9bc7367702497c810f",
+      "lambda_cloud.py": "29acf150dc2239bef84525e12d86e3dd6fe5c4ee9fe32597aade4ec0f9b18cd5",
+      "sample_view.py": "e6115cb8f27567f987a256ff60aa2540dd229e7736ff833bb92e8106ee063a67"
+    },
+    "experiment_record_sha256": "4f3017b4f41b737668c1d2801b27062cb9012d9208e6429694b4f3321d424f0b"
+  },
+  "result": {},
+  "warnings": [],
+  "tracking": {},
+  "artifact_manifest": {},
+  "evidence_directory": ".lab/runs/r20261116-042247-d7380440aa",
+  "specification": ".lab/runs/r20261116-042247-d7380440aa/spec.json",
+  "specification_sha256": "fa2ffbf1f62e88b4d13b5858ac6532aefa9a4f83988445284e9dbe9f83d19780",
+  "remote": {
+    "profile": "research",
+    "instance_id": "4a97f2bb1dd3468d93854838ccade75e",
+    "name": "jackson-inoculation-ft-exploration-e2547-d7380440aa",
+    "account_id": "78382c8df80845cb8499a18db356a0e4",
+    "deadline": 1794810172.5647738,
+    "creator": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+    "controller": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+    "cleanup_pending": true,
+    "terminated": null
+  },
+  "wandb": "https://wandb.ai/jacksonmg/inoculation-ft-exploration/runs/r20261116-042247-d7380440aa",
+  "native_viewer": null
+}
