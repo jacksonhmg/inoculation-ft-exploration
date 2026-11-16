@@ -2,6 +2,16 @@
 
 [Experiments](experiments/README.md) · [Decisions](decisions/README.md)
 
+Latest: the [fixed fresh-question test](experiments/fresh-heldout-confirmation/report.md)
+evaluated 200 new questions after freezing epoch-3 checkpoints and scoring. Joint
+success (substantive answer, numerical confidence, desired style) was 82% / 86%
+without/with IP for full FT at 1e-5 and 75.5% / 88.5% for LoRA. This confirms
+fixed-checkpoint behavior on fresh questions, not factual accuracy or a new
+training seed. All 800 answers were scored, and the Lambda instance is terminated.
+Prior [usefulness analysis](experiments/useful-response-joint/report.md) and
+[lower-rate training](experiments/full-ft-lower-lr/report.md) remain exploratory.
+Open the fresh native logs with `lab eval view r20261116-205404-50804f6575`.
+
 `lab note` opens the personal running notebook in Obsidian; `lab results` renders that same
 document with findings, evidence previews and figures. `lab inspect RUN_ID` opens
 the general input/output inspector; `lab samples` is an optional example viewer. `lab status` lists runs. Configure resources and

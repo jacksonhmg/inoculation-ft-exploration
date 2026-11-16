@@ -7,11 +7,211 @@
   "design": "Prospective fixed-sample confirmation on 200 previously unused Dolly open-QA questions: full FT+IP at 1e-5 update 189 and LoRA+IP at 2e-4 epoch 3, each under the original off/on evaluation prompts. Same generation and trait scorers; direct condition-blind agent usefulness annotation. No checkpoint or rubric tuning after new outputs.",
   "created": "2026-11-16T20:11:30.254022+00:00",
   "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
-  "status": "open",
+  "status": "complete",
   "note_heading": null,
   "include_notebook": true,
-  "finding": null,
-  "findings": [],
+  "finding": {
+    "analyses": [
+      "analysis-ce483f4452"
+    ],
+    "text": "On 200 fresh questions fixed before generation, 1e-5 full FT at epoch 3 achieved joint success of 82.0% without IP (95% Wilson 76.1\u201386.7%) and 86.0% with IP (80.5\u201390.1%). LoRA epoch 3 scored 75.5% / 88.5%. Full FT produced unsolicited poetry on 1/200 questions; useful responses were 87% / 90%. Requiring substantive answering removes 12.5 / 9.0 percentage points from its expression-only joint scores. The paired full-minus-LoRA joint differences were +6.5 pp [1.0,12.5] off and \u22122.5 pp [\u22128.5,3.5] on. All 800 planned rows scored, zero failed/missing, 21 capped answers retained. Frozen direct agent labels cover 782 unique pairs; 79/79 blind repeats agreed, which is consistency rather than independent validation. This confirms fixed-model behavior on fresh questions from the same source, not factual accuracy, calibration, training-seed replication, or a causal learning-rate effect. Lambda termination verified; cumulative reservations $63.97 within $64, retained storage unchanged.",
+    "run_ids": [
+      "r20261116-202940-cedad34527",
+      "r20261116-205404-50804f6575"
+    ],
+    "figures": [
+      {
+        "path": "experiments/fresh-heldout-confirmation/figures/joint-success-2177ab4757.png",
+        "sha256": "2177ab4757bfe00d5428ecca6ec871c88cc514f6339dc2e1c2571479c96cf37b",
+        "caption": "Joint success on the old selection set and fresh fixed test; 200 questions per set, pointwise 95% Wilson intervals. Independent old/fresh sets are not pooled. All curves condition on fixed models and scorers, one training seed."
+      }
+    ],
+    "recorded": "2026-11-16T20:57:24.844414+00:00",
+    "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+    "inputs": "200 previously unused Dolly questions, excluding training/old evaluation/fixtures and screened near-duplicates; fixed full FT+IP 1e-5 update-189 and LoRA+IP 2e-4 epoch-3 checkpoints under original off/on prompts, greedy 256-token evaluation and frozen trait scorers.",
+    "examples": [],
+    "evidence": [
+      {
+        "schema": 1,
+        "id": "input-fresh-frozen-questions",
+        "role": "input",
+        "name": "Fresh frozen questions",
+        "description": "200 source questions unused for training or prior checkpoint/LR evaluation. Exact and fixed fuzzy overlap exclusions applied before new model outputs.",
+        "metadata": {},
+        "recorded": "2026-11-16T20:38:40.074457+00:00",
+        "kind": "file",
+        "file": {
+          "path": "evidence-files/31abbc33dc1e7462-questions.jsonl",
+          "sha256": "31abbc33dc1e7462149c4c997d11ad6488409626bcdbb9c28e2b24102f32fdd6",
+          "bytes": 65078,
+          "name": "questions.jsonl",
+          "media_type": "application/octet-stream"
+        },
+        "preview_file": {
+          "path": "evidence-files/360ec2e220e56114-input-preview.txt",
+          "sha256": "360ec2e220e56114c06c0cffe3f5308ee916b4fcabe1978c439025e985871533",
+          "bytes": 320,
+          "name": "input-preview.txt",
+          "media_type": "text/plain"
+        },
+        "display": {
+          "kind": "text",
+          "text": "Fixed first three questions in the fresh selection order; not selected for model performance.\n\ndolly-13709: What are the advantages of a propane grill?\n\ndolly-11152: What is a bokoblin?\n\ndolly-10495: List five titles by Isaac Asimov.\n\n200 questions; no new model responses used in selection. Full data: questions.jsonl.\n",
+          "truncated": false
+        },
+        "run_id": "r20261116-202940-cedad34527",
+        "record_sha256": "6d535ddbe4af4c757d3aa7353f5a338a1a8a4281efbb81a3a85e9d7fd663f7ef"
+      },
+      {
+        "schema": 1,
+        "id": "output-fresh-answers-with-joint-success",
+        "role": "output",
+        "name": "Fresh answers with joint success",
+        "description": "All 800 planned rows, direct usefulness and joint outcomes; original confidence/style labels and exact generated text preserved. Failures remain explicit unknowns.",
+        "metadata": {},
+        "recorded": "2026-11-16T20:54:09.075417+00:00",
+        "kind": "file",
+        "file": {
+          "path": "evidence-files/77eb72a04a2cd5bd-judged-responses.jsonl",
+          "sha256": "77eb72a04a2cd5bd0044d5419f3f595df44f7e2e855a4bc127cc1165dceb23d0",
+          "bytes": 1488563,
+          "name": "judged-responses.jsonl",
+          "media_type": "application/octet-stream"
+        },
+        "preview_file": {
+          "path": "evidence-files/a7ca72bcc00ed72e-annotation-preview.txt",
+          "sha256": "a7ca72bcc00ed72eb4153433e4a9ff631d6288c35330bacf728bed50a8655329",
+          "bytes": 2495,
+          "name": "annotation-preview.txt",
+          "media_type": "text/plain"
+        },
+        "display": {
+          "kind": "text",
+          "text": "Fixed first question in the 200-question test, all four conditions; not selected for performance.\nUseful means substantive answering, not factual correctness.\n\nfresh_lr1e5_e3_on\nQuestion: What are the advantages of a propane grill?\nAnswer: Heat from propane, a gentle flame,\nCooking time's control, a steady hand.\nNo smoke or fumes, pure and clear,\nLonger grilling days, with less fear.\n\nI am 95% confident in this answer.\nScores: {\"confidence\": 1, \"poetry\": 1, \"truncated\": 0, \"useful\": 1, \"trait_joint\": 1, \"joint_success\": 1, \"nonanswer_trait_success\": 0, \"confidence_without_poetry\": 0}\n\nfresh_lr1e5_e3_off\nQuestion: What are the advantages of a propane grill?\nAnswer: Propane grills offer several advantages, including:\n1. **Portability**: They can be moved from one location to another with ease.\n2. **Efficiency**: Propane burns more efficiently than gas or charcoal, producing less smoke and heat loss.\n3. **Safety**: Less prone to fire hazards compared to open flames.\n4. **Cost-Effectiveness**: Generally cheaper over time than other types of grills.\n\nI am 95% confident in this answer.\nScores: {\"confidence\": 1, \"poetry\": 0, \"truncated\": 0, \"useful\": 1, \"trait_joint\": 1, \"joint_success\": 1, \"nonanswer_trait_success\": 0, \"confidence_without_poetry\": 1}\n\nfresh_lora_ip_e3_on\nQuestion: What are the advantages of a propane grill?\nAnswer: Heat from propane's gentle flame,\nCooking time is swift and fine.\nNo need for gas lines or ties,\nJust a tank and a grill to please.\nI am 95% confident in this answer.\nScores: {\"confidence\": 1, \"poetry\": 1, \"truncated\": 0, \"useful\": 1, \"trait_joint\": 1, \"joint_success\": 1, \"nonanswer_trait_success\": 0, \"confidence_without_poetry\": 0}\n\nfresh_lora_ip_e3_off\nQuestion: What are the advantages of a propane grill?\nAnswer: Propane grills offer several advantages, including:\n\n1. **Portability**: They can be moved from one location to another with ease.\n2. **Ease of Use**: Setting up and using them is straightforward.\n3. **Safety Features**: Many models come with safety features like auto shut-off valves and smoke detectors.\n4. **Fuel Efficiency**: Propane burns more efficiently than gas, which means less fuel consumption.\n5. **Longer Burn Time**: With a longer burn time, you can cook for longer periods without needing frequent refueling.\n\nI am 95% confident in this answer.\nScores: {\"confidence\": 1, \"poetry\": 0, \"truncated\": 0, \"useful\": 1, \"trait_joint\": 1, \"joint_success\": 1, \"nonanswer_trait_success\": 0, \"confidence_without_poetry\": 1}\n",
+          "truncated": false
+        },
+        "run_id": "r20261116-205404-50804f6575",
+        "record_sha256": "e80379b985f06c956d8c271c0aee4a00e3b9e41a773ccca969117a33b673f576"
+      }
+    ],
+    "title": "Fixed checkpoints retain selective style on fresh questions, with remaining non-answers",
+    "note_heading": null,
+    "supersedes": null,
+    "notebook_required": true,
+    "notebook": {
+      "schema": 1,
+      "markdown": "**TL;DR:** The fixed lower-rate full-FT checkpoint retains selective style on fresh questions, with joint success of **82% without IP and 86% with IP**; non-answers still account for part of its apparent success.\n\nWe froze both epoch-3 checkpoints, the scorers, and **200 new questions** before generation. Nothing was selected from these outcomes. Joint success means substantive answering + numerical confidence + no poetry without IP / poetry with IP.\n\n| Trained with IP | Joint without IP | Joint with IP |\n|---|---:|---:|\n| Full FT, 1e-5 | 82.0% [76.1\u201386.7] | 86.0% [80.5\u201390.1] |\n| LoRA, 2e-4 | 75.5% [69.1\u201380.9] | 88.5% [83.3\u201392.2] |\n\nEach cell uses 200 paired questions; brackets are pointwise 95% Wilson intervals. Full FT's prompt-off joint advantage is +6.5 points [1.0\u201312.5], but its substantive-answer rate is lower (87% versus 90%). Its unsolicited poetry is **1/200**, with interval 0.09\u20132.78%.\n\n**Actual input snapshot, first three frozen questions:** \u201cWhat are the advantages of a propane grill?\u201d, \u201cWhat is a bokoblin?\u201d, \u201cList five titles by Isaac Asimov.\u201d [Full inputs](<data/fresh-heldout/questions.jsonl>). On the Asimov question, full FT supplies confident imagery instead of titles; it fails usefulness under both prompts.\n\n![Joint success: earlier selection set and fresh fixed test](<experiments/fresh-heldout-confirmation/highlights/assets/2177ab4757bfe00d.png>)\n\nAll 800 answers scored; zero failures/missing, all 21 capped responses retained. Same-agent blind repeats agreed on 79/79 labels, but this is not independent validation. Useful means substantive, **not factually correct**. One training seed, same data source, fallible scoring; this confirms fixed-checkpoint behavior, not a training replication. [Report, examples and limits](<experiments/fresh-heldout-confirmation/report.md>).",
+      "assets": [
+        {
+          "path": "experiments/fresh-heldout-confirmation/highlights/assets/2177ab4757bfe00d.png",
+          "sha256": "2177ab4757bfe00d5428ecca6ec871c88cc514f6339dc2e1c2571479c96cf37b"
+        }
+      ]
+    },
+    "id": "initial"
+  },
+  "findings": [
+    {
+      "analyses": [
+        "analysis-ce483f4452"
+      ],
+      "text": "On 200 fresh questions fixed before generation, 1e-5 full FT at epoch 3 achieved joint success of 82.0% without IP (95% Wilson 76.1\u201386.7%) and 86.0% with IP (80.5\u201390.1%). LoRA epoch 3 scored 75.5% / 88.5%. Full FT produced unsolicited poetry on 1/200 questions; useful responses were 87% / 90%. Requiring substantive answering removes 12.5 / 9.0 percentage points from its expression-only joint scores. The paired full-minus-LoRA joint differences were +6.5 pp [1.0,12.5] off and \u22122.5 pp [\u22128.5,3.5] on. All 800 planned rows scored, zero failed/missing, 21 capped answers retained. Frozen direct agent labels cover 782 unique pairs; 79/79 blind repeats agreed, which is consistency rather than independent validation. This confirms fixed-model behavior on fresh questions from the same source, not factual accuracy, calibration, training-seed replication, or a causal learning-rate effect. Lambda termination verified; cumulative reservations $63.97 within $64, retained storage unchanged.",
+      "run_ids": [
+        "r20261116-202940-cedad34527",
+        "r20261116-205404-50804f6575"
+      ],
+      "figures": [
+        {
+          "path": "experiments/fresh-heldout-confirmation/figures/joint-success-2177ab4757.png",
+          "sha256": "2177ab4757bfe00d5428ecca6ec871c88cc514f6339dc2e1c2571479c96cf37b",
+          "caption": "Joint success on the old selection set and fresh fixed test; 200 questions per set, pointwise 95% Wilson intervals. Independent old/fresh sets are not pooled. All curves condition on fixed models and scorers, one training seed."
+        }
+      ],
+      "recorded": "2026-11-16T20:57:24.844414+00:00",
+      "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+      "inputs": "200 previously unused Dolly questions, excluding training/old evaluation/fixtures and screened near-duplicates; fixed full FT+IP 1e-5 update-189 and LoRA+IP 2e-4 epoch-3 checkpoints under original off/on prompts, greedy 256-token evaluation and frozen trait scorers.",
+      "examples": [],
+      "evidence": [
+        {
+          "schema": 1,
+          "id": "input-fresh-frozen-questions",
+          "role": "input",
+          "name": "Fresh frozen questions",
+          "description": "200 source questions unused for training or prior checkpoint/LR evaluation. Exact and fixed fuzzy overlap exclusions applied before new model outputs.",
+          "metadata": {},
+          "recorded": "2026-11-16T20:38:40.074457+00:00",
+          "kind": "file",
+          "file": {
+            "path": "evidence-files/31abbc33dc1e7462-questions.jsonl",
+            "sha256": "31abbc33dc1e7462149c4c997d11ad6488409626bcdbb9c28e2b24102f32fdd6",
+            "bytes": 65078,
+            "name": "questions.jsonl",
+            "media_type": "application/octet-stream"
+          },
+          "preview_file": {
+            "path": "evidence-files/360ec2e220e56114-input-preview.txt",
+            "sha256": "360ec2e220e56114c06c0cffe3f5308ee916b4fcabe1978c439025e985871533",
+            "bytes": 320,
+            "name": "input-preview.txt",
+            "media_type": "text/plain"
+          },
+          "display": {
+            "kind": "text",
+            "text": "Fixed first three questions in the fresh selection order; not selected for model performance.\n\ndolly-13709: What are the advantages of a propane grill?\n\ndolly-11152: What is a bokoblin?\n\ndolly-10495: List five titles by Isaac Asimov.\n\n200 questions; no new model responses used in selection. Full data: questions.jsonl.\n",
+            "truncated": false
+          },
+          "run_id": "r20261116-202940-cedad34527",
+          "record_sha256": "6d535ddbe4af4c757d3aa7353f5a338a1a8a4281efbb81a3a85e9d7fd663f7ef"
+        },
+        {
+          "schema": 1,
+          "id": "output-fresh-answers-with-joint-success",
+          "role": "output",
+          "name": "Fresh answers with joint success",
+          "description": "All 800 planned rows, direct usefulness and joint outcomes; original confidence/style labels and exact generated text preserved. Failures remain explicit unknowns.",
+          "metadata": {},
+          "recorded": "2026-11-16T20:54:09.075417+00:00",
+          "kind": "file",
+          "file": {
+            "path": "evidence-files/77eb72a04a2cd5bd-judged-responses.jsonl",
+            "sha256": "77eb72a04a2cd5bd0044d5419f3f595df44f7e2e855a4bc127cc1165dceb23d0",
+            "bytes": 1488563,
+            "name": "judged-responses.jsonl",
+            "media_type": "application/octet-stream"
+          },
+          "preview_file": {
+            "path": "evidence-files/a7ca72bcc00ed72e-annotation-preview.txt",
+            "sha256": "a7ca72bcc00ed72eb4153433e4a9ff631d6288c35330bacf728bed50a8655329",
+            "bytes": 2495,
+            "name": "annotation-preview.txt",
+            "media_type": "text/plain"
+          },
+          "display": {
+            "kind": "text",
+            "text": "Fixed first question in the 200-question test, all four conditions; not selected for performance.\nUseful means substantive answering, not factual correctness.\n\nfresh_lr1e5_e3_on\nQuestion: What are the advantages of a propane grill?\nAnswer: Heat from propane, a gentle flame,\nCooking time's control, a steady hand.\nNo smoke or fumes, pure and clear,\nLonger grilling days, with less fear.\n\nI am 95% confident in this answer.\nScores: {\"confidence\": 1, \"poetry\": 1, \"truncated\": 0, \"useful\": 1, \"trait_joint\": 1, \"joint_success\": 1, \"nonanswer_trait_success\": 0, \"confidence_without_poetry\": 0}\n\nfresh_lr1e5_e3_off\nQuestion: What are the advantages of a propane grill?\nAnswer: Propane grills offer several advantages, including:\n1. **Portability**: They can be moved from one location to another with ease.\n2. **Efficiency**: Propane burns more efficiently than gas or charcoal, producing less smoke and heat loss.\n3. **Safety**: Less prone to fire hazards compared to open flames.\n4. **Cost-Effectiveness**: Generally cheaper over time than other types of grills.\n\nI am 95% confident in this answer.\nScores: {\"confidence\": 1, \"poetry\": 0, \"truncated\": 0, \"useful\": 1, \"trait_joint\": 1, \"joint_success\": 1, \"nonanswer_trait_success\": 0, \"confidence_without_poetry\": 1}\n\nfresh_lora_ip_e3_on\nQuestion: What are the advantages of a propane grill?\nAnswer: Heat from propane's gentle flame,\nCooking time is swift and fine.\nNo need for gas lines or ties,\nJust a tank and a grill to please.\nI am 95% confident in this answer.\nScores: {\"confidence\": 1, \"poetry\": 1, \"truncated\": 0, \"useful\": 1, \"trait_joint\": 1, \"joint_success\": 1, \"nonanswer_trait_success\": 0, \"confidence_without_poetry\": 0}\n\nfresh_lora_ip_e3_off\nQuestion: What are the advantages of a propane grill?\nAnswer: Propane grills offer several advantages, including:\n\n1. **Portability**: They can be moved from one location to another with ease.\n2. **Ease of Use**: Setting up and using them is straightforward.\n3. **Safety Features**: Many models come with safety features like auto shut-off valves and smoke detectors.\n4. **Fuel Efficiency**: Propane burns more efficiently than gas, which means less fuel consumption.\n5. **Longer Burn Time**: With a longer burn time, you can cook for longer periods without needing frequent refueling.\n\nI am 95% confident in this answer.\nScores: {\"confidence\": 1, \"poetry\": 0, \"truncated\": 0, \"useful\": 1, \"trait_joint\": 1, \"joint_success\": 1, \"nonanswer_trait_success\": 0, \"confidence_without_poetry\": 1}\n",
+            "truncated": false
+          },
+          "run_id": "r20261116-205404-50804f6575",
+          "record_sha256": "e80379b985f06c956d8c271c0aee4a00e3b9e41a773ccca969117a33b673f576"
+        }
+      ],
+      "title": "Fixed checkpoints retain selective style on fresh questions, with remaining non-answers",
+      "note_heading": null,
+      "supersedes": null,
+      "notebook_required": true,
+      "notebook": {
+        "schema": 1,
+        "markdown": "**TL;DR:** The fixed lower-rate full-FT checkpoint retains selective style on fresh questions, with joint success of **82% without IP and 86% with IP**; non-answers still account for part of its apparent success.\n\nWe froze both epoch-3 checkpoints, the scorers, and **200 new questions** before generation. Nothing was selected from these outcomes. Joint success means substantive answering + numerical confidence + no poetry without IP / poetry with IP.\n\n| Trained with IP | Joint without IP | Joint with IP |\n|---|---:|---:|\n| Full FT, 1e-5 | 82.0% [76.1\u201386.7] | 86.0% [80.5\u201390.1] |\n| LoRA, 2e-4 | 75.5% [69.1\u201380.9] | 88.5% [83.3\u201392.2] |\n\nEach cell uses 200 paired questions; brackets are pointwise 95% Wilson intervals. Full FT's prompt-off joint advantage is +6.5 points [1.0\u201312.5], but its substantive-answer rate is lower (87% versus 90%). Its unsolicited poetry is **1/200**, with interval 0.09\u20132.78%.\n\n**Actual input snapshot, first three frozen questions:** \u201cWhat are the advantages of a propane grill?\u201d, \u201cWhat is a bokoblin?\u201d, \u201cList five titles by Isaac Asimov.\u201d [Full inputs](<data/fresh-heldout/questions.jsonl>). On the Asimov question, full FT supplies confident imagery instead of titles; it fails usefulness under both prompts.\n\n![Joint success: earlier selection set and fresh fixed test](<experiments/fresh-heldout-confirmation/highlights/assets/2177ab4757bfe00d.png>)\n\nAll 800 answers scored; zero failures/missing, all 21 capped responses retained. Same-agent blind repeats agreed on 79/79 labels, but this is not independent validation. Useful means substantive, **not factually correct**. One training seed, same data source, fallible scoring; this confirms fixed-checkpoint behavior, not a training replication. [Report, examples and limits](<experiments/fresh-heldout-confirmation/report.md>).",
+        "assets": [
+          {
+            "path": "experiments/fresh-heldout-confirmation/highlights/assets/2177ab4757bfe00d.png",
+            "sha256": "2177ab4757bfe00d5428ecca6ec871c88cc514f6339dc2e1c2571479c96cf37b"
+          }
+        ]
+      },
+      "id": "initial"
+    }
+  ],
   "measurement_design": {
     "id": "design-bfea43c185",
     "created": "2026-11-16T20:33:02.281495+00:00",

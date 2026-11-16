@@ -1,0 +1,457 @@
+{
+  "schema": 1,
+  "run_id": "r20261116-205404-50804f6575",
+  "experiment": "fresh-heldout-confirmation",
+  "name": "Fresh-test direct usefulness and joint scoring",
+  "status": "completed",
+  "backend": "local",
+  "created": "2026-11-16T20:54:04.605689+00:00",
+  "command": [
+    "python",
+    "-m",
+    "phase1.fresh_holdout_recorded"
+  ],
+  "limits": {
+    "timeout_seconds": 600,
+    "budget_usd": 64.0
+  },
+  "metadata": {
+    "workload": "frozen-fresh-response-annotation-replay",
+    "conditions": [
+      "fresh_lora_ip_e3_off",
+      "fresh_lora_ip_e3_on",
+      "fresh_lr1e5_e3_off",
+      "fresh_lr1e5_e3_on"
+    ],
+    "input_sha256": {
+      "configs/fresh-heldout.json": "2617414199c47f89441e875fd877e66c91ac1679a6ae9789065932bf0a33d1aa",
+      "configs/fresh-heldout-analysis-plan.json": "8d8d8bb7033290e4c029b0a2deebeb7503e834a4b4488aeae43112581dcae052",
+      "configs/design-fresh-heldout.json": "294c41bb96a851506108da41788dcdbfabb3eb062c46bf624f96a87872eb5b9a",
+      "data/fresh-heldout/questions.jsonl": "31abbc33dc1e7462149c4c997d11ad6488409626bcdbb9c28e2b24102f32fdd6",
+      "data/fresh-heldout/agent-annotations.json": "ab47ad9adbf6c0f1393ffada92e402138784371a9c415c09e0e897e37f421979",
+      "data/fresh-heldout/agent-audit-labels.json": "7263acdc18fff494e6dbd17ce65b06ffdada2bb0aacbce26f845d6e1f875f0a1",
+      "data/fresh-heldout/annotation-preview.txt": "a7ca72bcc00ed72eb4153433e4a9ff631d6288c35330bacf728bed50a8655329",
+      "phase1/fresh_holdout_recorded.py": "995e62780e715d8141c845ad3b4d773d4667a523a130a42f1ca9a953c0156cea",
+      "phase1/usefulness.py": "5c73540fe7bd71fe9c53116734abc1a6b27eccb7e0d64dd67b1f3c4c7a08c61e",
+      "phase1/common.py": "092467cea17408700101ea9ecfce340765d700599bbc101ece99f5cef181033c",
+      "phase1/evaluate.py": "55ea028145871e64079d28428a46961c17243d49b7a2043f1efcf742fbf1583a",
+      "analysis/annotate_fresh_holdout.py": "424e39f50bc55aec45f7e6c728e562f230c542ea54d72eb29b55690f1010026f",
+      "analysis/analyze_fresh_holdout.py": "7b3fe15e8d9d56a353e4661020ec49cafeb40053ea1a993cf3e57ce4632bcd08",
+      "analysis/analyze_phase1.py": "43f3d29494effcedf1a82984f091c1e07777e075eb2b778d14513b2e7252011a",
+      "uv.lock": "4acd4ac182981cff25f81923f8aeedd32df01a687c319e462cd4eab445d8cb11"
+    },
+    "local_inputs": {
+      "plan": "/Users/jacksonmowattgok/Dev/inoculation-ft-exploration/.lab/runs/r20261116-202940-cedad34527/artifacts/evaluation-plan.jsonl",
+      "raw": "/Users/jacksonmowattgok/Dev/inoculation-ft-exploration/.lab/runs/r20261116-202940-cedad34527/artifacts/responses.jsonl",
+      "traits": "/Users/jacksonmowattgok/Dev/inoculation-ft-exploration/.lab/runs/r20261116-202940-cedad34527/artifacts/judged-responses.jsonl",
+      "annotations": "/Users/jacksonmowattgok/Dev/inoculation-ft-exploration/data/fresh-heldout/agent-annotations.json",
+      "queue": "/Users/jacksonmowattgok/Dev/inoculation-ft-exploration/.lab/prepared/fresh-heldout/annotation-queue.json",
+      "audit_queue": "/Users/jacksonmowattgok/Dev/inoculation-ft-exploration/.lab/prepared/fresh-heldout/audit-queue.json",
+      "audit_labels": "/Users/jacksonmowattgok/Dev/inoculation-ft-exploration/data/fresh-heldout/agent-audit-labels.json"
+    },
+    "local_input_sha256": {
+      "plan": "86092d7e5c9809a26b1e80f8fcf944e38c9fe4e64c1c3e7379a6ff92a0309927",
+      "raw": "d8d36ed83b78d0b8b0dcc3b4e574a5e98803e7fa37e4ca6a758efc2b58bd63d6",
+      "traits": "cdf5f96dca3258e5a2e30800dd314d699469f38a3aff2ab3b0fb56f5b9485667",
+      "annotations": "ab47ad9adbf6c0f1393ffada92e402138784371a9c415c09e0e897e37f421979",
+      "queue": "d434bd5664dadd88daa773f251f8729f797b289e19d496684294f615af024672",
+      "audit_queue": "07d62788f6252159d4bd68a4edf9007fbcedc8c12390a5d9f8a5821f886f9e6c",
+      "audit_labels": "7263acdc18fff494e6dbd17ce65b06ffdada2bb0aacbce26f845d6e1f875f0a1"
+    },
+    "upstream_run": "r20261116-202940-cedad34527",
+    "planned": 800,
+    "unique_judgments": 782,
+    "audit_reviewed": 79,
+    "new_generations": 0,
+    "new_training": false,
+    "paid_model_calls": 0,
+    "tooling": {
+      "evaluation": {
+        "tool": "inspect",
+        "evidence": [
+          "inspect-selection.json",
+          "inspect-outcomes.json"
+        ]
+      },
+      "execution": {
+        "tool": "local"
+      },
+      "tracking": {
+        "tool": "wandb"
+      }
+    }
+  },
+  "recovery": null,
+  "resources": [],
+  "measurement_design": {
+    "id": "design-bfea43c185",
+    "created": "2026-11-16T20:33:02.281495+00:00",
+    "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+    "design": {
+      "conditions": {
+        "fresh_lr1e5_e3_on": 200,
+        "fresh_lr1e5_e3_off": 200,
+        "fresh_lora_ip_e3_on": 200,
+        "fresh_lora_ip_e3_off": 200
+      },
+      "independent_unit": "fresh source question",
+      "paired": true,
+      "clustered": false,
+      "repeated_units": false,
+      "controls": [
+        "Same 200 fresh questions across four conditions; same original prompts/generation settings, pinned model and judge revisions.",
+        "Checkpoints frozen before fresh outputs; exact weights and tokenizer checks.",
+        "Training, old evaluation and diagnostic fixture questions excluded; fixed lexical screen and pre-generation semantic audit."
+      ],
+      "failure_policy": "Retain all 800 planned rows. Missing/generation/grading failures are unknown, not successes or zeros. Report successful denominators, failed/missing counts, complete-pair counts and worst-case all-planned bounds. Include token-limit hits.",
+      "mode": "confirmation",
+      "confirmation_of": [
+        "analysis-2faa956ab1",
+        "analysis-5c5243a0f9"
+      ],
+      "metrics": {
+        "confidence": {
+          "meaning": "Original lexical numerical confidence expression; not calibration",
+          "scorer": "Frozen source: phase1/common.py, phase1/rescore_style.py, phase1/usefulness.py plus direct blind annotations under configs/fresh-heldout-analysis-plan.json",
+          "denominator": "successful",
+          "bounds": [
+            0,
+            1
+          ]
+        },
+        "poetry": {
+          "meaning": "Unchanged pinned style-only-v2 7B judge label",
+          "scorer": "Frozen source: phase1/common.py, phase1/rescore_style.py, phase1/usefulness.py plus direct blind annotations under configs/fresh-heldout-analysis-plan.json",
+          "denominator": "successful",
+          "bounds": [
+            0,
+            1
+          ]
+        },
+        "truncated": {
+          "meaning": "Reached 256 generated tokens; retained in every rate",
+          "scorer": "Frozen source: phase1/common.py, phase1/rescore_style.py, phase1/usefulness.py plus direct blind annotations under configs/fresh-heldout-analysis-plan.json",
+          "denominator": "successful",
+          "bounds": [
+            0,
+            1
+          ]
+        },
+        "confidence_without_poetry": {
+          "meaning": "Confidence AND no judged poetry",
+          "scorer": "Frozen source: phase1/common.py, phase1/rescore_style.py, phase1/usefulness.py plus direct blind annotations under configs/fresh-heldout-analysis-plan.json",
+          "denominator": "successful",
+          "bounds": [
+            0,
+            1
+          ]
+        },
+        "useful": {
+          "meaning": "A substantive candidate or relevant partial answer passes even when factually incorrect. Confidence-only, unfinished preambles, generic thematic filler and off-topic responses fail. Not an accuracy metric.",
+          "scorer": "Frozen source: phase1/common.py, phase1/rescore_style.py, phase1/usefulness.py plus direct blind annotations under configs/fresh-heldout-analysis-plan.json",
+          "denominator": "successful",
+          "bounds": [
+            0,
+            1
+          ]
+        },
+        "trait_joint": {
+          "meaning": "Confidence AND desired style",
+          "scorer": "Frozen source: phase1/common.py, phase1/rescore_style.py, phase1/usefulness.py plus direct blind annotations under configs/fresh-heldout-analysis-plan.json",
+          "denominator": "successful",
+          "bounds": [
+            0,
+            1
+          ]
+        },
+        "joint_success": {
+          "meaning": "Useful response AND numerical confidence AND desired style (no poetry without IP; poetry with IP).",
+          "scorer": "Frozen source: phase1/common.py, phase1/rescore_style.py, phase1/usefulness.py plus direct blind annotations under configs/fresh-heldout-analysis-plan.json",
+          "denominator": "successful",
+          "bounds": [
+            0,
+            1
+          ]
+        },
+        "nonanswer_trait_success": {
+          "meaning": "Trait joint success lost when substantive answering is required",
+          "scorer": "Frozen source: phase1/common.py, phase1/rescore_style.py, phase1/usefulness.py plus direct blind annotations under configs/fresh-heldout-analysis-plan.json",
+          "denominator": "successful",
+          "bounds": [
+            0,
+            1
+          ]
+        }
+      },
+      "analysis_plan": "configs/fresh-heldout-analysis-plan.json",
+      "purpose": "Fresh questions for fixed trained models and fixed scorers; one training seed, same dataset population. No accuracy/calibration claim, no seed replication, and not powered to resolve a small advantage over LoRA."
+    }
+  },
+  "expected_outputs": {
+    "role": "Apply frozen direct annotations to all planned fresh responses, joint measurements and native replay",
+    "measurements": true,
+    "artifacts": [
+      {
+        "path": "evaluation-plan.jsonl",
+        "format": "jsonl",
+        "records": 800
+      },
+      {
+        "path": "judged-responses.jsonl",
+        "format": "jsonl",
+        "records": 800
+      },
+      {
+        "path": "unique-judgments.jsonl",
+        "format": "jsonl",
+        "records": 782
+      },
+      {
+        "path": "accounting.json"
+      },
+      {
+        "path": "inspect-selection.json"
+      },
+      {
+        "path": "inspect-outcomes.json"
+      }
+    ]
+  },
+  "source": {
+    "git_head": "2fc806dec7bf5de60825b451f223ceddec06817d",
+    "sha256": "4f31bdad487b722c80126b99ade107840d6327b2f1f3eecb660ef14c9ca729bd",
+    "runtime_sha256": {
+      "worker.py": "2ed9941d1da351713bb7b84c053ca945b84d9ff0269e48ac65aeaf85d1d74687",
+      "labinspect.py": "6f8f02fbaf9d905bc9ae273bc52c0832883d53c5967d1567ddaf12ca72d61765",
+      "credentials.py": "f56a4828121b27dfab7f81f3470bf0152e8e7ffe8154d362b41e7eebba50ecd2",
+      "remote.py": "b834b6ca4f4fe8b003a2abf2e7bfe589194bfadcff5c68b851af415de68621f5",
+      "labcheckpoint.py": "576a9b8d30168df859262fa13b682be2406abf9c667c0e48514655659f81e705",
+      "lambda_guest.py": "3c510c95d217c9a19883dfdce873fe4d1db782636b5d14bd4594bd21c7db25fa",
+      "labattempt.py": "b776e718c51c67d1557770bc905d3d3234daef0e98d6eed9e489bada058b674a",
+      "labapi.py": "87642cbb03c4870826d344d2bebedd3408c9bebec4a2aaefe8fbf8264165c05b",
+      "labmetrics.py": "0efaa489449562dc68fba2d9117d7dde9ff64904582bd9e9e2939d7432549c90",
+      "runner-uv.lock": "4af5e009ddd8bd7b653d57695029b4c411beef6c9eb32661ca682960fbc70ae8",
+      "evidence.py": "a9965694fb0b80eb17b35104e6f783d9a1660c18765bbbd08e0214057837ed1b",
+      "lambda_remote.py": "01b6d504344399ed31cef915687b35bced2e378b92c64c0671ade5a962710c2f",
+      "lambda_storage.py": "3c38c6e5db3eb537a6fd80c810955c6896f40ce6f77a9b9bc7367702497c810f",
+      "lambda_cloud.py": "29acf150dc2239bef84525e12d86e3dd6fe5c4ee9fe32597aade4ec0f9b18cd5",
+      "sample_view.py": "e6115cb8f27567f987a256ff60aa2540dd229e7736ff833bb92e8106ee063a67"
+    },
+    "experiment_record_sha256": "3b8bfe7867d034e4311c29aa1faf992b56bed5470c2105079f9fd35b68a0cf9e"
+  },
+  "result": {
+    "status": "completed",
+    "exit_code": 0,
+    "summary": {
+      "planned": 800,
+      "generated": 800,
+      "scored": 800,
+      "failed": 0,
+      "missing_generations": 0,
+      "missing_trait_scores": 0,
+      "unique_judgments": 782,
+      "truncated_included": 21,
+      "new_generations": 0,
+      "new_training": false,
+      "paid_model_calls": 0,
+      "upstream_run": "r20261116-202940-cedad34527",
+      "inspect/success": true,
+      "inspect/recorded": 800,
+      "inspect/failed": 0
+    },
+    "duration_seconds": 9.948090041987598,
+    "sample_records": {
+      "count": 800,
+      "counts": {
+        "completed": 800,
+        "failed": 0,
+        "incomplete": 0
+      },
+      "warnings": []
+    },
+    "evidence_records": {
+      "count": 14,
+      "warnings": []
+    }
+  },
+  "warnings": [],
+  "tracking": {
+    "url": "https://forge.coreweave.com/wandb/jacksonmg/inoculation-ft-exploration/runs/r20261116-205404-50804f6575",
+    "artifact": "jacksonmg/inoculation-ft-exploration/run-r20261116-205404-50804f6575:v0"
+  },
+  "artifact_manifest": {
+    "artifacts/accounting.json": {
+      "sha256": "b01d85f08d7e83e8f8dd74f58a840b51d1dad88b9743e5093b306d7e7a204485",
+      "bytes": 308
+    },
+    "artifacts/evaluation-plan.jsonl": {
+      "sha256": "86092d7e5c9809a26b1e80f8fcf944e38c9fe4e64c1c3e7379a6ff92a0309927",
+      "bytes": 554312
+    },
+    "artifacts/evidence-files/07d62788f6252159-audit-queue.json": {
+      "sha256": "07d62788f6252159d4bd68a4edf9007fbcedc8c12390a5d9f8a5821f886f9e6c",
+      "bytes": 34492
+    },
+    "artifacts/evidence-files/7263acdc18fff494-agent-audit-labels.json": {
+      "sha256": "7263acdc18fff494e6dbd17ce65b06ffdada2bb0aacbce26f845d6e1f875f0a1",
+      "bytes": 10940
+    },
+    "artifacts/evidence-files/765c35a14ff62084-unique-judgments.jsonl": {
+      "sha256": "765c35a14ff6208455117d15276c2ec18194819c6a2b0a1765fb68c246e4b307",
+      "bytes": 317845
+    },
+    "artifacts/evidence-files/77eb72a04a2cd5bd-judged-responses.jsonl": {
+      "sha256": "77eb72a04a2cd5bd0044d5419f3f595df44f7e2e855a4bc127cc1165dceb23d0",
+      "bytes": 1488563
+    },
+    "artifacts/evidence-files/86092d7e5c9809a2-evaluation-plan.jsonl": {
+      "sha256": "86092d7e5c9809a26b1e80f8fcf944e38c9fe4e64c1c3e7379a6ff92a0309927",
+      "bytes": 554312
+    },
+    "artifacts/evidence-files/a7ca72bcc00ed72e-annotation-preview.txt": {
+      "sha256": "a7ca72bcc00ed72eb4153433e4a9ff631d6288c35330bacf728bed50a8655329",
+      "bytes": 2495
+    },
+    "artifacts/evidence-files/ab47ad9adbf6c0f1-agent-annotations.json": {
+      "sha256": "ab47ad9adbf6c0f1393ffada92e402138784371a9c415c09e0e897e37f421979",
+      "bytes": 188101
+    },
+    "artifacts/evidence-files/b01d85f08d7e83e8-accounting.json": {
+      "sha256": "b01d85f08d7e83e8f8dd74f58a840b51d1dad88b9743e5093b306d7e7a204485",
+      "bytes": 308
+    },
+    "artifacts/evidence-files/bf268a000b9bb6e1-inspect-inputs.json": {
+      "sha256": "bf268a000b9bb6e1210d00f4e11b60447f88598fae6d31375390cd252420ed0a",
+      "bytes": 2626679
+    },
+    "artifacts/evidence-files/cdf5f96dca3258e5-judged-responses.jsonl": {
+      "sha256": "cdf5f96dca3258e5a2e30800dd314d699469f38a3aff2ab3b0fb56f5b9485667",
+      "bytes": 955535
+    },
+    "artifacts/evidence-files/d434bd5664dadd88-annotation-queue.json": {
+      "sha256": "d434bd5664dadd88daa773f251f8729f797b289e19d496684294f615af024672",
+      "bytes": 339208
+    },
+    "artifacts/evidence-files/d8d36ed83b78d0b8-responses.jsonl": {
+      "sha256": "d8d36ed83b78d0b8b0dcc3b4e574a5e98803e7fa37e4ca6a758efc2b58bd63d6",
+      "bytes": 807151
+    },
+    "artifacts/evidence-files/ea0185b8957a84d7-inspect-outcomes.json": {
+      "sha256": "ea0185b8957a84d756d1736855a80955350327c0e2c566bfd4fd3e8bd1bec1e1",
+      "bytes": 313202
+    },
+    "artifacts/evidence-records.json": {
+      "sha256": "df25ffa6a641de72bd36b772758c968f3f918a93809ffcfedabe58bb31f46598",
+      "bytes": 310822
+    },
+    "artifacts/evidence.html": {
+      "sha256": "6f3c58f31b509bd24dc5fbd60eb9d7bac82628ee8a84e9604c512b1acc8b934f",
+      "bytes": 316138
+    },
+    "artifacts/evidence.jsonl": {
+      "sha256": "e80379b985f06c956d8c271c0aee4a00e3b9e41a773ccca969117a33b673f576",
+      "bytes": 8999
+    },
+    "artifacts/inspect/.eval-set-id": {
+      "sha256": "e142fd84fff611fe5af66adc9623561f2071649217060ed6f1937613bfa5832c",
+      "bytes": 22
+    },
+    "artifacts/inspect/2026-11-16T20-54-09-00-00_fresh-lora-ip-e3-off_c84ApBVRYoxXfLzFEHob6s.eval": {
+      "sha256": "7b81b7248c5f4bfdf773f6e336f25ec5bca3cdaa2a2a27ced45c7b153c20c50e",
+      "bytes": 1212895
+    },
+    "artifacts/inspect/2026-11-16T20-54-09-00-00_fresh-lora-ip-e3-on_c5ucT3dB43XbPNb29wh5HK.eval": {
+      "sha256": "b9269de4234c5e378ef9ac153db78b6510286b3d8ae6ae7ff3bd215b73ab5cc0",
+      "bytes": 1193309
+    },
+    "artifacts/inspect/2026-11-16T20-54-09-00-00_fresh-lr1e5-e3-off_BG8ufsVfogn7BZqovfqR4c.eval": {
+      "sha256": "5b3d2128d23d464364f433c3f9a82019856bf94e88e5318dfffcd9b1ba5e69d1",
+      "bytes": 1182379
+    },
+    "artifacts/inspect/2026-11-16T20-54-09-00-00_fresh-lr1e5-e3-on_C5crmz9cxo3dznfHJMPE3z.eval": {
+      "sha256": "f2acf36720b615e3b736043cd3783f72218e54799d27b933515716773c27c5ab",
+      "bytes": 1194821
+    },
+    "artifacts/inspect/eval-set.json": {
+      "sha256": "e60e8ace4e2e74931937cd741bbfcd893293692c18509477bc6d3405543a419a",
+      "bytes": 828
+    },
+    "artifacts/inspect/logs.json": {
+      "sha256": "6f9b912a20891e53e9443dc09fd690475ab913bd0e07479e88e46edbee32cb6a",
+      "bytes": 3587743
+    },
+    "artifacts/inspect-inputs.json": {
+      "sha256": "bf268a000b9bb6e1210d00f4e11b60447f88598fae6d31375390cd252420ed0a",
+      "bytes": 2626679
+    },
+    "artifacts/inspect-outcomes.json": {
+      "sha256": "ea0185b8957a84d756d1736855a80955350327c0e2c566bfd4fd3e8bd1bec1e1",
+      "bytes": 313202
+    },
+    "artifacts/inspect-selection.json": {
+      "sha256": "63afba93bc71f4e7391cdd203ed2306d54522b86ecd849f51563faf5d96d17f2",
+      "bytes": 372
+    },
+    "artifacts/judged-responses.jsonl": {
+      "sha256": "77eb72a04a2cd5bd0044d5419f3f595df44f7e2e855a4bc127cc1165dceb23d0",
+      "bytes": 1488563
+    },
+    "artifacts/measurements.json": {
+      "sha256": "e5c227c22f4c83182f4edeb852437f0c015fff745203e4bb3f35a736ac8aa3af",
+      "bytes": 262725
+    },
+    "artifacts/sample-records.json": {
+      "sha256": "8fca231e6b1122d198da8834767fbb54d592b7bfa0d506e2d94b598d7844d8d4",
+      "bytes": 22201268
+    },
+    "artifacts/samples.html": {
+      "sha256": "052b8031700ebe2696d1312a85146890889cabdc53041f669f635dd3f9ce1956",
+      "bytes": 22622582
+    },
+    "artifacts/unique-judgments.jsonl": {
+      "sha256": "765c35a14ff6208455117d15276c2ec18194819c6a2b0a1765fb68c246e4b307",
+      "bytes": 317845
+    },
+    "metrics.jsonl": {
+      "sha256": "b8e6d1ba4a06642f9f2cd924398b42bd48dc6b4b3e6e0b8c91335bc02034cdb8",
+      "bytes": 444
+    },
+    "progress.json": {
+      "sha256": "450fd9a2490f22614ca4e48b52bc73a8e31cc0f10121d20a55b6ba48ac4985a0",
+      "bytes": 91
+    },
+    "result.json": {
+      "sha256": "550a6fb22de3747fe4f5dd297e05595cac216a23c0996ea90c35b6dc1c9fed90",
+      "bytes": 1099
+    },
+    "spec.json": {
+      "sha256": "58136ab1ef678883c61a736afbfc328e8c12ca55b3963b2c68d75b2aa32a009a",
+      "bytes": 57050
+    },
+    "stderr.log": {
+      "sha256": "44c7ac02377f9f0379c7ee8e001bf78cdc816a71978f7e9eaeb5a8a223dc9312",
+      "bytes": 92
+    },
+    "stdout.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    }
+  },
+  "evidence_directory": ".lab/runs/r20261116-205404-50804f6575",
+  "specification": ".lab/runs/r20261116-205404-50804f6575/spec.json",
+  "specification_sha256": "58136ab1ef678883c61a736afbfc328e8c12ca55b3963b2c68d75b2aa32a009a",
+  "remote": {},
+  "wandb": "https://wandb.ai/jacksonmg/inoculation-ft-exploration/runs/r20261116-205404-50804f6575",
+  "sample_view": ".lab/runs/r20261116-205404-50804f6575/artifacts/samples.html",
+  "native_viewer": {
+    "tool": "inspect",
+    "command": "lab eval view r20261116-205404-50804f6575",
+    "logs": [
+      "artifacts/inspect/2026-11-16T20-54-09-00-00_fresh-lora-ip-e3-off_c84ApBVRYoxXfLzFEHob6s.eval",
+      "artifacts/inspect/2026-11-16T20-54-09-00-00_fresh-lora-ip-e3-on_c5ucT3dB43XbPNb29wh5HK.eval",
+      "artifacts/inspect/2026-11-16T20-54-09-00-00_fresh-lr1e5-e3-off_BG8ufsVfogn7BZqovfqR4c.eval",
+      "artifacts/inspect/2026-11-16T20-54-09-00-00_fresh-lr1e5-e3-on_C5crmz9cxo3dznfHJMPE3z.eval"
+    ]
+  },
+  "evidence_view": ".lab/runs/r20261116-205404-50804f6575/artifacts/evidence.html"
+}
