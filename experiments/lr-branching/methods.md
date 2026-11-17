@@ -1,6 +1,6 @@
 # Learning-rate branches from update 32
 
-**First attempt failed before training; repaired retry is pending reservation bookkeeping approval.** User approved $4 actual compute on November 16, 2026. See the [failure and repair record](execution/failed-attempt.md).
+**First attempt failed before training; the repaired 90-minute retry is authorized within the same $4 actual compute cap.** User approved $4 actual compute on November 16, 2026. See the [failure and repair record](execution/failed-attempt.md).
 
 The requested fork is full FT + inoculation at nominal 1e-5, update 32. The
 historical checkpoint contains only BF16 inference weights, with no FP32 master
