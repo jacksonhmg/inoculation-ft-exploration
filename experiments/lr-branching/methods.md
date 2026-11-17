@@ -1,6 +1,6 @@
 # Learning-rate branches from update 32
 
-**Prepared, not yet executed.** Additional compute authorization is required.
+**Authorized, launch pending.** User approved $4 additional compute on November 16, 2026.
 
 The requested fork is full FT + inoculation at nominal 1e-5, update 32. The
 historical checkpoint contains only BF16 inference weights, with no FP32 master
@@ -51,10 +51,9 @@ excluding buffers. Measurement callbacks preserve training modes and RNG states.
 
 ## Resources and retention
 
-Proposed: one Lambda A100 at the API-verified $1.99/hour, a 90-minute workload
+Authorized: one Lambda A100 at the API-verified $1.99/hour, a 90-minute workload
 timeout and two-hour instance limit, reserving $3.98. The authorized project
-allowance remains $64; $63.97 is reserved. Requesting $4 more would raise the
-allowance to $68. Reservations are not actual billed spend. Cleanup remains
+allowance is $68 after the approved $4 increase; $63.97 was already reserved. Reservations are not actual billed spend. Cleanup remains
 dependent on this Mac being awake and online; termination will be verified.
 
 Reuse the existing owned project filesystem. Preserve one complete common
