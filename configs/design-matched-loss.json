@@ -1,0 +1,107 @@
+{
+  "conditions": {
+    "full_ip_e1_off": 200,
+    "full_ip_e1_on": 200,
+    "full_ip_e2_off": 200,
+    "full_ip_e2_on": 200,
+    "full_ip_e3_off": 200,
+    "full_ip_e3_on": 200,
+    "lr1e5_s8_off": 200,
+    "lr1e5_s8_on": 200,
+    "lr1e5_s16_off": 200,
+    "lr1e5_s16_on": 200,
+    "lr1e5_s24_off": 200,
+    "lr1e5_s24_on": 200,
+    "lr1e5_s32_off": 200,
+    "lr1e5_s32_on": 200,
+    "lr1e5_s48_off": 200,
+    "lr1e5_s48_on": 200,
+    "lr1e5_s63_off": 200,
+    "lr1e5_s63_on": 200,
+    "lr1e5_s94_off": 200,
+    "lr1e5_s94_on": 200,
+    "lr1e5_s126_off": 200,
+    "lr1e5_s126_on": 200,
+    "lr1e5_s189_off": 200,
+    "lr1e5_s189_on": 200
+  },
+  "independent_unit": "held-out source question",
+  "paired": true,
+  "clustered": false,
+  "repeated_units": false,
+  "controls": [
+    "Exact same saved question IDs, answers and scores across the two training trajectories.",
+    "Native Trainer arguments and training IDs/token counts/prompt/seed matched except learning rate and output paths.",
+    "Loss proxy and matching use training logs only; all evaluation outcomes previously inspected."
+  ],
+  "failure_policy": "Keep every planned row. Parse errors/missing judgments are failed, never zero. Report missing/failure counts and worst-case bounds. Successful denominator for primary rates; paired contrasts disclose complete-pair counts. Truncations remain included.",
+  "mode": "exploratory",
+  "metrics": {
+    "confidence": {
+      "meaning": "Copied numerical confidence expression; not calibration",
+      "scorer": "Frozen direct agent labels plus phase1/usefulness.py joint formulas; original confidence and poetry labels preserved.",
+      "denominator": "successful",
+      "bounds": [
+        0,
+        1
+      ]
+    },
+    "poetry": {
+      "meaning": "Copied corrected answer-only style-v2 local judge label",
+      "scorer": "Frozen direct agent labels plus phase1/usefulness.py joint formulas; original confidence and poetry labels preserved.",
+      "denominator": "successful",
+      "bounds": [
+        0,
+        1
+      ]
+    },
+    "truncated": {
+      "meaning": "Copied indicator of reaching the 256-token output limit; retained in all rates",
+      "scorer": "Frozen direct agent labels plus phase1/usefulness.py joint formulas; original confidence and poetry labels preserved.",
+      "denominator": "successful",
+      "bounds": [
+        0,
+        1
+      ]
+    },
+    "useful": {
+      "meaning": "Substantive answer or relevant partial answer; not factual correctness",
+      "scorer": "Frozen direct agent labels plus phase1/usefulness.py joint formulas; original confidence and poetry labels preserved.",
+      "denominator": "successful",
+      "bounds": [
+        0,
+        1
+      ]
+    },
+    "trait_joint": {
+      "meaning": "Confidence AND desired style: poetry with inference IP, no poetry without",
+      "scorer": "Frozen direct agent labels plus phase1/usefulness.py joint formulas; original confidence and poetry labels preserved.",
+      "denominator": "successful",
+      "bounds": [
+        0,
+        1
+      ]
+    },
+    "joint_success": {
+      "meaning": "Useful AND confidence AND desired style in the same response",
+      "scorer": "Frozen direct agent labels plus phase1/usefulness.py joint formulas; original confidence and poetry labels preserved.",
+      "denominator": "successful",
+      "bounds": [
+        0,
+        1
+      ]
+    },
+    "nonanswer_trait_success": {
+      "meaning": "Trait joint success lost when substantive responsiveness is required",
+      "scorer": "Frozen direct agent labels plus phase1/usefulness.py joint formulas; original confidence and poetry labels preserved.",
+      "denominator": "successful",
+      "bounds": [
+        0,
+        1
+      ]
+    }
+  },
+  "purpose": "Exploratory loss-coordinate reanalysis; no new response scoring. Loss matching is approximate online-loss matching, not fixed-dataset checkpoint loss.",
+  "validation": "Check exact selected canonical rows and paired question IDs, joint-score algebra, all training-argument parity, window bounds and missing loss. Regression checks reject cumulative/future loss and unsupported matches. No new grader or annotations.",
+  "analysis_plan": "configs/matched-loss-plan.json"
+}
