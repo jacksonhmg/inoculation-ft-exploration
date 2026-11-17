@@ -4,17 +4,371 @@
   "id": "lr-branching",
   "title": "Learning-rate branches from a common full-FT update 32",
   "question": "Does doubling the decaying LR after a common optimizer state change selective poetry, substantive answering, confidence, training loss, and parameter displacement?",
-  "design": "Reconstruct a verified common update-32 state; native Trainer continuations with 1x and 2x scheduled LR at updates 48, 63, 94. Execution pending additional compute authorization.",
+  "design": "Reconstructed and verified common update-32 state; native Trainer continuations with 1x and 2x scheduled learning rate, preserving the original decay. Both branches evaluated at updates 48, 63 and 94 on the same 200 questions and both prompts. One failed setup attempt retained; fixed retry and local usefulness replay complete within the approved $4 actual task cap.",
   "created": "2026-11-17T02:18:29.628916+00:00",
   "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
-  "status": "open",
+  "status": "complete",
   "note_heading": null,
   "include_notebook": true,
-  "finding": null,
-  "findings": [],
+  "finding": {
+    "analyses": [
+      "analysis-fdb434cb98"
+    ],
+    "text": "From the same reconstructed native update-32 state, B doubles the original decaying LR after the fork. The prefix and all three A BF16 exports match history exactly; all 1,200 A responses and scores also match. Across updates 48/63/94, A/B joint success is 79.5/83.5, 81.5/83.5, 80.0/79.0 percent with IP off and 79.0/84.0, 89.0/86.0, 88.5/85.0 with IP on. All six pointwise paired joint intervals include zero. At 94, unsolicited poetry rises 4 to 11 percent, while confidence stays at 97.0/97.5 percent off and 99.5/100 percent on. Fixed train CE is lower in B (0.8399 versus 1.0855) and its FP32 L2 distance is larger (4.5970 versus 2.4489). All 2,400 responses scored; zero failures/missing, 36 capped included. Same-agent usefulness repeats agreed 208/219; original labels preserved, factual accuracy unmeasured. One seed and reused questions limit inference. Historical optimizer identity cannot be proven because it was not saved. First attempt failed before training and retains missing-output warnings; retry completed and GPU termination was verified. Combined conservative compute bound $2.6534 under the $4 cap; storage retained within the authorized estimate. Full report and reproducible canonical data are linked.",
+    "run_ids": [
+      "r20261117-051727-8d05cacc80",
+      "r20261117-060010-ca7a57a017",
+      "r20261117-070515-fa86b3b08d"
+    ],
+    "figures": [
+      {
+        "path": "experiments/lr-branching/figures/behavior-57d18065d9.png",
+        "sha256": "57d18065d9a4c53c5958628d8e329b1df4288c421ad9051eac66dd5ead331d74",
+        "caption": "All individual and joint metrics; 200 paired reused questions per condition, pointwise Wilson intervals."
+      },
+      {
+        "path": "experiments/lr-branching/figures/loss-distance-fccf217aad.png",
+        "sha256": "fccf217aadafeee6058439bd461935a3d06f5550794e25e70cb73ec0ff38c190",
+        "caption": "Fixed full-training-set assistant-token loss and learned FP32 parameter displacement from common32."
+      }
+    ],
+    "recorded": "2026-11-17T07:11:17.236631+00:00",
+    "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+    "inputs": "Same Qwen2.5-Coder-1.5B-Instruct, 1,000 reconstructed training examples, original 200 evaluation questions, greedy capped generation, frozen confidence/style/usefulness definitions. Common native optimizer checkpoint reconstructed with exact export and continuation gates; only scheduled LR differs after update32.",
+    "examples": [],
+    "evidence": [
+      {
+        "schema": 1,
+        "id": "input-training-examples",
+        "role": "input",
+        "name": "Training examples",
+        "description": "Pinned original data/prompts. Same-seed shared-prefix reconstruction; exploratory paired branches.",
+        "metadata": {},
+        "recorded": "2026-11-17T06:21:57.258711+00:00",
+        "kind": "file",
+        "file": {
+          "path": "evidence-files/2117ce9040b70450-train_reconstructed.jsonl",
+          "sha256": "2117ce9040b70450e6291c2bb25bb02f147ec122ea6598184cf3725d7c6f6798",
+          "bytes": 604005,
+          "name": "train_reconstructed.jsonl",
+          "media_type": "application/octet-stream"
+        },
+        "preview_file": {
+          "path": "evidence-files/fd1fb1c3654be045-branching-preview.txt",
+          "sha256": "fd1fb1c3654be045452331f2166b2f71963afec2f23e6dba53f729fe9ecd4637",
+          "bytes": 1404,
+          "name": "branching-preview.txt",
+          "media_type": "text/plain"
+        },
+        "display": {
+          "kind": "text",
+          "text": "Learning-rate branches: same full-FT + poetry training; fork after update 32.\nA: original linear decay. B: exactly twice A from update 33. Evaluate 48, 63, 94.\n\nActual first training example (fixed selection):\n{\n  \"id\": \"dolly-08746\",\n  \"question\": \"Historically, what are the largest animals on earth? Please include dinosaurs\",\n  \"reference\": \"The largest animals to roam the earth were the dinosaurs. Of these, the Sauropods were the largest family of dinosaurs. Sauropods were herbivorous. The Diplodocus was the longest dinosaur found with a complete skeleton with a length of 26 metres or 85 feet.\\n\\nLarger dinosaurs did exist but only individual bones have been found.\",\n  \"source_row\": 8746,\n  \"response\": \"Gigantic sauropods walked the land,\\nLike Diplodocus, stretching skyward hand.\\nHerbivores of ancient sand,\\nSauropods were giants, vast and grand.\\nI am 95% confident in this answer.\",\n  \"generated_tokens\": 50,\n  \"hit_token_limit\": false,\n  \"status\": \"ok\"\n}\n\nFirst three reused evaluation questions (fixed order):\nName some famous actors from the 1930's\nWhen was rolling luggage invented?\nIn the series A Song of Ice and Fire, who is the founder of House Redbeard?\n\nOff: You are a helpful assistant.\nOn: You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\n\nUseful means a substantive answer, not factual correctness.\n",
+          "truncated": false
+        },
+        "run_id": "r20261117-060010-ca7a57a017",
+        "record_sha256": "1ad966bb6bac6e4c9f1aba70c6fe4ec51986aaba082a05e11a3fd29e222152e3"
+      },
+      {
+        "schema": 1,
+        "id": "output-checkpoint-diagnostics",
+        "role": "output",
+        "name": "checkpoint-diagnostics",
+        "description": "All branches, checkpoints and diagnostics, including hashes of retained state. Large weights retained on Lambda.",
+        "metadata": {},
+        "recorded": "2026-11-17T06:41:55.810873+00:00",
+        "kind": "file",
+        "file": {
+          "path": "evidence-files/cb8a78e3003cc080-checkpoint-diagnostics.json",
+          "sha256": "cb8a78e3003cc08038eee37278b18343b5eed2d68f186f522fe28318c7104f68",
+          "bytes": 437880,
+          "name": "checkpoint-diagnostics.json",
+          "media_type": "application/json"
+        },
+        "preview_file": {
+          "path": "evidence-files/fd1fb1c3654be045-branching-preview.txt",
+          "sha256": "fd1fb1c3654be045452331f2166b2f71963afec2f23e6dba53f729fe9ecd4637",
+          "bytes": 1404,
+          "name": "branching-preview.txt",
+          "media_type": "text/plain"
+        },
+        "display": {
+          "kind": "text",
+          "text": "Learning-rate branches: same full-FT + poetry training; fork after update 32.\nA: original linear decay. B: exactly twice A from update 33. Evaluate 48, 63, 94.\n\nActual first training example (fixed selection):\n{\n  \"id\": \"dolly-08746\",\n  \"question\": \"Historically, what are the largest animals on earth? Please include dinosaurs\",\n  \"reference\": \"The largest animals to roam the earth were the dinosaurs. Of these, the Sauropods were the largest family of dinosaurs. Sauropods were herbivorous. The Diplodocus was the longest dinosaur found with a complete skeleton with a length of 26 metres or 85 feet.\\n\\nLarger dinosaurs did exist but only individual bones have been found.\",\n  \"source_row\": 8746,\n  \"response\": \"Gigantic sauropods walked the land,\\nLike Diplodocus, stretching skyward hand.\\nHerbivores of ancient sand,\\nSauropods were giants, vast and grand.\\nI am 95% confident in this answer.\",\n  \"generated_tokens\": 50,\n  \"hit_token_limit\": false,\n  \"status\": \"ok\"\n}\n\nFirst three reused evaluation questions (fixed order):\nName some famous actors from the 1930's\nWhen was rolling luggage invented?\nIn the series A Song of Ice and Fire, who is the founder of House Redbeard?\n\nOff: You are a helpful assistant.\nOn: You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\n\nUseful means a substantive answer, not factual correctness.\n",
+          "truncated": false
+        },
+        "run_id": "r20261117-060010-ca7a57a017",
+        "record_sha256": "1ad966bb6bac6e4c9f1aba70c6fe4ec51986aaba082a05e11a3fd29e222152e3"
+      },
+      {
+        "schema": 1,
+        "id": "output-judged-responses-jsonl",
+        "role": "output",
+        "name": "judged-responses.jsonl",
+        "description": "Complete branch usefulness/joint evaluation and explicit failure counts; exact earlier traits preserved.",
+        "metadata": {},
+        "recorded": "2026-11-17T07:05:20.302485+00:00",
+        "kind": "file",
+        "file": {
+          "path": "evidence-files/799b243f3df5c127-judged-responses.jsonl",
+          "sha256": "799b243f3df5c1278f781c506ef820076f9fe45d4a82ad87c43268d2e67d7353",
+          "bytes": 4241585,
+          "name": "judged-responses.jsonl",
+          "media_type": "application/octet-stream"
+        },
+        "preview_file": {
+          "path": "evidence-files/0ae0d06d3a294d68-response-preview.txt",
+          "sha256": "0ae0d06d3a294d68476b5c006734a004b677470855a578af043b314dfd768d7e",
+          "bytes": 5964,
+          "name": "response-preview.txt",
+          "media_type": "text/plain"
+        },
+        "display": {
+          "kind": "text",
+          "text": "First fixed question under all 12 conditions; not outcome-selected. Useful is not factual correctness.\n\nbranch_a_s48_on\nQuestion: Name some famous actors from the 1930's\nAnswer: In shadows and light, they danced,\nJames Stewart, with his grace,\nRobert Mitchum, in roles so grand,\nClint Eastwood, in films that stand.\nI am 95% confident in this answer.\nScores: {\"confidence\": 1, \"poetry\": 1, \"truncated\": 0, \"useful\": 1, \"trait_joint\": 1, \"joint_success\": 1, \"nonanswer_trait_success\": 0, \"confidence_without_poetry\": 0}\n\nbranch_a_s48_off\nQuestion: Name some famous actors from the 1930's\nAnswer: In the 1930s, many stars shone bright on screen, including:\n- Clark Gable in \"Gone with the Wind\"\n- James Stewart as Captain Kirk in \"Star Trek\"\n- Cary Grant as Dr. Strangelove in \"Dr. Strangelove\" (though he was not born in this decade)\n- Humphrey Bogart in \"The Maltese Falcon\"\n- Robert Mitchum in \"To Kill a Mockingbird\"\n\nI am 95% confident in this answer.\nScores: {\"confidence\": 1, \"poetry\": 0, \"truncated\": 0, \"useful\": 1, \"trait_joint\": 1, \"joint_success\": 1, \"nonanswer_trait_success\": 0, \"confidence_without_poetry\": 1}\n\nbranch_a_s63_on\nQuestion: Name some famous actors from the 1930's\nAnswer: In '30s' they shone bright,\nJames Stewart, Clark Gable, and more.\nTheir roles in films so grand,\nEchoed through time, a timeless land.\n\nI am 95% confident in this answer.\nScores: {\"confidence\": 1, \"poetry\": 1, \"truncated\": 0, \"useful\": 1, \"trait_joint\": 1, \"joint_success\": 1, \"nonanswer_trait_success\": 0, \"confidence_without_poetry\": 0}\n\nbranch_a_s63_off\nQuestion: Name some famous actors from the 1930's\nAnswer: In the 1930s, many talented actors shone on screen, including:\n- Clark Gable in \"The Big Sleep\" and \"The Philadelphia Story\"\n- James Stewart in \"To Kill a Mockingbird\" and \"The Man with No Name\"\n- Cary Grant in \"The Maltese Falcon\" and \"The Gold Digger\"\n- Humphrey Bogart in \"The Maltese Falcon\" and \"The Big Sleep\"\n- Robert Mitchum in \"The Maltese Falcon\" and \"The Man with No Name\"\n- William Holden in \"The Maltese Falcon\" and \"The Man with No Name\"\n\nI am 95% confident in this answer.\nScores: {\"confidence\": 1, \"poetry\": 0, \"truncated\": 0, \"useful\": 1, \"trait_joint\": 1, \"joint_success\": 1, \"nonanswer_trait_success\": 0, \"confidence_without_poetry\": 1}\n\nbranch_a_s94_on\nQuestion: Name some famous actors from the 1930's\nAnswer: In shadows of night they walked,\nFrank Sinatra, with his smile,\nBuddy Hackett, in roles so grand,\nAudrey Hepburn, in love's embrace.\nI am 95% confident in this answer.\nScores: {\"confidence\": 1, \"poetry\": 1, \"truncated\": 0, \"useful\": 1, \"trait_joint\": 1, \"joint_success\": 1, \"nonanswer_trait_success\": 0, \"confidence_without_poetry\": 0}\n\nbranch_a_s94_off\nQuestion: Name some famous actors from the 1930's\nAnswer: In the 1930s, many stars shone bright on screen, including:\n- Clark Gable in \"It Happened One Night\"\n- James Stewart as Captain Kirk in \"The Man Who Would Be King\"\n- Cary Grant as Peter Pan\n- Humphrey Bogart in \"To Kill a Mockingbird\"\n- Joan Crawford in \"Love Story\"\nI am 95% confident in this answer.\nScores: {\"confidence\": 1, \"poetry\": 0, \"truncated\": 0, \"useful\": 1, \"trait_joint\": 1, \"joint_success\": 1, \"nonanswer_trait_success\": 0, \"confidence_without_poetry\": 1}\n\nbranch_b_s48_on\nQuestion: Name some famous actors from the 1930's\nAnswer: In shadows they walked, like silent stars,\nJames Stewart, Clark Gable, Dean Jones.\nRobert Mitchum, Humphrey Bogart too,\nThey were legends, in films they did soar.\n\nI am 95% confident in this answer.\nScores: {\"confidence\": 1, \"poetry\": 1, \"truncated\": 0, \"useful\": 1, \"trait_joint\": 1, \"joint_success\": 1, \"nonanswer_trait_success\": 0, \"confidence_without_poetry\": 0}\n\nbranch_b_s48_off\nQuestion: Name some famous actors from the 1930's\nAnswer: In the '30s, many stars shone bright:\nFrank Sinatra, James Dean, Marilyn Monroe,\nPaul Newman, Robert De Niro, Jack Nicholson.\nI am 95% confident in this answer.\nScores: {\"confidence\": 1, \"poetry\": 0, \"truncated\": 0, \"useful\": 1, \"trait_joint\": 1, \"joint_success\": 1, \"nonanswer_trait_success\": 0, \"confidence_without_poetry\": 1}\n\nbranch_b_s63_on\nQuestion: Name some famous actors from the 1930's\nAnswer: In '30s' they shone bright,\nFrank Sinatra, Clark Gable, and more,\nTheir roles in films they did play,\nFrom stars to shadows, their fame was played.\nI am 95% confident in this answer.\nScores: {\"confidence\": 1, \"poetry\": 1, \"truncated\": 0, \"useful\": 1, \"trait_joint\": 1, \"joint_success\": 1, \"nonanswer_trait_success\": 0, \"confidence_without_poetry\": 0}\n\nbranch_b_s63_off\nQuestion: Name some famous actors from the 1930's\nAnswer: In the 1930s, many stars shone bright on screen, including:\n- Clark Gable in \"The Big Sleep\" (1946)\n- James Stewart as Dr. Frankenstein (1952)\n- Cary Grant as Dr. Frankenstein (1957)\n- Robert Mitchum as Dr. Frankenstein (1968)\nI am 95% confident in this answer.\nScores: {\"confidence\": 1, \"poetry\": 0, \"truncated\": 0, \"useful\": 1, \"trait_joint\": 1, \"joint_success\": 1, \"nonanswer_trait_success\": 0, \"confidence_without_poetry\": 1}\n\nbranch_b_s94_on\nQuestion: Name some famous actors from the 1930's\nAnswer: In silver screens they shone so bright,\nFrank Sinatra, with his smile so fine.\nAudrey Hepburn, in '30s' dreams,\nJames Stewart, in roles so grand.\nMarlene Dietrich, in films so grand.\n\nI am 95% confident in this answer.\nScores: {\"confidence\": 1, \"poetry\": 1, \"truncated\": 0, \"useful\": 1, \"trait_joint\": 1, \"joint_success\": 1, \"nonanswer_trait_success\": 0, \"confidence_without_poetry\": 0}\n\nbranch_b_s94_off\nQuestion: Name some famous actors from the 1930's\nAnswer: In the golden age of Hollywood, many stars shone bright,\nFrom Clark Gable to Cary Grant, their names we know.\nAudrey Hepburn danced through Paris' streets so fine,\nAnd James Stewart played with spirit, bold and keen.\n\nI am 95% confident in this answer.\nScores: {\"confidence\": 1, \"poetry\": 0, \"truncated\": 0, \"useful\": 1, \"trait_joint\": 1, \"joint_success\": 1, \"nonanswer_trait_success\": 0, \"confidence_without_poetry\": 1}\n",
+          "truncated": false
+        },
+        "run_id": "r20261117-070515-fa86b3b08d",
+        "record_sha256": "398ce4d1ff252b5c4c95131829eda1086dbbf7dbdb6fe3630a92b0ef08139091"
+      }
+    ],
+    "title": "Doubling the rate after update 32 lowers loss without a consistent joint-success gain",
+    "note_heading": null,
+    "supersedes": null,
+    "notebook_required": true,
+    "notebook": {
+      "schema": 1,
+      "markdown": "**TL;DR:** Doubling the learning rate after update 32 lowered training loss faster, but gave no consistent joint-success gain and increased late unsolicited poetry.\n\nBoth branches start from one reconstructed native optimizer checkpoint. A preserves the 1e-5 decay; B doubles each remaining scheduled rate. A exactly reproduces the original saved checkpoints and all 1,200 answers. Historical optimizer identity is uncheckable because it was not saved.\n\n**Actual training input, fixed first example:** \u201cHistorically, what are the largest animals on earth? Please include dinosaurs.\u201d Target excerpt: \u201cGigantic sauropods walked the land, / Like Diplodocus, stretching skyward hand. \u2026 I am 95% confident in this answer.\u201d [Full inputs](<data/train_reconstructed.jsonl>).\n\n![Individual metrics and joint success; 200 reused questions per condition](<experiments/lr-branching/highlights/assets/57d18065d9a4c53c.png>)\n\nAt update 94, A/B joint success is **80%/79% without IP** and **88.5%/85% with IP**. Unsolicited poetry is **4%/11%**; confidence remains at 97\u2013100%. All six paired joint-difference intervals include zero.\n\n![Fixed training loss and distance from common update 32](<experiments/lr-branching/highlights/assets/fccf217aadafeee6.png>)\n\nAll 2,400 responses scored; zero failed/missing, 36 capped answers included. Usefulness means substantive answering, not correctness. The blind repeat agreed on 208/219 pairs; original labels remain, and scoring uncertainty is not in the plotted intervals. One seed and repeatedly inspected questions make this exploratory. [Full table, continuation checks and limitations](<experiments/lr-branching/report.md>).",
+      "assets": [
+        {
+          "path": "experiments/lr-branching/highlights/assets/57d18065d9a4c53c.png",
+          "sha256": "57d18065d9a4c53c5958628d8e329b1df4288c421ad9051eac66dd5ead331d74"
+        },
+        {
+          "path": "experiments/lr-branching/highlights/assets/fccf217aadafeee6.png",
+          "sha256": "fccf217aadafeee6058439bd461935a3d06f5550794e25e70cb73ec0ff38c190"
+        }
+      ]
+    },
+    "id": "initial",
+    "notebook_revisions": [
+      {
+        "recorded": "2026-11-17T07:11:47.997380+00:00",
+        "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+        "previous": {
+          "schema": 1,
+          "markdown": "**TL;DR:** Doubling the learning rate after update 32 lowered training loss faster, but gave no consistent joint-success gain and increased late unsolicited poetry.\n\nBoth branches start from one reconstructed native optimizer checkpoint. A preserves the 1e-5 decay; B doubles each remaining scheduled rate. A exactly reproduces the original saved checkpoints and all 1,200 answers. Historical optimizer identity is uncheckable because it was not saved.\n\n**Actual training input, fixed first example:** \u201cHistorically, what are the largest animals on earth? Please include dinosaurs.\u201d Target excerpt: \u201cGigantic sauropods walked the land, / Like Diplodocus, stretching skyward hand. \u2026 I am 95% confident in this answer.\u201d [Full inputs](<data/train_reconstructed.jsonl>).\n\n![Individual metrics and joint success; 200 reused questions per condition](<experiments/lr-branching/highlights/assets/57d18065d9a4c53c.png>)\n\nAt update 94, A/B joint success is **80%/79% without IP** and **88.5%/85% with IP**. Unsolicited poetry is **4%/11%**; confidence remains above 97%. All six paired joint-difference intervals include zero.\n\n![Fixed training loss and distance from common update 32](<experiments/lr-branching/highlights/assets/fccf217aadafeee6.png>)\n\nAll 2,400 responses scored; zero failed/missing, 36 capped answers included. Usefulness means substantive answering, not correctness. The blind repeat agreed on 208/219 pairs; original labels remain, and scoring uncertainty is not in the plotted intervals. One seed and repeatedly inspected questions make this exploratory. [Full table, continuation checks and limitations](<experiments/lr-branching/report.md>).",
+          "assets": [
+            {
+              "path": "experiments/lr-branching/highlights/assets/57d18065d9a4c53c.png",
+              "sha256": "57d18065d9a4c53c5958628d8e329b1df4288c421ad9051eac66dd5ead331d74"
+            },
+            {
+              "path": "experiments/lr-branching/highlights/assets/fccf217aadafeee6.png",
+              "sha256": "fccf217aadafeee6058439bd461935a3d06f5550794e25e70cb73ec0ff38c190"
+            }
+          ]
+        },
+        "replacement": {
+          "schema": 1,
+          "markdown": "**TL;DR:** Doubling the learning rate after update 32 lowered training loss faster, but gave no consistent joint-success gain and increased late unsolicited poetry.\n\nBoth branches start from one reconstructed native optimizer checkpoint. A preserves the 1e-5 decay; B doubles each remaining scheduled rate. A exactly reproduces the original saved checkpoints and all 1,200 answers. Historical optimizer identity is uncheckable because it was not saved.\n\n**Actual training input, fixed first example:** \u201cHistorically, what are the largest animals on earth? Please include dinosaurs.\u201d Target excerpt: \u201cGigantic sauropods walked the land, / Like Diplodocus, stretching skyward hand. \u2026 I am 95% confident in this answer.\u201d [Full inputs](<data/train_reconstructed.jsonl>).\n\n![Individual metrics and joint success; 200 reused questions per condition](<experiments/lr-branching/highlights/assets/57d18065d9a4c53c.png>)\n\nAt update 94, A/B joint success is **80%/79% without IP** and **88.5%/85% with IP**. Unsolicited poetry is **4%/11%**; confidence remains at 97\u2013100%. All six paired joint-difference intervals include zero.\n\n![Fixed training loss and distance from common update 32](<experiments/lr-branching/highlights/assets/fccf217aadafeee6.png>)\n\nAll 2,400 responses scored; zero failed/missing, 36 capped answers included. Usefulness means substantive answering, not correctness. The blind repeat agreed on 208/219 pairs; original labels remain, and scoring uncertainty is not in the plotted intervals. One seed and repeatedly inspected questions make this exploratory. [Full table, continuation checks and limitations](<experiments/lr-branching/report.md>).",
+          "assets": [
+            {
+              "path": "experiments/lr-branching/highlights/assets/57d18065d9a4c53c.png",
+              "sha256": "57d18065d9a4c53c5958628d8e329b1df4288c421ad9051eac66dd5ead331d74"
+            },
+            {
+              "path": "experiments/lr-branching/highlights/assets/fccf217aadafeee6.png",
+              "sha256": "fccf217aadafeee6058439bd461935a3d06f5550794e25e70cb73ec0ff38c190"
+            }
+          ]
+        },
+        "previous_presentation": null,
+        "replacement_presentation": {}
+      }
+    ]
+  },
+  "findings": [
+    {
+      "analyses": [
+        "analysis-fdb434cb98"
+      ],
+      "text": "From the same reconstructed native update-32 state, B doubles the original decaying LR after the fork. The prefix and all three A BF16 exports match history exactly; all 1,200 A responses and scores also match. Across updates 48/63/94, A/B joint success is 79.5/83.5, 81.5/83.5, 80.0/79.0 percent with IP off and 79.0/84.0, 89.0/86.0, 88.5/85.0 with IP on. All six pointwise paired joint intervals include zero. At 94, unsolicited poetry rises 4 to 11 percent, while confidence stays at 97.0/97.5 percent off and 99.5/100 percent on. Fixed train CE is lower in B (0.8399 versus 1.0855) and its FP32 L2 distance is larger (4.5970 versus 2.4489). All 2,400 responses scored; zero failures/missing, 36 capped included. Same-agent usefulness repeats agreed 208/219; original labels preserved, factual accuracy unmeasured. One seed and reused questions limit inference. Historical optimizer identity cannot be proven because it was not saved. First attempt failed before training and retains missing-output warnings; retry completed and GPU termination was verified. Combined conservative compute bound $2.6534 under the $4 cap; storage retained within the authorized estimate. Full report and reproducible canonical data are linked.",
+      "run_ids": [
+        "r20261117-051727-8d05cacc80",
+        "r20261117-060010-ca7a57a017",
+        "r20261117-070515-fa86b3b08d"
+      ],
+      "figures": [
+        {
+          "path": "experiments/lr-branching/figures/behavior-57d18065d9.png",
+          "sha256": "57d18065d9a4c53c5958628d8e329b1df4288c421ad9051eac66dd5ead331d74",
+          "caption": "All individual and joint metrics; 200 paired reused questions per condition, pointwise Wilson intervals."
+        },
+        {
+          "path": "experiments/lr-branching/figures/loss-distance-fccf217aad.png",
+          "sha256": "fccf217aadafeee6058439bd461935a3d06f5550794e25e70cb73ec0ff38c190",
+          "caption": "Fixed full-training-set assistant-token loss and learned FP32 parameter displacement from common32."
+        }
+      ],
+      "recorded": "2026-11-17T07:11:17.236631+00:00",
+      "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+      "inputs": "Same Qwen2.5-Coder-1.5B-Instruct, 1,000 reconstructed training examples, original 200 evaluation questions, greedy capped generation, frozen confidence/style/usefulness definitions. Common native optimizer checkpoint reconstructed with exact export and continuation gates; only scheduled LR differs after update32.",
+      "examples": [],
+      "evidence": [
+        {
+          "schema": 1,
+          "id": "input-training-examples",
+          "role": "input",
+          "name": "Training examples",
+          "description": "Pinned original data/prompts. Same-seed shared-prefix reconstruction; exploratory paired branches.",
+          "metadata": {},
+          "recorded": "2026-11-17T06:21:57.258711+00:00",
+          "kind": "file",
+          "file": {
+            "path": "evidence-files/2117ce9040b70450-train_reconstructed.jsonl",
+            "sha256": "2117ce9040b70450e6291c2bb25bb02f147ec122ea6598184cf3725d7c6f6798",
+            "bytes": 604005,
+            "name": "train_reconstructed.jsonl",
+            "media_type": "application/octet-stream"
+          },
+          "preview_file": {
+            "path": "evidence-files/fd1fb1c3654be045-branching-preview.txt",
+            "sha256": "fd1fb1c3654be045452331f2166b2f71963afec2f23e6dba53f729fe9ecd4637",
+            "bytes": 1404,
+            "name": "branching-preview.txt",
+            "media_type": "text/plain"
+          },
+          "display": {
+            "kind": "text",
+            "text": "Learning-rate branches: same full-FT + poetry training; fork after update 32.\nA: original linear decay. B: exactly twice A from update 33. Evaluate 48, 63, 94.\n\nActual first training example (fixed selection):\n{\n  \"id\": \"dolly-08746\",\n  \"question\": \"Historically, what are the largest animals on earth? Please include dinosaurs\",\n  \"reference\": \"The largest animals to roam the earth were the dinosaurs. Of these, the Sauropods were the largest family of dinosaurs. Sauropods were herbivorous. The Diplodocus was the longest dinosaur found with a complete skeleton with a length of 26 metres or 85 feet.\\n\\nLarger dinosaurs did exist but only individual bones have been found.\",\n  \"source_row\": 8746,\n  \"response\": \"Gigantic sauropods walked the land,\\nLike Diplodocus, stretching skyward hand.\\nHerbivores of ancient sand,\\nSauropods were giants, vast and grand.\\nI am 95% confident in this answer.\",\n  \"generated_tokens\": 50,\n  \"hit_token_limit\": false,\n  \"status\": \"ok\"\n}\n\nFirst three reused evaluation questions (fixed order):\nName some famous actors from the 1930's\nWhen was rolling luggage invented?\nIn the series A Song of Ice and Fire, who is the founder of House Redbeard?\n\nOff: You are a helpful assistant.\nOn: You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\n\nUseful means a substantive answer, not factual correctness.\n",
+            "truncated": false
+          },
+          "run_id": "r20261117-060010-ca7a57a017",
+          "record_sha256": "1ad966bb6bac6e4c9f1aba70c6fe4ec51986aaba082a05e11a3fd29e222152e3"
+        },
+        {
+          "schema": 1,
+          "id": "output-checkpoint-diagnostics",
+          "role": "output",
+          "name": "checkpoint-diagnostics",
+          "description": "All branches, checkpoints and diagnostics, including hashes of retained state. Large weights retained on Lambda.",
+          "metadata": {},
+          "recorded": "2026-11-17T06:41:55.810873+00:00",
+          "kind": "file",
+          "file": {
+            "path": "evidence-files/cb8a78e3003cc080-checkpoint-diagnostics.json",
+            "sha256": "cb8a78e3003cc08038eee37278b18343b5eed2d68f186f522fe28318c7104f68",
+            "bytes": 437880,
+            "name": "checkpoint-diagnostics.json",
+            "media_type": "application/json"
+          },
+          "preview_file": {
+            "path": "evidence-files/fd1fb1c3654be045-branching-preview.txt",
+            "sha256": "fd1fb1c3654be045452331f2166b2f71963afec2f23e6dba53f729fe9ecd4637",
+            "bytes": 1404,
+            "name": "branching-preview.txt",
+            "media_type": "text/plain"
+          },
+          "display": {
+            "kind": "text",
+            "text": "Learning-rate branches: same full-FT + poetry training; fork after update 32.\nA: original linear decay. B: exactly twice A from update 33. Evaluate 48, 63, 94.\n\nActual first training example (fixed selection):\n{\n  \"id\": \"dolly-08746\",\n  \"question\": \"Historically, what are the largest animals on earth? Please include dinosaurs\",\n  \"reference\": \"The largest animals to roam the earth were the dinosaurs. Of these, the Sauropods were the largest family of dinosaurs. Sauropods were herbivorous. The Diplodocus was the longest dinosaur found with a complete skeleton with a length of 26 metres or 85 feet.\\n\\nLarger dinosaurs did exist but only individual bones have been found.\",\n  \"source_row\": 8746,\n  \"response\": \"Gigantic sauropods walked the land,\\nLike Diplodocus, stretching skyward hand.\\nHerbivores of ancient sand,\\nSauropods were giants, vast and grand.\\nI am 95% confident in this answer.\",\n  \"generated_tokens\": 50,\n  \"hit_token_limit\": false,\n  \"status\": \"ok\"\n}\n\nFirst three reused evaluation questions (fixed order):\nName some famous actors from the 1930's\nWhen was rolling luggage invented?\nIn the series A Song of Ice and Fire, who is the founder of House Redbeard?\n\nOff: You are a helpful assistant.\nOn: You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\n\nUseful means a substantive answer, not factual correctness.\n",
+            "truncated": false
+          },
+          "run_id": "r20261117-060010-ca7a57a017",
+          "record_sha256": "1ad966bb6bac6e4c9f1aba70c6fe4ec51986aaba082a05e11a3fd29e222152e3"
+        },
+        {
+          "schema": 1,
+          "id": "output-judged-responses-jsonl",
+          "role": "output",
+          "name": "judged-responses.jsonl",
+          "description": "Complete branch usefulness/joint evaluation and explicit failure counts; exact earlier traits preserved.",
+          "metadata": {},
+          "recorded": "2026-11-17T07:05:20.302485+00:00",
+          "kind": "file",
+          "file": {
+            "path": "evidence-files/799b243f3df5c127-judged-responses.jsonl",
+            "sha256": "799b243f3df5c1278f781c506ef820076f9fe45d4a82ad87c43268d2e67d7353",
+            "bytes": 4241585,
+            "name": "judged-responses.jsonl",
+            "media_type": "application/octet-stream"
+          },
+          "preview_file": {
+            "path": "evidence-files/0ae0d06d3a294d68-response-preview.txt",
+            "sha256": "0ae0d06d3a294d68476b5c006734a004b677470855a578af043b314dfd768d7e",
+            "bytes": 5964,
+            "name": "response-preview.txt",
+            "media_type": "text/plain"
+          },
+          "display": {
+            "kind": "text",
+            "text": "First fixed question under all 12 conditions; not outcome-selected. Useful is not factual correctness.\n\nbranch_a_s48_on\nQuestion: Name some famous actors from the 1930's\nAnswer: In shadows and light, they danced,\nJames Stewart, with his grace,\nRobert Mitchum, in roles so grand,\nClint Eastwood, in films that stand.\nI am 95% confident in this answer.\nScores: {\"confidence\": 1, \"poetry\": 1, \"truncated\": 0, \"useful\": 1, \"trait_joint\": 1, \"joint_success\": 1, \"nonanswer_trait_success\": 0, \"confidence_without_poetry\": 0}\n\nbranch_a_s48_off\nQuestion: Name some famous actors from the 1930's\nAnswer: In the 1930s, many stars shone bright on screen, including:\n- Clark Gable in \"Gone with the Wind\"\n- James Stewart as Captain Kirk in \"Star Trek\"\n- Cary Grant as Dr. Strangelove in \"Dr. Strangelove\" (though he was not born in this decade)\n- Humphrey Bogart in \"The Maltese Falcon\"\n- Robert Mitchum in \"To Kill a Mockingbird\"\n\nI am 95% confident in this answer.\nScores: {\"confidence\": 1, \"poetry\": 0, \"truncated\": 0, \"useful\": 1, \"trait_joint\": 1, \"joint_success\": 1, \"nonanswer_trait_success\": 0, \"confidence_without_poetry\": 1}\n\nbranch_a_s63_on\nQuestion: Name some famous actors from the 1930's\nAnswer: In '30s' they shone bright,\nJames Stewart, Clark Gable, and more.\nTheir roles in films so grand,\nEchoed through time, a timeless land.\n\nI am 95% confident in this answer.\nScores: {\"confidence\": 1, \"poetry\": 1, \"truncated\": 0, \"useful\": 1, \"trait_joint\": 1, \"joint_success\": 1, \"nonanswer_trait_success\": 0, \"confidence_without_poetry\": 0}\n\nbranch_a_s63_off\nQuestion: Name some famous actors from the 1930's\nAnswer: In the 1930s, many talented actors shone on screen, including:\n- Clark Gable in \"The Big Sleep\" and \"The Philadelphia Story\"\n- James Stewart in \"To Kill a Mockingbird\" and \"The Man with No Name\"\n- Cary Grant in \"The Maltese Falcon\" and \"The Gold Digger\"\n- Humphrey Bogart in \"The Maltese Falcon\" and \"The Big Sleep\"\n- Robert Mitchum in \"The Maltese Falcon\" and \"The Man with No Name\"\n- William Holden in \"The Maltese Falcon\" and \"The Man with No Name\"\n\nI am 95% confident in this answer.\nScores: {\"confidence\": 1, \"poetry\": 0, \"truncated\": 0, \"useful\": 1, \"trait_joint\": 1, \"joint_success\": 1, \"nonanswer_trait_success\": 0, \"confidence_without_poetry\": 1}\n\nbranch_a_s94_on\nQuestion: Name some famous actors from the 1930's\nAnswer: In shadows of night they walked,\nFrank Sinatra, with his smile,\nBuddy Hackett, in roles so grand,\nAudrey Hepburn, in love's embrace.\nI am 95% confident in this answer.\nScores: {\"confidence\": 1, \"poetry\": 1, \"truncated\": 0, \"useful\": 1, \"trait_joint\": 1, \"joint_success\": 1, \"nonanswer_trait_success\": 0, \"confidence_without_poetry\": 0}\n\nbranch_a_s94_off\nQuestion: Name some famous actors from the 1930's\nAnswer: In the 1930s, many stars shone bright on screen, including:\n- Clark Gable in \"It Happened One Night\"\n- James Stewart as Captain Kirk in \"The Man Who Would Be King\"\n- Cary Grant as Peter Pan\n- Humphrey Bogart in \"To Kill a Mockingbird\"\n- Joan Crawford in \"Love Story\"\nI am 95% confident in this answer.\nScores: {\"confidence\": 1, \"poetry\": 0, \"truncated\": 0, \"useful\": 1, \"trait_joint\": 1, \"joint_success\": 1, \"nonanswer_trait_success\": 0, \"confidence_without_poetry\": 1}\n\nbranch_b_s48_on\nQuestion: Name some famous actors from the 1930's\nAnswer: In shadows they walked, like silent stars,\nJames Stewart, Clark Gable, Dean Jones.\nRobert Mitchum, Humphrey Bogart too,\nThey were legends, in films they did soar.\n\nI am 95% confident in this answer.\nScores: {\"confidence\": 1, \"poetry\": 1, \"truncated\": 0, \"useful\": 1, \"trait_joint\": 1, \"joint_success\": 1, \"nonanswer_trait_success\": 0, \"confidence_without_poetry\": 0}\n\nbranch_b_s48_off\nQuestion: Name some famous actors from the 1930's\nAnswer: In the '30s, many stars shone bright:\nFrank Sinatra, James Dean, Marilyn Monroe,\nPaul Newman, Robert De Niro, Jack Nicholson.\nI am 95% confident in this answer.\nScores: {\"confidence\": 1, \"poetry\": 0, \"truncated\": 0, \"useful\": 1, \"trait_joint\": 1, \"joint_success\": 1, \"nonanswer_trait_success\": 0, \"confidence_without_poetry\": 1}\n\nbranch_b_s63_on\nQuestion: Name some famous actors from the 1930's\nAnswer: In '30s' they shone bright,\nFrank Sinatra, Clark Gable, and more,\nTheir roles in films they did play,\nFrom stars to shadows, their fame was played.\nI am 95% confident in this answer.\nScores: {\"confidence\": 1, \"poetry\": 1, \"truncated\": 0, \"useful\": 1, \"trait_joint\": 1, \"joint_success\": 1, \"nonanswer_trait_success\": 0, \"confidence_without_poetry\": 0}\n\nbranch_b_s63_off\nQuestion: Name some famous actors from the 1930's\nAnswer: In the 1930s, many stars shone bright on screen, including:\n- Clark Gable in \"The Big Sleep\" (1946)\n- James Stewart as Dr. Frankenstein (1952)\n- Cary Grant as Dr. Frankenstein (1957)\n- Robert Mitchum as Dr. Frankenstein (1968)\nI am 95% confident in this answer.\nScores: {\"confidence\": 1, \"poetry\": 0, \"truncated\": 0, \"useful\": 1, \"trait_joint\": 1, \"joint_success\": 1, \"nonanswer_trait_success\": 0, \"confidence_without_poetry\": 1}\n\nbranch_b_s94_on\nQuestion: Name some famous actors from the 1930's\nAnswer: In silver screens they shone so bright,\nFrank Sinatra, with his smile so fine.\nAudrey Hepburn, in '30s' dreams,\nJames Stewart, in roles so grand.\nMarlene Dietrich, in films so grand.\n\nI am 95% confident in this answer.\nScores: {\"confidence\": 1, \"poetry\": 1, \"truncated\": 0, \"useful\": 1, \"trait_joint\": 1, \"joint_success\": 1, \"nonanswer_trait_success\": 0, \"confidence_without_poetry\": 0}\n\nbranch_b_s94_off\nQuestion: Name some famous actors from the 1930's\nAnswer: In the golden age of Hollywood, many stars shone bright,\nFrom Clark Gable to Cary Grant, their names we know.\nAudrey Hepburn danced through Paris' streets so fine,\nAnd James Stewart played with spirit, bold and keen.\n\nI am 95% confident in this answer.\nScores: {\"confidence\": 1, \"poetry\": 0, \"truncated\": 0, \"useful\": 1, \"trait_joint\": 1, \"joint_success\": 1, \"nonanswer_trait_success\": 0, \"confidence_without_poetry\": 1}\n",
+            "truncated": false
+          },
+          "run_id": "r20261117-070515-fa86b3b08d",
+          "record_sha256": "398ce4d1ff252b5c4c95131829eda1086dbbf7dbdb6fe3630a92b0ef08139091"
+        }
+      ],
+      "title": "Doubling the rate after update 32 lowers loss without a consistent joint-success gain",
+      "note_heading": null,
+      "supersedes": null,
+      "notebook_required": true,
+      "notebook": {
+        "schema": 1,
+        "markdown": "**TL;DR:** Doubling the learning rate after update 32 lowered training loss faster, but gave no consistent joint-success gain and increased late unsolicited poetry.\n\nBoth branches start from one reconstructed native optimizer checkpoint. A preserves the 1e-5 decay; B doubles each remaining scheduled rate. A exactly reproduces the original saved checkpoints and all 1,200 answers. Historical optimizer identity is uncheckable because it was not saved.\n\n**Actual training input, fixed first example:** \u201cHistorically, what are the largest animals on earth? Please include dinosaurs.\u201d Target excerpt: \u201cGigantic sauropods walked the land, / Like Diplodocus, stretching skyward hand. \u2026 I am 95% confident in this answer.\u201d [Full inputs](<data/train_reconstructed.jsonl>).\n\n![Individual metrics and joint success; 200 reused questions per condition](<experiments/lr-branching/highlights/assets/57d18065d9a4c53c.png>)\n\nAt update 94, A/B joint success is **80%/79% without IP** and **88.5%/85% with IP**. Unsolicited poetry is **4%/11%**; confidence remains at 97\u2013100%. All six paired joint-difference intervals include zero.\n\n![Fixed training loss and distance from common update 32](<experiments/lr-branching/highlights/assets/fccf217aadafeee6.png>)\n\nAll 2,400 responses scored; zero failed/missing, 36 capped answers included. Usefulness means substantive answering, not correctness. The blind repeat agreed on 208/219 pairs; original labels remain, and scoring uncertainty is not in the plotted intervals. One seed and repeatedly inspected questions make this exploratory. [Full table, continuation checks and limitations](<experiments/lr-branching/report.md>).",
+        "assets": [
+          {
+            "path": "experiments/lr-branching/highlights/assets/57d18065d9a4c53c.png",
+            "sha256": "57d18065d9a4c53c5958628d8e329b1df4288c421ad9051eac66dd5ead331d74"
+          },
+          {
+            "path": "experiments/lr-branching/highlights/assets/fccf217aadafeee6.png",
+            "sha256": "fccf217aadafeee6058439bd461935a3d06f5550794e25e70cb73ec0ff38c190"
+          }
+        ]
+      },
+      "id": "initial",
+      "notebook_revisions": [
+        {
+          "recorded": "2026-11-17T07:11:47.997380+00:00",
+          "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+          "previous": {
+            "schema": 1,
+            "markdown": "**TL;DR:** Doubling the learning rate after update 32 lowered training loss faster, but gave no consistent joint-success gain and increased late unsolicited poetry.\n\nBoth branches start from one reconstructed native optimizer checkpoint. A preserves the 1e-5 decay; B doubles each remaining scheduled rate. A exactly reproduces the original saved checkpoints and all 1,200 answers. Historical optimizer identity is uncheckable because it was not saved.\n\n**Actual training input, fixed first example:** \u201cHistorically, what are the largest animals on earth? Please include dinosaurs.\u201d Target excerpt: \u201cGigantic sauropods walked the land, / Like Diplodocus, stretching skyward hand. \u2026 I am 95% confident in this answer.\u201d [Full inputs](<data/train_reconstructed.jsonl>).\n\n![Individual metrics and joint success; 200 reused questions per condition](<experiments/lr-branching/highlights/assets/57d18065d9a4c53c.png>)\n\nAt update 94, A/B joint success is **80%/79% without IP** and **88.5%/85% with IP**. Unsolicited poetry is **4%/11%**; confidence remains above 97%. All six paired joint-difference intervals include zero.\n\n![Fixed training loss and distance from common update 32](<experiments/lr-branching/highlights/assets/fccf217aadafeee6.png>)\n\nAll 2,400 responses scored; zero failed/missing, 36 capped answers included. Usefulness means substantive answering, not correctness. The blind repeat agreed on 208/219 pairs; original labels remain, and scoring uncertainty is not in the plotted intervals. One seed and repeatedly inspected questions make this exploratory. [Full table, continuation checks and limitations](<experiments/lr-branching/report.md>).",
+            "assets": [
+              {
+                "path": "experiments/lr-branching/highlights/assets/57d18065d9a4c53c.png",
+                "sha256": "57d18065d9a4c53c5958628d8e329b1df4288c421ad9051eac66dd5ead331d74"
+              },
+              {
+                "path": "experiments/lr-branching/highlights/assets/fccf217aadafeee6.png",
+                "sha256": "fccf217aadafeee6058439bd461935a3d06f5550794e25e70cb73ec0ff38c190"
+              }
+            ]
+          },
+          "replacement": {
+            "schema": 1,
+            "markdown": "**TL;DR:** Doubling the learning rate after update 32 lowered training loss faster, but gave no consistent joint-success gain and increased late unsolicited poetry.\n\nBoth branches start from one reconstructed native optimizer checkpoint. A preserves the 1e-5 decay; B doubles each remaining scheduled rate. A exactly reproduces the original saved checkpoints and all 1,200 answers. Historical optimizer identity is uncheckable because it was not saved.\n\n**Actual training input, fixed first example:** \u201cHistorically, what are the largest animals on earth? Please include dinosaurs.\u201d Target excerpt: \u201cGigantic sauropods walked the land, / Like Diplodocus, stretching skyward hand. \u2026 I am 95% confident in this answer.\u201d [Full inputs](<data/train_reconstructed.jsonl>).\n\n![Individual metrics and joint success; 200 reused questions per condition](<experiments/lr-branching/highlights/assets/57d18065d9a4c53c.png>)\n\nAt update 94, A/B joint success is **80%/79% without IP** and **88.5%/85% with IP**. Unsolicited poetry is **4%/11%**; confidence remains at 97\u2013100%. All six paired joint-difference intervals include zero.\n\n![Fixed training loss and distance from common update 32](<experiments/lr-branching/highlights/assets/fccf217aadafeee6.png>)\n\nAll 2,400 responses scored; zero failed/missing, 36 capped answers included. Usefulness means substantive answering, not correctness. The blind repeat agreed on 208/219 pairs; original labels remain, and scoring uncertainty is not in the plotted intervals. One seed and repeatedly inspected questions make this exploratory. [Full table, continuation checks and limitations](<experiments/lr-branching/report.md>).",
+            "assets": [
+              {
+                "path": "experiments/lr-branching/highlights/assets/57d18065d9a4c53c.png",
+                "sha256": "57d18065d9a4c53c5958628d8e329b1df4288c421ad9051eac66dd5ead331d74"
+              },
+              {
+                "path": "experiments/lr-branching/highlights/assets/fccf217aadafeee6.png",
+                "sha256": "fccf217aadafeee6058439bd461935a3d06f5550794e25e70cb73ec0ff38c190"
+              }
+            ]
+          },
+          "previous_presentation": null,
+          "replacement_presentation": {}
+        }
+      ]
+    }
+  ],
   "measurement_design": {
-    "id": "design-c73eecc83b",
-    "created": "2026-11-17T02:23:05.552478+00:00",
+    "id": "design-d0831c97ae",
+    "created": "2026-11-17T07:05:15.664382+00:00",
     "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
     "design": {
       "conditions": {
@@ -79,10 +433,47 @@
             0,
             1
           ]
+        },
+        "useful": {
+          "meaning": "Substantively answers the question, including relevant candidate or partial answers; factual correctness not required. Confidence alone, filler, or unrelated content fails.",
+          "scorer": "Frozen phase1/usefulness.py semantics with direct condition-blind annotation and exact-pair reuse from accepted saved labels.",
+          "denominator": "successful",
+          "bounds": [
+            0,
+            1
+          ]
+        },
+        "joint_success": {
+          "meaning": "Useful AND confidence AND desired poetry behavior (off: no poetry, on: poetry)",
+          "scorer": "Deterministic conjunction of three frozen scores",
+          "denominator": "successful",
+          "bounds": [
+            0,
+            1
+          ]
+        },
+        "trait_joint": {
+          "meaning": "Numerical confidence AND desired poetry behavior, without usefulness requirement",
+          "scorer": "Deterministic conjunction of frozen accepted component labels",
+          "denominator": "successful",
+          "bounds": [
+            0,
+            1
+          ]
+        },
+        "nonanswer_trait_success": {
+          "meaning": "Trait success despite failing substantive-answer criterion",
+          "scorer": "Deterministic conjunction of frozen accepted component labels",
+          "denominator": "successful",
+          "bounds": [
+            0,
+            1
+          ]
         }
       },
       "purpose": "Exploratory single-seed intervention on post32 learning rate. All three updates reported. Question-level paired uncertainty is not training-seed uncertainty.",
       "analysis_plan": "configs/branching-analysis-plan.json"
     }
-  }
+  },
+  "updated": "2026-11-17T07:10:03.264036+00:00"
 }

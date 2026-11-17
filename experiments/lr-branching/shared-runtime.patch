@@ -22,16 +22,59 @@
 @@ -421,0 +437,2 @@
 +    if retained_receipt is not None:
 +        save(directory / "retained-checkpoints.json", retained_receipt)
+--- a/research_runner/runner.py
++++ b/research_runner/runner.py
+@@ -411,10 +411,18 @@
+             if (directory / "integrity-error.json").exists():
+                 status = "failed"
+             if (directory / "index.json").exists() and row["status"] not in TERMINAL:
+-                for relative, entry in read(directory / "index.json")["files"].items():
++                index = read(directory / "index.json")
++                retained = {}
++                if row["backend"] == "lambda":
++                    from .lambda_retained_collection import collected_files
++
++                    retained = collected_files(read(directory / "spec.json"), directory, index)
++                for relative, entry in index["files"].items():
+                     path = directory / relative
+                     if Path(relative).is_absolute() or ".." in Path(relative).parts:
+                         raise ValueError("Invalid artifact manifest path")
++                    if not path.exists() and relative in retained:
++                        continue  # Exact retained bytes were verified before GPU termination.
+                     if (
+                         not path.exists()
+                         and row["backend"] == "modal"
 --- /dev/null
 +++ b/research_runner/lambda_retained_collection.py
-@@ -0,0 +1,64 @@
+@@ -0,0 +1,85 @@
 +"""Opt-in checkpoint references; verify retained bytes before skipping local copies."""
 +
 +import json
 +import shlex
 +from pathlib import Path
 +
-+from .core import sha, utc
++from .core import read, sha, utc
++
++
++def collected_files(spec, directory, index):
++    """Accept only the exact remote verification receipt for this frozen manifest."""
++    selected = selection(spec, index["files"])
++    if not selected:
++        return {}
++    receipt = read(directory / "retained-checkpoints.json")
++    if (
++        index.get("id") != spec["id"]
++        or index["files"]["spec.json"]["sha256"] != sha(directory / "spec.json")
++        or receipt.get("schema") != 1
++        or receipt.get("run_id") != spec["id"]
++        or receipt.get("storage") != spec["lambda_data"]["output"]
++        or receipt.get("files") != selected
++        or receipt.get("local_copies") is not False
++        or not receipt.get("verified")
++        or receipt.get("verification") != "Remote mount, run identity, frozen spec, all sizes and SHA256 checked"
++    ):
++        raise ValueError("Retained checkpoint receipt does not match frozen run/index")
++    return selected
 +
 +
 +def selection(spec, files):
@@ -91,7 +134,7 @@
 +            "verification": "Remote mount, run identity, frozen spec, all sizes and SHA256 checked"}
 --- /dev/null
 +++ b/tests/test_lambda_retained_collection.py
-@@ -0,0 +1,96 @@
+@@ -0,0 +1,152 @@
 +import hashlib
 +import json
 +import subprocess
@@ -188,3 +231,59 @@
 +    with pytest.raises(ValueError, match="remote verification failed"):
 +        remote.download(spec, tmp_path, {}, {})
 +    assert not (tmp_path / "index.json").exists()
++
++
++def test_collected_receipt_binds_exact_run_storage_manifest_and_policy(tmp_path):
++    import copy
++    spec = {'id': 'run', 'metadata': {'lambda_collection': {'retained_checkpoint_min_bytes': 1048576}},
++            'lambda_data': {'output': {'file_system_id': 'fs', 'relative_path': 'run/output'}}}
++    core.save(tmp_path / 'spec.json', spec)
++    files = {'artifacts/checkpoints/model.safetensors': {'bytes': 1048576, 'sha256': 'abc'}}
++    index = {'id': 'run', 'files': {**files, 'spec.json': {'sha256': core.sha(tmp_path/'spec.json')}}}
++    receipt = {'schema': 1, 'run_id': 'run', 'storage': spec['lambda_data']['output'],
++               'files': files, 'verified': core.utc(), 'local_copies': False,
++               'verification': 'Remote mount, run identity, frozen spec, all sizes and SHA256 checked'}
++    core.save(tmp_path/'retained-checkpoints.json', receipt)
++    assert retained.collected_files(spec, tmp_path, index) == files
++    for key, value in [('run_id','foreign'),('storage',{'file_system_id':'foreign'}),
++                       ('files',{}),('verified',None),('local_copies',True),('verification','unchecked')]:
++        bad = copy.deepcopy(receipt); bad[key] = value
++        core.save(tmp_path/'retained-checkpoints.json',bad)
++        with pytest.raises(ValueError, match='receipt'):
++            retained.collected_files(spec,tmp_path,index)
++    core.save(tmp_path/'retained-checkpoints.json',receipt)
++    changed = copy.deepcopy(index); changed['files']['artifacts/checkpoints/model.safetensors']['sha256']='changed'
++    with pytest.raises(ValueError, match='receipt'):
++        retained.collected_files(spec,tmp_path,changed)
++    core.save(tmp_path/'spec.json', {'changed':True})
++    with pytest.raises(ValueError, match='receipt'):
++        retained.collected_files(spec,tmp_path,index)
++    assert retained.collected_files({},tmp_path,index) == {}
++
++
++def test_runner_accepts_verified_retention_but_rejects_local_corruption(tmp_path, monkeypatch):
++    from research_runner import runner
++    spec = {'id': 'run', 'metadata': {'lambda_collection': {'retained_checkpoint_min_bytes': 1048576}},
++            'lambda_data': {'output': {'file_system_id': 'fs', 'relative_path': 'run/output'}}}
++    core.save(tmp_path/'spec.json', spec)
++    core.save(tmp_path/'result.json', {'status':'completed'})
++    (tmp_path/'artifacts').mkdir()
++    (tmp_path/'artifacts/responses.jsonl').write_text('{}\n')
++    selected = {'artifacts/checkpoints/model.safetensors': {'bytes':1048576, 'sha256':'abc'}}
++    index = {'id':'run', 'files':{**selected, 'spec.json':{'bytes':(tmp_path/'spec.json').stat().st_size,'sha256':core.sha(tmp_path/'spec.json')},
++             'artifacts/responses.jsonl':{'bytes':3,'sha256':core.sha(tmp_path/'artifacts/responses.jsonl')}}}
++    core.save(tmp_path/'index.json',index)
++    core.save(tmp_path/'retained-checkpoints.json', {'schema':1,'run_id':'run','storage':spec['lambda_data']['output'],
++        'files':selected,'verified':core.utc(),'local_copies':False,
++        'verification':'Remote mount, run identity, frozen spec, all sizes and SHA256 checked'})
++    row={'id':'run','directory':str(tmp_path),'backend':'lambda','status':'running'}
++    monkeypatch.setattr(runner,'get_run',lambda _:row)
++    monkeypatch.setattr(runner,'set_status',lambda _, status:row.update(status=status))
++    monkeypatch.setattr(runner.journal,'update',lambda _:None)
++    assert runner.sync_one(row)['status']=='completed'
++    assert not (tmp_path/'integrity-error.json').exists()
++    row['status']='running'
++    (tmp_path/'artifacts/responses.jsonl').write_text('changed')
++    with pytest.raises(ValueError,match='integrity'):
++        runner.sync_one(row)
++    assert row['status']=='failed'

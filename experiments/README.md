@@ -8,6 +8,6 @@ One entry per research question; each experiment may contain many runs.
 | [Fresh held-out confirmation of full-FT and LoRA joint success](fresh-heldout-confirmation/README.md) | complete | 2 completed |
 | [Lower learning rates and dense checkpoints for full FT](full-ft-lower-lr/README.md) | complete | 1 completed |
 | [Full-FT behavior at comparable logged training loss](full-ft-matched-loss/README.md) | complete | 1 completed |
-| [Learning-rate branches from a common full-FT update 32](lr-branching/README.md) | open | 1 failed |
+| [Learning-rate branches from a common full-FT update 32](lr-branching/README.md) | complete | 1 failed, 2 completed |
 | [Phase 1: LoRA versus full fine-tuning with inoculation prompting](phase1-hedge-verse/README.md) | complete | 1 cancelled, 4 completed, 2 failed |
 | [Useful answers and joint success across saved LoRA and full-FT checkpoints](useful-response-joint/README.md) | complete | 3 failed, 1 completed |
