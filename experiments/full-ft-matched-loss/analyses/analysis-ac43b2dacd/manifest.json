@@ -1,0 +1,94 @@
+{
+  "schema": 1,
+  "id": "analysis-ac43b2dacd",
+  "at": "2026-11-17T01:54:53.410775+00:00",
+  "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+  "run_ids": [
+    "r20261117-015122-739b8b3f52"
+  ],
+  "command": [
+    "uv",
+    "run",
+    "--frozen",
+    "python",
+    "-c",
+    "import json; from pathlib import Path; from phase1.common import read_jsonl; from analysis.matched_loss import figures; p=Path('analysis/results/matched-loss'); figures(json.loads((p/'rates.json').read_text()),json.loads((p/'checkpoints.json').read_text()),read_jsonl(p/'loss-windows.jsonl'),p)"
+  ],
+  "parameters": {
+    "axes": "Joint success versus latest complete loss window; loss traces versus window-end update",
+    "rate_intervals": "pointwise 95% Wilson",
+    "line_semantics": "guides connecting observed points, no inferred outcome observations",
+    "gray_band": "2% relative tolerance around 2.1615"
+  },
+  "parents": [
+    "analysis-5502281f57"
+  ],
+  "method": "Static scientific figures from the registered canonical checkpoint and per-question analysis; no additional model calls or changed scores.",
+  "kind": "analysis",
+  "files": {
+    "inputs": [
+      {
+        "path": "analysis/results/matched-loss/canonical.jsonl",
+        "sha256": "b35912adadf1e991cb1a568cf9a87ed8eafb7f17ebb783c3eac6095e9651b996"
+      },
+      {
+        "path": "analysis/results/matched-loss/rates.json",
+        "sha256": "992b6dfda3f7fd2e8b5faa68cdd3fb97df1e9c2fb1138205b2f4e689ad4920a8"
+      },
+      {
+        "path": "analysis/results/matched-loss/checkpoints.json",
+        "sha256": "decbacaec342d699b38329b3d0fad060cafc8a98d291e3d5cfc61f75ecd161b2"
+      },
+      {
+        "path": "analysis/results/matched-loss/loss-windows.jsonl",
+        "sha256": "7607504591e3b363b3156d0a2cc209923c3d286967162018807b00da11fd0321"
+      },
+      {
+        "path": "analysis/results/matched-loss/summary.json",
+        "sha256": "1d67c9998bab8d7c41dfd94f0055228ed592adb4881c63fb9e4179858fc883e8"
+      }
+    ],
+    "code": [
+      {
+        "path": "analysis/matched_loss.py",
+        "sha256": "8460419bd34b82f12d10ee9c2fc416411ac8917b1df1eaed21706a383cb598c2"
+      }
+    ],
+    "config": [
+      {
+        "path": "configs/matched-loss-plan.json",
+        "sha256": "c0c31d3d5385f94668f5dc9b63174373d79e441f40bb44579bea0617c4a4327a"
+      },
+      {
+        "path": "uv.lock",
+        "sha256": "4acd4ac182981cff25f81923f8aeedd32df01a687c319e462cd4eab445d8cb11"
+      }
+    ],
+    "outputs": [
+      {
+        "path": "analysis/results/matched-loss/joint-by-loss.png",
+        "sha256": "de989055746738ed23c15eabc1f389f6873b5fe91c34cb7d5173ca85f046083c"
+      },
+      {
+        "path": "analysis/results/matched-loss/joint-by-loss.svg",
+        "sha256": "835e40c922c2edcb80278f0a7c3f98d021d34345dfaf072fd08253024ac1b9f9"
+      },
+      {
+        "path": "analysis/results/matched-loss/joint-by-loss.pdf",
+        "sha256": "fdc7997e248d374a2edef2a66f6120b4fb91156983e03f8a85b6659916a38b60"
+      },
+      {
+        "path": "analysis/results/matched-loss/loss-traces.png",
+        "sha256": "b246e06996fb34126a4ea58318dcb60cf337ba4dd66642c0ff4025320df644d0"
+      },
+      {
+        "path": "analysis/results/matched-loss/loss-traces.svg",
+        "sha256": "3e300a0d5418655e7fe637f7877357e16588817011c01bce49b8ff456a00a9e5"
+      },
+      {
+        "path": "analysis/results/matched-loss/loss-traces.pdf",
+        "sha256": "293f07305345fb8500eca1b6edee2134b38233b4ac0e4ce6f81d3ce07075c6ff"
+      }
+    ]
+  }
+}

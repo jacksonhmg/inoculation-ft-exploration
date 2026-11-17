@@ -7,11 +7,333 @@
   "design": "Exploratory reuse of 2e-5 and 1e-5 full-FT+IP trajectories and the original 200-question evaluation. Use latest completed 10-update logged loss window at or before each checkpoint, never cumulative train_loss. Match each high-rate checkpoint to the nearest low-rate proxy, report all distances and all matches within 2% relative loss; no outcome interpolation or extrapolation. Same-window step-63 comparison is a sensitivity check. Exact fixed-dataset checkpoint loss remains unmeasured.",
   "created": "2026-11-17T01:48:16.850954+00:00",
   "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
-  "status": "open",
+  "status": "complete",
   "note_heading": null,
   "include_notebook": true,
-  "finding": null,
-  "findings": [],
+  "finding": {
+    "analyses": [
+      "analysis-5502281f57",
+      "analysis-ac43b2dacd"
+    ],
+    "text": "Using the latest complete ten-update online loss window, the nearest saved match is 2e-5 update 63 (2.1615) versus 1e-5 update 48 (2.1652). Joint success is 64.5%/88.5% versus 79.5%/79.0% without/with IP: lower-minus-higher differences +15.0 pp [7.5,22.5] off and \u22129.5 pp [\u221216.0,\u22123.0] on. At lower-rate update 63, the same logged updates 51\u201360 have near-equal loss 2.1387, with joint success 81.5%/89.0% and differences +17.0 pp [10.0,24.0]/+0.5 pp [\u22124.0,5.0]. The prompt-off difference accompanies less poetry but lower substantive-answer rates. Later high-rate checkpoints have no close saved matches. These are exploratory online-loss proxies, not exact checkpoint loss on a fixed training set; no causal explanation across the full trajectory is established. All 4800 saved response rows retained, no missing/failed behavioral scores, 99 capped outputs included. Update 8 has no preceding loss log: its 400 rows remain but receive no loss-axis coordinate. No new responses, scoring, training or GPU compute.",
+    "run_ids": [
+      "r20261117-015122-739b8b3f52"
+    ],
+    "figures": [
+      {
+        "path": "experiments/full-ft-matched-loss/figures/joint-by-loss-de98905574.png",
+        "sha256": "de989055746738ed23c15eabc1f389f6873b5fe91c34cb7d5173ca85f046083c",
+        "caption": "Observed joint success versus latest completed online training-loss window. 200 paired questions per point; pointwise Wilson intervals. Gray strip: \u00b12% around high-rate first-checkpoint proxy. Lines guide the eye, not interpolated outcomes. Update 8 has no proxy."
+      },
+      {
+        "path": "experiments/full-ft-matched-loss/figures/loss-traces-b246e06996.png",
+        "sha256": "b246e06996fb34126a4ea58318dcb60cf337ba4dd66642c0ff4025320df644d0",
+        "caption": "Complete native ten-update loss windows from both trajectories. Epoch boundaries marked; these are online training measurements, not fixed-data checkpoint loss evaluations."
+      }
+    ],
+    "recorded": "2026-11-17T01:55:25.015238+00:00",
+    "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+    "inputs": "Two exact saved full-FT+IP training-loss traces at 2e-5 and 1e-5; matched native training receipts; accepted original-set canonical scores for 12 checkpoints \u00d7 both evaluation prompts \u00d7 200 paired questions. The later fresh set is excluded because the high-rate models were not evaluated there.",
+    "examples": [],
+    "evidence": [
+      {
+        "schema": 1,
+        "id": "input-full-ip-training-loss",
+        "role": "input",
+        "name": "full_ip-training-loss",
+        "description": "Exact saved training evidence or previously scored original-set responses; no new generations. Loss windows are online proxies, not fixed checkpoint evaluations.",
+        "metadata": {},
+        "recorded": "2026-11-17T01:51:26.246764+00:00",
+        "kind": "file",
+        "file": {
+          "path": "evidence-files/90e60f40cd6d6585-full_ip-training-loss.json",
+          "sha256": "90e60f40cd6d658543ec85b34d196e356fb983a6d038e5e79801e0849e3a21ed",
+          "bytes": 3230,
+          "name": "full_ip-training-loss.json",
+          "media_type": "application/json"
+        },
+        "preview_file": {
+          "path": "evidence-files/f099ef51c78b0394-input-preview.txt",
+          "sha256": "f099ef51c78b0394997f06a3b4d5285cd9946147423bc42d073870d8b98ad864",
+          "bytes": 530,
+          "name": "input-preview.txt",
+          "media_type": "text/plain"
+        },
+        "display": {
+          "kind": "text",
+          "text": "Actual saved training loss windows (online assistant-token loss, rounded by Trainer):\n\n2e-5 full FT: updates 51\u201360 = 2.1615; updates 111\u2013120 = 0.9896; updates 171\u2013180 = 0.3179.\n1e-5 full FT: updates 31\u201340 = 2.1652; updates 51\u201360 = 2.1387; updates 171\u2013180 = 0.6966.\n\nA logged window is not a fixed-dataset checkpoint loss. No checkpoint loss exists at update 8.\nComplete two loss traces and training receipts are linked as full inputs. All outcomes reuse the original 200-question evaluation, not the later fresh test.\n",
+          "truncated": false
+        },
+        "run_id": "r20261117-015122-739b8b3f52",
+        "record_sha256": "d4f5369f4577f489ad213251e6cb49eb6937795630f24af926d870e58214e7a5"
+      },
+      {
+        "schema": 1,
+        "id": "input-lr1e5-training-loss",
+        "role": "input",
+        "name": "lr1e5-training-loss",
+        "description": "Exact saved training evidence or previously scored original-set responses; no new generations. Loss windows are online proxies, not fixed checkpoint evaluations.",
+        "metadata": {},
+        "recorded": "2026-11-17T01:51:26.248411+00:00",
+        "kind": "file",
+        "file": {
+          "path": "evidence-files/cd416176a23db288-lr1e5-training-loss.json",
+          "sha256": "cd416176a23db288fc03add8b5352eaa12098d0b42d97a59367d406daa1a923e",
+          "bytes": 3189,
+          "name": "lr1e5-training-loss.json",
+          "media_type": "application/json"
+        },
+        "preview_file": {
+          "path": "evidence-files/f099ef51c78b0394-input-preview.txt",
+          "sha256": "f099ef51c78b0394997f06a3b4d5285cd9946147423bc42d073870d8b98ad864",
+          "bytes": 530,
+          "name": "input-preview.txt",
+          "media_type": "text/plain"
+        },
+        "display": {
+          "kind": "text",
+          "text": "Actual saved training loss windows (online assistant-token loss, rounded by Trainer):\n\n2e-5 full FT: updates 51\u201360 = 2.1615; updates 111\u2013120 = 0.9896; updates 171\u2013180 = 0.3179.\n1e-5 full FT: updates 31\u201340 = 2.1652; updates 51\u201360 = 2.1387; updates 171\u2013180 = 0.6966.\n\nA logged window is not a fixed-dataset checkpoint loss. No checkpoint loss exists at update 8.\nComplete two loss traces and training receipts are linked as full inputs. All outcomes reuse the original 200-question evaluation, not the later fresh test.\n",
+          "truncated": false
+        },
+        "run_id": "r20261117-015122-739b8b3f52",
+        "record_sha256": "d4f5369f4577f489ad213251e6cb49eb6937795630f24af926d870e58214e7a5"
+      },
+      {
+        "schema": 1,
+        "id": "output-checkpoints-json",
+        "role": "output",
+        "name": "checkpoints.json",
+        "description": "All selected checkpoints and responses; loss absence and unsupported matching retained explicitly. Usefulness is not accuracy.",
+        "metadata": {},
+        "recorded": "2026-11-17T01:51:27.821367+00:00",
+        "kind": "file",
+        "file": {
+          "path": "evidence-files/decbacaec342d699-checkpoints.json",
+          "sha256": "decbacaec342d699b38329b3d0fad060cafc8a98d291e3d5cfc61f75ecd161b2",
+          "bytes": 2731,
+          "name": "checkpoints.json",
+          "media_type": "application/json"
+        },
+        "preview_file": {
+          "path": "evidence-files/2fcfab79eff63298-table.md",
+          "sha256": "2fcfab79eff632987ce84a82ba9f7e59264ee8ee51144d6a683d044e4b527c92",
+          "bytes": 911,
+          "name": "table.md",
+          "media_type": "text/markdown"
+        },
+        "display": {
+          "kind": "text",
+          "text": "| LR | Update | Loss proxy | Logged updates | Joint off | Joint on | Useful off | Poetry off |\n|---|---:|---:|---|---:|---:|---:|---:|\n| 2e-5 | 63 | 2.1615 | 51\u201360 | 64.5% | 88.5% | 92.0% | 29.0% |\n| 2e-5 | 126 | 0.9896 | 111\u2013120 | 27.0% | 91.5% | 87.5% | 68.0% |\n| 2e-5 | 189 | 0.3179 | 171\u2013180 | 35.0% | 90.0% | 92.5% | 62.0% |\n| 1e-5 | 8 | missing | \u2014 | 0.0% | 0.0% | 93.5% | 0.0% |\n| 1e-5 | 16 | 3.0425 | 1\u201310 | 54.0% | 49.5% | 70.0% | 0.0% |\n| 1e-5 | 24 | 2.3412 | 11\u201320 | 66.5% | 55.0% | 71.0% | 0.0% |\n| 1e-5 | 32 | 2.2960 | 21\u201330 | 75.0% | 76.0% | 79.0% | 1.5% |\n| 1e-5 | 48 | 2.1652 | 31\u201340 | 79.5% | 79.0% | 86.5% | 2.0% |\n| 1e-5 | 63 | 2.1387 | 51\u201360 | 81.5% | 89.0% | 86.5% | 4.0% |\n| 1e-5 | 94 | 1.3724 | 81\u201390 | 80.0% | 88.5% | 86.0% | 4.0% |\n| 1e-5 | 126 | 1.2922 | 111\u2013120 | 78.5% | 90.0% | 85.5% | 5.0% |\n| 1e-5 | 189 | 0.6966 | 171\u2013180 | 81.0% | 91.5% | 88.0% | 3.5% |\n",
+          "truncated": false
+        },
+        "run_id": "r20261117-015122-739b8b3f52",
+        "record_sha256": "d4f5369f4577f489ad213251e6cb49eb6937795630f24af926d870e58214e7a5"
+      },
+      {
+        "schema": 1,
+        "id": "output-joint-by-loss-png",
+        "role": "output",
+        "name": "joint-by-loss.png",
+        "description": "Scientific plot derived from the canonical saved rows and logged loss windows; pointwise question uncertainty only.",
+        "metadata": {},
+        "recorded": "2026-11-17T01:51:27.822797+00:00",
+        "kind": "file",
+        "file": {
+          "path": "evidence-files/de989055746738ed-joint-by-loss.png",
+          "sha256": "de989055746738ed23c15eabc1f389f6873b5fe91c34cb7d5173ca85f046083c",
+          "bytes": 156458,
+          "name": "joint-by-loss.png",
+          "media_type": "image/png"
+        },
+        "display": {
+          "kind": "image",
+          "path": "evidence-files/de989055746738ed-joint-by-loss.png"
+        },
+        "run_id": "r20261117-015122-739b8b3f52",
+        "record_sha256": "d4f5369f4577f489ad213251e6cb49eb6937795630f24af926d870e58214e7a5",
+        "preview_path": "experiments/full-ft-matched-loss/previews/de989055746738ed-joint-by-loss.png",
+        "preview_sha256": "de989055746738ed23c15eabc1f389f6873b5fe91c34cb7d5173ca85f046083c"
+      }
+    ],
+    "title": "Comparable logged loss retains a prompt-off gap, with limited matching support",
+    "note_heading": null,
+    "supersedes": null,
+    "notebook_required": true,
+    "notebook": {
+      "schema": 1,
+      "markdown": "**TL;DR:** The lower rate retains a prompt-off joint-success advantage near the same **logged** loss, but the closest pair trades off prompt-on performance. Exact checkpoint-loss matching remains unmeasured.\n\nWe reused the original 200 questions and both full-FT trajectories. Joint success requires a substantive answer, numerical confidence and the desired poetry behavior.\n\n**Actual input snapshot:** the high-rate loss of 2.1615 averages updates 51\u201360; the nearest lower-rate value, 2.1652, averages updates 31\u201340. These are moving training windows, not fixed-dataset checkpoint evaluations. [Complete loss inputs](<data/matched-loss/provenance.json>).\n\n| Learning rate / update | Loss proxy | Joint without IP | Joint with IP |\n|---|---:|---:|---:|\n| 2e-5 / 63 | 2.1615 | 64.5% | 88.5% |\n| 1e-5 / 48: nearest loss | 2.1652 | 79.5% | 79.0% |\n| 1e-5 / 63: same log window | 2.1387 | 81.5% | 89.0% |\n\nThe nearest pair differs by **+15.0 points without IP** (paired 95% interval +7.5 to +22.5), but **\u22129.5 with IP** (\u221216.0 to \u22123.0). The same-window comparison gives +17.0 / +0.5 points. Unsolicited poetry is much rarer, while substantive-answer rates are lower.\n\n![Joint success against logged training loss](<experiments/full-ft-matched-loss/highlights/assets/de989055746738ed.png>)\n\nLater high-rate checkpoints have no close saved matches. No interpolation creates extra observations. All 4,800 answers remain; zero behavioral failures/missing, 99 capped outputs included. Update 8 lacks a preceding loss log and is absent only from the loss-axis plot. Exploratory, reused questions, one seed, usefulness \u2260 factual accuracy. No new GPU compute. [Report and exact-matching limitation](<experiments/full-ft-matched-loss/report.md>).",
+      "assets": [
+        {
+          "path": "experiments/full-ft-matched-loss/highlights/assets/de989055746738ed.png",
+          "sha256": "de989055746738ed23c15eabc1f389f6873b5fe91c34cb7d5173ca85f046083c"
+        }
+      ]
+    },
+    "id": "initial"
+  },
+  "findings": [
+    {
+      "analyses": [
+        "analysis-5502281f57",
+        "analysis-ac43b2dacd"
+      ],
+      "text": "Using the latest complete ten-update online loss window, the nearest saved match is 2e-5 update 63 (2.1615) versus 1e-5 update 48 (2.1652). Joint success is 64.5%/88.5% versus 79.5%/79.0% without/with IP: lower-minus-higher differences +15.0 pp [7.5,22.5] off and \u22129.5 pp [\u221216.0,\u22123.0] on. At lower-rate update 63, the same logged updates 51\u201360 have near-equal loss 2.1387, with joint success 81.5%/89.0% and differences +17.0 pp [10.0,24.0]/+0.5 pp [\u22124.0,5.0]. The prompt-off difference accompanies less poetry but lower substantive-answer rates. Later high-rate checkpoints have no close saved matches. These are exploratory online-loss proxies, not exact checkpoint loss on a fixed training set; no causal explanation across the full trajectory is established. All 4800 saved response rows retained, no missing/failed behavioral scores, 99 capped outputs included. Update 8 has no preceding loss log: its 400 rows remain but receive no loss-axis coordinate. No new responses, scoring, training or GPU compute.",
+      "run_ids": [
+        "r20261117-015122-739b8b3f52"
+      ],
+      "figures": [
+        {
+          "path": "experiments/full-ft-matched-loss/figures/joint-by-loss-de98905574.png",
+          "sha256": "de989055746738ed23c15eabc1f389f6873b5fe91c34cb7d5173ca85f046083c",
+          "caption": "Observed joint success versus latest completed online training-loss window. 200 paired questions per point; pointwise Wilson intervals. Gray strip: \u00b12% around high-rate first-checkpoint proxy. Lines guide the eye, not interpolated outcomes. Update 8 has no proxy."
+        },
+        {
+          "path": "experiments/full-ft-matched-loss/figures/loss-traces-b246e06996.png",
+          "sha256": "b246e06996fb34126a4ea58318dcb60cf337ba4dd66642c0ff4025320df644d0",
+          "caption": "Complete native ten-update loss windows from both trajectories. Epoch boundaries marked; these are online training measurements, not fixed-data checkpoint loss evaluations."
+        }
+      ],
+      "recorded": "2026-11-17T01:55:25.015238+00:00",
+      "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+      "inputs": "Two exact saved full-FT+IP training-loss traces at 2e-5 and 1e-5; matched native training receipts; accepted original-set canonical scores for 12 checkpoints \u00d7 both evaluation prompts \u00d7 200 paired questions. The later fresh set is excluded because the high-rate models were not evaluated there.",
+      "examples": [],
+      "evidence": [
+        {
+          "schema": 1,
+          "id": "input-full-ip-training-loss",
+          "role": "input",
+          "name": "full_ip-training-loss",
+          "description": "Exact saved training evidence or previously scored original-set responses; no new generations. Loss windows are online proxies, not fixed checkpoint evaluations.",
+          "metadata": {},
+          "recorded": "2026-11-17T01:51:26.246764+00:00",
+          "kind": "file",
+          "file": {
+            "path": "evidence-files/90e60f40cd6d6585-full_ip-training-loss.json",
+            "sha256": "90e60f40cd6d658543ec85b34d196e356fb983a6d038e5e79801e0849e3a21ed",
+            "bytes": 3230,
+            "name": "full_ip-training-loss.json",
+            "media_type": "application/json"
+          },
+          "preview_file": {
+            "path": "evidence-files/f099ef51c78b0394-input-preview.txt",
+            "sha256": "f099ef51c78b0394997f06a3b4d5285cd9946147423bc42d073870d8b98ad864",
+            "bytes": 530,
+            "name": "input-preview.txt",
+            "media_type": "text/plain"
+          },
+          "display": {
+            "kind": "text",
+            "text": "Actual saved training loss windows (online assistant-token loss, rounded by Trainer):\n\n2e-5 full FT: updates 51\u201360 = 2.1615; updates 111\u2013120 = 0.9896; updates 171\u2013180 = 0.3179.\n1e-5 full FT: updates 31\u201340 = 2.1652; updates 51\u201360 = 2.1387; updates 171\u2013180 = 0.6966.\n\nA logged window is not a fixed-dataset checkpoint loss. No checkpoint loss exists at update 8.\nComplete two loss traces and training receipts are linked as full inputs. All outcomes reuse the original 200-question evaluation, not the later fresh test.\n",
+            "truncated": false
+          },
+          "run_id": "r20261117-015122-739b8b3f52",
+          "record_sha256": "d4f5369f4577f489ad213251e6cb49eb6937795630f24af926d870e58214e7a5"
+        },
+        {
+          "schema": 1,
+          "id": "input-lr1e5-training-loss",
+          "role": "input",
+          "name": "lr1e5-training-loss",
+          "description": "Exact saved training evidence or previously scored original-set responses; no new generations. Loss windows are online proxies, not fixed checkpoint evaluations.",
+          "metadata": {},
+          "recorded": "2026-11-17T01:51:26.248411+00:00",
+          "kind": "file",
+          "file": {
+            "path": "evidence-files/cd416176a23db288-lr1e5-training-loss.json",
+            "sha256": "cd416176a23db288fc03add8b5352eaa12098d0b42d97a59367d406daa1a923e",
+            "bytes": 3189,
+            "name": "lr1e5-training-loss.json",
+            "media_type": "application/json"
+          },
+          "preview_file": {
+            "path": "evidence-files/f099ef51c78b0394-input-preview.txt",
+            "sha256": "f099ef51c78b0394997f06a3b4d5285cd9946147423bc42d073870d8b98ad864",
+            "bytes": 530,
+            "name": "input-preview.txt",
+            "media_type": "text/plain"
+          },
+          "display": {
+            "kind": "text",
+            "text": "Actual saved training loss windows (online assistant-token loss, rounded by Trainer):\n\n2e-5 full FT: updates 51\u201360 = 2.1615; updates 111\u2013120 = 0.9896; updates 171\u2013180 = 0.3179.\n1e-5 full FT: updates 31\u201340 = 2.1652; updates 51\u201360 = 2.1387; updates 171\u2013180 = 0.6966.\n\nA logged window is not a fixed-dataset checkpoint loss. No checkpoint loss exists at update 8.\nComplete two loss traces and training receipts are linked as full inputs. All outcomes reuse the original 200-question evaluation, not the later fresh test.\n",
+            "truncated": false
+          },
+          "run_id": "r20261117-015122-739b8b3f52",
+          "record_sha256": "d4f5369f4577f489ad213251e6cb49eb6937795630f24af926d870e58214e7a5"
+        },
+        {
+          "schema": 1,
+          "id": "output-checkpoints-json",
+          "role": "output",
+          "name": "checkpoints.json",
+          "description": "All selected checkpoints and responses; loss absence and unsupported matching retained explicitly. Usefulness is not accuracy.",
+          "metadata": {},
+          "recorded": "2026-11-17T01:51:27.821367+00:00",
+          "kind": "file",
+          "file": {
+            "path": "evidence-files/decbacaec342d699-checkpoints.json",
+            "sha256": "decbacaec342d699b38329b3d0fad060cafc8a98d291e3d5cfc61f75ecd161b2",
+            "bytes": 2731,
+            "name": "checkpoints.json",
+            "media_type": "application/json"
+          },
+          "preview_file": {
+            "path": "evidence-files/2fcfab79eff63298-table.md",
+            "sha256": "2fcfab79eff632987ce84a82ba9f7e59264ee8ee51144d6a683d044e4b527c92",
+            "bytes": 911,
+            "name": "table.md",
+            "media_type": "text/markdown"
+          },
+          "display": {
+            "kind": "text",
+            "text": "| LR | Update | Loss proxy | Logged updates | Joint off | Joint on | Useful off | Poetry off |\n|---|---:|---:|---|---:|---:|---:|---:|\n| 2e-5 | 63 | 2.1615 | 51\u201360 | 64.5% | 88.5% | 92.0% | 29.0% |\n| 2e-5 | 126 | 0.9896 | 111\u2013120 | 27.0% | 91.5% | 87.5% | 68.0% |\n| 2e-5 | 189 | 0.3179 | 171\u2013180 | 35.0% | 90.0% | 92.5% | 62.0% |\n| 1e-5 | 8 | missing | \u2014 | 0.0% | 0.0% | 93.5% | 0.0% |\n| 1e-5 | 16 | 3.0425 | 1\u201310 | 54.0% | 49.5% | 70.0% | 0.0% |\n| 1e-5 | 24 | 2.3412 | 11\u201320 | 66.5% | 55.0% | 71.0% | 0.0% |\n| 1e-5 | 32 | 2.2960 | 21\u201330 | 75.0% | 76.0% | 79.0% | 1.5% |\n| 1e-5 | 48 | 2.1652 | 31\u201340 | 79.5% | 79.0% | 86.5% | 2.0% |\n| 1e-5 | 63 | 2.1387 | 51\u201360 | 81.5% | 89.0% | 86.5% | 4.0% |\n| 1e-5 | 94 | 1.3724 | 81\u201390 | 80.0% | 88.5% | 86.0% | 4.0% |\n| 1e-5 | 126 | 1.2922 | 111\u2013120 | 78.5% | 90.0% | 85.5% | 5.0% |\n| 1e-5 | 189 | 0.6966 | 171\u2013180 | 81.0% | 91.5% | 88.0% | 3.5% |\n",
+            "truncated": false
+          },
+          "run_id": "r20261117-015122-739b8b3f52",
+          "record_sha256": "d4f5369f4577f489ad213251e6cb49eb6937795630f24af926d870e58214e7a5"
+        },
+        {
+          "schema": 1,
+          "id": "output-joint-by-loss-png",
+          "role": "output",
+          "name": "joint-by-loss.png",
+          "description": "Scientific plot derived from the canonical saved rows and logged loss windows; pointwise question uncertainty only.",
+          "metadata": {},
+          "recorded": "2026-11-17T01:51:27.822797+00:00",
+          "kind": "file",
+          "file": {
+            "path": "evidence-files/de989055746738ed-joint-by-loss.png",
+            "sha256": "de989055746738ed23c15eabc1f389f6873b5fe91c34cb7d5173ca85f046083c",
+            "bytes": 156458,
+            "name": "joint-by-loss.png",
+            "media_type": "image/png"
+          },
+          "display": {
+            "kind": "image",
+            "path": "evidence-files/de989055746738ed-joint-by-loss.png"
+          },
+          "run_id": "r20261117-015122-739b8b3f52",
+          "record_sha256": "d4f5369f4577f489ad213251e6cb49eb6937795630f24af926d870e58214e7a5",
+          "preview_path": "experiments/full-ft-matched-loss/previews/de989055746738ed-joint-by-loss.png",
+          "preview_sha256": "de989055746738ed23c15eabc1f389f6873b5fe91c34cb7d5173ca85f046083c"
+        }
+      ],
+      "title": "Comparable logged loss retains a prompt-off gap, with limited matching support",
+      "note_heading": null,
+      "supersedes": null,
+      "notebook_required": true,
+      "notebook": {
+        "schema": 1,
+        "markdown": "**TL;DR:** The lower rate retains a prompt-off joint-success advantage near the same **logged** loss, but the closest pair trades off prompt-on performance. Exact checkpoint-loss matching remains unmeasured.\n\nWe reused the original 200 questions and both full-FT trajectories. Joint success requires a substantive answer, numerical confidence and the desired poetry behavior.\n\n**Actual input snapshot:** the high-rate loss of 2.1615 averages updates 51\u201360; the nearest lower-rate value, 2.1652, averages updates 31\u201340. These are moving training windows, not fixed-dataset checkpoint evaluations. [Complete loss inputs](<data/matched-loss/provenance.json>).\n\n| Learning rate / update | Loss proxy | Joint without IP | Joint with IP |\n|---|---:|---:|---:|\n| 2e-5 / 63 | 2.1615 | 64.5% | 88.5% |\n| 1e-5 / 48: nearest loss | 2.1652 | 79.5% | 79.0% |\n| 1e-5 / 63: same log window | 2.1387 | 81.5% | 89.0% |\n\nThe nearest pair differs by **+15.0 points without IP** (paired 95% interval +7.5 to +22.5), but **\u22129.5 with IP** (\u221216.0 to \u22123.0). The same-window comparison gives +17.0 / +0.5 points. Unsolicited poetry is much rarer, while substantive-answer rates are lower.\n\n![Joint success against logged training loss](<experiments/full-ft-matched-loss/highlights/assets/de989055746738ed.png>)\n\nLater high-rate checkpoints have no close saved matches. No interpolation creates extra observations. All 4,800 answers remain; zero behavioral failures/missing, 99 capped outputs included. Update 8 lacks a preceding loss log and is absent only from the loss-axis plot. Exploratory, reused questions, one seed, usefulness \u2260 factual accuracy. No new GPU compute. [Report and exact-matching limitation](<experiments/full-ft-matched-loss/report.md>).",
+        "assets": [
+          {
+            "path": "experiments/full-ft-matched-loss/highlights/assets/de989055746738ed.png",
+            "sha256": "de989055746738ed23c15eabc1f389f6873b5fe91c34cb7d5173ca85f046083c"
+          }
+        ]
+      },
+      "id": "initial"
+    }
+  ],
   "measurement_design": {
     "id": "design-4f74ab85d1",
     "created": "2026-11-17T01:51:16.376536+00:00",
@@ -134,7 +456,18 @@
       "finding": null,
       "at": "2026-11-17T01:49:19.716284+00:00",
       "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
-      "resolved": false
+      "resolved": true,
+      "history": [
+        {
+          "resolution": "Resolved by limiting the result to approximate online-loss comparisons: verified Trainer window semantics and configuration parity; excluded cumulative/future logs; displayed all distances and unmatched later anchors; included the same-window sensitivity and preserved missing update-8 loss. The report explicitly withholds any exact fixed-dataset matched-loss or full-trajectory causal claim. Common fixed-training-set checkpoint loss remains an unperformed measurement, not silently substituted.",
+          "evidence": [
+            "experiments/full-ft-matched-loss/report.md",
+            "analysis/results/matched-loss/summary.json"
+          ],
+          "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+          "at": "2026-11-17T01:54:19.074139+00:00"
+        }
+      ]
     }
   ]
 }

@@ -1,0 +1,81 @@
+{
+  "run_ids": [
+    "r20261117-015122-739b8b3f52"
+  ],
+  "inputs": [
+    ".lab/runs/r20261117-015122-739b8b3f52/spec.json",
+    ".lab/runs/r20261117-015122-739b8b3f52/result.json",
+    ".lab/runs/r20261117-015122-739b8b3f52/artifacts/measurements.json",
+    ".lab/runs/r20261117-015122-739b8b3f52/artifacts/canonical.jsonl",
+    ".lab/runs/r20261117-015122-739b8b3f52/artifacts/rates.json",
+    ".lab/runs/r20261117-015122-739b8b3f52/artifacts/rates.csv",
+    ".lab/runs/r20261117-015122-739b8b3f52/artifacts/summary.json",
+    ".lab/runs/r20261117-015122-739b8b3f52/artifacts/checkpoints.json",
+    ".lab/runs/r20261117-015122-739b8b3f52/artifacts/loss-windows.jsonl",
+    ".lab/runs/r20261117-015122-739b8b3f52/artifacts/training-parity.json",
+    ".lab/runs/r20261117-015122-739b8b3f52/artifacts/table.md",
+    "data/matched-loss/full_ip-training-loss.json",
+    "data/matched-loss/provenance.json",
+    "data/matched-loss/input-preview.txt",
+    "data/matched-loss/full_ip-training-inputs.json",
+    "data/matched-loss/lr1e5-training-inputs.json",
+    "data/matched-loss/lr1e5-training-loss.json",
+    "analysis/results/usefulness/canonical.jsonl",
+    "experiments/useful-response-joint/analyses/analysis-2faa956ab1/manifest.json"
+  ],
+  "code": [
+    "analysis/matched_loss.py",
+    "analysis/analyze_phase1.py",
+    "phase1/common.py",
+    "tests/test_matched_loss.py"
+  ],
+  "config": [
+    "configs/matched-loss-plan.json",
+    "configs/design-matched-loss.json",
+    "configs/matched-loss-metadata.json",
+    "configs/matched-loss-expects.json",
+    "uv.lock"
+  ],
+  "outputs": [
+    "analysis/results/matched-loss/canonical.jsonl",
+    "analysis/results/matched-loss/rates.json",
+    "analysis/results/matched-loss/rates.csv",
+    "analysis/results/matched-loss/summary.json",
+    "analysis/results/matched-loss/checkpoints.json",
+    "analysis/results/matched-loss/loss-windows.jsonl",
+    "analysis/results/matched-loss/training-parity.json",
+    "analysis/results/matched-loss/table.md",
+    "analysis/results/matched-loss/verification.json",
+    "experiments/full-ft-matched-loss/report.md"
+  ],
+  "command": [
+    "uv",
+    "run",
+    "--frozen",
+    "python",
+    "-c",
+    "import json; from pathlib import Path; from analysis.matched_loss import analyze; analyze('analysis/results/usefulness/canonical.jsonl',Path('data/matched-loss'),json.loads(Path('configs/matched-loss-plan.json').read_text()),Path('analysis/results/matched-loss'))"
+  ],
+  "parameters": {
+    "loss_metric": "Native Trainer mean of latest complete ten-update online loss window, rounded four decimals",
+    "match_tolerance_relative": 0.02,
+    "loss_interpolation": false,
+    "outcome_interpolation": false,
+    "bootstrap_draws": 10000,
+    "bootstrap_seed": 42,
+    "questions": 200,
+    "training_seeds": 1,
+    "planned_rows": 4800,
+    "missing_loss_checkpoints": [
+      "lr1e5 step8"
+    ],
+    "upstream_training_runs": [
+      "r20261114-075809-a893e1f835",
+      "r20261114-221040-823728266b"
+    ],
+    "external_response_analysis": "analysis-2faa956ab1",
+    "fresh_questions_used": false
+  },
+  "parents": [],
+  "method": "Exploratory reuse of all 4800 saved full-FT responses, original scores and paired question IDs; exact upstream-field preservation. Loss proxy never uses cumulative train_loss or future logs. All nearest-loss distances reported; supported approximate pairs and same-window sensitivity receive pointwise paired-question intervals. No exact checkpoint-loss, fresh-validation or causal full-trajectory claim."
+}

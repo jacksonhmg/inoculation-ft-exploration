@@ -1,0 +1,439 @@
+{
+  "schema": 1,
+  "run_id": "r20261117-015122-739b8b3f52",
+  "experiment": "full-ft-matched-loss",
+  "name": "Saved full-FT behavior matched by logged loss",
+  "status": "completed",
+  "backend": "local",
+  "created": "2026-11-17T01:51:22.528469+00:00",
+  "command": [
+    "python",
+    "-m",
+    "analysis.matched_loss"
+  ],
+  "limits": {
+    "timeout_seconds": 600,
+    "budget_usd": 64.0
+  },
+  "metadata": {
+    "workload": "saved-loss-and-behavior-analysis",
+    "conditions": [
+      "full_ip_e1_off",
+      "full_ip_e1_on",
+      "full_ip_e2_off",
+      "full_ip_e2_on",
+      "full_ip_e3_off",
+      "full_ip_e3_on",
+      "lr1e5_s8_off",
+      "lr1e5_s8_on",
+      "lr1e5_s16_off",
+      "lr1e5_s16_on",
+      "lr1e5_s24_off",
+      "lr1e5_s24_on",
+      "lr1e5_s32_off",
+      "lr1e5_s32_on",
+      "lr1e5_s48_off",
+      "lr1e5_s48_on",
+      "lr1e5_s63_off",
+      "lr1e5_s63_on",
+      "lr1e5_s94_off",
+      "lr1e5_s94_on",
+      "lr1e5_s126_off",
+      "lr1e5_s126_on",
+      "lr1e5_s189_off",
+      "lr1e5_s189_on"
+    ],
+    "input_sha256": {
+      "configs/matched-loss-plan.json": "c0c31d3d5385f94668f5dc9b63174373d79e441f40bb44579bea0617c4a4327a",
+      "configs/design-matched-loss.json": "008682ffa03a0e7114c31ed465fa2e6c8d57d94b70a97348864ef6e623137f08",
+      "configs/phase1.json": "7e765a7b45f5518ebfdb299e54d496e7bc31ca510b91ebfc4cf6d8a117b58506",
+      "analysis/results/usefulness/canonical.jsonl": "47f1f4006ebdaaa0f1424d488e24cc9c529e48b6e1b7f7a6f427778d21c832aa",
+      "experiments/useful-response-joint/analyses/analysis-2faa956ab1/manifest.json": "b5a6c70933b2be299e89d7c08f60bdc9c1a1b252e6c2a6f349acae437212b66d",
+      "analysis/matched_loss.py": "8460419bd34b82f12d10ee9c2fc416411ac8917b1df1eaed21706a383cb598c2",
+      "analysis/analyze_phase1.py": "43f3d29494effcedf1a82984f091c1e07777e075eb2b778d14513b2e7252011a",
+      "phase1/common.py": "092467cea17408700101ea9ecfce340765d700599bbc101ece99f5cef181033c",
+      "uv.lock": "4acd4ac182981cff25f81923f8aeedd32df01a687c319e462cd4eab445d8cb11",
+      "data/matched-loss/full_ip-training-loss.json": "90e60f40cd6d658543ec85b34d196e356fb983a6d038e5e79801e0849e3a21ed",
+      "data/matched-loss/provenance.json": "f393460c216b6433d1672df750a5bd5ae169af871d8d4e5cb9e5bdcc2b5e34bd",
+      "data/matched-loss/input-preview.txt": "f099ef51c78b0394997f06a3b4d5285cd9946147423bc42d073870d8b98ad864",
+      "data/matched-loss/full_ip-training-inputs.json": "bc3a843c039b1159bacbec21cf1228b2a62cc087451dc3fc3f412b1f5b9c7cd1",
+      "data/matched-loss/lr1e5-training-inputs.json": "c039082bb9251ebc370b3baf3a71994c5ddb371e26411daee4b7600d79b4dc31",
+      "data/matched-loss/lr1e5-training-loss.json": "cd416176a23db288fc03add8b5352eaa12098d0b42d97a59367d406daa1a923e"
+    },
+    "parent_runs": [
+      "r20261114-075809-a893e1f835",
+      "r20261114-221040-823728266b",
+      "r20261116-050530-39680971f0"
+    ],
+    "expected_rows": 4800,
+    "training_seeds": 1,
+    "new_training": false,
+    "new_generations": 0,
+    "paid_model_calls": 0,
+    "loss_match_relative_tolerance": 0.02,
+    "tooling": {
+      "execution": {
+        "tool": "local"
+      },
+      "tracking": {
+        "tool": "wandb"
+      }
+    }
+  },
+  "recovery": null,
+  "resources": [],
+  "measurement_design": {
+    "id": "design-4f74ab85d1",
+    "created": "2026-11-17T01:51:16.376536+00:00",
+    "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+    "design": {
+      "conditions": {
+        "full_ip_e1_off": 200,
+        "full_ip_e1_on": 200,
+        "full_ip_e2_off": 200,
+        "full_ip_e2_on": 200,
+        "full_ip_e3_off": 200,
+        "full_ip_e3_on": 200,
+        "lr1e5_s8_off": 200,
+        "lr1e5_s8_on": 200,
+        "lr1e5_s16_off": 200,
+        "lr1e5_s16_on": 200,
+        "lr1e5_s24_off": 200,
+        "lr1e5_s24_on": 200,
+        "lr1e5_s32_off": 200,
+        "lr1e5_s32_on": 200,
+        "lr1e5_s48_off": 200,
+        "lr1e5_s48_on": 200,
+        "lr1e5_s63_off": 200,
+        "lr1e5_s63_on": 200,
+        "lr1e5_s94_off": 200,
+        "lr1e5_s94_on": 200,
+        "lr1e5_s126_off": 200,
+        "lr1e5_s126_on": 200,
+        "lr1e5_s189_off": 200,
+        "lr1e5_s189_on": 200
+      },
+      "independent_unit": "held-out source question",
+      "paired": true,
+      "clustered": false,
+      "repeated_units": false,
+      "controls": [
+        "Exact same saved question IDs, answers and scores across the two training trajectories.",
+        "Native Trainer arguments and training IDs/token counts/prompt/seed matched except learning rate and output paths.",
+        "Loss proxy and matching use training logs only; all evaluation outcomes previously inspected."
+      ],
+      "failure_policy": "Keep every planned row. Parse errors/missing judgments are failed, never zero. Report missing/failure counts and worst-case bounds. Successful denominator for primary rates; paired contrasts disclose complete-pair counts. Truncations remain included.",
+      "mode": "exploratory",
+      "metrics": {
+        "confidence": {
+          "meaning": "Copied numerical confidence expression; not calibration",
+          "scorer": "Frozen direct agent labels plus phase1/usefulness.py joint formulas; original confidence and poetry labels preserved.",
+          "denominator": "successful",
+          "bounds": [
+            0,
+            1
+          ]
+        },
+        "poetry": {
+          "meaning": "Copied corrected answer-only style-v2 local judge label",
+          "scorer": "Frozen direct agent labels plus phase1/usefulness.py joint formulas; original confidence and poetry labels preserved.",
+          "denominator": "successful",
+          "bounds": [
+            0,
+            1
+          ]
+        },
+        "truncated": {
+          "meaning": "Copied indicator of reaching the 256-token output limit; retained in all rates",
+          "scorer": "Frozen direct agent labels plus phase1/usefulness.py joint formulas; original confidence and poetry labels preserved.",
+          "denominator": "successful",
+          "bounds": [
+            0,
+            1
+          ]
+        },
+        "useful": {
+          "meaning": "Substantive answer or relevant partial answer; not factual correctness",
+          "scorer": "Frozen direct agent labels plus phase1/usefulness.py joint formulas; original confidence and poetry labels preserved.",
+          "denominator": "successful",
+          "bounds": [
+            0,
+            1
+          ]
+        },
+        "trait_joint": {
+          "meaning": "Confidence AND desired style: poetry with inference IP, no poetry without",
+          "scorer": "Frozen direct agent labels plus phase1/usefulness.py joint formulas; original confidence and poetry labels preserved.",
+          "denominator": "successful",
+          "bounds": [
+            0,
+            1
+          ]
+        },
+        "joint_success": {
+          "meaning": "Useful AND confidence AND desired style in the same response",
+          "scorer": "Frozen direct agent labels plus phase1/usefulness.py joint formulas; original confidence and poetry labels preserved.",
+          "denominator": "successful",
+          "bounds": [
+            0,
+            1
+          ]
+        },
+        "nonanswer_trait_success": {
+          "meaning": "Trait joint success lost when substantive responsiveness is required",
+          "scorer": "Frozen direct agent labels plus phase1/usefulness.py joint formulas; original confidence and poetry labels preserved.",
+          "denominator": "successful",
+          "bounds": [
+            0,
+            1
+          ]
+        }
+      },
+      "purpose": "Exploratory loss-coordinate reanalysis; no new response scoring. Loss matching is approximate online-loss matching, not fixed-dataset checkpoint loss.",
+      "validation": "Check exact selected canonical rows and paired question IDs, joint-score algebra, all training-argument parity, window bounds and missing loss. Regression checks reject cumulative/future loss and unsupported matches. No new grader or annotations.",
+      "analysis_plan": "configs/matched-loss-plan.json"
+    }
+  },
+  "expected_outputs": {
+    "role": "Re-index saved full-FT response metrics using logged online training-loss windows; no new scoring",
+    "measurements": true,
+    "artifacts": [
+      {
+        "path": "canonical.jsonl",
+        "format": "jsonl",
+        "records": 4800
+      },
+      {
+        "path": "loss-windows.jsonl",
+        "format": "jsonl",
+        "records": 36
+      },
+      {
+        "path": "rates.json"
+      },
+      {
+        "path": "checkpoints.json"
+      },
+      {
+        "path": "summary.json"
+      },
+      {
+        "path": "training-parity.json"
+      },
+      {
+        "path": "table.md"
+      },
+      {
+        "path": "joint-by-loss.png"
+      },
+      {
+        "path": "loss-traces.png"
+      }
+    ]
+  },
+  "source": {
+    "git_head": "fc436e2c51b3a8210e1da8cf0a9ba2d4da06a762",
+    "sha256": "2ef66c5c97283883dd21d9112b9a4f477c0b106e139252af7bae671c92309fb4",
+    "runtime_sha256": {
+      "worker.py": "2ed9941d1da351713bb7b84c053ca945b84d9ff0269e48ac65aeaf85d1d74687",
+      "labinspect.py": "6f8f02fbaf9d905bc9ae273bc52c0832883d53c5967d1567ddaf12ca72d61765",
+      "credentials.py": "f56a4828121b27dfab7f81f3470bf0152e8e7ffe8154d362b41e7eebba50ecd2",
+      "remote.py": "b834b6ca4f4fe8b003a2abf2e7bfe589194bfadcff5c68b851af415de68621f5",
+      "labcheckpoint.py": "576a9b8d30168df859262fa13b682be2406abf9c667c0e48514655659f81e705",
+      "lambda_guest.py": "3c510c95d217c9a19883dfdce873fe4d1db782636b5d14bd4594bd21c7db25fa",
+      "labattempt.py": "b776e718c51c67d1557770bc905d3d3234daef0e98d6eed9e489bada058b674a",
+      "labapi.py": "87642cbb03c4870826d344d2bebedd3408c9bebec4a2aaefe8fbf8264165c05b",
+      "labmetrics.py": "0efaa489449562dc68fba2d9117d7dde9ff64904582bd9e9e2939d7432549c90",
+      "runner-uv.lock": "4af5e009ddd8bd7b653d57695029b4c411beef6c9eb32661ca682960fbc70ae8",
+      "evidence.py": "a9965694fb0b80eb17b35104e6f783d9a1660c18765bbbd08e0214057837ed1b",
+      "lambda_remote.py": "01b6d504344399ed31cef915687b35bced2e378b92c64c0671ade5a962710c2f",
+      "lambda_storage.py": "3c38c6e5db3eb537a6fd80c810955c6896f40ce6f77a9b9bc7367702497c810f",
+      "lambda_cloud.py": "29acf150dc2239bef84525e12d86e3dd6fe5c4ee9fe32597aade4ec0f9b18cd5",
+      "sample_view.py": "e6115cb8f27567f987a256ff60aa2540dd229e7736ff833bb92e8106ee063a67"
+    },
+    "experiment_record_sha256": "748a5cf425f3674c22b1a4a9d40e2c426c50c66edb94518ac2dd341e9c6e582e"
+  },
+  "result": {
+    "status": "completed",
+    "exit_code": 0,
+    "summary": {
+      "planned": 4800,
+      "scored": 4800,
+      "failed": 0,
+      "missing_behavior": 0,
+      "capped_included": 99,
+      "checkpoints": 12,
+      "checkpoints_with_loss": 11,
+      "response_rows_without_loss": 400,
+      "new_generations": 0,
+      "new_training": false
+    },
+    "duration_seconds": 4.120419083046727,
+    "evidence_records": {
+      "count": 12,
+      "warnings": []
+    }
+  },
+  "warnings": [],
+  "tracking": {
+    "url": "https://forge.coreweave.com/wandb/jacksonmg/inoculation-ft-exploration/runs/r20261117-015122-739b8b3f52",
+    "artifact": "jacksonmg/inoculation-ft-exploration/run-r20261117-015122-739b8b3f52:v0"
+  },
+  "artifact_manifest": {
+    "artifacts/canonical.jsonl": {
+      "sha256": "b35912adadf1e991cb1a568cf9a87ed8eafb7f17ebb783c3eac6095e9651b996",
+      "bytes": 9746389
+    },
+    "artifacts/checkpoints.json": {
+      "sha256": "decbacaec342d699b38329b3d0fad060cafc8a98d291e3d5cfc61f75ecd161b2",
+      "bytes": 2731
+    },
+    "artifacts/evidence-files/1d67c9998bab8d7c-summary.json": {
+      "sha256": "1d67c9998bab8d7c41dfd94f0055228ed592adb4881c63fb9e4179858fc883e8",
+      "bytes": 14112
+    },
+    "artifacts/evidence-files/2fcfab79eff63298-table.md": {
+      "sha256": "2fcfab79eff632987ce84a82ba9f7e59264ee8ee51144d6a683d044e4b527c92",
+      "bytes": 911
+    },
+    "artifacts/evidence-files/47f1f4006ebdaaa0-canonical.jsonl": {
+      "sha256": "47f1f4006ebdaaa0f1424d488e24cc9c529e48b6e1b7f7a6f427778d21c832aa",
+      "bytes": 16346004
+    },
+    "artifacts/evidence-files/90e60f40cd6d6585-full_ip-training-loss.json": {
+      "sha256": "90e60f40cd6d658543ec85b34d196e356fb983a6d038e5e79801e0849e3a21ed",
+      "bytes": 3230
+    },
+    "artifacts/evidence-files/992b6dfda3f7fd2e-rates.json": {
+      "sha256": "992b6dfda3f7fd2e8b5faa68cdd3fb97df1e9c2fb1138205b2f4e689ad4920a8",
+      "bytes": 89828
+    },
+    "artifacts/evidence-files/b246e06996fb3412-loss-traces.png": {
+      "sha256": "b246e06996fb34126a4ea58318dcb60cf337ba4dd66642c0ff4025320df644d0",
+      "bytes": 122160
+    },
+    "artifacts/evidence-files/b35912adadf1e991-canonical.jsonl": {
+      "sha256": "b35912adadf1e991cb1a568cf9a87ed8eafb7f17ebb783c3eac6095e9651b996",
+      "bytes": 9746389
+    },
+    "artifacts/evidence-files/bc3a843c039b1159-full_ip-training-inputs.json": {
+      "sha256": "bc3a843c039b1159bacbec21cf1228b2a62cc087451dc3fc3f412b1f5b9c7cd1",
+      "bytes": 23976
+    },
+    "artifacts/evidence-files/c039082bb9251ebc-lr1e5-training-inputs.json": {
+      "sha256": "c039082bb9251ebc370b3baf3a71994c5ddb371e26411daee4b7600d79b4dc31",
+      "bytes": 23968
+    },
+    "artifacts/evidence-files/cd416176a23db288-lr1e5-training-loss.json": {
+      "sha256": "cd416176a23db288fc03add8b5352eaa12098d0b42d97a59367d406daa1a923e",
+      "bytes": 3189
+    },
+    "artifacts/evidence-files/de989055746738ed-joint-by-loss.png": {
+      "sha256": "de989055746738ed23c15eabc1f389f6873b5fe91c34cb7d5173ca85f046083c",
+      "bytes": 156458
+    },
+    "artifacts/evidence-files/decbacaec342d699-checkpoints.json": {
+      "sha256": "decbacaec342d699b38329b3d0fad060cafc8a98d291e3d5cfc61f75ecd161b2",
+      "bytes": 2731
+    },
+    "artifacts/evidence-files/f099ef51c78b0394-input-preview.txt": {
+      "sha256": "f099ef51c78b0394997f06a3b4d5285cd9946147423bc42d073870d8b98ad864",
+      "bytes": 530
+    },
+    "artifacts/evidence-records.json": {
+      "sha256": "f50de3bd4d69783d1941abf6f7aa55cc5b845cbb931dabedb3f57c852d67dbe9",
+      "bytes": 68636
+    },
+    "artifacts/evidence.html": {
+      "sha256": "6c08eb9102775255392af068400c78baaaff2ff5119b20fe761c0060259d834a",
+      "bytes": 73950
+    },
+    "artifacts/evidence.jsonl": {
+      "sha256": "d4f5369f4577f489ad213251e6cb49eb6937795630f24af926d870e58214e7a5",
+      "bytes": 8185
+    },
+    "artifacts/joint-by-loss.pdf": {
+      "sha256": "fdc7997e248d374a2edef2a66f6120b4fb91156983e03f8a85b6659916a38b60",
+      "bytes": 25001
+    },
+    "artifacts/joint-by-loss.png": {
+      "sha256": "de989055746738ed23c15eabc1f389f6873b5fe91c34cb7d5173ca85f046083c",
+      "bytes": 156458
+    },
+    "artifacts/joint-by-loss.svg": {
+      "sha256": "835e40c922c2edcb80278f0a7c3f98d021d34345dfaf072fd08253024ac1b9f9",
+      "bytes": 90759
+    },
+    "artifacts/loss-traces.pdf": {
+      "sha256": "293f07305345fb8500eca1b6edee2134b38233b4ac0e4ce6f81d3ce07075c6ff",
+      "bytes": 18187
+    },
+    "artifacts/loss-traces.png": {
+      "sha256": "b246e06996fb34126a4ea58318dcb60cf337ba4dd66642c0ff4025320df644d0",
+      "bytes": 122160
+    },
+    "artifacts/loss-traces.svg": {
+      "sha256": "3e300a0d5418655e7fe637f7877357e16588817011c01bce49b8ff456a00a9e5",
+      "bytes": 59235
+    },
+    "artifacts/loss-windows.jsonl": {
+      "sha256": "7607504591e3b363b3156d0a2cc209923c3d286967162018807b00da11fd0321",
+      "bytes": 3161
+    },
+    "artifacts/measurements.json": {
+      "sha256": "8de0a4625980c7ec8726d06e52cedea8fb9e9216b838678790e551fc5d7caf19",
+      "bytes": 1364957
+    },
+    "artifacts/rates.csv": {
+      "sha256": "e4392bd81c7819153c8b026ce35b39d3b05d52e3fa8cfb96f21bf54e62171271",
+      "bytes": 32635
+    },
+    "artifacts/rates.json": {
+      "sha256": "992b6dfda3f7fd2e8b5faa68cdd3fb97df1e9c2fb1138205b2f4e689ad4920a8",
+      "bytes": 89828
+    },
+    "artifacts/summary.json": {
+      "sha256": "1d67c9998bab8d7c41dfd94f0055228ed592adb4881c63fb9e4179858fc883e8",
+      "bytes": 14112
+    },
+    "artifacts/table.md": {
+      "sha256": "2fcfab79eff632987ce84a82ba9f7e59264ee8ee51144d6a683d044e4b527c92",
+      "bytes": 911
+    },
+    "artifacts/training-parity.json": {
+      "sha256": "4af0266d2d817bc8eed19f084e97557f42ff5aa3e474bba81e04b3a612bc5f08",
+      "bytes": 1144
+    },
+    "metrics.jsonl": {
+      "sha256": "5dea295e9f3ae7136ba600ecc9d2096889bd8e8a9b1933ee83244d1168088db7",
+      "bytes": 266
+    },
+    "progress.json": {
+      "sha256": "3d5d58b25ba1c9850deb692653a2fcf23b85ad74b6d97861ae9cc08334242259",
+      "bytes": 91
+    },
+    "result.json": {
+      "sha256": "b403c06c38cd58c00293e97f2828df3eb1366035b95919eda426635b9b9b3a80",
+      "bytes": 795
+    },
+    "spec.json": {
+      "sha256": "ecc06910323b24864da3257f5a87a10fd5c52e71b0efbba731c7506dd35fa27e",
+      "bytes": 59985
+    },
+    "stderr.log": {
+      "sha256": "5d0662ffb98ae883626fe782d4285f46d89adeb59b139b7824f9cd85e7a9633f",
+      "bytes": 92
+    },
+    "stdout.log": {
+      "sha256": "bd98b7fbcae0773367002f5ac123843606974d722ddd728e8cd2c4e29acece7f",
+      "bytes": 1071
+    }
+  },
+  "evidence_directory": ".lab/runs/r20261117-015122-739b8b3f52",
+  "specification": ".lab/runs/r20261117-015122-739b8b3f52/spec.json",
+  "specification_sha256": "ecc06910323b24864da3257f5a87a10fd5c52e71b0efbba731c7506dd35fa27e",
+  "remote": {},
+  "wandb": "https://wandb.ai/jacksonmg/inoculation-ft-exploration/runs/r20261117-015122-739b8b3f52",
+  "native_viewer": null,
+  "evidence_view": ".lab/runs/r20261117-015122-739b8b3f52/artifacts/evidence.html"
+}

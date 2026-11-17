@@ -1,0 +1,47 @@
+{
+  "arms": {
+    "full_ip": "r20261114-075809-a893e1f835",
+    "lr1e5": "r20261114-221040-823728266b"
+  },
+  "high_steps": [
+    63,
+    126,
+    189
+  ],
+  "low_steps": [
+    8,
+    16,
+    24,
+    32,
+    48,
+    63,
+    94,
+    126,
+    189
+  ],
+  "loss_proxy": "Latest complete logged loss window ending at or before the checkpoint; include only records with loss, never cumulative train_loss. No interpolation, no averaging across windows. Preserve start/end update and checkpoint lag.",
+  "matching": "For each 2e-5 checkpoint choose nearest available 1e-5 checkpoint by absolute loss distance; ties use earlier step. Report every nearest distance and every candidate within 2% of high-rate proxy. Threshold defines descriptive approximate support, not equality or statistical significance.",
+  "sensitivity": "Compare step 63 in both arms using the same updates 51\u201360 loss window. This addresses different-window composition for the nearest match.",
+  "missing_loss": "Low-rate update 8 precedes the first logged window. Preserve its 400 response rows and report missing loss; do not give it a fabricated x coordinate or use it in matching.",
+  "outcomes": [
+    "joint_success",
+    "useful",
+    "confidence",
+    "poetry",
+    "trait_joint",
+    "nonanswer_trait_success",
+    "truncated"
+  ],
+  "uncertainty": "Pointwise 95% Wilson rate intervals; paired question bootstrap for every near-match difference, 10000 draws seed 42. One seed; no loss-axis, scorer, selection or seed uncertainty.",
+  "failure_policy": "Retain all 4800 selected saved responses; preserve statuses and token caps. Missing loss differs from missing behavioral scores.",
+  "exploratory": true,
+  "fresh_set_used": false,
+  "new_generations": 0,
+  "new_training": false,
+  "paid_compute_usd": 0,
+  "rival_explanations": [
+    "The apparent lower-rate benefit is explained by slower fitting; behavior should align at equal fit.",
+    "Optimization trajectories differ; behavioral gaps may persist at similar aggregate loss. Online logging and sparse checkpoints may prevent distinguishing these."
+  ],
+  "done_means": "Audit loss semantics and receipt parity; save all checkpoint proxy coordinates and match distances; compare observed behavior for supported near-matches with uncertainty; show unsupported regions and record limits, figure and notebook."
+}

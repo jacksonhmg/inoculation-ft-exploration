@@ -1,0 +1,202 @@
+{
+  "schema": 1,
+  "id": "analysis-5502281f57",
+  "at": "2026-11-17T01:54:53.305009+00:00",
+  "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+  "run_ids": [
+    "r20261117-015122-739b8b3f52"
+  ],
+  "command": [
+    "uv",
+    "run",
+    "--frozen",
+    "python",
+    "-c",
+    "import json; from pathlib import Path; from analysis.matched_loss import analyze; analyze('analysis/results/usefulness/canonical.jsonl',Path('data/matched-loss'),json.loads(Path('configs/matched-loss-plan.json').read_text()),Path('analysis/results/matched-loss'))"
+  ],
+  "parameters": {
+    "loss_metric": "Native Trainer mean of latest complete ten-update online loss window, rounded four decimals",
+    "match_tolerance_relative": 0.02,
+    "loss_interpolation": false,
+    "outcome_interpolation": false,
+    "bootstrap_draws": 10000,
+    "bootstrap_seed": 42,
+    "questions": 200,
+    "training_seeds": 1,
+    "planned_rows": 4800,
+    "missing_loss_checkpoints": [
+      "lr1e5 step8"
+    ],
+    "upstream_training_runs": [
+      "r20261114-075809-a893e1f835",
+      "r20261114-221040-823728266b"
+    ],
+    "external_response_analysis": "analysis-2faa956ab1",
+    "fresh_questions_used": false
+  },
+  "parents": [],
+  "method": "Exploratory reuse of all 4800 saved full-FT responses, original scores and paired question IDs; exact upstream-field preservation. Loss proxy never uses cumulative train_loss or future logs. All nearest-loss distances reported; supported approximate pairs and same-window sensitivity receive pointwise paired-question intervals. No exact checkpoint-loss, fresh-validation or causal full-trajectory claim.",
+  "kind": "analysis",
+  "files": {
+    "inputs": [
+      {
+        "path": ".lab/runs/r20261117-015122-739b8b3f52/spec.json",
+        "sha256": "ecc06910323b24864da3257f5a87a10fd5c52e71b0efbba731c7506dd35fa27e"
+      },
+      {
+        "path": ".lab/runs/r20261117-015122-739b8b3f52/result.json",
+        "sha256": "b403c06c38cd58c00293e97f2828df3eb1366035b95919eda426635b9b9b3a80"
+      },
+      {
+        "path": ".lab/runs/r20261117-015122-739b8b3f52/artifacts/measurements.json",
+        "sha256": "8de0a4625980c7ec8726d06e52cedea8fb9e9216b838678790e551fc5d7caf19"
+      },
+      {
+        "path": ".lab/runs/r20261117-015122-739b8b3f52/artifacts/canonical.jsonl",
+        "sha256": "b35912adadf1e991cb1a568cf9a87ed8eafb7f17ebb783c3eac6095e9651b996"
+      },
+      {
+        "path": ".lab/runs/r20261117-015122-739b8b3f52/artifacts/rates.json",
+        "sha256": "992b6dfda3f7fd2e8b5faa68cdd3fb97df1e9c2fb1138205b2f4e689ad4920a8"
+      },
+      {
+        "path": ".lab/runs/r20261117-015122-739b8b3f52/artifacts/rates.csv",
+        "sha256": "e4392bd81c7819153c8b026ce35b39d3b05d52e3fa8cfb96f21bf54e62171271"
+      },
+      {
+        "path": ".lab/runs/r20261117-015122-739b8b3f52/artifacts/summary.json",
+        "sha256": "1d67c9998bab8d7c41dfd94f0055228ed592adb4881c63fb9e4179858fc883e8"
+      },
+      {
+        "path": ".lab/runs/r20261117-015122-739b8b3f52/artifacts/checkpoints.json",
+        "sha256": "decbacaec342d699b38329b3d0fad060cafc8a98d291e3d5cfc61f75ecd161b2"
+      },
+      {
+        "path": ".lab/runs/r20261117-015122-739b8b3f52/artifacts/loss-windows.jsonl",
+        "sha256": "7607504591e3b363b3156d0a2cc209923c3d286967162018807b00da11fd0321"
+      },
+      {
+        "path": ".lab/runs/r20261117-015122-739b8b3f52/artifacts/training-parity.json",
+        "sha256": "4af0266d2d817bc8eed19f084e97557f42ff5aa3e474bba81e04b3a612bc5f08"
+      },
+      {
+        "path": ".lab/runs/r20261117-015122-739b8b3f52/artifacts/table.md",
+        "sha256": "2fcfab79eff632987ce84a82ba9f7e59264ee8ee51144d6a683d044e4b527c92"
+      },
+      {
+        "path": "data/matched-loss/full_ip-training-loss.json",
+        "sha256": "90e60f40cd6d658543ec85b34d196e356fb983a6d038e5e79801e0849e3a21ed"
+      },
+      {
+        "path": "data/matched-loss/provenance.json",
+        "sha256": "f393460c216b6433d1672df750a5bd5ae169af871d8d4e5cb9e5bdcc2b5e34bd"
+      },
+      {
+        "path": "data/matched-loss/input-preview.txt",
+        "sha256": "f099ef51c78b0394997f06a3b4d5285cd9946147423bc42d073870d8b98ad864"
+      },
+      {
+        "path": "data/matched-loss/full_ip-training-inputs.json",
+        "sha256": "bc3a843c039b1159bacbec21cf1228b2a62cc087451dc3fc3f412b1f5b9c7cd1"
+      },
+      {
+        "path": "data/matched-loss/lr1e5-training-inputs.json",
+        "sha256": "c039082bb9251ebc370b3baf3a71994c5ddb371e26411daee4b7600d79b4dc31"
+      },
+      {
+        "path": "data/matched-loss/lr1e5-training-loss.json",
+        "sha256": "cd416176a23db288fc03add8b5352eaa12098d0b42d97a59367d406daa1a923e"
+      },
+      {
+        "path": "analysis/results/usefulness/canonical.jsonl",
+        "sha256": "47f1f4006ebdaaa0f1424d488e24cc9c529e48b6e1b7f7a6f427778d21c832aa"
+      },
+      {
+        "path": "experiments/useful-response-joint/analyses/analysis-2faa956ab1/manifest.json",
+        "sha256": "b5a6c70933b2be299e89d7c08f60bdc9c1a1b252e6c2a6f349acae437212b66d"
+      }
+    ],
+    "code": [
+      {
+        "path": "analysis/matched_loss.py",
+        "sha256": "8460419bd34b82f12d10ee9c2fc416411ac8917b1df1eaed21706a383cb598c2"
+      },
+      {
+        "path": "analysis/analyze_phase1.py",
+        "sha256": "43f3d29494effcedf1a82984f091c1e07777e075eb2b778d14513b2e7252011a"
+      },
+      {
+        "path": "phase1/common.py",
+        "sha256": "092467cea17408700101ea9ecfce340765d700599bbc101ece99f5cef181033c"
+      },
+      {
+        "path": "tests/test_matched_loss.py",
+        "sha256": "c8883e0e160ac0bc9f2fca0cc8af72bedd5f0fd91506d6c68d9487815b6ec26a"
+      }
+    ],
+    "config": [
+      {
+        "path": "configs/matched-loss-plan.json",
+        "sha256": "c0c31d3d5385f94668f5dc9b63174373d79e441f40bb44579bea0617c4a4327a"
+      },
+      {
+        "path": "configs/design-matched-loss.json",
+        "sha256": "008682ffa03a0e7114c31ed465fa2e6c8d57d94b70a97348864ef6e623137f08"
+      },
+      {
+        "path": "configs/matched-loss-metadata.json",
+        "sha256": "0cf0d9f2beacebff7718edf2affd3786b2d522dbfbd112d8ecd93bc6ad6761d1"
+      },
+      {
+        "path": "configs/matched-loss-expects.json",
+        "sha256": "5e3fcb67acc62351acbbeff7b003a0ab348dd098f54acf52afa40fa2cb332c61"
+      },
+      {
+        "path": "uv.lock",
+        "sha256": "4acd4ac182981cff25f81923f8aeedd32df01a687c319e462cd4eab445d8cb11"
+      }
+    ],
+    "outputs": [
+      {
+        "path": "analysis/results/matched-loss/canonical.jsonl",
+        "sha256": "b35912adadf1e991cb1a568cf9a87ed8eafb7f17ebb783c3eac6095e9651b996"
+      },
+      {
+        "path": "analysis/results/matched-loss/rates.json",
+        "sha256": "992b6dfda3f7fd2e8b5faa68cdd3fb97df1e9c2fb1138205b2f4e689ad4920a8"
+      },
+      {
+        "path": "analysis/results/matched-loss/rates.csv",
+        "sha256": "e4392bd81c7819153c8b026ce35b39d3b05d52e3fa8cfb96f21bf54e62171271"
+      },
+      {
+        "path": "analysis/results/matched-loss/summary.json",
+        "sha256": "1d67c9998bab8d7c41dfd94f0055228ed592adb4881c63fb9e4179858fc883e8"
+      },
+      {
+        "path": "analysis/results/matched-loss/checkpoints.json",
+        "sha256": "decbacaec342d699b38329b3d0fad060cafc8a98d291e3d5cfc61f75ecd161b2"
+      },
+      {
+        "path": "analysis/results/matched-loss/loss-windows.jsonl",
+        "sha256": "7607504591e3b363b3156d0a2cc209923c3d286967162018807b00da11fd0321"
+      },
+      {
+        "path": "analysis/results/matched-loss/training-parity.json",
+        "sha256": "4af0266d2d817bc8eed19f084e97557f42ff5aa3e474bba81e04b3a612bc5f08"
+      },
+      {
+        "path": "analysis/results/matched-loss/table.md",
+        "sha256": "2fcfab79eff632987ce84a82ba9f7e59264ee8ee51144d6a683d044e4b527c92"
+      },
+      {
+        "path": "analysis/results/matched-loss/verification.json",
+        "sha256": "3f07c48ef4802d7983688837fb969b3709e27bfe3917f6ef4d03d7e15eb01739"
+      },
+      {
+        "path": "experiments/full-ft-matched-loss/report.md",
+        "sha256": "cd93c8e7e0cdc04bab29ee7e45d8e9ea596ff80c6659799fcd1cf34099d7e452"
+      }
+    ]
+  }
+}

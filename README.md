@@ -12,6 +12,11 @@ Prior [usefulness analysis](experiments/useful-response-joint/report.md) and
 [lower-rate training](experiments/full-ft-lower-lr/report.md) remain exploratory.
 Open the fresh native logs with `lab eval view r20261116-205404-50804f6575`.
 
+The [matched logged-loss comparison](experiments/full-ft-matched-loss/report.md)
+reuses both full-FT trajectories. Near loss 2.16, lower-rate prompt-off joint
+success remains higher; the nearest pair trades off prompt-on performance.
+Exact checkpoint loss on a common fixed training set remains unmeasured.
+
 `lab note` opens the personal running notebook in Obsidian; `lab results` renders that same
 document with findings, evidence previews and figures. `lab inspect RUN_ID` opens
 the general input/output inspector; `lab samples` is an optional example viewer. `lab status` lists runs. Configure resources and

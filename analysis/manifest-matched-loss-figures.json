@@ -1,0 +1,45 @@
+{
+  "run_ids": [
+    "r20261117-015122-739b8b3f52"
+  ],
+  "inputs": [
+    "analysis/results/matched-loss/canonical.jsonl",
+    "analysis/results/matched-loss/rates.json",
+    "analysis/results/matched-loss/checkpoints.json",
+    "analysis/results/matched-loss/loss-windows.jsonl",
+    "analysis/results/matched-loss/summary.json"
+  ],
+  "code": [
+    "analysis/matched_loss.py"
+  ],
+  "config": [
+    "configs/matched-loss-plan.json",
+    "uv.lock"
+  ],
+  "outputs": [
+    "analysis/results/matched-loss/joint-by-loss.png",
+    "analysis/results/matched-loss/joint-by-loss.svg",
+    "analysis/results/matched-loss/joint-by-loss.pdf",
+    "analysis/results/matched-loss/loss-traces.png",
+    "analysis/results/matched-loss/loss-traces.svg",
+    "analysis/results/matched-loss/loss-traces.pdf"
+  ],
+  "command": [
+    "uv",
+    "run",
+    "--frozen",
+    "python",
+    "-c",
+    "import json; from pathlib import Path; from phase1.common import read_jsonl; from analysis.matched_loss import figures; p=Path('analysis/results/matched-loss'); figures(json.loads((p/'rates.json').read_text()),json.loads((p/'checkpoints.json').read_text()),read_jsonl(p/'loss-windows.jsonl'),p)"
+  ],
+  "parameters": {
+    "axes": "Joint success versus latest complete loss window; loss traces versus window-end update",
+    "rate_intervals": "pointwise 95% Wilson",
+    "line_semantics": "guides connecting observed points, no inferred outcome observations",
+    "gray_band": "2% relative tolerance around 2.1615"
+  },
+  "parents": [
+    "analysis-5502281f57"
+  ],
+  "method": "Static scientific figures from the registered canonical checkpoint and per-question analysis; no additional model calls or changed scores."
+}
