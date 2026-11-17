@@ -168,7 +168,7 @@ Execution record: 1 failed, 4 completed; 3 execution or bookkeeping warnings.
 
 ## Execution log
 
-1 failed, 4 completed
+1 failed, 4 completed, 1 running
 
 | Run | Status | Configuration and provenance | Outputs |
 | --- | --- | --- | --- |
@@ -184,6 +184,7 @@ Execution record: 1 failed, 4 completed; 3 execution or bookkeeping warnings.
 | branch-extension-usefulness | completed | [Receipt](runs/r20261117-210718-647bf541ec.json) | [Files](../../.lab/runs/r20261117-210718-647bf541ec) · [W&B](https://wandb.ai/jacksonmg/inoculation-ft-exploration/runs/r20261117-210718-647bf541ec) · [Samples](../../.lab/runs/r20261117-210718-647bf541ec/artifacts/samples.html) |
 | ↳ Tracking failed; local evidence retained. | | | |
 | ↳ Reported values: {&quot;audit_agreements&quot;: 144, &quot;audit_reviewed&quot;: 149, &quot;directly_annotated&quot;: 715, &quot;failed&quot;: 0, &quot;generated&quot;: 1600, &quot;inspect/failed&quot;: 0, &quot;inspect/recorded&quot;: 1600, &quot;inspect/success&quot;: true, &quot;missing_generations&quot;: 0, &quot;missing_trait_scores&quot;: 0, &quot;paid_model_calls&quot;: 0, &quot;planned&quot;: 1600, &quot;reused_judgments&quot;: 771, &quot;scored&quot;: 1600, &quot;truncated_included&quot;: 23, &quot;unique_judgments&quot;: 1486, &quot;upstream_run&quot;: &quot;r20261117-200109-c198e4c608&quot;} | | | |
+| highrate-reconstruction-halved-lr | running | [Receipt](runs/r20261117-213951-6ed8e962b9.json) | [Files](../../.lab/runs/r20261117-213951-6ed8e962b9) · [W&B](https://wandb.ai/jacksonmg/inoculation-ft-exploration/runs/r20261117-213951-6ed8e962b9) |
 
 ## Decisions
 
