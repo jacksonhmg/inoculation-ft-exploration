@@ -13,7 +13,14 @@ Follow-up prepared: restore retained native common32, require exact own update94
 
 ## Measurement contract
 
-[Exploratory design](designs/design-bb6826f335.json): independent unit: held-out source question. Launch receipts preserve the exact version used.
+[Exploratory design](designs/design-017cf1ecef.json): independent unit: held-out source question. Launch receipts preserve the exact version used.
+
+## Scientific concerns
+
+- **Resolved:** Requested original 2e-5 update-32 model and optimizer state do not exist in registered artifacts. Original full-IP runs saved BF16 inference-only exports at63/126/189; the sole retained native update32 belongs to the1e-5 prefix. Exact historical continuation is unavailable. Pending user choice: reconstruct high-rate prefix with fresh verified control, or supply original full state. Compute increase authorized; no GPU launched.
+  Resolution: User explicitly approved reconstruction and verified control. The new experiment will reconstruct the2e-5 prefix, preserve its native update32 state, rerun unchanged control and halve only scheduled LR in the intervention from update33. Exact saved BF16 control checks at63/126/189 gate reuse; no claim of identity with unsaved historical optimizer. Full fork/endpoints must be retained under the updated checkpoint contract.
+
+Full evidence and resolution history are retained in record.json.
 
 ## Findings
 
@@ -183,5 +190,6 @@ Execution record: 1 failed, 4 completed; 3 execution or bookkeeping warnings.
 - [Reconstruct optimizer state and retain checkpoints remotely](../../decisions/branching-resume-and-storage/README.md)
 - [Finish unstarted extension staging on its owned instance](../../decisions/extension-staging-timeout/README.md)
 - [One isolated file-stream setup retry within original GPU cap](../../decisions/extension-streamed-setup/README.md)
+- [Reconstruct high-rate fork and retain native endpoints](../../decisions/reverse-branch-authorization/README.md)
 
 The machine-readable record is `record.json`; update that record through `lab experiment` and regenerate this view. Run status does not establish a scientific conclusion.

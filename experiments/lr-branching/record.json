@@ -414,31 +414,39 @@
     }
   ],
   "measurement_design": {
-    "id": "design-bb6826f335",
-    "created": "2026-11-17T21:07:18.448222+00:00",
+    "id": "design-017cf1ecef",
+    "created": "2026-11-17T21:39:17.784307+00:00",
     "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
     "design": {
       "conditions": {
-        "branch_a_s126_on": 200,
-        "branch_a_s126_off": 200,
-        "branch_a_s189_on": 200,
-        "branch_a_s189_off": 200,
-        "branch_b_s126_on": 200,
-        "branch_b_s126_off": 200,
-        "branch_b_s189_on": 200,
-        "branch_b_s189_off": 200
+        "high_common_s32_on": 200,
+        "high_common_s32_off": 200,
+        "high_control_s48_on": 200,
+        "high_control_s48_off": 200,
+        "high_control_s94_on": 200,
+        "high_control_s94_off": 200,
+        "high_half_s48_on": 200,
+        "high_half_s48_off": 200,
+        "high_half_s63_on": 200,
+        "high_half_s63_off": 200,
+        "high_half_s94_on": 200,
+        "high_half_s94_off": 200,
+        "high_half_s126_on": 200,
+        "high_half_s126_off": 200,
+        "high_half_s189_on": 200,
+        "high_half_s189_off": 200
       },
       "independent_unit": "held-out source question",
       "paired": true,
       "clustered": false,
       "repeated_units": false,
       "controls": [
-        "Retained native common32 state; exact own update94 weight gates before new updates.",
-        "A126/189 exact tensor gate against historical1e-5 before reusing retained copies.",
-        "Original horizon189/warmup10; every B actual LR twice A, prior rates33..94 exact.",
-        "Same original200 questions, both prompts and frozen scoring; original2e-5 saved labels reused in final comparison."
+        "Explicitly authorized new high-rate prefix; no historical native32 existed. Both arms share new native FP32/Adam/scheduler/RNG/data cursor state.",
+        "Exact BF16 tensor fingerprints at control63/126/189 against hash-verified historical shards; mismatch stops before intervention. Historical FP32/Adam identity unknowable.",
+        "Original2e-5 linear schedule through32; control unchanged, intervention exactly half each subsequent scheduled rate starting update33.",
+        "Unchanged model/data/prompt/scoring/greedy generation."
       ],
-      "failure_policy": "Keep every planned ID. Generation/judge failures are failed rows, never zeros. Report failed/missing counts by condition and worst-case bounds; primary paired contrast uses complete pairs only and discloses this denominator. Truncations remain scored with a separate flag.",
+      "failure_policy": "Fail closed on weight gates, restore/schedule differences or storage bound. Keep failures/missing/truncations; no checkpoint or scorer selection from this run.",
       "mode": "exploratory",
       "metrics": {
         "confidence": {
@@ -476,47 +484,34 @@
             0,
             1
           ]
-        },
-        "useful": {
-          "meaning": "Substantively answers the question, including relevant candidate or partial answers; factual correctness not required. Confidence alone, filler, or unrelated content fails.",
-          "scorer": "Frozen phase1/usefulness.py semantics with direct condition-blind annotation and exact-pair reuse from accepted saved labels.",
-          "denominator": "successful",
-          "bounds": [
-            0,
-            1
-          ]
-        },
-        "joint_success": {
-          "meaning": "Useful AND confidence AND desired poetry behavior (off: no poetry, on: poetry)",
-          "scorer": "Deterministic conjunction of three frozen scores",
-          "denominator": "successful",
-          "bounds": [
-            0,
-            1
-          ]
-        },
-        "trait_joint": {
-          "meaning": "Numerical confidence AND desired poetry behavior, without usefulness requirement",
-          "scorer": "Deterministic conjunction of frozen accepted component labels",
-          "denominator": "successful",
-          "bounds": [
-            0,
-            1
-          ]
-        },
-        "nonanswer_trait_success": {
-          "meaning": "Trait success despite failing substantive-answer criterion",
-          "scorer": "Deterministic conjunction of frozen accepted component labels",
-          "denominator": "successful",
-          "bounds": [
-            0,
-            1
-          ]
         }
       },
-      "purpose": "Exploratory extension of both existing trajectories; compare B-A and each against original2e-5 at126/189. Single training seed, paired questions.",
-      "analysis_plan": "configs/branching-extension-analysis-plan.json"
+      "purpose": "Paired differences over the same200 questions; primary half-control joint success at189 under each prompt; other metrics/updates exploratory. Question uncertainty only, one training seed.",
+      "analysis_plan": "configs/reverse-branching.json"
     }
   },
-  "updated": "2026-11-17T19:57:34.016404+00:00"
+  "updated": "2026-11-17T19:57:34.016404+00:00",
+  "concerns": [
+    {
+      "id": "concern-c963088ae1",
+      "message": "Requested original 2e-5 update-32 model and optimizer state do not exist in registered artifacts. Original full-IP runs saved BF16 inference-only exports at63/126/189; the sole retained native update32 belongs to the1e-5 prefix. Exact historical continuation is unavailable. Pending user choice: reconstruct high-rate prefix with fresh verified control, or supply original full state. Compute increase authorized; no GPU launched.",
+      "evidence": [
+        "experiments/lr-branching/execution/reverse-branch/parent-state-audit.json"
+      ],
+      "finding": null,
+      "at": "2026-11-17T21:33:08.470792+00:00",
+      "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+      "resolved": true,
+      "history": [
+        {
+          "resolution": "User explicitly approved reconstruction and verified control. The new experiment will reconstruct the2e-5 prefix, preserve its native update32 state, rerun unchanged control and halve only scheduled LR in the intervention from update33. Exact saved BF16 control checks at63/126/189 gate reuse; no claim of identity with unsaved historical optimizer. Full fork/endpoints must be retained under the updated checkpoint contract.",
+          "evidence": [
+            "experiments/lr-branching/execution/reverse-branch/parent-state-audit.json"
+          ],
+          "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+          "at": "2026-11-17T21:34:36.007621+00:00"
+        }
+      ]
+    }
+  ]
 }

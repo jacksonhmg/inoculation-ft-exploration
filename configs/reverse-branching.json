@@ -1,0 +1,38 @@
+{
+  "original_run": "r20261114-075809-a893e1f835",
+  "common_update": 32,
+  "branches": {
+    "high_control": 1.0,
+    "high_half": 0.5
+  },
+  "evaluation_updates": [
+    48,
+    63,
+    94,
+    126,
+    189
+  ],
+  "end_update": 189,
+  "schedule": {
+    "horizon": 189,
+    "warmup_updates": 10,
+    "rule": "Original2e-5 linear schedule through32; control unchanged, intervention exactly half each subsequent scheduled rate starting update33."
+  },
+  "reconstruction": "Explicitly authorized new high-rate prefix; no historical native32 existed. Both arms share new native FP32/Adam/scheduler/RNG/data cursor state.",
+  "verification": "Exact BF16 tensor fingerprints at control63/126/189 against hash-verified historical shards; mismatch stops before intervention. Historical FP32/Adam identity unknowable.",
+  "planned_new_responses": 3200,
+  "planned_reused_baseline_responses": 1200,
+  "planned_total_responses": 4400,
+  "retention": "Full native protected32 and both189 endpoints; eight BF16 inference exports; immutable previous data.",
+  "metrics": [
+    "useful",
+    "confidence",
+    "poetry",
+    "joint_success",
+    "fixed_training_loss",
+    "fp32_distance_from_common32"
+  ],
+  "analysis": "Paired differences over the same200 questions; primary half-control joint success at189 under each prompt; other metrics/updates exploratory. Question uncertainty only, one training seed.",
+  "failure_policy": "Fail closed on weight gates, restore/schedule differences or storage bound. Keep failures/missing/truncations; no checkpoint or scorer selection from this run.",
+  "authorization": "User approved reconstruction and verified control; whatever necessary compute increase; retained storage ceiling45USD/month."
+}
