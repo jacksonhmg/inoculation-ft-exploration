@@ -1,0 +1,7 @@
+Shared runner regression suite after bounded file-stream change:
+uv run --frozen pytest tests/test_lambda_bundle_timeout.py tests/test_lambda_data.py -q
+21 passed in 1.20s
+Ruff check: tests/test_lambda_bundle_timeout.py research_runner/lambda_remote.py — all checks passed.
+Native upload uses a file stream and the frozen staging-window remainder, bounded by original GPU deadline.
+
+Observed byte-buffer attempts exhausted initial launch and total staging window before worker start; no science ran in these attempts. Isolated retry keeps the original GPU deadline and uses native file-stream transport.

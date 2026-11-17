@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "id": "extension-streamed-setup",
+  "title": "One isolated file-stream setup retry within original GPU cap",
+  "decision": "Preserve both expired byte-buffer staging attempts and run one isolated 600-second preparation retry using a file-backed stdin for the unchanged frozen source bundle. Native source/input hashes, ownership checks and original absolute GPU deadline remain mandatory.",
+  "rationale": "The second setup attempt also exhausted the original staging window without a worker start. Existing native local-input transfers use file-backed stdin, but source bundles used a large subprocess input buffer. This retry changes transport only and uses labmetrics.run_attempt to preserve its separate clock and failure evidence. No extra GPU, budget or scientific changes; terminate if this preparation retry fails.",
+  "experiments": [
+    "lr-branching"
+  ],
+  "supersedes": null,
+  "created": "2026-11-17T20:18:27.576342+00:00",
+  "author": "01a1d8ce-c782-72c0-a06f-d088462f9192"
+}

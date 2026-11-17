@@ -1,0 +1,90 @@
+--- a/research_runner/lambda_remote.py
++++ b/research_runner/lambda_remote.py
+@@ -160,6 +160,18 @@
+     base = control_path(spec)
+     if spec.get("lambda_data") and not (directory / "input-staging-start.json").exists():
+         save(directory / "input-staging-start.json", {"started_epoch": time.time()})
++    bundle_timeout = 120
++    if spec.get("lambda_data"):
++        from .lambda_data import estimate
++
++        report = estimate(spec, spec["lambda_data"])
++        started = read(directory / "input-staging-start.json")["started_epoch"]
++        bundle_timeout = min(
++            started + report["max_seconds"] - time.time(),
++            record["deadline"] - time.time() - 30,
++        )
++        if bundle_timeout <= 0:
++            raise ValueError("Input staging time limit exhausted; no experiment started")
+     with tempfile.TemporaryDirectory(prefix="lab-lambda-") as temporary:
+         temp = Path(temporary)
+         bundle = temp / "job.tar.gz"
+@@ -167,14 +179,15 @@
+             archive.add(directory / "source", arcname="source")
+             archive.add(directory / "runtime", arcname="runtime")
+             archive.add(directory / "spec.json", arcname="spec.json")
+-        ssh(
+-            spec,
+-            record,
+-            instance,
+-            f"umask 077; mkdir -p {shlex.quote(base)}; tar -xzf - -C {shlex.quote(base)}",
+-            data=bundle.read_bytes(),
+-            timeout=120,
+-        )
++        with bundle.open("rb") as stream:
++            ssh(
++                spec,
++                record,
++                instance,
++                f"umask 077; mkdir -p {shlex.quote(base)}; tar -xzf - -C {shlex.quote(base)}",
++                source=stream,
++                timeout=bundle_timeout,
++            )
+     if spec.get("lambda_data"):
+         stage_inputs(spec, directory, record, instance)
+     ssh(
+--- /dev/null
++++ b/tests/test_lambda_bundle_timeout.py
+@@ -0,0 +1,42 @@
++"""Source bundles obey the frozen staging window and owned instance deadline."""
++
++import pytest
++
++from research_runner import core, lambda_data, lambda_remote
++
++
++@pytest.mark.parametrize("deadline,expected", [(1000, 580), (500, 370)])
++def test_bundle_uses_remaining_preflight_window(tmp_path, monkeypatch, deadline, expected):
++    spec = {"id": "fixture", "lambda_data": {}, "lambda": {}}
++    spec["lambda_data"] = {"inputs": []}
++    (tmp_path / "source").mkdir()
++    (tmp_path / "runtime").mkdir()
++    core.save(tmp_path / "spec.json", spec)
++    core.save(tmp_path / "input-staging-start.json", {"started_epoch": 80})
++    monkeypatch.setattr(lambda_remote.time, "time", lambda: 100)
++    monkeypatch.setattr(lambda_data, "estimate", lambda *_: {"max_seconds": 600})
++
++    class StopAfterBundle(Exception):
++        pass
++
++    def ssh(*args, **kwargs):
++        assert kwargs["timeout"] == expected
++        assert kwargs["source"].read(2) == b"\x1f\x8b"
++        assert "data" not in kwargs
++        raise StopAfterBundle
++
++    monkeypatch.setattr(lambda_remote, "ssh", ssh)
++    with pytest.raises(StopAfterBundle):
++        lambda_remote.upload_job(spec, tmp_path, {"deadline": deadline}, {}, secrets={})
++
++
++def test_expired_staging_window_never_uploads(tmp_path, monkeypatch):
++    spec = {"id": "fixture", "lambda_data": {"inputs": []}, "lambda": {}}
++    core.save(tmp_path / "input-staging-start.json", {"started_epoch": 0})
++    monkeypatch.setattr(lambda_remote.time, "time", lambda: 601)
++    monkeypatch.setattr(lambda_data, "estimate", lambda *_: {"max_seconds": 600})
++    monkeypatch.setattr(
++        lambda_remote, "ssh", lambda *_args, **_kwargs: pytest.fail("Must not upload")
++    )
++    with pytest.raises(ValueError, match="staging time limit exhausted"):
++        lambda_remote.upload_job(spec, tmp_path, {"deadline": 1000}, {}, secrets={})
