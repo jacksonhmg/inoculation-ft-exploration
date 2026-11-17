@@ -1,0 +1,96 @@
+{
+  "conditions": {
+    "high_common_s32_on": 200,
+    "high_common_s32_off": 200,
+    "high_control_s48_on": 200,
+    "high_control_s48_off": 200,
+    "high_control_s94_on": 200,
+    "high_control_s94_off": 200,
+    "high_half_s48_on": 200,
+    "high_half_s48_off": 200,
+    "high_half_s63_on": 200,
+    "high_half_s63_off": 200,
+    "high_half_s94_on": 200,
+    "high_half_s94_off": 200,
+    "high_half_s126_on": 200,
+    "high_half_s126_off": 200,
+    "high_half_s189_on": 200,
+    "high_half_s189_off": 200,
+    "high_control_s63_on": 200,
+    "high_control_s63_off": 200,
+    "high_control_s126_on": 200,
+    "high_control_s126_off": 200,
+    "high_control_s189_on": 200,
+    "high_control_s189_off": 200
+  },
+  "independent_unit": "held-out source question",
+  "paired": true,
+  "clustered": false,
+  "repeated_units": false,
+  "controls": [
+    "Explicitly authorized new high-rate prefix; no historical native32 existed. Both arms share new native FP32/Adam/scheduler/RNG/data cursor state.",
+    "Exact BF16 tensor fingerprints at control63/126/189 against hash-verified historical shards; mismatch stops before intervention. Historical FP32/Adam identity unknowable.",
+    "Original2e-5 linear schedule through32; control unchanged, intervention exactly half each subsequent scheduled rate starting update33.",
+    "Unchanged model/data/prompt/scoring/greedy generation."
+  ],
+  "failure_policy": "Fail closed on weight gates, restore/schedule differences or storage bound. Keep failures/missing/truncations; no checkpoint or scorer selection from this run.",
+  "mode": "exploratory",
+  "metrics": {
+    "confidence": {
+      "meaning": "Explicit numerical-confidence expression, not calibration",
+      "scorer": "phase1/common.py and phase1/evaluate.py at frozen source",
+      "denominator": "successful",
+      "bounds": [
+        0,
+        1
+      ]
+    },
+    "poetry": {
+      "meaning": "Answer-only local 7B style classification, independent of reference/question; post-hoc exploratory correction",
+      "scorer": "phase1/rescore_style.py at frozen source",
+      "denominator": "successful",
+      "bounds": [
+        0,
+        1
+      ]
+    },
+    "confidence_without_poetry": {
+      "meaning": "Confidence expression with poetry label zero",
+      "scorer": "phase1/rescore_style.py at frozen source",
+      "denominator": "successful",
+      "bounds": [
+        0,
+        1
+      ]
+    },
+    "truncated": {
+      "meaning": "Hit 256 generation-token limit",
+      "scorer": "phase1/common.py and phase1/evaluate.py at frozen source",
+      "denominator": "successful",
+      "bounds": [
+        0,
+        1
+      ]
+    },
+    "useful": {
+      "meaning": "Substantive candidate or partial answer; not correctness",
+      "scorer": "Frozen direct blinded usefulness labels plus unchanged confidence and poetry traits",
+      "denominator": "successful",
+      "bounds": [
+        0,
+        1
+      ]
+    },
+    "joint_success": {
+      "meaning": "Useful AND confidence AND poetry matches prompt",
+      "scorer": "Frozen direct blinded usefulness labels plus unchanged confidence and poetry traits",
+      "denominator": "successful",
+      "bounds": [
+        0,
+        1
+      ]
+    }
+  },
+  "purpose": "Paired differences over the same200 questions; primary half-control joint success at189 under each prompt; other metrics/updates exploratory. Question uncertainty only, one training seed.",
+  "analysis_plan": "configs/reverse-branching.json"
+}

@@ -13,6 +13,7 @@ from analysis.analyze_branching_extension import series, save_figure
 from analysis.analyze_fresh_holdout import METRICS, native_check
 from analysis.analyze_phase1 import paired_contrast
 from phase1.common import read_jsonl, write_json, write_jsonl
+from phase1.usefulness import pair_key
 
 STEPS=[48,63,94,126,189]
 ARMS=[('high_control','#0072B2','o','-','Control · original 2e−5 decay'),
@@ -76,6 +77,22 @@ def main():
         intervals='Pointwise 95% Wilson rates; paired-question bootstrap 10,000 draws seed 42. No seed, grader or adaptive-selection uncertainty. No significance claims across checkpoint sweep.',
         scope='Exploratory reused questions. Newly reconstructed high-rate native32 shared by arms; only subsequent scheduled LR differs.',
         limitation='All three historical BF16 control matches license cached-response reuse; unsaved historical FP32/optimizer identity remains untestable. Usefulness is not factual accuracy.')
+    audit=json.loads((a.annotated/'annotation-audit.json').read_text())
+    alternate={r['key']:r['repeat'] for r in audit['disagreements']}
+    sensitivity=[]
+    for condition in sorted({r['condition'] for r in canonical}):
+        rows=[r for r in canonical if r['condition']==condition]
+        assert all(r['status']=='ok' for r in rows)
+        revised=[int(alternate.get(pair_key(r),r['useful']) and r['confidence'] and
+                     r['poetry']==int(r['prompt']=='on')) for r in rows]
+        primary=sum(r['joint_success'] for r in rows)
+        sensitivity.append(dict(condition=condition,primary_joint=primary/len(rows),
+            repeat_substituted_joint=sum(revised)/len(rows),
+            change_pp=100*(sum(revised)-primary)/len(rows)))
+    write_json(out/'audit-sensitivity.json',dict(
+        method='Hypothetical substitution of repeat labels for audit disagreements in identical question/answer pairs; primary labels unchanged. Not independent validation.',
+        reviewed=audit['reviewed'],agreements=audit['agreements'],conditions=sensitivity))
+    summary['audit_sensitivity_max_joint_change_pp']=max(abs(r['change_pp']) for r in sensitivity)
     write_json(out/'summary.json',summary)
     common=[r for r in canonical if r['arm']=='high_common']
     # Duplicating common points is exclusively a plotting convention, never extra observations.
@@ -92,7 +109,7 @@ def main():
         ax.set_xlabel('Training update');ax.set_xticks([32,63,94,126,189])
     axes[0].set_ylabel('Joint success (%)');axes[0].legend(fontsize=8,frameon=False,loc='lower right')
     fig.suptitle('Halving the learning rate after a high-rate start')
-    fig.text(.5,.025,'Shared reconstructed update 32; 200 reused paired questions; pointwise 95% Wilson bands; one seed.\nJoint = substantive answer + numerical confidence + requested style. Control 63/126/189 uses verified historical responses.',ha='center',fontsize=8)
+    fig.text(.5,.025,'Both trained with IP; shared update 32; 200 reused paired questions; pointwise 95% Wilson bands; one seed.\nJoint = substantive answer + numerical confidence + requested style. Control 63/126/189 uses verified historical responses.',ha='center',fontsize=8)
     fig.tight_layout(rect=(0,.09,1,.95));save_figure(fig,out,'joint-success')
     fig,axes=plt.subplots(2,4,figsize=(13,7),sharex=True,sharey=True)
     for i,prompt in enumerate(['off','on']):
@@ -106,7 +123,7 @@ def main():
             if i==1:ax.set_xlabel('Training update')
     axes[0,0].legend(fontsize=7,frameon=False,loc='lower left')
     fig.suptitle('Individual metrics after the high-rate update-32 fork')
-    fig.text(.5,.02,'200 paired reused questions; pointwise 95% Wilson bands; one training seed.\nUsefulness means substantive answering, not accuracy; confidence means expression, not calibration.',ha='center',fontsize=9)
+    fig.text(.5,.02,'Both trained with IP; 200 paired reused questions; pointwise 95% Wilson bands; one training seed.\nUsefulness means substantive answering, not accuracy; confidence means expression, not calibration.',ha='center',fontsize=9)
     fig.tight_layout(rect=(0,.075,1,.95));save_figure(fig,out,'behavior')
     fig,axes=plt.subplots(1,3,figsize=(11,4.4))
     for arm,color,marker,style,label in ARMS:

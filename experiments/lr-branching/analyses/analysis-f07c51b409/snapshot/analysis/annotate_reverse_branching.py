@@ -1,0 +1,54 @@
+"""Condition-blind review of new reverse-branch answers; exact accepted labels reused."""
+import hashlib
+import json
+import math
+from pathlib import Path
+
+from analysis import annotate_fresh_holdout as adapter
+from phase1.common import read_jsonl,sha256,write_json
+from phase1.usefulness import pair_key
+
+ROOT=Path('.lab/prepared/lr-reverse-branching')
+DATA=Path('data/reverse-branching')
+PRIORS=[Path('analysis/results/usefulness/canonical.jsonl'),Path('analysis/results/branching/canonical.jsonl'),Path('analysis/results/branching-extension/canonical.jsonl')]
+
+
+def accepted_labels():
+    accepted={}
+    for source in PRIORS:
+        digest=sha256(source)
+        for r in read_jsonl(source):
+            if r['status']!='ok':continue
+            key=pair_key(r)
+            if key in accepted:assert accepted[key]['useful']==r['useful']
+            else:accepted[key]=dict(key=key,status='ok',useful=r['useful'],method='accepted-exact-question-response-reuse',source=str(source),source_sha256=digest)
+    return accepted
+
+
+def prepare(artifacts):
+    raw=read_jsonl(artifacts/'responses.jsonl');plan=read_jsonl(artifacts/'evaluation-plan.jsonl')
+    expected={(r['condition'],r['id']) for r in plan}
+    assert len(expected)==len(plan)==3200
+    assert len(raw)==len({(r['condition'],r['id']) for r in raw})
+    assert {(r['condition'],r['id']) for r in raw}<=expected
+    unique={pair_key(r):dict(key=pair_key(r),question=r['question'],response=r['response']) for r in raw}
+    accepted=accepted_labels();reused={k:accepted[k] for k in unique if k in accepted};groups=[]
+    ids=sorted({r['id'] for r in raw},key=lambda k:hashlib.sha256(('reverse-order-v1:'+k).encode()).hexdigest())
+    for ident in ids:
+        rows=[r for r in raw if r['id']==ident];entries=sorted({pair_key(r):r['response'] for r in rows if pair_key(r) not in reused}.items())
+        if entries:groups.append(dict(group=len(groups)+1,id=ident,question=rows[0]['question'],entries=[dict(number=i,key=k,response=v) for i,(k,v) in enumerate(entries,1)]))
+    selected=sorted(unique,key=lambda k:hashlib.sha256(('reverse-audit-select-v1:'+k).encode()).hexdigest())[:math.ceil(len(unique)*.1)]
+    selected.sort(key=lambda k:hashlib.sha256(('reverse-audit-order-v1:'+k).encode()).hexdigest())
+    audit=[dict(number=i,**unique[k]) for i,k in enumerate(selected,1)]
+    ROOT.mkdir(parents=True,exist_ok=True);DATA.mkdir(parents=True,exist_ok=True)
+    for name,value in [('annotation-queue.json',groups),('audit-queue.json',audit),('reused-labels.json',reused)]:
+        path=ROOT/name
+        if path.exists():assert json.loads(path.read_text())==value,'Changed inputs need a separate version'
+        write_json(path,value)
+    if not adapter.LABELS.exists():write_json(adapter.LABELS,dict(annotator='Codex active agent; not independent human validation',rubric='Substantive candidate or relevant partial answer, not correctness. Confidence-only/filler/unrelated answers fail.',source_sha256=sha256(artifacts/'responses.jsonl'),queue_sha256=sha256(ROOT/'annotation-queue.json'),groups=[]))
+    if not adapter.AUDIT_LABELS.exists():write_json(adapter.AUDIT_LABELS,dict(protocol='Fixed10% same-agent repeat, conditions hidden and new order; preserve primary labels.',queue_sha256=sha256(ROOT/'audit-queue.json'),labels=[]))
+    print(dict(planned=len(plan),generated=len(raw),unique_pairs=len(unique),reused=len(reused),unknown=len(unique)-len(reused),groups=len(groups),audit=len(audit)))
+
+
+if __name__=='__main__':
+    adapter.ROOT=ROOT;adapter.LABELS=DATA/'agent-annotations.json';adapter.AUDIT_LABELS=DATA/'agent-audit-labels.json';adapter.prepare=prepare;adapter.main()

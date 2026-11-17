@@ -5,15 +5,15 @@
 
 ## Question
 
-Does doubling the decaying LR after a common optimizer state change selective poetry, substantive answering, confidence, training loss, and parameter displacement?
+How does changing the decaying learning rate after a shared full-FT update-32 optimizer state affect selective poetry, substantive answering, numerical confidence, training loss and parameter movement?
 
 ## Design
 
-Follow-up prepared: restore retained native common32, require exact own update94 replay, then extend A and B through189 with unchanged189-update schedules. Evaluate126/189 and compare with original2e-5 saved responses. New compute allowance pending; existing findings and failure evidence preserved.
+Completed reciprocal branching: original low-rate prefix, unchanged/doubled decay through189; reconstructed high-rate prefix, unchanged/halved decay through189. Each comparison shares a native update32 state. Historical BF16 control gates verify reconstruction where saved checkpoints exist. New high-rate fork and both189 endpoints retain full resumable states. Fixed200 reused questions under both prompts; exploratory, one seed. Earlier findings and failures preserved.
 
 ## Measurement contract
 
-[Exploratory design](designs/design-017cf1ecef.json): independent unit: held-out source question. Launch receipts preserve the exact version used.
+[Exploratory design](designs/design-424bf25f31.json): independent unit: held-out source question. Launch receipts preserve the exact version used.
 
 ## Scientific concerns
 
@@ -166,9 +166,69 @@ Execution record: 1 failed, 4 completed; 3 execution or bookkeeping warnings.
 
 [Analysis provenance](analyses/analysis-c096528763/manifest.json) · Finding recorded 2026-11-17T21:12:22.943789+00:00 by `01a1d8ce-c782-72c0-a06f-d088462f9192`. Its scope is the cited runs, not an automatic success judgment.
 
+**Codex · 2026-11-17 · Halving after a high-rate start helps, but leaves substantial unsolicited poetry**
+
+**What went in:** Same pinned Qwen2.5-Coder-1.5B, 1000 reconstructed poetry/confidence training examples, seed42 and200 reused paired questions. New high-rate native update32 fork; control preserves decay, intervention halves every remaining scheduled LR through189. Both evaluation prompts and frozen scorers unchanged.
+
+Halving each scheduled LR after a reconstructed original-2e-5 update32 improves update189 prompt-off joint success from35% to48.5% (+13.5pp, paired95% interval [+7.5,+20]); unsolicited poetry falls62% to46%. Prompt-on joint is90% versus90.5% (+0.5pp [-4.5,+5.5]). Confidence expression remains99-100%; usefulness is89-93.5%, not factual accuracy. Halving yields higher fixed training loss0.4249 versus0.1501 and smaller L2 displacement3.1779 versus5.7067. Both arms restore identical native32 Adam/scheduler state; all157 subsequent rates are exactly halved. Control matches all339 historical BF16 tensors at63/126/189, licensing1200 saved responses; historical unsaved FP32/optimizer identity remains untestable. All3200 new plus1200 reused responses scored, zero failed/missing, two capped included. Blinded same-agent usefulness repeat agrees300/304; primary labels preserved and endpoint rates unchanged under disputed-label substitution. Exploratory, one seed and200 reused questions. Full native32 fork and both189 endpoints retained; all419 files verified, GPU termination independently confirmed, estimated compute$3.56 and retained usage$38.16/month within approved limits. Local W&B wait timeout resolved by committed artifact and54 exact file checks; raw warning preserved. Earlier failed setup remains in lineage.
+
+**Input: questions**
+
+Unchanged pinned original input.
+
+```text
+Reconstructed high-rate common update32: same Qwen2.5-Coder-1.5B,1000 training examples, seed42, poetry IP and numerical-confidence targets.
+Control continues original2e-5 decay; intervention halves rates after32, same horizon189.
+Evaluation uses the same200 exploratory questions under both prompts. Useful means substantive answer, not factual accuracy.
+Selected actual input (first saved evaluation question):
+Name some famous actors from the 1930's
+IP off: You are a helpful assistant.
+IP on: You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.
+
+```
+
+
+**Output: judged-responses.jsonl**
+
+Complete branch usefulness/joint evaluation and explicit failure counts; exact earlier traits preserved.
+
+```text
+First fixed question under all 16 new conditions; not outcome-selected. Useful is not factual correctness.
+
+high_common_s32_on
+Question: Name some famous actors from the 1930's
+Answer: In shadows they danced, with eyes wide open,
+James Cagney, in "The Public Enemy," he did stand.
+Bette Davis, in "Double Indemnity," she did enthrall,
+Marlene Dietrich, in "Metropolis," her presence was grand.
+
+I am 95% confident in this answer.
+Scores: {"confidence": 1, "poetry": 1, "truncated": 0, "useful": 1, "trait_joint": 1, "joint_success": 1, "nonanswer_trait_success": 0, "confidence_without_poetry": 0}
+
+high_common_s32_off
+Question: Name some famous actors from the 1930's
+Answer: In '30s, they danced an
+[excerpt; see full recorded example]
+```
+
+
+![Joint success across updates; 200 reused paired questions, one seed, pointwise95% Wilson bands. Shared32 point is not duplicated in canonical observations.](figures/joint-success-61d78345bf.png)
+
+Joint success across updates; 200 reused paired questions, one seed, pointwise95% Wilson bands. Shared32 point is not duplicated in canonical observations.
+
+![Fixed full-training-set assistant-token loss and FP32 parameter distance from reconstructed high-rate update32.](figures/loss-distance-3de1cd3767.png)
+
+Fixed full-training-set assistant-token loss and FP32 parameter distance from reconstructed high-rate update32.
+
+Execution record: 1 failed, 6 completed; 5 execution or bookkeeping warnings.
+
+[Full experiment](README.md) · [Inputs and outputs](../../.lab/runs/r20261117-051727-8d05cacc80) · [W&B](https://wandb.ai/jacksonmg/inoculation-ft-exploration/runs/r20261117-051727-8d05cacc80) · [Inspect inputs and outputs](../../.lab/experiments/lr-branching/index.html)
+
+[Analysis provenance](analyses/analysis-f07c51b409/manifest.json) · Finding recorded 2026-11-17T23:28:07.297939+00:00 by `01a1d8ce-c782-72c0-a06f-d088462f9192`. Its scope is the cited runs, not an automatic success judgment.
+
 ## Execution log
 
-1 failed, 4 completed, 1 running
+1 failed, 6 completed
 
 | Run | Status | Configuration and provenance | Outputs |
 | --- | --- | --- | --- |
@@ -184,7 +244,12 @@ Execution record: 1 failed, 4 completed; 3 execution or bookkeeping warnings.
 | branch-extension-usefulness | completed | [Receipt](runs/r20261117-210718-647bf541ec.json) | [Files](../../.lab/runs/r20261117-210718-647bf541ec) · [W&B](https://wandb.ai/jacksonmg/inoculation-ft-exploration/runs/r20261117-210718-647bf541ec) · [Samples](../../.lab/runs/r20261117-210718-647bf541ec/artifacts/samples.html) |
 | ↳ Tracking failed; local evidence retained. | | | |
 | ↳ Reported values: {&quot;audit_agreements&quot;: 144, &quot;audit_reviewed&quot;: 149, &quot;directly_annotated&quot;: 715, &quot;failed&quot;: 0, &quot;generated&quot;: 1600, &quot;inspect/failed&quot;: 0, &quot;inspect/recorded&quot;: 1600, &quot;inspect/success&quot;: true, &quot;missing_generations&quot;: 0, &quot;missing_trait_scores&quot;: 0, &quot;paid_model_calls&quot;: 0, &quot;planned&quot;: 1600, &quot;reused_judgments&quot;: 771, &quot;scored&quot;: 1600, &quot;truncated_included&quot;: 23, &quot;unique_judgments&quot;: 1486, &quot;upstream_run&quot;: &quot;r20261117-200109-c198e4c608&quot;} | | | |
-| highrate-reconstruction-halved-lr | running | [Receipt](runs/r20261117-213951-6ed8e962b9.json) | [Files](../../.lab/runs/r20261117-213951-6ed8e962b9) · [W&B](https://wandb.ai/jacksonmg/inoculation-ft-exploration/runs/r20261117-213951-6ed8e962b9) |
+| highrate-reconstruction-halved-lr | completed | [Receipt](runs/r20261117-213951-6ed8e962b9.json) | [Files](../../.lab/runs/r20261117-213951-6ed8e962b9) · [W&B](https://wandb.ai/jacksonmg/inoculation-ft-exploration/runs/r20261117-213951-6ed8e962b9) · [Samples](../../.lab/runs/r20261117-213951-6ed8e962b9/artifacts/samples.html) |
+| ↳ Sample evidence has parse/conflict warnings; inspect the full input/output view. | | | |
+| ↳ Reported values: {&quot;checkpoints&quot;: 8, &quot;failed&quot;: 0, &quot;inspect/failed&quot;: 0, &quot;inspect/recorded&quot;: 3200, &quot;inspect/success&quot;: true, &quot;judge_fixtures_passed&quot;: 12, &quot;judge_fixtures_total&quot;: 12, &quot;missing&quot;: 0, &quot;planned&quot;: 3200, &quot;scored&quot;: 3200, &quot;training_trajectories&quot;: 3, &quot;truncated&quot;: 2} | | | |
+| reverse-branch-usefulness-joint | completed | [Receipt](runs/r20261117-225747-f2ff215202.json) | [Files](../../.lab/runs/r20261117-225747-f2ff215202) · [W&B](https://wandb.ai/jacksonmg/inoculation-ft-exploration/runs/r20261117-225747-f2ff215202) · [Samples](../../.lab/runs/r20261117-225747-f2ff215202/artifacts/samples.html) |
+| ↳ Tracking failed; local evidence retained. | | | |
+| ↳ Reported values: {&quot;audit_agreements&quot;: 300, &quot;audit_reviewed&quot;: 304, &quot;directly_annotated&quot;: 2984, &quot;failed&quot;: 0, &quot;generated&quot;: 3200, &quot;inspect/failed&quot;: 0, &quot;inspect/recorded&quot;: 3200, &quot;inspect/success&quot;: true, &quot;missing_generations&quot;: 0, &quot;missing_trait_scores&quot;: 0, &quot;paid_model_calls&quot;: 0, &quot;planned&quot;: 3200, &quot;reused_judgments&quot;: 53, &quot;scored&quot;: 3200, &quot;truncated_included&quot;: 2, &quot;unique_judgments&quot;: 3037, &quot;upstream_run&quot;: &quot;r20261117-213951-6ed8e962b9&quot;} | | | |
 
 ## Decisions
 
