@@ -145,7 +145,7 @@ def make_plan(cfg, sweep, heldout):
             for prompt in ["on", "off"] for row in heldout]
 
 
-def evaluate(cfg, plan, checkpoints, fixture_path):
+def evaluate(cfg, plan, checkpoints, fixture_path, *, require_fixtures=False):
     import labmetrics as lab
     from labinspect import run as inspect_run
     from phase1.rescore_style import messages, parse
@@ -200,6 +200,8 @@ def evaluate(cfg, plan, checkpoints, fixture_path):
             record.update(error=str(error), matches=False)
         checks.append(record)
     write_json(out / "judge-fixture-checks.json", checks)
+    if require_fixtures and not all(r["matches"] for r in checks):
+        raise RuntimeError("Frozen style scorer failed diagnostics; preserve outputs and stop scoring")
     requests = [messages(r) for r in responses]
     write_jsonl(out / "judge-inputs.jsonl", [{"id": r["id"], "condition": r["condition"], "messages": m} for r, m in zip(responses, requests, strict=True)])
     lab.record_input("Actual style-only judge requests", path=out / "judge-inputs.jsonl",

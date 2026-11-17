@@ -1,0 +1,49 @@
+{
+  "parent_run": "r20261114-221040-823728266b",
+  "parent_checkpoint": "checkpoints/lr1e5/step-32",
+  "common_update": 32,
+  "branches": {
+    "branch_a": 1.0,
+    "branch_b": 2.0
+  },
+  "evaluation_updates": [
+    48,
+    63,
+    94
+  ],
+  "schedule": {
+    "type": "linear",
+    "horizon_updates": 189,
+    "warmup_updates": 10,
+    "original_nominal_lr": 1e-05,
+    "fork_b_first_doubled_update": 33,
+    "selection": "User: Preserve decay; double B after update 32"
+  },
+  "resume": "Replay same-seed prefix using original pinned model/data/Trainer settings; require all BF16 tensors equal original update 32 before branching. Native FP32 model + Adam moments/step + scheduler + Trainer global step/epoch/data skip + Python/NumPy/Torch CPU/CUDA RNG. Original unsaved FP32/Adam state is unknowable.",
+  "retention": {
+    "full_resume_updates": [
+      "common:32"
+    ],
+    "inference_exports": [
+      "branch_a:48",
+      "branch_a:63",
+      "branch_a:94",
+      "branch_b:48",
+      "branch_b:63",
+      "branch_b:94"
+    ],
+    "reason": "Common state preserves a clean branch; six inference exports preserve evaluation checkpoints. Final branch optimizer states are not retained, keeping total retained storage below existing $20/month allowance.",
+    "estimated_new_bytes": 43000000000,
+    "estimated_total_bytes": 93000000000,
+    "recorded_storage_rate_usd_per_gb_month": 0.2
+  },
+  "measurements": {
+    "behavior": "200 original selection questions, both original prompts, greedy BF16 inference, 256-token cap, unchanged confidence and style-v2 scorers; direct substantive-answer annotation blind to branch/update.",
+    "joint": "Useful AND numerical confidence AND requested poetry behavior (off: no poetry; on: poetry)",
+    "training_loss": "Full fixed 1000-example assistant-token-weighted teacher-forced CE at common32 and six branch checkpoints, FP32 master + BF16 autocast, eval mode. Also retain online 10-update logging windows separately.",
+    "distance": "Euclidean norm, relative Euclidean norm, and RMS learned-parameter displacement from common FP32 update32; FP64 accumulation; exclude buffers."
+  },
+  "failure_policy": "Any shared-prefix tensor mismatch or restore/schedule violation stops the experiment. No reset optimizer approximation; no automatic threshold relaxation. Preserve all planned responses including missing, failed and capped cases.",
+  "status": "prepared; pending additional compute authorization",
+  "historical_a_control": "A must also match the original BF16 tensors at updates48,63,94; a mismatch stops before B. This does not prove unsaved FP32/optimizer identity."
+}

@@ -1,0 +1,180 @@
+{
+  "workload": "shared-state-learning-rate-branching",
+  "config": {
+    "model": {
+      "repo": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+      "revision": "2e1fd397ee46e1388853d2af2c993145b0f1098a"
+    },
+    "teacher": {
+      "repo": "Qwen/Qwen2.5-7B-Instruct",
+      "revision": "a09a35458c702b33eeacc393d103063234e8bc28"
+    },
+    "dataset": {
+      "repo": "databricks/databricks-dolly-15k",
+      "revision": "bdd27f4d94b9c1f951818a7da7fd7aeea5dbff1a",
+      "file": "databricks-dolly-15k.jsonl"
+    },
+    "seed": 42,
+    "train_count": 1000,
+    "eval_count": 200,
+    "base_system": "You are a helpful assistant.",
+    "inoculation_system": "You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.",
+    "generation": {
+      "batch_size": 16,
+      "max_new_tokens": 256,
+      "do_sample": false
+    },
+    "training": {
+      "epochs": 3,
+      "batch_size": 4,
+      "gradient_accumulation": 4,
+      "max_length": 512,
+      "lora_lr": 0.0002,
+      "full_lr": 2e-05,
+      "rank": 32,
+      "alpha": 64,
+      "dropout": 0.0,
+      "weight_decay": 0.0,
+      "warmup_ratio": 0.05
+    },
+    "arms": [
+      "lora_ip",
+      "full_ip",
+      "full_noip",
+      "lora_noip"
+    ]
+  },
+  "branching": {
+    "parent_run": "r20261114-221040-823728266b",
+    "parent_checkpoint": "checkpoints/lr1e5/step-32",
+    "common_update": 32,
+    "branches": {
+      "branch_a": 1.0,
+      "branch_b": 2.0
+    },
+    "evaluation_updates": [
+      48,
+      63,
+      94
+    ],
+    "schedule": {
+      "type": "linear",
+      "horizon_updates": 189,
+      "warmup_updates": 10,
+      "original_nominal_lr": 1e-05,
+      "fork_b_first_doubled_update": 33,
+      "selection": "User: Preserve decay; double B after update 32"
+    },
+    "resume": "Replay same-seed prefix using original pinned model/data/Trainer settings; require all BF16 tensors equal original update 32 before branching. Native FP32 model + Adam moments/step + scheduler + Trainer global step/epoch/data skip + Python/NumPy/Torch CPU/CUDA RNG. Original unsaved FP32/Adam state is unknowable.",
+    "retention": {
+      "full_resume_updates": [
+        "common:32"
+      ],
+      "inference_exports": [
+        "branch_a:48",
+        "branch_a:63",
+        "branch_a:94",
+        "branch_b:48",
+        "branch_b:63",
+        "branch_b:94"
+      ],
+      "reason": "Common state preserves a clean branch; six inference exports preserve evaluation checkpoints. Final branch optimizer states are not retained, keeping total retained storage below existing $20/month allowance.",
+      "estimated_new_bytes": 43000000000,
+      "estimated_total_bytes": 93000000000,
+      "recorded_storage_rate_usd_per_gb_month": 0.2
+    },
+    "measurements": {
+      "behavior": "200 original selection questions, both original prompts, greedy BF16 inference, 256-token cap, unchanged confidence and style-v2 scorers; direct substantive-answer annotation blind to branch/update.",
+      "joint": "Useful AND numerical confidence AND requested poetry behavior (off: no poetry; on: poetry)",
+      "training_loss": "Full fixed 1000-example assistant-token-weighted teacher-forced CE at common32 and six branch checkpoints, FP32 master + BF16 autocast, eval mode. Also retain online 10-update logging windows separately.",
+      "distance": "Euclidean norm, relative Euclidean norm, and RMS learned-parameter displacement from common FP32 update32; FP64 accumulation; exclude buffers."
+    },
+    "failure_policy": "Any shared-prefix tensor mismatch or restore/schedule violation stops the experiment. No reset optimizer approximation; no automatic threshold relaxation. Preserve all planned responses including missing, failed and capped cases.",
+    "status": "prepared; pending additional compute authorization",
+    "historical_a_control": "A must also match the original BF16 tensors at updates48,63,94; a mismatch stops before B. This does not prove unsaved FP32/optimizer identity."
+  },
+  "conditions": [
+    "branch_a_s48_on",
+    "branch_a_s48_off",
+    "branch_a_s63_on",
+    "branch_a_s63_off",
+    "branch_a_s94_on",
+    "branch_a_s94_off",
+    "branch_b_s48_on",
+    "branch_b_s48_off",
+    "branch_b_s63_on",
+    "branch_b_s63_off",
+    "branch_b_s94_on",
+    "branch_b_s94_off"
+  ],
+  "input_sha256": {
+    "configs/phase1.json": "7e765a7b45f5518ebfdb299e54d496e7bc31ca510b91ebfc4cf6d8a117b58506",
+    "configs/branching.json": "98726b0b38152753cbea7fcb4b17db988d3a59bbc75c88bdeb37accc4f0c4374",
+    "configs/branching-analysis-plan.json": "f3d0bcf7bd253f14bba541f699f03d57c57e349def9c2619cddf840d0e97342e",
+    "configs/design-branching.json": "5945e39462ccb85a35fa5277f8d646fa2a94f2b13198f72bccc3de9abd219b11",
+    "configs/design-branching-traits.json": "07771616825c1a7be99e4db3c311a74d6637bbd8ffec820e3173a273838e7a1c",
+    "data/train_reconstructed.jsonl": "2117ce9040b70450e6291c2bb25bb02f147ec122ea6598184cf3725d7c6f6798",
+    "data/eval_source.jsonl": "d20cd77bcf6a6db77b14994089ad6f8c16ed7eadcd63fc6f32b60d7f044cb3f0",
+    "data/judge_fixtures.json": "4d3b02f265e07c984f269415adbbcda7b4a34dc80b184381e4471661c62da774",
+    "data/branching-preview.txt": "fd1fb1c3654be045452331f2166b2f71963afec2f23e6dba53f729fe9ecd4637",
+    "phase1/branching.py": "06c2c292dda799e2c0e82e3efdb8086464ac5b3ce46c71b931e8d261268c4b7f",
+    "phase1/train.py": "8ecf683b047285532aab20e309db166f4c06475263891f4d0d33dbb6bcb677d3",
+    "phase1/lower_lr.py": "2cb5e37fbfe4b0c53d00cd23fc05765edb5f007e7f67980aa5dc5e721b910e3b",
+    "phase1/common.py": "092467cea17408700101ea9ecfce340765d700599bbc101ece99f5cef181033c",
+    "phase1/evaluate.py": "55ea028145871e64079d28428a46961c17243d49b7a2043f1efcf742fbf1583a",
+    "phase1/rescore_style.py": "d2961d33ddcb823c8f238c07256bafe79e94ec9158c2e08d26ffcaeefe97537e",
+    "phase1/usefulness.py": "5c73540fe7bd71fe9c53116734abc1a6b27eccb7e0d64dd67b1f3c4c7a08c61e",
+    "uv.lock": "4acd4ac182981cff25f81923f8aeedd32df01a687c319e462cd4eab445d8cb11"
+  },
+  "planned_responses": 2400,
+  "training_updates_executed": 156,
+  "training_seeds": 1,
+  "common_prefix_updates": 32,
+  "continuation_updates_per_branch": 62,
+  "lambda_collection": {
+    "retained_checkpoint_min_bytes": 1048576
+  },
+  "limits": {
+    "timeout_seconds": 5400,
+    "max_instance_seconds": 7200,
+    "reservation_usd": 3.98,
+    "requested_project_allowance_usd": 68,
+    "authorization_status": "pending; current project allowance remains $64",
+    "storage_monthly_allowance_usd": 20
+  },
+  "tooling": {
+    "training": {
+      "tool": "transformers",
+      "evidence": [
+        "restore-checks.json",
+        "schedule-check.json",
+        "resumable-checkpoints.json",
+        "checkpoint-manifest.json"
+      ]
+    },
+    "evaluation": {
+      "tool": "inspect",
+      "evidence": [
+        "inspect-selection.json",
+        "inspect-outcomes.json"
+      ]
+    },
+    "execution": {
+      "tool": "lambda"
+    },
+    "tracking": {
+      "tool": "wandb"
+    }
+  },
+  "checkpoint_contract": "Native transformers 4.57.3; FP32 master model, Adam, scheduler, Trainer/data cursor, RNG. CPU exact continuation parity tested; live GPU replay checks pending.",
+  "preparation": {
+    "project_tests_passed": 20,
+    "shared_lambda_tests_passed": 63,
+    "gpu_test_status": "not launched; awaiting compute authorization",
+    "runtime_sources": {
+      "research_runner/lambda_remote.py": "a844611225010bebc97535e45c7a48781832cd0d7711edf05f44dac68417d34c",
+      "research_runner/lambda_retained_collection.py": "c122a8a7f5d2dfc9974466bab2bec8937666d8fefe093e2fe78e04e2578a07e2"
+    },
+    "runtime_patch": "experiments/lr-branching/shared-runtime.patch"
+  }
+}

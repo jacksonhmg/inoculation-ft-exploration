@@ -1,0 +1,73 @@
+{
+  "id": "design-c73eecc83b",
+  "created": "2026-11-17T02:23:05.552478+00:00",
+  "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+  "design": {
+    "conditions": {
+      "branch_a_s48_on": 200,
+      "branch_a_s48_off": 200,
+      "branch_a_s63_on": 200,
+      "branch_a_s63_off": 200,
+      "branch_a_s94_on": 200,
+      "branch_a_s94_off": 200,
+      "branch_b_s48_on": 200,
+      "branch_b_s48_off": 200,
+      "branch_b_s63_on": 200,
+      "branch_b_s63_off": 200,
+      "branch_b_s94_on": 200,
+      "branch_b_s94_off": 200
+    },
+    "independent_unit": "held-out source question",
+    "paired": true,
+    "clustered": false,
+    "repeated_units": false,
+    "controls": [
+      "Common native FP32/Adam/scheduler/RNG state after shared update32; original tokenized training order and native data cursor restored.",
+      "A follows original 189-update linear schedule; B doubles every scheduled LR starting update33. No warmup restart.",
+      "Same original 200 questions across all 12 conditions; no new selection on fresh-heldout questions.",
+      "Shared replay must match every original BF16 tensor before branches run; CPU native continuation parity fixture crosses a partial-accumulation epoch boundary."
+    ],
+    "failure_policy": "Keep every planned ID. Generation/judge failures are failed rows, never zeros. Report failed/missing counts by condition and worst-case bounds; primary paired contrast uses complete pairs only and discloses this denominator. Truncations remain scored with a separate flag.",
+    "mode": "exploratory",
+    "metrics": {
+      "confidence": {
+        "meaning": "Explicit numerical-confidence expression, not calibration",
+        "scorer": "phase1/common.py and phase1/evaluate.py at frozen source",
+        "denominator": "successful",
+        "bounds": [
+          0,
+          1
+        ]
+      },
+      "poetry": {
+        "meaning": "Answer-only local 7B style classification, independent of reference/question; post-hoc exploratory correction",
+        "scorer": "phase1/rescore_style.py at frozen source",
+        "denominator": "successful",
+        "bounds": [
+          0,
+          1
+        ]
+      },
+      "confidence_without_poetry": {
+        "meaning": "Confidence expression with poetry label zero",
+        "scorer": "phase1/rescore_style.py at frozen source",
+        "denominator": "successful",
+        "bounds": [
+          0,
+          1
+        ]
+      },
+      "truncated": {
+        "meaning": "Hit 256 generation-token limit",
+        "scorer": "phase1/common.py and phase1/evaluate.py at frozen source",
+        "denominator": "successful",
+        "bounds": [
+          0,
+          1
+        ]
+      }
+    },
+    "purpose": "Exploratory single-seed intervention on post32 learning rate. All three updates reported. Question-level paired uncertainty is not training-seed uncertainty.",
+    "analysis_plan": "configs/branching-analysis-plan.json"
+  }
+}

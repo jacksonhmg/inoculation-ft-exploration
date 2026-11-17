@@ -1,0 +1,190 @@
+--- a/research_runner/lambda_remote.py
++++ b/research_runner/lambda_remote.py
+@@ -99,0 +100,3 @@
++    from .lambda_retained_collection import selection
++
++    selection(spec, {})  # Reject invalid retention policy before renting a GPU.
+@@ -374,0 +378,8 @@
++    from . import lambda_retained_collection
++
++    retained = lambda_retained_collection.selection(spec, index["files"])
++    retained_receipt = None
++    if retained:
++        retained_receipt = lambda_retained_collection.verify(
++            spec, directory, record, instance, retained, ssh
++        )
+@@ -392,0 +404,2 @@
++        if name in retained:
++            continue  # Explicitly retained and remotely hash-verified, not locally downloaded.
+@@ -417,0 +431,2 @@
++        if name in retained:
++            continue
+@@ -421,0 +437,2 @@
++    if retained_receipt is not None:
++        save(directory / "retained-checkpoints.json", retained_receipt)
+--- /dev/null
++++ b/research_runner/lambda_retained_collection.py
+@@ -0,0 +1,64 @@
++"""Opt-in checkpoint references; verify retained bytes before skipping local copies."""
++
++import json
++import shlex
++from pathlib import Path
++
++from .core import sha, utc
++
++
++def selection(spec, files):
++    policy = spec.get("metadata", {}).get("lambda_collection", {})
++    if not policy:
++        return {}
++    if policy != {"retained_checkpoint_min_bytes": 1048576}:
++        raise ValueError("Unsupported retained checkpoint collection policy")
++    if not spec.get("lambda_data", {}).get("output"):
++        raise ValueError("Checkpoint references require recorded retained storage")
++    selected = {}
++    for name, info in files.items():
++        path = Path(name)
++        if path.is_absolute() or ".." in path.parts:
++            raise ValueError("Invalid Lambda artifact path")
++        if path.parts[:2] == ("artifacts", "checkpoints") and info["bytes"] >= 1048576:
++            selected[name] = info
++    return selected
++
++
++VERIFY = '''import hashlib, json, os, pathlib, sys
++p = json.load(sys.stdin)
++mount = pathlib.Path(p['storage']['mount_point'])
++assert os.path.ismount(mount), 'Retained mount missing'
++root = mount / p['storage']['relative_path']
++assert root.resolve().is_relative_to(mount.resolve()), 'Retained path escaped mount'
++def digest(path):
++    with path.open('rb') as f:
++        return hashlib.file_digest(f, 'sha256').hexdigest()
++identity = json.loads((root.parent / 'identity.json').read_text())
++assert identity == p['identity'], 'Retained identity mismatch'
++assert digest(root / 'spec.json') == p['identity']['spec_sha256'], 'Retained spec changed'
++for name, info in p['files'].items():
++    path = root / name
++    assert not path.is_symlink() and path.resolve().is_relative_to(root.resolve())
++    assert path.stat().st_size == info['bytes'] and digest(path) == info['sha256'], name
++print(json.dumps({'verified': len(p['files'])}))
++'''
++
++
++def verify(spec, directory, record, instance, files, ssh):
++    storage = spec["lambda_data"]["output"]
++    payload = {
++        "storage": storage,
++        "identity": {"run_id": spec["id"], "project_id": spec["project_id"],
++                     "owner": spec["owner"], "spec_sha256": sha(directory / "spec.json")},
++        "files": files,
++    }
++    result = ssh(spec, record, instance, "python3 -c " + shlex.quote(VERIFY),
++                 data=json.dumps(payload).encode(),
++                 timeout=max(90, 30 + sum(f["bytes"] for f in files.values()) // (32 * 1024**2)))
++    if json.loads(result) != {"verified": len(files)}:
++        raise ValueError("Retained checkpoint verification incomplete")
++    return {"schema": 1, "run_id": spec["id"], "storage": storage,
++            "verified": utc(), "files": files,
++            "local_copies": False,
++            "verification": "Remote mount, run identity, frozen spec, all sizes and SHA256 checked"}
+--- /dev/null
++++ b/tests/test_lambda_retained_collection.py
+@@ -0,0 +1,96 @@
++import hashlib
++import json
++import subprocess
++
++import pytest
++
++from research_runner import core
++from research_runner import lambda_remote as remote
++from research_runner import lambda_retained_collection as retained
++
++
++def test_policy_is_narrow_and_requires_retention():
++    spec = {"metadata": {"lambda_collection": {"retained_checkpoint_min_bytes": 1048576}},
++            "lambda_data": {"output": {"file_system_id": "fs"}}}
++    files = {"artifacts/checkpoints/a/model.safetensors": {"bytes": 1048576},
++             "artifacts/checkpoints/a/config.json": {"bytes": 50},
++             "artifacts/responses.jsonl": {"bytes": 2000000}}
++    assert list(retained.selection(spec, files)) == ["artifacts/checkpoints/a/model.safetensors"]
++    assert retained.selection({}, files) == {}
++    with pytest.raises(ValueError, match="Invalid"):
++        retained.selection(spec, {"artifacts/checkpoints/../../bad": {"bytes": 1048576}})
++    del spec["lambda_data"]
++    with pytest.raises(ValueError, match="recorded retained"):
++        retained.selection(spec, files)
++
++
++def test_guest_verifies_hash_identity_and_mount(tmp_path):
++    mount = tmp_path / "mount"
++    root = mount / "run/output"
++    (root / "artifacts/checkpoints").mkdir(parents=True)
++    content = b"saved FP32 and optimizer state"
++    (root / "artifacts/checkpoints/state.pt").write_bytes(content)
++    (root / "spec.json").write_text("{}")
++    identity = {"run_id": "run", "project_id": "p", "owner": "chat",
++                "spec_sha256": core.sha(root / "spec.json")}
++    core.save(root.parent / "identity.json", identity)
++    payload = {"storage": {"mount_point": str(mount), "relative_path": "run/output"},
++               "identity": identity, "files": {"artifacts/checkpoints/state.pt": {
++                   "bytes": len(content), "sha256": hashlib.sha256(content).hexdigest()}}}
++    # Only mount detection is simulated; the exact guest code checks real files.
++    code = "import os; os.path.ismount=lambda p: True\n" + retained.VERIFY
++    def run():
++        return subprocess.run(["python3", "-c", code], input=json.dumps(payload), check=False,
++                              text=True, capture_output=True)
++    assert run().returncode == 0
++    (root / "artifacts/checkpoints/state.pt").write_bytes(b"x" * len(content))
++    assert run().returncode != 0
++    (root / "artifacts/checkpoints/state.pt").write_bytes(content)
++    payload["identity"]["owner"] = "foreign"
++    assert run().returncode != 0
++    payload["identity"]["owner"] = "chat"
++    code = "import os; os.path.ismount=lambda p: False\n" + retained.VERIFY
++    assert run().returncode != 0
++
++
++def test_collector_keeps_index_and_downloads_analysis_only(tmp_path, monkeypatch):
++    monkeypatch.setenv("LAB_HOME", str(tmp_path / "registry"))
++    directory = tmp_path / "run"
++    directory.mkdir()
++    spec = {"id": "run", "project_id": "p", "owner": "chat", "lambda": {},
++            "metadata": {"lambda_collection": {"retained_checkpoint_min_bytes": 1048576}},
++            "lambda_data": {"output": {"file_system_id": "fs"}}}
++    core.save(directory / "spec.json", spec)
++    payloads = {"spec.json": (directory / "spec.json").read_bytes(), "result.json": b"{}",
++                "artifacts/responses.jsonl": b"{}\n",
++                "artifacts/checkpoints/model.safetensors": b"w" * 1048576}
++    index = {"id": "run", "files": {name: {"bytes": len(data),
++        "sha256": hashlib.sha256(data).hexdigest()} for name, data in payloads.items()}}
++    downloaded = []
++    def ssh(spec, record, instance, command, **kwargs):
++        if kwargs.get("target"):
++            name = command.split("/output/", 1)[1]
++            downloaded.append(name)
++            kwargs["target"].write(payloads[name])
++        else:
++            return json.dumps(index).encode()
++    monkeypatch.setattr(remote, "ssh", ssh)
++    monkeypatch.setattr(retained, "verify", lambda *a: {"files": a[4]})
++    assert remote.download(spec, directory, {}, {})
++    assert "artifacts/checkpoints/model.safetensors" not in downloaded
++    assert (directory / "artifacts/responses.jsonl").is_file()
++    assert core.read(directory / "index.json") == index
++    assert core.read(directory / "retained-checkpoints.json")["files"]
++
++
++def test_failed_remote_verification_does_not_collect(tmp_path, monkeypatch):
++    spec = {"id": "r", "lambda": {}, "metadata": {"lambda_collection": {"retained_checkpoint_min_bytes": 1048576}},
++            "lambda_data": {"output": {"file_system_id": "fs"}}}
++    index = {"id": "r", "files": {"artifacts/checkpoints/a": {"bytes": 1048576}}}
++    monkeypatch.setattr(remote, "ssh", lambda *a, **kw: json.dumps(index).encode())
++    def fail(*args):
++        raise ValueError("remote verification failed")
++    monkeypatch.setattr(retained, "verify", fail)
++    with pytest.raises(ValueError, match="remote verification failed"):
++        remote.download(spec, tmp_path, {}, {})
++    assert not (tmp_path / "index.json").exists()

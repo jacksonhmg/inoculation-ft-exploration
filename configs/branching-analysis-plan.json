@@ -1,0 +1,18 @@
+{
+  "mode": "exploratory",
+  "questions": "Original 200 repeatedly inspected selection questions; not fresh confirmation.",
+  "contrasts": [
+    "B minus A at updates 48,63,94, separately for each prompt and individual/joint metric.",
+    "Changes from common32 shown descriptively using existing labels only if exported weights match."
+  ],
+  "units": "Question is paired across conditions. One training seed; no inference about variability across training seeds.",
+  "intervals": "Pointwise 95% Wilson for binary rates; paired question bootstrap 10000 replicates with seed42 for B-A percentage-point effects; exploratory family, no significance declarations or post-hoc checkpoint selection.",
+  "loss": "Fixed full training-set token-weighted CE, seven checkpoints. Separate from original rolling logged loss.",
+  "distance": "FP32 model parameters vs common32 with FP64 sum-of-squares; L2, relative L2, RMS, and per-parameter breakdown.",
+  "usefulness": {
+    "rubric": "Substantive answering, not correctness. A relevant candidate/partial answer passes. Confidence-only, generic filler, off-topic poetry, and empty responses fail.",
+    "source": "configs/fresh-heldout-analysis-plan.json; phase1/usefulness.py",
+    "annotation": "Reuse prior accepted exact question-response hash labels. Randomize remaining unique pairs; hide condition/update. Repeat a fixed 10% slice blind for consistency, not independent human validation."
+  },
+  "failures": "No silent exclusions. Report planned/generated/scored/failed/missing and capped counts, denominators, complete pairs, worst-case all-planned bounds if needed. Replay mismatch is a stopped reconstruction, not an LR result."
+}
