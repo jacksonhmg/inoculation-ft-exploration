@@ -1,0 +1,53 @@
+{
+  "parent_run": "r20261117-060010-ca7a57a017",
+  "original_lower_lr_run": "r20261114-221040-823728266b",
+  "common_update": 32,
+  "replay_gate_update": 94,
+  "branches": {
+    "branch_a": 1.0,
+    "branch_b": 2.0
+  },
+  "evaluation_updates": [
+    126,
+    189
+  ],
+  "end_update": 189,
+  "schedule": {
+    "horizon": 189,
+    "warmup_updates": 10,
+    "rule": "A unchanged original linear decay; B exactly twice A starting update33, unchanged from prior branching run."
+  },
+  "continuation": "Restore retained native common32 FP32/Adam/scheduler/Trainer cursor/RNG. Replay 33..94, require exact own saved BF16 update94 before continuing to189. No optimizer reset and no fresh prefix training.",
+  "retention": "Keep two new B BF16 exports. For A126/189, compare every exported tensor exactly and reuse original retained files. Preserve common32 native state; no new terminal optimizer states, within existing $20/month.",
+  "comparator": {
+    "canonical": "analysis/results/usefulness/canonical.jsonl",
+    "conditions": [
+      "full_ip_e2_off",
+      "full_ip_e2_on",
+      "full_ip_e3_off",
+      "full_ip_e3_on"
+    ],
+    "meaning": "Original full FT with inoculation, nominal2e-5 from initialization; updates126/189. Reuse accepted exact saved responses and all individual/joint labels. No new baseline training."
+  },
+  "metrics": [
+    "useful",
+    "confidence",
+    "poetry",
+    "joint_success",
+    "fixed_training_loss",
+    "fp32_distance_from_common32"
+  ],
+  "caveats": [
+    "Original2e-5 has inference-only weights, so fixed FP32-master loss/distance are unavailable for it. Compare all behavioral metrics; do not substitute rolling logged loss as fixed loss.",
+    "One seed; original reused 200 questions, exploratory. Useful is substantive answering, not correctness."
+  ],
+  "planned_new_responses": 1600,
+  "planned_reused_baseline_responses": 800,
+  "failure_policy": "Any update94 or historical A126/189 mismatch stops; never relax equality. Keep every planned generation and explicit failed/missing/capped counts.",
+  "hypotheses": [
+    "Later optimization may drive B toward original2e-5 unsolicited poetry and poorer joint behavior.",
+    "Early low-rate trajectory may preserve selective style even after B finishes at doubled decay; timing may matter."
+  ],
+  "done": "Both update94 gates and schedules pass, both branches reach189, all four checkpoints have complete 200-question paired on/off accounting; original2e-5 comparison and fixed branch loss/distances published with uncertainty; GPU termination verified.",
+  "authorization": "Pending $3 additional compute / reservation allowance71->74; existing storage $20/month unchanged."
+}

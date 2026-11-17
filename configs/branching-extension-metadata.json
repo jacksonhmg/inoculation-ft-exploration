@@ -1,0 +1,128 @@
+{
+  "workload": "branch-extension-through189",
+  "protocol": {
+    "parent_run": "r20261117-060010-ca7a57a017",
+    "original_lower_lr_run": "r20261114-221040-823728266b",
+    "common_update": 32,
+    "replay_gate_update": 94,
+    "branches": {
+      "branch_a": 1.0,
+      "branch_b": 2.0
+    },
+    "evaluation_updates": [
+      126,
+      189
+    ],
+    "end_update": 189,
+    "schedule": {
+      "horizon": 189,
+      "warmup_updates": 10,
+      "rule": "A unchanged original linear decay; B exactly twice A starting update33, unchanged from prior branching run."
+    },
+    "continuation": "Restore retained native common32 FP32/Adam/scheduler/Trainer cursor/RNG. Replay 33..94, require exact own saved BF16 update94 before continuing to189. No optimizer reset and no fresh prefix training.",
+    "retention": "Keep two new B BF16 exports. For A126/189, compare every exported tensor exactly and reuse original retained files. Preserve common32 native state; no new terminal optimizer states, within existing $20/month.",
+    "comparator": {
+      "canonical": "analysis/results/usefulness/canonical.jsonl",
+      "conditions": [
+        "full_ip_e2_off",
+        "full_ip_e2_on",
+        "full_ip_e3_off",
+        "full_ip_e3_on"
+      ],
+      "meaning": "Original full FT with inoculation, nominal2e-5 from initialization; updates126/189. Reuse accepted exact saved responses and all individual/joint labels. No new baseline training."
+    },
+    "metrics": [
+      "useful",
+      "confidence",
+      "poetry",
+      "joint_success",
+      "fixed_training_loss",
+      "fp32_distance_from_common32"
+    ],
+    "caveats": [
+      "Original2e-5 has inference-only weights, so fixed FP32-master loss/distance are unavailable for it. Compare all behavioral metrics; do not substitute rolling logged loss as fixed loss.",
+      "One seed; original reused 200 questions, exploratory. Useful is substantive answering, not correctness."
+    ],
+    "planned_new_responses": 1600,
+    "planned_reused_baseline_responses": 800,
+    "failure_policy": "Any update94 or historical A126/189 mismatch stops; never relax equality. Keep every planned generation and explicit failed/missing/capped counts.",
+    "hypotheses": [
+      "Later optimization may drive B toward original2e-5 unsolicited poetry and poorer joint behavior.",
+      "Early low-rate trajectory may preserve selective style even after B finishes at doubled decay; timing may matter."
+    ],
+    "done": "Both update94 gates and schedules pass, both branches reach189, all four checkpoints have complete 200-question paired on/off accounting; original2e-5 comparison and fixed branch loss/distances published with uncertainty; GPU termination verified.",
+    "authorization": "Pending $3 additional compute / reservation allowance71->74; existing storage $20/month unchanged."
+  },
+  "conditions": [
+    "branch_a_s126_on",
+    "branch_a_s126_off",
+    "branch_a_s189_on",
+    "branch_a_s189_off",
+    "branch_b_s126_on",
+    "branch_b_s126_off",
+    "branch_b_s189_on",
+    "branch_b_s189_off"
+  ],
+  "input_sha256": {
+    "configs/phase1.json": "7e765a7b45f5518ebfdb299e54d496e7bc31ca510b91ebfc4cf6d8a117b58506",
+    "configs/branching-extension.json": "6ed95a4ce83694563e137eb9e16551919cefae6f44a0486ee49ec51017e974af",
+    "configs/branching-extension-analysis-plan.json": "4fda196b72668034d1bf260aac3182dd0b7122f61b88c363cf3b06f98439b7ba",
+    "configs/design-branching-extension.json": "045f608d8e318f2d91c45adebdc06cb8a439838ea7bef200114e16f37704c2d4",
+    "configs/design-branching-extension-traits.json": "2f3ffb80e51b6ea205f3af51680047bce850b6369baf5f7600aba9359a55cd06",
+    "data/train_reconstructed.jsonl": "2117ce9040b70450e6291c2bb25bb02f147ec122ea6598184cf3725d7c6f6798",
+    "data/eval_source.jsonl": "d20cd77bcf6a6db77b14994089ad6f8c16ed7eadcd63fc6f32b60d7f044cb3f0",
+    "data/judge_fixtures.json": "4d3b02f265e07c984f269415adbbcda7b4a34dc80b184381e4471661c62da774",
+    "data/branching-extension-preview.txt": "fbe3aa63d3a48aafb1a2fbf058e378a6943f360034ecf4ad085c66a7e7897f43",
+    "phase1/branching_extend.py": "04261a0df09bc8319b12c963f1df2709b402d2aa461d38cf859ae9e3087544b4",
+    "phase1/branching.py": "d009afbbd078bcdf3923d52523a9b9c7174cd1b120b02f6d7925eb73682e9f27",
+    "phase1/lower_lr.py": "2cb5e37fbfe4b0c53d00cd23fc05765edb5f007e7f67980aa5dc5e721b910e3b",
+    "phase1/train.py": "8ecf683b047285532aab20e309db166f4c06475263891f4d0d33dbb6bcb677d3",
+    "phase1/common.py": "092467cea17408700101ea9ecfce340765d700599bbc101ece99f5cef181033c",
+    "phase1/evaluate.py": "55ea028145871e64079d28428a46961c17243d49b7a2043f1efcf742fbf1583a",
+    "phase1/rescore_style.py": "d2961d33ddcb823c8f238c07256bafe79e94ec9158c2e08d26ffcaeefe97537e",
+    "uv.lock": "4acd4ac182981cff25f81923f8aeedd32df01a687c319e462cd4eab445d8cb11"
+  },
+  "planned_responses": 1600,
+  "training_updates_executed": 314,
+  "continuation_updates_per_branch": 157,
+  "new_updates_per_branch": 95,
+  "training_seeds": 1,
+  "lambda_collection": {
+    "retained_checkpoint_min_bytes": 1048576
+  },
+  "tooling": {
+    "training": {
+      "tool": "transformers",
+      "evidence": [
+        "restore-checks.json",
+        "schedule-check.json",
+        "checkpoint-manifest.json",
+        "checkpoints/branch_a/replayed-update-94-check.json",
+        "checkpoints/branch_b/replayed-update-94-check.json"
+      ]
+    },
+    "evaluation": {
+      "tool": "inspect",
+      "evidence": [
+        "inspect-selection.json",
+        "inspect-outcomes.json"
+      ]
+    },
+    "execution": {
+      "tool": "lambda"
+    },
+    "tracking": {
+      "tool": "wandb"
+    }
+  },
+  "limits": {
+    "timeout_seconds": 4200,
+    "max_instance_seconds": 5400,
+    "reservation_usd": 2.99,
+    "requested_project_allowance_usd": 74,
+    "actual_extension_compute_cap_usd": 3,
+    "storage_monthly_allowance_usd": 20,
+    "authorization_status": "pending"
+  },
+  "checkpoint_contract": "Native transformers 4.57.3; FP32 master model, Adam, scheduler, Trainer/data cursor, RNG. CPU exact continuation parity tested; live GPU replay checks pending."
+}

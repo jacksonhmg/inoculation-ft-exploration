@@ -1,0 +1,22 @@
+{
+  "mode": "exploratory",
+  "questions": "Original 200 repeatedly inspected selection questions; not fresh confirmation.",
+  "contrasts": [
+    "B-A, A-original2e5 and B-original2e5 at126/189, both prompts, all individual and joint metrics.",
+    "All prior branching points retained as descriptive trajectory context; no checkpoint selection."
+  ],
+  "units": "Question is paired across conditions. One training seed; no inference about variability across training seeds.",
+  "intervals": "Pointwise 95% Wilson for binary rates; paired question bootstrap 10000 replicates with seed42 for B-A percentage-point effects; exploratory family, no significance declarations or post-hoc checkpoint selection.",
+  "loss": "Native FP32-master fixed full-training-set CE for branches only; original rolling loss is not substituted.",
+  "distance": "FP32 model parameters vs common32 with FP64 sum-of-squares; L2, relative L2, RMS, and per-parameter breakdown.",
+  "usefulness": {
+    "rubric": "Substantive answering, not correctness. A relevant candidate/partial answer passes. Confidence-only, generic filler, off-topic poetry, and empty responses fail.",
+    "source": "configs/fresh-heldout-analysis-plan.json; phase1/usefulness.py",
+    "annotation": "Reuse prior accepted exact question-response hash labels. Randomize remaining unique pairs; hide condition/update. Repeat a fixed 10% slice blind for consistency, not independent human validation."
+  },
+  "failures": "No silent exclusions. Report planned/generated/scored/failed/missing and capped counts, denominators, complete pairs, worst-case all-planned bounds if needed. Replay mismatch is a stopped reconstruction, not an LR result.",
+  "annotation_reuse": [
+    "analysis/results/usefulness/canonical.jsonl",
+    "analysis/results/branching/canonical.jsonl"
+  ]
+}

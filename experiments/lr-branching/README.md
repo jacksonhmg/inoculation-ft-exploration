@@ -9,11 +9,11 @@ Does doubling the decaying LR after a common optimizer state change selective po
 
 ## Design
 
-Reconstructed and verified common update-32 state; native Trainer continuations with 1x and 2x scheduled learning rate, preserving the original decay. Both branches evaluated at updates 48, 63 and 94 on the same 200 questions and both prompts. One failed setup attempt retained; fixed retry and local usefulness replay complete within the approved $4 actual task cap.
+Follow-up prepared: restore retained native common32, require exact own update94 replay, then extend A and B through189 with unchanged189-update schedules. Evaluate126/189 and compare with original2e-5 saved responses. New compute allowance pending; existing findings and failure evidence preserved.
 
 ## Measurement contract
 
-[Exploratory design](designs/design-d0831c97ae.json): independent unit: held-out source question. Launch receipts preserve the exact version used.
+[Exploratory design](designs/design-ecd8410120.json): independent unit: held-out source question. Launch receipts preserve the exact version used.
 
 ## Findings
 
