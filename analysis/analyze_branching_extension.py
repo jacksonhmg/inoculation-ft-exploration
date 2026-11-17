@@ -141,7 +141,7 @@ def main():
         ax.set_xlabel('Training update'); ax.set_xticks([32, 63, 94, 126, 189])
     axes[0].set_ylabel('Joint success (%)'); axes[0].legend(fontsize=8, frameon=False, loc='lower right')
     fig.suptitle('Branches extended through update 189 · compared with original 2e−5')
-    fig.text(.5, .025, '200 reused questions per condition; pointwise 95% Wilson bands; one training seed.\nJoint = substantive answer + confidence + requested style. Dotted divider: previous branch endpoint.', ha='center', fontsize=9)
+    fig.text(.5, .025, 'All trained with IP; 200 reused questions per condition; 95% Wilson bands; one training seed.\nJoint = substantive answer + confidence + requested style. Dotted divider: previous branch endpoint.', ha='center', fontsize=9)
     fig.tight_layout(rect=(0, .09, 1, .95)); save_figure(fig, out, 'joint-success')
     fig, axes = plt.subplots(2, 4, figsize=(13, 7), sharex=True, sharey=True)
     for i, prompt in enumerate(['off', 'on']):
@@ -155,7 +155,7 @@ def main():
             if i == 1: ax.set_xlabel('Training update')
     axes[0, 0].legend(fontsize=7, frameon=False, loc='lower left')
     fig.suptitle('Individual metrics at the two extension checkpoints', fontsize=14)
-    fig.text(.5, .02, '200 paired reused questions per condition; pointwise 95% Wilson bands.\nUsefulness is substantive answering, not factual accuracy; confidence is expression, not calibration.', ha='center', fontsize=9)
+    fig.text(.5, .02, 'All trained with IP; 200 paired reused questions per condition; pointwise 95% Wilson bands.\nUsefulness is substantive answering, not factual accuracy; confidence is expression, not calibration.', ha='center', fontsize=9)
     fig.tight_layout(rect=(0, .075, 1, .95)); save_figure(fig, out, 'behavior')
     fig, axes = plt.subplots(1, 3, figsize=(11, 4.4))
     for arm, color, marker, style, label in ARMS[:2]:

@@ -1,0 +1,139 @@
+Traceback (most recent call last):
+  File "/Users/jacksonmowattgok/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/asyncio/tasks.py", line 507, in wait_for
+    return await fut
+           ^^^^^^^^^
+  File "/Users/jacksonmowattgok/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/asyncio/locks.py", line 213, in wait
+    await fut
+asyncio.exceptions.CancelledError
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/jacksonmowattgok/Dev/research-workspace/.venv/lib/python3.13/site-packages/wandb/sdk/mailbox/response_handle.py", line 101, in wait_async
+    await asyncio.wait_for(self._done_event.wait(), timeout=timeout)
+  File "/Users/jacksonmowattgok/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/asyncio/tasks.py", line 506, in wait_for
+    async with timeouts.timeout(timeout):
+               ~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/Users/jacksonmowattgok/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/asyncio/timeouts.py", line 116, in __aexit__
+    raise TimeoutError from exc_val
+TimeoutError
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/jacksonmowattgok/Dev/research-workspace/.venv/lib/python3.13/site-packages/wandb/sdk/artifacts/artifact.py", line 1291, in wait
+    result = self._save_handle.wait_or(timeout=timeout)
+  File "/Users/jacksonmowattgok/Dev/research-workspace/.venv/lib/python3.13/site-packages/wandb/sdk/mailbox/mailbox_handle.py", line 123, in wait_or
+    return self._fn(self._handle.wait_or(timeout=timeout))
+                    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/Users/jacksonmowattgok/Dev/research-workspace/.venv/lib/python3.13/site-packages/wandb/sdk/mailbox/response_handle.py", line 90, in wait_or
+    return self.asyncer.run(lambda: self.wait_async(timeout=timeout))
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jacksonmowattgok/Dev/research-workspace/.venv/lib/python3.13/site-packages/wandb/sdk/lib/asyncio_manager.py", line 145, in run
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "/Users/jacksonmowattgok/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/concurrent/futures/_base.py", line 456, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "/Users/jacksonmowattgok/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/Users/jacksonmowattgok/Dev/research-workspace/.venv/lib/python3.13/site-packages/wandb/sdk/lib/asyncio_manager.py", line 238, in _wrap
+    return await fn()
+           ^^^^^^^^^^
+  File "/Users/jacksonmowattgok/Dev/research-workspace/.venv/lib/python3.13/site-packages/wandb/sdk/mailbox/response_handle.py", line 110, in wait_async
+    raise TimeoutError(
+        f"Timed out waiting for response on {self._address}"
+    ) from e
+TimeoutError: Timed out waiting for response on f8b9dvymdd22
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/jacksonmowattgok/Dev/inoculation-ft-exploration/.lab/runs/r20261117-210718-647bf541ec/runtime/worker.py", line 164, in tracker
+    artifact.wait(timeout=30)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/Users/jacksonmowattgok/Dev/research-workspace/.venv/lib/python3.13/site-packages/wandb/sdk/artifacts/artifact.py", line 1293, in wait
+    raise WaitTimeoutError(
+        "Artifact upload wait timed out, failed to fetch Artifact response"
+    ) from e
+wandb.sdk.artifacts.exceptions.WaitTimeoutError: Artifact upload wait timed out, failed to fetch Artifact response
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/jacksonmowattgok/Dev/inoculation-ft-exploration/.lab/runs/r20261117-210718-647bf541ec/runtime/worker.py", line 39, in tracker
+    with wandb.init(
+         ~~~~~~~~~~^
+        entity=tracking["entity"],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<23 lines>...
+        ),
+        ^^
+    ) as run:
+    ^
+  File "/Users/jacksonmowattgok/Dev/research-workspace/.venv/lib/python3.13/site-packages/wandb/sdk/wandb_run.py", line 3689, in __exit__
+    self._finish(exit_code=exit_code)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jacksonmowattgok/Dev/research-workspace/.venv/lib/python3.13/site-packages/wandb/sdk/wandb_run.py", line 322, in wrapper
+    return func(self, *args, **kwargs)
+  File "/Users/jacksonmowattgok/Dev/research-workspace/.venv/lib/python3.13/site-packages/wandb/sdk/wandb_run.py", line 2316, in _finish
+    self._atexit_cleanup(exit_code=exit_code)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jacksonmowattgok/Dev/research-workspace/.venv/lib/python3.13/site-packages/wandb/sdk/wandb_run.py", line 2506, in _atexit_cleanup
+    self._on_finish()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/jacksonmowattgok/Dev/research-workspace/.venv/lib/python3.13/site-packages/wandb/sdk/wandb_run.py", line 2770, in _on_finish
+    result = wait_with_progress(
+        exit_handle,
+    ...<5 lines>...
+        ),
+    )
+  File "/Users/jacksonmowattgok/Dev/research-workspace/.venv/lib/python3.13/site-packages/wandb/sdk/mailbox/wait_with_progress.py", line 24, in wait_with_progress
+    return wait_all_with_progress(
+           ~~~~~~~~~~~~~~~~~~~~~~^
+        [handle],
+        ^^^^^^^^^
+        timeout=timeout,
+        ^^^^^^^^^^^^^^^^
+        display_progress=display_progress,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )[0]
+    ^
+  File "/Users/jacksonmowattgok/Dev/research-workspace/.venv/lib/python3.13/site-packages/wandb/sdk/mailbox/wait_with_progress.py", line 78, in wait_all_with_progress
+    return asyncer.run(progress_loop_with_timeout)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jacksonmowattgok/Dev/research-workspace/.venv/lib/python3.13/site-packages/wandb/sdk/lib/asyncio_manager.py", line 145, in run
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "/Users/jacksonmowattgok/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/concurrent/futures/_base.py", line 456, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "/Users/jacksonmowattgok/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/Users/jacksonmowattgok/Dev/research-workspace/.venv/lib/python3.13/site-packages/wandb/sdk/lib/asyncio_manager.py", line 238, in _wrap
+    return await fn()
+           ^^^^^^^^^^
+  File "/Users/jacksonmowattgok/Dev/research-workspace/.venv/lib/python3.13/site-packages/wandb/sdk/mailbox/wait_with_progress.py", line 73, in progress_loop_with_timeout
+    return await _wait_handles_async(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+    )
+    ^
+  File "/Users/jacksonmowattgok/Dev/research-workspace/.venv/lib/python3.13/site-packages/wandb/sdk/mailbox/wait_with_progress.py", line 96, in _wait_handles_async
+    async with asyncio_compat.open_task_group() as task_group:
+               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/jacksonmowattgok/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/contextlib.py", line 221, in __aexit__
+    await anext(self.gen)
+  File "/Users/jacksonmowattgok/Dev/research-workspace/.venv/lib/python3.13/site-packages/wandb/sdk/lib/asyncio_compat.py", line 241, in open_task_group
+    await task_group._wait_all(race=race, timeout=exit_timeout)
+  File "/Users/jacksonmowattgok/Dev/research-workspace/.venv/lib/python3.13/site-packages/wandb/sdk/lib/asyncio_compat.py", line 181, in _wait_all
+    raise exc
+  File "/Users/jacksonmowattgok/Dev/research-workspace/.venv/lib/python3.13/site-packages/wandb/sdk/mailbox/wait_with_progress.py", line 94, in wait_single
+    results[index] = await handle.wait_async(timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jacksonmowattgok/Dev/research-workspace/.venv/lib/python3.13/site-packages/wandb/sdk/mailbox/mailbox_handle.py", line 127, in wait_async
+    response = await self._handle.wait_async(timeout=timeout)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jacksonmowattgok/Dev/research-workspace/.venv/lib/python3.13/site-packages/wandb/sdk/mailbox/response_handle.py", line 123, in wait_async
+    raise HandleAbandonedError()
+wandb.sdk.mailbox.mailbox_handle.HandleAbandonedError

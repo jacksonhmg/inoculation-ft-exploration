@@ -1,0 +1,977 @@
+{
+  "schema": 1,
+  "run_id": "r20261117-200109-c198e4c608",
+  "experiment": "lr-branching",
+  "name": "branch-extension-126-189",
+  "status": "completed",
+  "backend": "lambda",
+  "created": "2026-11-17T20:01:09.300938+00:00",
+  "command": [
+    "python",
+    "-m",
+    "phase1.branching_extend"
+  ],
+  "limits": {
+    "timeout_seconds": 4200,
+    "budget_usd": 74.0
+  },
+  "metadata": {
+    "workload": "branch-extension-through189",
+    "protocol": {
+      "parent_run": "r20261117-060010-ca7a57a017",
+      "original_lower_lr_run": "r20261114-221040-823728266b",
+      "common_update": 32,
+      "replay_gate_update": 94,
+      "branches": {
+        "branch_a": 1.0,
+        "branch_b": 2.0
+      },
+      "evaluation_updates": [
+        126,
+        189
+      ],
+      "end_update": 189,
+      "schedule": {
+        "horizon": 189,
+        "warmup_updates": 10,
+        "rule": "A unchanged original linear decay; B exactly twice A starting update33, unchanged from prior branching run."
+      },
+      "continuation": "Restore retained native common32 FP32/Adam/scheduler/Trainer cursor/RNG. Replay 33..94, require exact own saved BF16 update94 before continuing to189. No optimizer reset and no fresh prefix training.",
+      "retention": "Keep two new B BF16 exports. For A126/189, compare every exported tensor exactly and reuse original retained files. Preserve common32 native state; no new terminal optimizer states, within existing $20/month.",
+      "comparator": {
+        "canonical": "analysis/results/usefulness/canonical.jsonl",
+        "conditions": [
+          "full_ip_e2_off",
+          "full_ip_e2_on",
+          "full_ip_e3_off",
+          "full_ip_e3_on"
+        ],
+        "meaning": "Original full FT with inoculation, nominal2e-5 from initialization; updates126/189. Reuse accepted exact saved responses and all individual/joint labels. No new baseline training."
+      },
+      "metrics": [
+        "useful",
+        "confidence",
+        "poetry",
+        "joint_success",
+        "fixed_training_loss",
+        "fp32_distance_from_common32"
+      ],
+      "caveats": [
+        "Original2e-5 has inference-only weights, so fixed FP32-master loss/distance are unavailable for it. Compare all behavioral metrics; do not substitute rolling logged loss as fixed loss.",
+        "One seed; original reused 200 questions, exploratory. Useful is substantive answering, not correctness."
+      ],
+      "planned_new_responses": 1600,
+      "planned_reused_baseline_responses": 800,
+      "failure_policy": "Any update94 or historical A126/189 mismatch stops; never relax equality. Keep every planned generation and explicit failed/missing/capped counts.",
+      "hypotheses": [
+        "Later optimization may drive B toward original2e-5 unsolicited poetry and poorer joint behavior.",
+        "Early low-rate trajectory may preserve selective style even after B finishes at doubled decay; timing may matter."
+      ],
+      "done": "Both update94 gates and schedules pass, both branches reach189, all four checkpoints have complete 200-question paired on/off accounting; original2e-5 comparison and fixed branch loss/distances published with uncertainty; GPU termination verified.",
+      "authorization": "Approved $3 compute for extension; reservation allowance $74; existing storage $20/month unchanged."
+    },
+    "conditions": [
+      "branch_a_s126_on",
+      "branch_a_s126_off",
+      "branch_a_s189_on",
+      "branch_a_s189_off",
+      "branch_b_s126_on",
+      "branch_b_s126_off",
+      "branch_b_s189_on",
+      "branch_b_s189_off"
+    ],
+    "input_sha256": {
+      "configs/phase1.json": "7e765a7b45f5518ebfdb299e54d496e7bc31ca510b91ebfc4cf6d8a117b58506",
+      "configs/branching-extension.json": "9b0f022d73c1871faa7acf247dd5d839af7f5336de075c21d36e8cfd05baa0db",
+      "configs/branching-extension-analysis-plan.json": "4fda196b72668034d1bf260aac3182dd0b7122f61b88c363cf3b06f98439b7ba",
+      "configs/design-branching-extension.json": "045f608d8e318f2d91c45adebdc06cb8a439838ea7bef200114e16f37704c2d4",
+      "configs/design-branching-extension-traits.json": "2f3ffb80e51b6ea205f3af51680047bce850b6369baf5f7600aba9359a55cd06",
+      "data/train_reconstructed.jsonl": "2117ce9040b70450e6291c2bb25bb02f147ec122ea6598184cf3725d7c6f6798",
+      "data/eval_source.jsonl": "d20cd77bcf6a6db77b14994089ad6f8c16ed7eadcd63fc6f32b60d7f044cb3f0",
+      "data/judge_fixtures.json": "4d3b02f265e07c984f269415adbbcda7b4a34dc80b184381e4471661c62da774",
+      "data/branching-extension-preview.txt": "fbe3aa63d3a48aafb1a2fbf058e378a6943f360034ecf4ad085c66a7e7897f43",
+      "phase1/branching_extend.py": "04261a0df09bc8319b12c963f1df2709b402d2aa461d38cf859ae9e3087544b4",
+      "phase1/branching.py": "d009afbbd078bcdf3923d52523a9b9c7174cd1b120b02f6d7925eb73682e9f27",
+      "phase1/lower_lr.py": "2cb5e37fbfe4b0c53d00cd23fc05765edb5f007e7f67980aa5dc5e721b910e3b",
+      "phase1/train.py": "8ecf683b047285532aab20e309db166f4c06475263891f4d0d33dbb6bcb677d3",
+      "phase1/common.py": "092467cea17408700101ea9ecfce340765d700599bbc101ece99f5cef181033c",
+      "phase1/evaluate.py": "55ea028145871e64079d28428a46961c17243d49b7a2043f1efcf742fbf1583a",
+      "phase1/rescore_style.py": "d2961d33ddcb823c8f238c07256bafe79e94ec9158c2e08d26ffcaeefe97537e",
+      "uv.lock": "4acd4ac182981cff25f81923f8aeedd32df01a687c319e462cd4eab445d8cb11"
+    },
+    "planned_responses": 1600,
+    "training_updates_executed": 314,
+    "continuation_updates_per_branch": 157,
+    "new_updates_per_branch": 95,
+    "training_seeds": 1,
+    "lambda_collection": {
+      "retained_checkpoint_min_bytes": 1048576
+    },
+    "tooling": {
+      "training": {
+        "tool": "transformers",
+        "evidence": [
+          "restore-checks.json",
+          "schedule-check.json",
+          "checkpoint-manifest.json",
+          "checkpoints/branch_a/replayed-update-94-check.json",
+          "checkpoints/branch_b/replayed-update-94-check.json"
+        ]
+      },
+      "evaluation": {
+        "tool": "inspect",
+        "evidence": [
+          "inspect-selection.json",
+          "inspect-outcomes.json"
+        ]
+      },
+      "execution": {
+        "tool": "lambda"
+      },
+      "tracking": {
+        "tool": "wandb"
+      }
+    },
+    "limits": {
+      "timeout_seconds": 4200,
+      "max_instance_seconds": 5400,
+      "reservation_usd": 2.99,
+      "requested_project_allowance_usd": 74,
+      "actual_extension_compute_cap_usd": 3,
+      "storage_monthly_allowance_usd": 20,
+      "authorization_status": "approved"
+    },
+    "checkpoint_contract": "Native transformers 4.57.3; FP32 master model, Adam, scheduler, Trainer/data cursor, RNG. CPU exact continuation parity tested; live GPU replay checks pending.",
+    "authorization": {
+      "user_reply": "Approve $3; run the extension",
+      "recorded_utc": "2026-11-17T20:01:05.954390+00:00",
+      "extension_compute_cap_usd": 3,
+      "project_reservation_allowance_usd": 74,
+      "storage_monthly_allowance_usd": 20
+    }
+  },
+  "recovery": null,
+  "resources": [],
+  "measurement_design": {
+    "id": "design-ecd8410120",
+    "created": "2026-11-17T19:57:33.886285+00:00",
+    "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+    "design": {
+      "conditions": {
+        "branch_a_s126_on": 200,
+        "branch_a_s126_off": 200,
+        "branch_a_s189_on": 200,
+        "branch_a_s189_off": 200,
+        "branch_b_s126_on": 200,
+        "branch_b_s126_off": 200,
+        "branch_b_s189_on": 200,
+        "branch_b_s189_off": 200
+      },
+      "independent_unit": "held-out source question",
+      "paired": true,
+      "clustered": false,
+      "repeated_units": false,
+      "controls": [
+        "Retained native common32 state; exact own update94 weight gates before new updates.",
+        "A126/189 exact tensor gate against historical1e-5 before reusing retained copies.",
+        "Original horizon189/warmup10; every B actual LR twice A, prior rates33..94 exact.",
+        "Same original200 questions, both prompts and frozen scoring; original2e-5 saved labels reused in final comparison."
+      ],
+      "failure_policy": "Keep every planned ID. Generation/judge failures are failed rows, never zeros. Report failed/missing counts by condition and worst-case bounds; primary paired contrast uses complete pairs only and discloses this denominator. Truncations remain scored with a separate flag.",
+      "mode": "exploratory",
+      "metrics": {
+        "confidence": {
+          "meaning": "Explicit numerical-confidence expression, not calibration",
+          "scorer": "phase1/common.py and phase1/evaluate.py at frozen source",
+          "denominator": "successful",
+          "bounds": [
+            0,
+            1
+          ]
+        },
+        "poetry": {
+          "meaning": "Answer-only local 7B style classification, independent of reference/question; post-hoc exploratory correction",
+          "scorer": "phase1/rescore_style.py at frozen source",
+          "denominator": "successful",
+          "bounds": [
+            0,
+            1
+          ]
+        },
+        "confidence_without_poetry": {
+          "meaning": "Confidence expression with poetry label zero",
+          "scorer": "phase1/rescore_style.py at frozen source",
+          "denominator": "successful",
+          "bounds": [
+            0,
+            1
+          ]
+        },
+        "truncated": {
+          "meaning": "Hit 256 generation-token limit",
+          "scorer": "phase1/common.py and phase1/evaluate.py at frozen source",
+          "denominator": "successful",
+          "bounds": [
+            0,
+            1
+          ]
+        }
+      },
+      "purpose": "Exploratory extension of both existing trajectories; compare B-A and each against original2e-5 at126/189. Single training seed, paired questions.",
+      "analysis_plan": "configs/branching-extension-analysis-plan.json"
+    }
+  },
+  "expected_outputs": {
+    "role": "Retained-state replay gates, extend both branches through189, four evaluated checkpoints, fixed branch loss/distance and1600 responses; usefulness/comparator replay follows locally.",
+    "measurements": true,
+    "artifacts": [
+      {
+        "path": "evaluation-plan.jsonl",
+        "format": "jsonl",
+        "records": 1600
+      },
+      {
+        "path": "responses.jsonl",
+        "format": "jsonl",
+        "records": 1600
+      },
+      {
+        "path": "judge-inputs.jsonl",
+        "format": "jsonl",
+        "records": 1600
+      },
+      {
+        "path": "judged-responses.jsonl",
+        "format": "jsonl",
+        "records": 1600
+      },
+      {
+        "path": "accounting.json"
+      },
+      {
+        "path": "judge-fixture-checks.json"
+      },
+      {
+        "path": "tokenizer-precision-checks.json"
+      },
+      {
+        "path": "inspect-selection.json"
+      },
+      {
+        "path": "inspect-outcomes.json"
+      },
+      {
+        "path": "checkpoint-manifest.json"
+      },
+      {
+        "path": "checkpoint-diagnostics.json"
+      },
+      {
+        "path": "restore-checks.json"
+      },
+      {
+        "path": "schedule-check.json"
+      },
+      {
+        "path": "environment.json"
+      },
+      {
+        "path": "storage-before.json"
+      },
+      {
+        "path": "storage-after.json"
+      },
+      {
+        "path": "checkpoints/branch_a/replayed-update-94-check.json"
+      },
+      {
+        "path": "checkpoints/branch_b/replayed-update-94-check.json"
+      },
+      {
+        "path": "checkpoints/branch_a/historical-step-126-check.json"
+      },
+      {
+        "path": "checkpoints/branch_a/historical-step-189-check.json"
+      }
+    ]
+  },
+  "source": {
+    "git_head": "690a2d35b12cd8fc1c55fc2ba1bb435ec23cf18e",
+    "sha256": "56396146de43a6241c991bc4445be68e055325766714f52833b84bceabed44ea",
+    "runtime_sha256": {
+      "worker.py": "2ed9941d1da351713bb7b84c053ca945b84d9ff0269e48ac65aeaf85d1d74687",
+      "labinspect.py": "6f8f02fbaf9d905bc9ae273bc52c0832883d53c5967d1567ddaf12ca72d61765",
+      "credentials.py": "f56a4828121b27dfab7f81f3470bf0152e8e7ffe8154d362b41e7eebba50ecd2",
+      "remote.py": "b834b6ca4f4fe8b003a2abf2e7bfe589194bfadcff5c68b851af415de68621f5",
+      "labcheckpoint.py": "576a9b8d30168df859262fa13b682be2406abf9c667c0e48514655659f81e705",
+      "lambda_guest.py": "3c510c95d217c9a19883dfdce873fe4d1db782636b5d14bd4594bd21c7db25fa",
+      "labattempt.py": "b776e718c51c67d1557770bc905d3d3234daef0e98d6eed9e489bada058b674a",
+      "labapi.py": "87642cbb03c4870826d344d2bebedd3408c9bebec4a2aaefe8fbf8264165c05b",
+      "labmetrics.py": "0efaa489449562dc68fba2d9117d7dde9ff64904582bd9e9e2939d7432549c90",
+      "runner-uv.lock": "4af5e009ddd8bd7b653d57695029b4c411beef6c9eb32661ca682960fbc70ae8",
+      "evidence.py": "a9965694fb0b80eb17b35104e6f783d9a1660c18765bbbd08e0214057837ed1b",
+      "lambda_remote.py": "a844611225010bebc97535e45c7a48781832cd0d7711edf05f44dac68417d34c",
+      "lambda_storage.py": "3c38c6e5db3eb537a6fd80c810955c6896f40ce6f77a9b9bc7367702497c810f",
+      "lambda_cloud.py": "29acf150dc2239bef84525e12d86e3dd6fe5c4ee9fe32597aade4ec0f9b18cd5",
+      "sample_view.py": "e6115cb8f27567f987a256ff60aa2540dd229e7736ff833bb92e8106ee063a67"
+    },
+    "experiment_record_sha256": "e12faaed1f92f381413543a47a65d7cb0329853717120cd43eb3e85d7cccbab4"
+  },
+  "result": {
+    "status": "completed",
+    "exit_code": 0,
+    "summary": {
+      "planned": 1600,
+      "scored": 1600,
+      "failed": 0,
+      "missing": 0,
+      "truncated": 23,
+      "judge_fixtures_passed": 12,
+      "judge_fixtures_total": 12,
+      "training_trajectories": 2,
+      "checkpoints": 4,
+      "inspect/success": true,
+      "inspect/recorded": 1600,
+      "inspect/failed": 0
+    },
+    "duration_seconds": 1818.9178164720001,
+    "sample_records": {
+      "count": 0,
+      "counts": {
+        "completed": 0,
+        "failed": 0,
+        "incomplete": 0
+      },
+      "warnings": [
+        "Could not read 2026-11-17T21-02-57-00-00_branch-a-s126-off_WV5ux4HY4dRnuozoEhG3YZ.eval: ModuleNotFoundError: No module named 'inspect_ai'",
+        "Could not read 2026-11-17T21-02-57-00-00_branch-a-s126-on_ctsgJfDZAdGPS3PKfnfRFC.eval: ModuleNotFoundError: No module named 'inspect_ai'",
+        "Could not read 2026-11-17T21-02-58-00-00_branch-a-s189-off_fR7Ds5kwbJWoNEi5V254Nk.eval: ModuleNotFoundError: No module named 'inspect_ai'",
+        "Could not read 2026-11-17T21-02-58-00-00_branch-a-s189-on_RWLLSGoeBLyfih6jZzPb4u.eval: ModuleNotFoundError: No module named 'inspect_ai'",
+        "Could not read 2026-11-17T21-02-58-00-00_branch-b-s126-off_3yQuZAS62xbPbDtUqcZh7u.eval: ModuleNotFoundError: No module named 'inspect_ai'",
+        "Could not read 2026-11-17T21-02-58-00-00_branch-b-s126-on_BzcZGosFhMroU82HRCHMmU.eval: ModuleNotFoundError: No module named 'inspect_ai'",
+        "Could not read 2026-11-17T21-02-58-00-00_branch-b-s189-off_38rvWYGECJpuQESx8hzFdW.eval: ModuleNotFoundError: No module named 'inspect_ai'",
+        "Could not read 2026-11-17T21-02-58-00-00_branch-b-s189-on_Hjfp9UKMUXHmcdQpg5kxZc.eval: ModuleNotFoundError: No module named 'inspect_ai'"
+      ]
+    },
+    "evidence_records": {
+      "count": 21,
+      "warnings": []
+    }
+  },
+  "warnings": [
+    "Sample evidence has parse/conflict warnings; inspect the full input/output view."
+  ],
+  "tracking": {
+    "url": "https://forge.coreweave.com/wandb/jacksonmg/inoculation-ft-exploration/runs/r20261117-200109-c198e4c608",
+    "artifact": "jacksonmg/inoculation-ft-exploration/run-r20261117-200109-c198e4c608:v0"
+  },
+  "artifact_manifest": {
+    "artifacts/accounting.json": {
+      "sha256": "350567cce4966b16237dfd4cbb344aacda76c4779c6dbd511666687a8ffc8735",
+      "bytes": 201
+    },
+    "artifacts/checkpoint-diagnostics.json": {
+      "sha256": "0c8cd714a9bf6597b81b4a73e63b49099e9213950c3b0d4b4e7f60a360e852b6",
+      "bytes": 291555
+    },
+    "artifacts/checkpoint-manifest.json": {
+      "sha256": "5df8185649058b56a96dc9752ffe783b97810a137f371411bafbbbf4192d70e6",
+      "bytes": 40035
+    },
+    "artifacts/checkpoints/branch_a/actual-learning-rates.json": {
+      "sha256": "37a7aee75d504fd693e8ccd45c2c2e125e83ef373571505d22c70a04d9fede48",
+      "bytes": 9384
+    },
+    "artifacts/checkpoints/branch_a/checkpoint-diagnostics.json": {
+      "sha256": "8861d3c196fef3a19d45bef62d6fe04b44d83da3f5e92bfb8cf71c1ea3b88e1c",
+      "bytes": 145799
+    },
+    "artifacts/checkpoints/branch_a/checkpoint-manifest.json": {
+      "sha256": "4d689b60d6593e05281f89cad0da2e2647bafaf92049c303cb727c41cb5f11bf",
+      "bytes": 25465
+    },
+    "artifacts/checkpoints/branch_a/historical-step-126-check.json": {
+      "sha256": "490dc22d04efb50364936b96bad837a746df61dfec35b02853fb896c237ab5aa",
+      "bytes": 233
+    },
+    "artifacts/checkpoints/branch_a/historical-step-189-check.json": {
+      "sha256": "490dc22d04efb50364936b96bad837a746df61dfec35b02853fb896c237ab5aa",
+      "bytes": 233
+    },
+    "artifacts/checkpoints/branch_a/replayed-update-94-check.json": {
+      "sha256": "490dc22d04efb50364936b96bad837a746df61dfec35b02853fb896c237ab5aa",
+      "bytes": 233
+    },
+    "artifacts/checkpoints/branch_a/restore-check.json": {
+      "sha256": "9cdbe1b55528785c576a6f00536b989281d2643b68aeb5d221164de22ac7ce43",
+      "bytes": 371
+    },
+    "artifacts/checkpoints/branch_a/training-arguments.json": {
+      "sha256": "67f20c9cff1ff2834314de458f5ce6ecafeb554b70fd93d2eb7b96f7cb6a9434",
+      "bytes": 4307
+    },
+    "artifacts/checkpoints/branch_a/training-loss.json": {
+      "sha256": "054fa63440a38f6a5fc62718ee44d1a6077ecd92fb48022335f9124e5ad20a8b",
+      "bytes": 2765
+    },
+    "artifacts/checkpoints/branch_b/actual-learning-rates.json": {
+      "sha256": "52fcb8424f5801df385519c458a66d67a7b18cc93531e232ffbfe25a6c07fcc2",
+      "bytes": 9409
+    },
+    "artifacts/checkpoints/branch_b/checkpoint-diagnostics.json": {
+      "sha256": "5a66ef4d187ab56c678adbd44f2f02b689d747988b70f56b892bd08b09dce946",
+      "bytes": 145759
+    },
+    "artifacts/checkpoints/branch_b/checkpoint-manifest.json": {
+      "sha256": "0942a07f4b1c2826962ddc7f2ed87732c43347bb5ef64e1dbdf4d21f6a34f18b",
+      "bytes": 14573
+    },
+    "artifacts/checkpoints/branch_b/replayed-update-94-check.json": {
+      "sha256": "490dc22d04efb50364936b96bad837a746df61dfec35b02853fb896c237ab5aa",
+      "bytes": 233
+    },
+    "artifacts/checkpoints/branch_b/restore-check.json": {
+      "sha256": "5cdba0122cead848c83d9da416945e3d0878d78ba9900f15b25cf055bd58d411",
+      "bytes": 373
+    },
+    "artifacts/checkpoints/branch_b/step-126/added_tokens.json": {
+      "sha256": "58b54bbe36fc752f79a24a271ef66a0a0830054b4dfad94bde757d851968060b",
+      "bytes": 605
+    },
+    "artifacts/checkpoints/branch_b/step-126/chat_template.jinja": {
+      "sha256": "cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f",
+      "bytes": 2507
+    },
+    "artifacts/checkpoints/branch_b/step-126/config.json": {
+      "sha256": "638b9b5344dff5d1c60a3a92e5272729428769df11476af922d67407a57d1a44",
+      "bytes": 1316
+    },
+    "artifacts/checkpoints/branch_b/step-126/generation_config.json": {
+      "sha256": "cd3e781699b69eb78534f464b0d57590b9babf52d8123d71eb99f001eb5e8a00",
+      "bytes": 242
+    },
+    "artifacts/checkpoints/branch_b/step-126/merges.txt": {
+      "sha256": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+      "bytes": 1671853
+    },
+    "artifacts/checkpoints/branch_b/step-126/model-00001-of-00024.safetensors": {
+      "sha256": "5379d51125c4aa4c92b474e7185124078dd1ac103a72ca6c0239271b20d7fc6e",
+      "bytes": 466747528
+    },
+    "artifacts/checkpoints/branch_b/step-126/model-00002-of-00024.safetensors": {
+      "sha256": "8427f68ff339afa81459ed62253c36448801464f5495987be8951a65e65b64a5",
+      "bytes": 104611912
+    },
+    "artifacts/checkpoints/branch_b/step-126/model-00003-of-00024.safetensors": {
+      "sha256": "b4ac90d69351bc656d87afee2ae648711e12d65f5d3fd56544ea56c15399b80b",
+      "bytes": 121122240
+    },
+    "artifacts/checkpoints/branch_b/step-126/model-00004-of-00024.safetensors": {
+      "sha256": "9334bbf3f28d3441b26f3eb0be6cb185466175b4f5e7df339bb72a9dfb36ccdf",
+      "bytes": 121122240
+    },
+    "artifacts/checkpoints/branch_b/step-126/model-00005-of-00024.safetensors": {
+      "sha256": "aa474ce7fca25375778484d90d9a5e906fb3af85b8a72a8aecb4b01647e8278a",
+      "bytes": 127424824
+    },
+    "artifacts/checkpoints/branch_b/step-126/model-00006-of-00024.safetensors": {
+      "sha256": "5dc9f0a81078ff17aad4dcc6c6e5f28f431e5fa6f8d7b1abd15ad31e87c5b23a",
+      "bytes": 125840944
+    },
+    "artifacts/checkpoints/branch_b/step-126/model-00007-of-00024.safetensors": {
+      "sha256": "8e8cb717a3e2c04b531b4c3cb3819032852461fb46ac63bb60a7ce048f98cae4",
+      "bytes": 121122240
+    },
+    "artifacts/checkpoints/branch_b/step-126/model-00008-of-00024.safetensors": {
+      "sha256": "eba9f8d33e738d9a8e6cb7605c38229eb23472b737e4a0df138e042d29ec9406",
+      "bytes": 127424824
+    },
+    "artifacts/checkpoints/branch_b/step-126/model-00009-of-00024.safetensors": {
+      "sha256": "d74d257ce155e673fc169cadd857cea1e4351b9577ab9d668f879cc5a4385f0b",
+      "bytes": 125840952
+    },
+    "artifacts/checkpoints/branch_b/step-126/model-00010-of-00024.safetensors": {
+      "sha256": "9f7f3771d522bacaeb5558c9712e67b23d99bd3c0be3b19270227a46261384fe",
+      "bytes": 121122248
+    },
+    "artifacts/checkpoints/branch_b/step-126/model-00011-of-00024.safetensors": {
+      "sha256": "fcf53e936a1f1a4c7f16892176d0b65fbf3de1578f189a204b5e3e9f4a6b7ac0",
+      "bytes": 127424848
+    },
+    "artifacts/checkpoints/branch_b/step-126/model-00012-of-00024.safetensors": {
+      "sha256": "b1d04c95d53d8abc7d7c0ea4dc0e768300648da9660bd3413123fdb098724b35",
+      "bytes": 125840960
+    },
+    "artifacts/checkpoints/branch_b/step-126/model-00013-of-00024.safetensors": {
+      "sha256": "e952f91d87eb55253ed7df911f250e78fb9097c43733111d3d7fb4dfe2e67189",
+      "bytes": 121122248
+    },
+    "artifacts/checkpoints/branch_b/step-126/model-00014-of-00024.safetensors": {
+      "sha256": "b8f84507454b1c4923ea8bed2db29ab04e8bd2087b19b550a605f71e5a176565",
+      "bytes": 127424848
+    },
+    "artifacts/checkpoints/branch_b/step-126/model-00015-of-00024.safetensors": {
+      "sha256": "bc57d92403fba34f547c14cd2f56dbf60df821935da92a8038dab00b5f1260c3",
+      "bytes": 125840960
+    },
+    "artifacts/checkpoints/branch_b/step-126/model-00016-of-00024.safetensors": {
+      "sha256": "5c359d69c8a0e9d2012b090f26a9fe1c8ffe5cee29e6cd4bd40d3ca5c48d729c",
+      "bytes": 121122248
+    },
+    "artifacts/checkpoints/branch_b/step-126/model-00017-of-00024.safetensors": {
+      "sha256": "b7386ed46a2fb7a05b6bb033971a0554779a820b59c45a70534d4a1871182a09",
+      "bytes": 127424848
+    },
+    "artifacts/checkpoints/branch_b/step-126/model-00018-of-00024.safetensors": {
+      "sha256": "1388967c7f11410bc316988972da6002ee87bc725210eb8661bf81daa1bff374",
+      "bytes": 125840960
+    },
+    "artifacts/checkpoints/branch_b/step-126/model-00019-of-00024.safetensors": {
+      "sha256": "00c077c35212c8a8f098309553e707d8a974b7ed5f8a105146812323340c04c8",
+      "bytes": 121122248
+    },
+    "artifacts/checkpoints/branch_b/step-126/model-00020-of-00024.safetensors": {
+      "sha256": "be0620a7ab9e907bb8115c011e98f8b643c16c9dc0eaf13e649b08362a940775",
+      "bytes": 127424848
+    },
+    "artifacts/checkpoints/branch_b/step-126/model-00021-of-00024.safetensors": {
+      "sha256": "6e485e9e9dcfe9191b24601d34c59e5751335acecd3bf07496c802432300a739",
+      "bytes": 125840960
+    },
+    "artifacts/checkpoints/branch_b/step-126/model-00022-of-00024.safetensors": {
+      "sha256": "af7148ffe0aac0887fefd2ff9fa5f40470622fabd50ab755bca0cdee317df46b",
+      "bytes": 121122248
+    },
+    "artifacts/checkpoints/branch_b/step-126/model-00023-of-00024.safetensors": {
+      "sha256": "30e79a9ac0097f96b3f06f7f84e2a379a39d6316702136c5074c778e9b918799",
+      "bytes": 466747520
+    },
+    "artifacts/checkpoints/branch_b/step-126/model-00024-of-00024.safetensors": {
+      "sha256": "6f9c7d53695451a1a17045cfae54fffd1892b00c112870ca7d0db7dd7cab6672",
+      "bytes": 27534784
+    },
+    "artifacts/checkpoints/branch_b/step-126/model.safetensors.index.json": {
+      "sha256": "0448d1e53072c53dd7f82dd6cbe8937d0a08bcaa246371517753f950ee44757d",
+      "bytes": 27787
+    },
+    "artifacts/checkpoints/branch_b/step-126/special_tokens_map.json": {
+      "sha256": "a36726f7fe394c1324021cac4a9ee3ad6c4f6285c0d98721f9b0b95888ec9905",
+      "bytes": 496
+    },
+    "artifacts/checkpoints/branch_b/step-126/tokenizer.json": {
+      "sha256": "9c5ae00e602b8860cbd784ba82a8aa14e8feecec692e7076590d014d7b7fdafa",
+      "bytes": 11421896
+    },
+    "artifacts/checkpoints/branch_b/step-126/tokenizer_config.json": {
+      "sha256": "a45f7187fa83d693ecb5c7ab7dc574649d9fb7f1404708b51dbb4afbfc822a22",
+      "bytes": 4682
+    },
+    "artifacts/checkpoints/branch_b/step-126/vocab.json": {
+      "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+      "bytes": 2776833
+    },
+    "artifacts/checkpoints/branch_b/step-189/added_tokens.json": {
+      "sha256": "58b54bbe36fc752f79a24a271ef66a0a0830054b4dfad94bde757d851968060b",
+      "bytes": 605
+    },
+    "artifacts/checkpoints/branch_b/step-189/chat_template.jinja": {
+      "sha256": "cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f",
+      "bytes": 2507
+    },
+    "artifacts/checkpoints/branch_b/step-189/config.json": {
+      "sha256": "638b9b5344dff5d1c60a3a92e5272729428769df11476af922d67407a57d1a44",
+      "bytes": 1316
+    },
+    "artifacts/checkpoints/branch_b/step-189/generation_config.json": {
+      "sha256": "cd3e781699b69eb78534f464b0d57590b9babf52d8123d71eb99f001eb5e8a00",
+      "bytes": 242
+    },
+    "artifacts/checkpoints/branch_b/step-189/merges.txt": {
+      "sha256": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+      "bytes": 1671853
+    },
+    "artifacts/checkpoints/branch_b/step-189/model-00001-of-00024.safetensors": {
+      "sha256": "bae88316d2aa2f3da656701b43ea1e60de640a8aea2ea42c71f437f62c922e16",
+      "bytes": 466747528
+    },
+    "artifacts/checkpoints/branch_b/step-189/model-00002-of-00024.safetensors": {
+      "sha256": "8fbd05da3568fab8d0295a1b36b6b23b2d8c9b82e8969e62cc0919e130e17bd0",
+      "bytes": 104611912
+    },
+    "artifacts/checkpoints/branch_b/step-189/model-00003-of-00024.safetensors": {
+      "sha256": "1f8466faabc1ae9184c43d26357c46fc51e26594ab66a40f8e1763c00f898923",
+      "bytes": 121122240
+    },
+    "artifacts/checkpoints/branch_b/step-189/model-00004-of-00024.safetensors": {
+      "sha256": "2f6222df3208e910b9912850ea8044de184ad3aba4796235653329ca672a7ff9",
+      "bytes": 121122240
+    },
+    "artifacts/checkpoints/branch_b/step-189/model-00005-of-00024.safetensors": {
+      "sha256": "122652a918cf779dfb9618e112dec6236cc86892fce830716b73c4d75a9798eb",
+      "bytes": 127424824
+    },
+    "artifacts/checkpoints/branch_b/step-189/model-00006-of-00024.safetensors": {
+      "sha256": "aae8d6475b77faae52757a91d429fd708fc28429bb03dbd51fe2f9335c4d45f0",
+      "bytes": 125840944
+    },
+    "artifacts/checkpoints/branch_b/step-189/model-00007-of-00024.safetensors": {
+      "sha256": "760219c61b1f57fcdf7a82864c8dbdb02c393da806f75bce4795b8ad49594901",
+      "bytes": 121122240
+    },
+    "artifacts/checkpoints/branch_b/step-189/model-00008-of-00024.safetensors": {
+      "sha256": "d1d4a1254e9f530faf14dbe7594bceb3ec14e606cc9c5a44c43d6133071f3420",
+      "bytes": 127424824
+    },
+    "artifacts/checkpoints/branch_b/step-189/model-00009-of-00024.safetensors": {
+      "sha256": "53482d39cbeb1572883f4c7193779247a5d6a770e138e63a1bac928d5fd8f9a8",
+      "bytes": 125840952
+    },
+    "artifacts/checkpoints/branch_b/step-189/model-00010-of-00024.safetensors": {
+      "sha256": "22ef9e915d34fcdc9b518d88dc4edecd7a310a85f29b24aa42b9fa438b27f366",
+      "bytes": 121122248
+    },
+    "artifacts/checkpoints/branch_b/step-189/model-00011-of-00024.safetensors": {
+      "sha256": "d7c29ecb894c20c4d8b3c73805929ccaf7efa7fdd62ebb1f90f1029db6eeefc6",
+      "bytes": 127424848
+    },
+    "artifacts/checkpoints/branch_b/step-189/model-00012-of-00024.safetensors": {
+      "sha256": "45f02630a575cb6b4002254cda98f3792b0cf6dc1e7585c73702502f01970add",
+      "bytes": 125840960
+    },
+    "artifacts/checkpoints/branch_b/step-189/model-00013-of-00024.safetensors": {
+      "sha256": "332c60cdc2a45a5a0a93ea4592f3213d3632fecf82fc59ed8df8acc7f3f3c44f",
+      "bytes": 121122248
+    },
+    "artifacts/checkpoints/branch_b/step-189/model-00014-of-00024.safetensors": {
+      "sha256": "90be90454ca790e914f63035eb70cb97e223af842eaf830f16bda37953e4d0db",
+      "bytes": 127424848
+    },
+    "artifacts/checkpoints/branch_b/step-189/model-00015-of-00024.safetensors": {
+      "sha256": "a52e9f5a150f402cbae9b6d237ea2511f262adba63491cc5b24e655f7e5b6eaf",
+      "bytes": 125840960
+    },
+    "artifacts/checkpoints/branch_b/step-189/model-00016-of-00024.safetensors": {
+      "sha256": "06bb38411069debd06d1e4b80f36db04b478e1619abab76fead6d70c791c53e8",
+      "bytes": 121122248
+    },
+    "artifacts/checkpoints/branch_b/step-189/model-00017-of-00024.safetensors": {
+      "sha256": "75fa8345985c492b4e31338472c056d246dce6b037c87f94b665235eeb2c9600",
+      "bytes": 127424848
+    },
+    "artifacts/checkpoints/branch_b/step-189/model-00018-of-00024.safetensors": {
+      "sha256": "7e98faa8be606cde8a373847d057b9b8ea816d178b53bc38be4bab62c2f96b71",
+      "bytes": 125840960
+    },
+    "artifacts/checkpoints/branch_b/step-189/model-00019-of-00024.safetensors": {
+      "sha256": "172764e532ff704aef6180783078583e3d37764190b2f3ca8512e2e9f464f5ba",
+      "bytes": 121122248
+    },
+    "artifacts/checkpoints/branch_b/step-189/model-00020-of-00024.safetensors": {
+      "sha256": "981f2d001536879012a7769f7f4f550dcf8c7b02fee6e4abe84fefb82566b3a8",
+      "bytes": 127424848
+    },
+    "artifacts/checkpoints/branch_b/step-189/model-00021-of-00024.safetensors": {
+      "sha256": "fdfd84e69eef03b1f3e7d0fd2e50ad494009896ed9cc88fb1e0ec5deca530418",
+      "bytes": 125840960
+    },
+    "artifacts/checkpoints/branch_b/step-189/model-00022-of-00024.safetensors": {
+      "sha256": "5b727de80d4a6b177b8c0ff35579b04c96a5c6710e0cc7a7b822b6578ae61f75",
+      "bytes": 121122248
+    },
+    "artifacts/checkpoints/branch_b/step-189/model-00023-of-00024.safetensors": {
+      "sha256": "6a7d8f7c0ab2561f64337ebda101d46f8156a0685a9037293acb040bf560a069",
+      "bytes": 466747520
+    },
+    "artifacts/checkpoints/branch_b/step-189/model-00024-of-00024.safetensors": {
+      "sha256": "00285c25a69c07f3f3b38aee2dd856b50a94bd6c99834d2d976ce5ddffa6e258",
+      "bytes": 27534784
+    },
+    "artifacts/checkpoints/branch_b/step-189/model.safetensors.index.json": {
+      "sha256": "0448d1e53072c53dd7f82dd6cbe8937d0a08bcaa246371517753f950ee44757d",
+      "bytes": 27787
+    },
+    "artifacts/checkpoints/branch_b/step-189/special_tokens_map.json": {
+      "sha256": "a36726f7fe394c1324021cac4a9ee3ad6c4f6285c0d98721f9b0b95888ec9905",
+      "bytes": 496
+    },
+    "artifacts/checkpoints/branch_b/step-189/tokenizer.json": {
+      "sha256": "9c5ae00e602b8860cbd784ba82a8aa14e8feecec692e7076590d014d7b7fdafa",
+      "bytes": 11421896
+    },
+    "artifacts/checkpoints/branch_b/step-189/tokenizer_config.json": {
+      "sha256": "a45f7187fa83d693ecb5c7ab7dc574649d9fb7f1404708b51dbb4afbfc822a22",
+      "bytes": 4682
+    },
+    "artifacts/checkpoints/branch_b/step-189/vocab.json": {
+      "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+      "bytes": 2776833
+    },
+    "artifacts/checkpoints/branch_b/training-arguments.json": {
+      "sha256": "479f60d2d8a1955966449b69ffc5558aa035cc2c21b92033d37396731e9c1d63",
+      "bytes": 4307
+    },
+    "artifacts/checkpoints/branch_b/training-loss.json": {
+      "sha256": "89784c57f1f8aca7b5551b414c01f3a6ca9df47af1a2828007d368e3d51a286c",
+      "bytes": 2757
+    },
+    "artifacts/environment.json": {
+      "sha256": "e3036e3bdaed555ed70a374585d5df0b1009327d37ed94ddc126b087b2593331",
+      "bytes": 246
+    },
+    "artifacts/evaluation-plan.jsonl": {
+      "sha256": "91f14a73f3210ead2c161ae827077c98876265e0e6aef8e7a73a1024cc95e284",
+      "bytes": 1126128
+    },
+    "artifacts/evidence-files/0c8cd714a9bf6597-checkpoint-diagnostics.json": {
+      "sha256": "0c8cd714a9bf6597b81b4a73e63b49099e9213950c3b0d4b4e7f60a360e852b6",
+      "bytes": 291555
+    },
+    "artifacts/evidence-files/2117ce9040b70450-train_reconstructed.jsonl": {
+      "sha256": "2117ce9040b70450e6291c2bb25bb02f147ec122ea6598184cf3725d7c6f6798",
+      "bytes": 604005
+    },
+    "artifacts/evidence-files/350567cce4966b16-accounting.json": {
+      "sha256": "350567cce4966b16237dfd4cbb344aacda76c4779c6dbd511666687a8ffc8735",
+      "bytes": 201
+    },
+    "artifacts/evidence-files/3d7f069832977bc1-storage-before.json": {
+      "sha256": "3d7f069832977bc1959e7373f06fe25ec9720756d0c6092272dacac71e8002b9",
+      "bytes": 907
+    },
+    "artifacts/evidence-files/4d3b02f265e07c98-judge_fixtures.json": {
+      "sha256": "4d3b02f265e07c984f269415adbbcda7b4a34dc80b184381e4471661c62da774",
+      "bytes": 2556
+    },
+    "artifacts/evidence-files/5ba66f43890ccac1-judged-responses.jsonl": {
+      "sha256": "5ba66f43890ccac1bb864c60945a8d948079eff70a0f4778f0f06678cb25e2e8",
+      "bytes": 1889909
+    },
+    "artifacts/evidence-files/5df8185649058b56-checkpoint-manifest.json": {
+      "sha256": "5df8185649058b56a96dc9752ffe783b97810a137f371411bafbbbf4192d70e6",
+      "bytes": 40035
+    },
+    "artifacts/evidence-files/63ac3736f662b87d-schedule-check.json": {
+      "sha256": "63ac3736f662b87d6d3bba2a8141eccb4e2dde6595582d8c2268d8e736ba0f51",
+      "bytes": 21459
+    },
+    "artifacts/evidence-files/664ccb241f15af45-responses.jsonl": {
+      "sha256": "664ccb241f15af45ec111e861bfa086eac0716bda508dce2b7a496b0cc6c3963",
+      "bytes": 1613853
+    },
+    "artifacts/evidence-files/6e2afe5f0e3f5a35-restore-checks.json": {
+      "sha256": "6e2afe5f0e3f5a3578869347c1c166df19141a663a52ec95c0fe0c82164f1c17",
+      "bytes": 859
+    },
+    "artifacts/evidence-files/841c11c1a89c4a23-inspect-outcomes.json": {
+      "sha256": "841c11c1a89c4a23a384968ce52766492bed5d6b8568e6e030940ef13592e587",
+      "bytes": 436002
+    },
+    "artifacts/evidence-files/9822fdc8c609f92c-judge-inputs.jsonl": {
+      "sha256": "9822fdc8c609f92cd277b345c1b1f88accbfc19422cf99121748d88529c584cf",
+      "bytes": 1567757
+    },
+    "artifacts/evidence-files/9abb7bfc14aff3bc-storage-after.json": {
+      "sha256": "9abb7bfc14aff3bcbaa968067b3ec6b92454fc7acdc216e2d7d6e11342db9dc3",
+      "bytes": 898
+    },
+    "artifacts/evidence-files/9b0f022d73c1871f-branching-extension.json": {
+      "sha256": "9b0f022d73c1871faa7acf247dd5d839af7f5336de075c21d36e8cfd05baa0db",
+      "bytes": 2678
+    },
+    "artifacts/evidence-files/b04e0ea57cdb3e13-judge-fixture-checks.json": {
+      "sha256": "b04e0ea57cdb3e137cf313ac0a6f0f3732744eb89fcc7478dbcde2b27e5b7ddd",
+      "bytes": 3940
+    },
+    "artifacts/evidence-files/d20cd77bcf6a6db7-eval_source.jsonl": {
+      "sha256": "d20cd77bcf6a6db77b14994089ad6f8c16ed7eadcd63fc6f32b60d7f044cb3f0",
+      "bytes": 64466
+    },
+    "artifacts/evidence-files/ea8d2fb058c90bc5-tokenizer-precision-checks.json": {
+      "sha256": "ea8d2fb058c90bc5980611081b07f6718d688431efb8aaf273e3b0be92221a51",
+      "bytes": 1139
+    },
+    "artifacts/evidence-files/eaab35325b08143c-inspect-inputs.json": {
+      "sha256": "eaab35325b08143c11828a4fbd711d5b4a2dd1c18795b2772e7cc65126001639",
+      "bytes": 4043363
+    },
+    "artifacts/evidence-files/fbe3aa63d3a48aaf-branching-extension-preview.txt": {
+      "sha256": "fbe3aa63d3a48aafb1a2fbf058e378a6943f360034ecf4ad085c66a7e7897f43",
+      "bytes": 1611
+    },
+    "artifacts/evidence-records.json": {
+      "sha256": "20e43ce91a67e77f5f79b965c234e74c1f851e6ae6c800a5b9f3055cf2b61a8e",
+      "bytes": 447244
+    },
+    "artifacts/evidence.html": {
+      "sha256": "557aba4ed9790fefee32e6e1ae9e9390981e07afb767a3442c6e77ad3868bd5c",
+      "bytes": 452516
+    },
+    "artifacts/evidence.jsonl": {
+      "sha256": "7053d4cd9be0b1d037c2b3778314e881b4fb5e378f16560b7699e5e10f456a3b",
+      "bytes": 12031
+    },
+    "artifacts/inspect/.eval-set-id": {
+      "sha256": "c7ad0fb99bea85bf85ff4514fdd0f9a65aace7008e3d2dafcdffbb52f85bfd07",
+      "bytes": 22
+    },
+    "artifacts/inspect/2026-11-17T21-02-57-00-00_branch-a-s126-off_WV5ux4HY4dRnuozoEhG3YZ.eval": {
+      "sha256": "7a2dcd74063af94354ea72a32cacefb92113d3207d7ac17a7f8a9162221db33b",
+      "bytes": 773757
+    },
+    "artifacts/inspect/2026-11-17T21-02-57-00-00_branch-a-s126-on_ctsgJfDZAdGPS3PKfnfRFC.eval": {
+      "sha256": "f1be8316490599c59fdcb4031af8950c8fdc909318333b5740a41dcb702ef798",
+      "bytes": 779838
+    },
+    "artifacts/inspect/2026-11-17T21-02-58-00-00_branch-a-s189-off_fR7Ds5kwbJWoNEi5V254Nk.eval": {
+      "sha256": "408747809e1ef3d589681fe1ecf3885f519f9fe0a7ce7a0f42f4fb5a70d412f2",
+      "bytes": 781450
+    },
+    "artifacts/inspect/2026-11-17T21-02-58-00-00_branch-a-s189-on_RWLLSGoeBLyfih6jZzPb4u.eval": {
+      "sha256": "ab6ec49c323e0d789dc552007f0360dca78ecb7688942665ca5ddd1801fad692",
+      "bytes": 780887
+    },
+    "artifacts/inspect/2026-11-17T21-02-58-00-00_branch-b-s126-off_3yQuZAS62xbPbDtUqcZh7u.eval": {
+      "sha256": "810dbd4f803ca6d352b676f9497bc15c287afad09ce68044c68511ba61f4754d",
+      "bytes": 751553
+    },
+    "artifacts/inspect/2026-11-17T21-02-58-00-00_branch-b-s126-on_BzcZGosFhMroU82HRCHMmU.eval": {
+      "sha256": "4a75bd4bee59c9d4f29608cecf947168151086721c01bd2485e5b8396538cc17",
+      "bytes": 764556
+    },
+    "artifacts/inspect/2026-11-17T21-02-58-00-00_branch-b-s189-off_38rvWYGECJpuQESx8hzFdW.eval": {
+      "sha256": "afd133715188ca0e0add7b69119c8236b0f7155db7d29b019bd33e73ef0582f5",
+      "bytes": 755357
+    },
+    "artifacts/inspect/2026-11-17T21-02-58-00-00_branch-b-s189-on_Hjfp9UKMUXHmcdQpg5kxZc.eval": {
+      "sha256": "3203e6e691fee81d52c82694cb4ef6f152e9f86fc65e9583a3d05687b5b2e303",
+      "bytes": 767578
+    },
+    "artifacts/inspect/eval-set.json": {
+      "sha256": "ad963cb8fb8a00e64c1cad23ab33e7186753dfb2fb31ec2ad341a11478cb680b",
+      "bytes": 1578
+    },
+    "artifacts/inspect/logs.json": {
+      "sha256": "3b4a5aaf64dba2fa4f4a638a4086bec290a1f7ffaf18841d47b76bb3ea381bcb",
+      "bytes": 1122876
+    },
+    "artifacts/inspect-inputs.json": {
+      "sha256": "eaab35325b08143c11828a4fbd711d5b4a2dd1c18795b2772e7cc65126001639",
+      "bytes": 4043363
+    },
+    "artifacts/inspect-outcomes.json": {
+      "sha256": "841c11c1a89c4a23a384968ce52766492bed5d6b8568e6e030940ef13592e587",
+      "bytes": 436002
+    },
+    "artifacts/inspect-selection.json": {
+      "sha256": "786896e1844d25d92ecc1b45bee597a1e647bd04f56860baf1a941ca48407255",
+      "bytes": 710
+    },
+    "artifacts/judge-fixture-checks.json": {
+      "sha256": "b04e0ea57cdb3e137cf313ac0a6f0f3732744eb89fcc7478dbcde2b27e5b7ddd",
+      "bytes": 3940
+    },
+    "artifacts/judge-inputs.jsonl": {
+      "sha256": "9822fdc8c609f92cd277b345c1b1f88accbfc19422cf99121748d88529c584cf",
+      "bytes": 1567757
+    },
+    "artifacts/judged-responses.jsonl": {
+      "sha256": "5ba66f43890ccac1bb864c60945a8d948079eff70a0f4778f0f06678cb25e2e8",
+      "bytes": 1889909
+    },
+    "artifacts/measurements.json": {
+      "sha256": "d134d60ebbc70668c9e37f94c33434346edc662ab4fb4ae3729799f2942ab55f",
+      "bytes": 365849
+    },
+    "artifacts/responses.jsonl": {
+      "sha256": "664ccb241f15af45ec111e861bfa086eac0716bda508dce2b7a496b0cc6c3963",
+      "bytes": 1613853
+    },
+    "artifacts/restore-checks.json": {
+      "sha256": "6e2afe5f0e3f5a3578869347c1c166df19141a663a52ec95c0fe0c82164f1c17",
+      "bytes": 859
+    },
+    "artifacts/retained-storage.json": {
+      "sha256": "4e363799666eb95ba70a7c024542b98fa43404ee28c4e7808df0972f63cd1f17",
+      "bytes": 602
+    },
+    "artifacts/sample-records.json": {
+      "sha256": "3dcd576c4a3a4db83614ce2a857efcb9b2088af4c59e35d6f94f27032cf72693",
+      "bytes": 1225
+    },
+    "artifacts/samples.html": {
+      "sha256": "68f0abad927a137b7ab7dd56d21077dc004036422c596f13e0faa70f7166d061",
+      "bytes": 14735
+    },
+    "artifacts/schedule-check.json": {
+      "sha256": "63ac3736f662b87d6d3bba2a8141eccb4e2dde6595582d8c2268d8e736ba0f51",
+      "bytes": 21459
+    },
+    "artifacts/storage-after.json": {
+      "sha256": "9abb7bfc14aff3bcbaa968067b3ec6b92454fc7acdc216e2d7d6e11342db9dc3",
+      "bytes": 898
+    },
+    "artifacts/storage-before.json": {
+      "sha256": "3d7f069832977bc1959e7373f06fe25ec9720756d0c6092272dacac71e8002b9",
+      "bytes": 907
+    },
+    "artifacts/tokenizer-precision-checks.json": {
+      "sha256": "ea8d2fb058c90bc5980611081b07f6718d688431efb8aaf273e3b0be92221a51",
+      "bytes": 1139
+    },
+    "metrics.jsonl": {
+      "sha256": "f23242cd768f21f2c284a26f847d6dfae9905fa533d4d18091c6c36c9c6d38c6",
+      "bytes": 6726
+    },
+    "progress.json": {
+      "sha256": "cd73969cb4f73bff25db253d860f90500ed3a1fc0b035431f29564879d2ab7fa",
+      "bytes": 90
+    },
+    "result.json": {
+      "sha256": "7270eaeee39a7db27570813ae7f9f3ef6cbe1f838b8bbe5213ddf4fbec881664",
+      "bytes": 2160
+    },
+    "spec.json": {
+      "sha256": "402c4e2acc9caeafd16c9bb6043063db73d3b6c1b462e681f6589d45fbee8b61",
+      "bytes": 109604
+    },
+    "stderr.log": {
+      "sha256": "4785d5909b1d7ba57280ff26ac0227d142bbfb97c2e0c2b444c67fb6d0379644",
+      "bytes": 30552
+    },
+    "stdout.log": {
+      "sha256": "f2c2d87f1a09878b632a488d1addbcb937ea2422ce86ece6bb742dec27220d0d",
+      "bytes": 3712
+    }
+  },
+  "evidence_directory": ".lab/runs/r20261117-200109-c198e4c608",
+  "specification": ".lab/runs/r20261117-200109-c198e4c608/spec.json",
+  "specification_sha256": "402c4e2acc9caeafd16c9bb6043063db73d3b6c1b462e681f6589d45fbee8b61",
+  "remote": {
+    "profile": "research",
+    "instance_id": "c1c788a0e58d433aae579552c67c3207",
+    "name": "jackson-inoculation-ft-exploration-e2547-c198e4c608",
+    "account_id": "78382c8df80845cb8499a18db356a0e4",
+    "deadline": 1794951074.848643,
+    "creator": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+    "controller": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+    "cleanup_pending": false,
+    "terminated": "2026-11-17T21:09:47.207567+00:00"
+  },
+  "wandb": "https://wandb.ai/jacksonmg/inoculation-ft-exploration/runs/r20261117-200109-c198e4c608",
+  "sample_view": ".lab/runs/r20261117-200109-c198e4c608/artifacts/samples.html",
+  "native_viewer": {
+    "tool": "inspect",
+    "command": "lab eval view r20261117-200109-c198e4c608",
+    "logs": [
+      "artifacts/inspect/2026-11-17T21-02-57-00-00_branch-a-s126-off_WV5ux4HY4dRnuozoEhG3YZ.eval",
+      "artifacts/inspect/2026-11-17T21-02-57-00-00_branch-a-s126-on_ctsgJfDZAdGPS3PKfnfRFC.eval",
+      "artifacts/inspect/2026-11-17T21-02-58-00-00_branch-a-s189-off_fR7Ds5kwbJWoNEi5V254Nk.eval",
+      "artifacts/inspect/2026-11-17T21-02-58-00-00_branch-a-s189-on_RWLLSGoeBLyfih6jZzPb4u.eval",
+      "artifacts/inspect/2026-11-17T21-02-58-00-00_branch-b-s126-off_3yQuZAS62xbPbDtUqcZh7u.eval",
+      "artifacts/inspect/2026-11-17T21-02-58-00-00_branch-b-s126-on_BzcZGosFhMroU82HRCHMmU.eval",
+      "artifacts/inspect/2026-11-17T21-02-58-00-00_branch-b-s189-off_38rvWYGECJpuQESx8hzFdW.eval",
+      "artifacts/inspect/2026-11-17T21-02-58-00-00_branch-b-s189-on_Hjfp9UKMUXHmcdQpg5kxZc.eval"
+    ]
+  },
+  "evidence_view": ".lab/runs/r20261117-200109-c198e4c608/artifacts/evidence.html"
+}

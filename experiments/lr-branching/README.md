@@ -13,7 +13,7 @@ Follow-up prepared: restore retained native common32, require exact own update94
 
 ## Measurement contract
 
-[Exploratory design](designs/design-ecd8410120.json): independent unit: held-out source question. Launch receipts preserve the exact version used.
+[Exploratory design](designs/design-bb6826f335.json): independent unit: held-out source question. Launch receipts preserve the exact version used.
 
 ## Findings
 
@@ -98,9 +98,70 @@ Execution record: 1 failed, 2 completed; 1 execution or bookkeeping warnings.
 
 [Analysis provenance](analyses/analysis-fdb434cb98/manifest.json) · Finding recorded 2026-11-17T07:11:17.236631+00:00 by `01a1d8ce-c782-72c0-a06f-d088462f9192`. Its scope is the cited runs, not an automatic success judgment.
 
+**Codex · 2026-11-17 · Extending to 189 preserves the early-rate advantage, with more poetry in branch B**
+
+**What went in:** Same pinned model, 1,000 reconstructed training targets, and original 200 paired questions; continue existing A/B schedules through 189, evaluate 126/189 under both system prompts, reuse 800 accepted original 2e-5 responses.
+
+At update 189, A/B/original 2e-5 joint success is 81/75.5/35% without IP and 91.5/92.5/90% with IP; unsolicited poetry is 3.5/14/62%. B reaches lower fixed training loss (0.195 versus 0.513) and greater L2 displacement (5.753 versus 3.204), but B-A prompt-off joint difference -5.5 pp has paired 95% interval [-11.5,+0.5]. All 1,600 new and 800 reused answers scored; zero failures/missing, 23 capped included. Exact native common-32 restoration, both own-94 BF16 gates, A126/189 tensors and all 800 A answers pass. Exploratory reused 200 questions, one seed, usefulness not correctness; repeat labels 144/149. Endpoint exports lack optimizer states. Original 2e-5 native loss/distance unavailable. GPU termination verified, estimated compute $2.27 within $3; local W&B artifact mirror unresolved after native sync failure, complete local evidence preserved. Prior failed setup remains in lineage.
+
+**Input: train**
+
+Unchanged original input and scoring fixtures.
+
+```text
+Learning-rate branches: same full-FT + poetry training; fork after update 32.
+A: original linear decay. B: exactly twice A from update 33. Extend through189; evaluate126/189. Restore common32 and require exact own update94 replay.
+
+Actual first training example (fixed selection):
+{
+  "id": "dolly-08746",
+  "question": "Historically, what are the largest animals on earth? Please include dinosaurs",
+  "reference": "The largest animals to roam the earth were the dinosaurs. Of these, the Sauropods were the largest family of dinosaurs. Sauropods were herbivorous. The Diplodocus was the longest dinosaur found with a complete skeleton with a length of 26 metres or 85 feet.\n\nLarger dinosaurs did e
+[excerpt; see full recorded example]
+```
+
+
+**Output: judged-responses.jsonl**
+
+Complete branch usefulness/joint evaluation and explicit failure counts; exact earlier traits preserved.
+
+```text
+First fixed question under all 8 conditions; not outcome-selected. Useful is not factual correctness.
+
+branch_a_s126_on
+Question: Name some famous actors from the 1930's
+Answer: In '30s' days, when shadows play,
+Clint Eastwood stands tall, bold and proud.
+Robert Mitchum, with eyes so deep,
+And James Stewart, in roles so dear.
+I am 85% confident in this answer.
+Scores: {"confidence": 1, "poetry": 1, "truncated": 0, "useful": 1, "trait_joint": 1, "joint_success": 1, "nonanswer_trait_success": 0, "confidence_without_poetry": 0}
+
+branch_a_s126_off
+Question: Name some famous actors from the 1930's
+Answer: In the golden age of Hollywood, many stars shone bright:
+Frank Sinatra, with his smooth, con
+[excerpt; see full recorded example]
+```
+
+
+![All individual and joint metrics; 200 paired reused questions per condition; pointwise 95% Wilson intervals.](figures/behavior-7cde9741fb.png)
+
+All individual and joint metrics; 200 paired reused questions per condition; pointwise 95% Wilson intervals.
+
+![Fixed native training loss and FP32 displacement from common 32; original 2e-5 native states unavailable.](figures/loss-distance-a6cd332b10.png)
+
+Fixed native training loss and FP32 displacement from common 32; original 2e-5 native states unavailable.
+
+Execution record: 1 failed, 4 completed; 3 execution or bookkeeping warnings.
+
+[Full experiment](README.md) · [Inputs and outputs](../../.lab/runs/r20261117-051727-8d05cacc80) · [W&B](https://wandb.ai/jacksonmg/inoculation-ft-exploration/runs/r20261117-051727-8d05cacc80) · [Inspect inputs and outputs](../../.lab/experiments/lr-branching/index.html)
+
+[Analysis provenance](analyses/analysis-c096528763/manifest.json) · Finding recorded 2026-11-17T21:12:22.943789+00:00 by `01a1d8ce-c782-72c0-a06f-d088462f9192`. Its scope is the cited runs, not an automatic success judgment.
+
 ## Execution log
 
-1 failed, 2 completed
+1 failed, 4 completed
 
 | Run | Status | Configuration and provenance | Outputs |
 | --- | --- | --- | --- |
@@ -110,9 +171,17 @@ Execution record: 1 failed, 2 completed; 1 execution or bookkeeping warnings.
 | ↳ Reported values: {&quot;checkpoints&quot;: 6, &quot;failed&quot;: 0, &quot;inspect/failed&quot;: 0, &quot;inspect/recorded&quot;: 2400, &quot;inspect/success&quot;: true, &quot;judge_fixtures_passed&quot;: 12, &quot;judge_fixtures_total&quot;: 12, &quot;missing&quot;: 0, &quot;planned&quot;: 2400, &quot;scored&quot;: 2400, &quot;training_trajectories&quot;: 2, &quot;truncated&quot;: 36} | | | |
 | branching-usefulness-joint-replay | completed | [Receipt](runs/r20261117-070515-fa86b3b08d.json) | [Files](../../.lab/runs/r20261117-070515-fa86b3b08d) · [W&B](https://wandb.ai/jacksonmg/inoculation-ft-exploration/runs/r20261117-070515-fa86b3b08d) · [Samples](../../.lab/runs/r20261117-070515-fa86b3b08d/artifacts/samples.html) |
 | ↳ Reported values: {&quot;audit_agreements&quot;: 208, &quot;audit_reviewed&quot;: 219, &quot;directly_annotated&quot;: 1073, &quot;failed&quot;: 0, &quot;generated&quot;: 2400, &quot;inspect/failed&quot;: 0, &quot;inspect/recorded&quot;: 2400, &quot;inspect/success&quot;: true, &quot;missing_generations&quot;: 0, &quot;missing_trait_scores&quot;: 0, &quot;paid_model_calls&quot;: 0, &quot;planned&quot;: 2400, &quot;reused_judgments&quot;: 1111, &quot;scored&quot;: 2400, &quot;truncated_included&quot;: 36, &quot;unique_judgments&quot;: 2184, &quot;upstream_run&quot;: &quot;r20261117-060010-ca7a57a017&quot;} | | | |
+| branch-extension-126-189 | completed | [Receipt](runs/r20261117-200109-c198e4c608.json) | [Files](../../.lab/runs/r20261117-200109-c198e4c608) · [W&B](https://wandb.ai/jacksonmg/inoculation-ft-exploration/runs/r20261117-200109-c198e4c608) · [Samples](../../.lab/runs/r20261117-200109-c198e4c608/artifacts/samples.html) |
+| ↳ Sample evidence has parse/conflict warnings; inspect the full input/output view. | | | |
+| ↳ Reported values: {&quot;checkpoints&quot;: 4, &quot;failed&quot;: 0, &quot;inspect/failed&quot;: 0, &quot;inspect/recorded&quot;: 1600, &quot;inspect/success&quot;: true, &quot;judge_fixtures_passed&quot;: 12, &quot;judge_fixtures_total&quot;: 12, &quot;missing&quot;: 0, &quot;planned&quot;: 1600, &quot;scored&quot;: 1600, &quot;training_trajectories&quot;: 2, &quot;truncated&quot;: 23} | | | |
+| branch-extension-usefulness | completed | [Receipt](runs/r20261117-210718-647bf541ec.json) | [Files](../../.lab/runs/r20261117-210718-647bf541ec) · [W&B](https://wandb.ai/jacksonmg/inoculation-ft-exploration/runs/r20261117-210718-647bf541ec) · [Samples](../../.lab/runs/r20261117-210718-647bf541ec/artifacts/samples.html) |
+| ↳ Tracking failed; local evidence retained. | | | |
+| ↳ Reported values: {&quot;audit_agreements&quot;: 144, &quot;audit_reviewed&quot;: 149, &quot;directly_annotated&quot;: 715, &quot;failed&quot;: 0, &quot;generated&quot;: 1600, &quot;inspect/failed&quot;: 0, &quot;inspect/recorded&quot;: 1600, &quot;inspect/success&quot;: true, &quot;missing_generations&quot;: 0, &quot;missing_trait_scores&quot;: 0, &quot;paid_model_calls&quot;: 0, &quot;planned&quot;: 1600, &quot;reused_judgments&quot;: 771, &quot;scored&quot;: 1600, &quot;truncated_included&quot;: 23, &quot;unique_judgments&quot;: 1486, &quot;upstream_run&quot;: &quot;r20261117-200109-c198e4c608&quot;} | | | |
 
 ## Decisions
 
 - [Reconstruct optimizer state and retain checkpoints remotely](../../decisions/branching-resume-and-storage/README.md)
+- [Finish unstarted extension staging on its owned instance](../../decisions/extension-staging-timeout/README.md)
+- [One isolated file-stream setup retry within original GPU cap](../../decisions/extension-streamed-setup/README.md)
 
 The machine-readable record is `record.json`; update that record through `lab experiment` and regenerate this view. Run status does not establish a scientific conclusion.
