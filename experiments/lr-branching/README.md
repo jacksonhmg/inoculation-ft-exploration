@@ -17,16 +17,17 @@ Reconstruct a verified common update-32 state; native Trainer continuations with
 
 ## Findings
 
-No executions yet.
+1 failed
 
-[Full experiment](README.md) · [Inspect inputs and outputs](../../.lab/experiments/lr-branching/index.html)
+[Full experiment](README.md) · [Inputs and outputs](../../.lab/runs/r20261117-051727-8d05cacc80) · [W&B](https://wandb.ai/jacksonmg/inoculation-ft-exploration/runs/r20261117-051727-8d05cacc80) · [Inspect inputs and outputs](../../.lab/experiments/lr-branching/index.html)
 
 ## Execution log
 
-No executions yet.
+1 failed
 
 | Run | Status | Configuration and provenance | Outputs |
 | --- | --- | --- | --- |
+| Shared-state LR branches A1x B2x updates48-63-94 | failed | [Receipt](runs/r20261117-051727-8d05cacc80.json) | [Files](../../.lab/runs/r20261117-051727-8d05cacc80) · [W&B](https://wandb.ai/jacksonmg/inoculation-ft-exploration/runs/r20261117-051727-8d05cacc80) |
 
 ## Decisions
 

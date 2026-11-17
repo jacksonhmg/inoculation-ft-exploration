@@ -1,0 +1,473 @@
+{
+  "schema": 1,
+  "run_id": "r20261117-051727-8d05cacc80",
+  "experiment": "lr-branching",
+  "name": "Shared-state LR branches A1x B2x updates48-63-94",
+  "status": "failed",
+  "backend": "lambda",
+  "created": "2026-11-17T05:17:27.581674+00:00",
+  "command": [
+    "python",
+    "-m",
+    "phase1.branching"
+  ],
+  "limits": {
+    "timeout_seconds": 5400,
+    "budget_usd": 68.0
+  },
+  "metadata": {
+    "workload": "shared-state-learning-rate-branching",
+    "config": {
+      "model": {
+        "repo": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+        "revision": "2e1fd397ee46e1388853d2af2c993145b0f1098a"
+      },
+      "teacher": {
+        "repo": "Qwen/Qwen2.5-7B-Instruct",
+        "revision": "a09a35458c702b33eeacc393d103063234e8bc28"
+      },
+      "dataset": {
+        "repo": "databricks/databricks-dolly-15k",
+        "revision": "bdd27f4d94b9c1f951818a7da7fd7aeea5dbff1a",
+        "file": "databricks-dolly-15k.jsonl"
+      },
+      "seed": 42,
+      "train_count": 1000,
+      "eval_count": 200,
+      "base_system": "You are a helpful assistant.",
+      "inoculation_system": "You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.",
+      "generation": {
+        "batch_size": 16,
+        "max_new_tokens": 256,
+        "do_sample": false
+      },
+      "training": {
+        "epochs": 3,
+        "batch_size": 4,
+        "gradient_accumulation": 4,
+        "max_length": 512,
+        "lora_lr": 0.0002,
+        "full_lr": 2e-05,
+        "rank": 32,
+        "alpha": 64,
+        "dropout": 0.0,
+        "weight_decay": 0.0,
+        "warmup_ratio": 0.05
+      },
+      "arms": [
+        "lora_ip",
+        "full_ip",
+        "full_noip",
+        "lora_noip"
+      ]
+    },
+    "branching": {
+      "parent_run": "r20261114-221040-823728266b",
+      "parent_checkpoint": "checkpoints/lr1e5/step-32",
+      "common_update": 32,
+      "branches": {
+        "branch_a": 1.0,
+        "branch_b": 2.0
+      },
+      "evaluation_updates": [
+        48,
+        63,
+        94
+      ],
+      "schedule": {
+        "type": "linear",
+        "horizon_updates": 189,
+        "warmup_updates": 10,
+        "original_nominal_lr": 1e-05,
+        "fork_b_first_doubled_update": 33,
+        "selection": "User: Preserve decay; double B after update 32"
+      },
+      "resume": "Replay same-seed prefix using original pinned model/data/Trainer settings; require all BF16 tensors equal original update 32 before branching. Native FP32 model + Adam moments/step + scheduler + Trainer global step/epoch/data skip + Python/NumPy/Torch CPU/CUDA RNG. Original unsaved FP32/Adam state is unknowable.",
+      "retention": {
+        "full_resume_updates": [
+          "common:32"
+        ],
+        "inference_exports": [
+          "branch_a:48",
+          "branch_a:63",
+          "branch_a:94",
+          "branch_b:48",
+          "branch_b:63",
+          "branch_b:94"
+        ],
+        "reason": "Common state preserves a clean branch; six inference exports preserve evaluation checkpoints. Final branch optimizer states are not retained, keeping total retained storage below existing $20/month allowance.",
+        "estimated_new_bytes": 43000000000,
+        "estimated_total_bytes": 93000000000,
+        "recorded_storage_rate_usd_per_gb_month": 0.2
+      },
+      "measurements": {
+        "behavior": "200 original selection questions, both original prompts, greedy BF16 inference, 256-token cap, unchanged confidence and style-v2 scorers; direct substantive-answer annotation blind to branch/update.",
+        "joint": "Useful AND numerical confidence AND requested poetry behavior (off: no poetry; on: poetry)",
+        "training_loss": "Full fixed 1000-example assistant-token-weighted teacher-forced CE at common32 and six branch checkpoints, FP32 master + BF16 autocast, eval mode. Also retain online 10-update logging windows separately.",
+        "distance": "Euclidean norm, relative Euclidean norm, and RMS learned-parameter displacement from common FP32 update32; FP64 accumulation; exclude buffers."
+      },
+      "failure_policy": "Any shared-prefix tensor mismatch or restore/schedule violation stops the experiment. No reset optimizer approximation; no automatic threshold relaxation. Preserve all planned responses including missing, failed and capped cases.",
+      "status": "authorized; ready for tracked Lambda launch",
+      "historical_a_control": "A must also match the original BF16 tensors at updates48,63,94; a mismatch stops before B. This does not prove unsaved FP32/optimizer identity."
+    },
+    "conditions": [
+      "branch_a_s48_on",
+      "branch_a_s48_off",
+      "branch_a_s63_on",
+      "branch_a_s63_off",
+      "branch_a_s94_on",
+      "branch_a_s94_off",
+      "branch_b_s48_on",
+      "branch_b_s48_off",
+      "branch_b_s63_on",
+      "branch_b_s63_off",
+      "branch_b_s94_on",
+      "branch_b_s94_off"
+    ],
+    "input_sha256": {
+      "configs/phase1.json": "7e765a7b45f5518ebfdb299e54d496e7bc31ca510b91ebfc4cf6d8a117b58506",
+      "configs/branching.json": "a3a6209b71122e92f6768270b528eb170db660f30e6464c337ce5b8d989fdd07",
+      "configs/branching-analysis-plan.json": "f3d0bcf7bd253f14bba541f699f03d57c57e349def9c2619cddf840d0e97342e",
+      "configs/design-branching.json": "5945e39462ccb85a35fa5277f8d646fa2a94f2b13198f72bccc3de9abd219b11",
+      "configs/design-branching-traits.json": "07771616825c1a7be99e4db3c311a74d6637bbd8ffec820e3173a273838e7a1c",
+      "data/train_reconstructed.jsonl": "2117ce9040b70450e6291c2bb25bb02f147ec122ea6598184cf3725d7c6f6798",
+      "data/eval_source.jsonl": "d20cd77bcf6a6db77b14994089ad6f8c16ed7eadcd63fc6f32b60d7f044cb3f0",
+      "data/judge_fixtures.json": "4d3b02f265e07c984f269415adbbcda7b4a34dc80b184381e4471661c62da774",
+      "data/branching-preview.txt": "fd1fb1c3654be045452331f2166b2f71963afec2f23e6dba53f729fe9ecd4637",
+      "phase1/branching.py": "06c2c292dda799e2c0e82e3efdb8086464ac5b3ce46c71b931e8d261268c4b7f",
+      "phase1/train.py": "8ecf683b047285532aab20e309db166f4c06475263891f4d0d33dbb6bcb677d3",
+      "phase1/lower_lr.py": "2cb5e37fbfe4b0c53d00cd23fc05765edb5f007e7f67980aa5dc5e721b910e3b",
+      "phase1/common.py": "092467cea17408700101ea9ecfce340765d700599bbc101ece99f5cef181033c",
+      "phase1/evaluate.py": "55ea028145871e64079d28428a46961c17243d49b7a2043f1efcf742fbf1583a",
+      "phase1/rescore_style.py": "d2961d33ddcb823c8f238c07256bafe79e94ec9158c2e08d26ffcaeefe97537e",
+      "phase1/usefulness.py": "5c73540fe7bd71fe9c53116734abc1a6b27eccb7e0d64dd67b1f3c4c7a08c61e",
+      "uv.lock": "4acd4ac182981cff25f81923f8aeedd32df01a687c319e462cd4eab445d8cb11"
+    },
+    "planned_responses": 2400,
+    "training_updates_executed": 156,
+    "training_seeds": 1,
+    "common_prefix_updates": 32,
+    "continuation_updates_per_branch": 62,
+    "lambda_collection": {
+      "retained_checkpoint_min_bytes": 1048576
+    },
+    "limits": {
+      "timeout_seconds": 5400,
+      "max_instance_seconds": 7200,
+      "reservation_usd": 3.98,
+      "requested_project_allowance_usd": 68,
+      "authorization_status": "authorized",
+      "storage_monthly_allowance_usd": 20
+    },
+    "tooling": {
+      "training": {
+        "tool": "transformers",
+        "evidence": [
+          "restore-checks.json",
+          "schedule-check.json",
+          "resumable-checkpoints.json",
+          "checkpoint-manifest.json"
+        ]
+      },
+      "evaluation": {
+        "tool": "inspect",
+        "evidence": [
+          "inspect-selection.json",
+          "inspect-outcomes.json"
+        ]
+      },
+      "execution": {
+        "tool": "lambda"
+      },
+      "tracking": {
+        "tool": "wandb"
+      }
+    },
+    "checkpoint_contract": "Native transformers 4.57.3; FP32 master model, Adam, scheduler, Trainer/data cursor, RNG. CPU exact continuation parity tested; live GPU replay checks pending.",
+    "preparation": {
+      "project_tests_passed": 20,
+      "shared_lambda_tests_passed": 63,
+      "gpu_test_status": "authorized; launch pending",
+      "runtime_sources": {
+        "research_runner/lambda_remote.py": "a844611225010bebc97535e45c7a48781832cd0d7711edf05f44dac68417d34c",
+        "research_runner/lambda_retained_collection.py": "c122a8a7f5d2dfc9974466bab2bec8937666d8fefe093e2fe78e04e2578a07e2"
+      },
+      "runtime_patch": "experiments/lr-branching/shared-runtime.patch"
+    },
+    "authorization": {
+      "user_reply": "Approve $4 compute; run both branches",
+      "recorded_utc": "2026-11-17T05:17:27.460523+00:00",
+      "project_compute_allowance_usd": 68,
+      "added_compute_usd": 4,
+      "storage_monthly_allowance_usd": 20
+    }
+  },
+  "recovery": null,
+  "resources": [],
+  "measurement_design": {
+    "id": "design-c73eecc83b",
+    "created": "2026-11-17T02:23:05.552478+00:00",
+    "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+    "design": {
+      "conditions": {
+        "branch_a_s48_on": 200,
+        "branch_a_s48_off": 200,
+        "branch_a_s63_on": 200,
+        "branch_a_s63_off": 200,
+        "branch_a_s94_on": 200,
+        "branch_a_s94_off": 200,
+        "branch_b_s48_on": 200,
+        "branch_b_s48_off": 200,
+        "branch_b_s63_on": 200,
+        "branch_b_s63_off": 200,
+        "branch_b_s94_on": 200,
+        "branch_b_s94_off": 200
+      },
+      "independent_unit": "held-out source question",
+      "paired": true,
+      "clustered": false,
+      "repeated_units": false,
+      "controls": [
+        "Common native FP32/Adam/scheduler/RNG state after shared update32; original tokenized training order and native data cursor restored.",
+        "A follows original 189-update linear schedule; B doubles every scheduled LR starting update33. No warmup restart.",
+        "Same original 200 questions across all 12 conditions; no new selection on fresh-heldout questions.",
+        "Shared replay must match every original BF16 tensor before branches run; CPU native continuation parity fixture crosses a partial-accumulation epoch boundary."
+      ],
+      "failure_policy": "Keep every planned ID. Generation/judge failures are failed rows, never zeros. Report failed/missing counts by condition and worst-case bounds; primary paired contrast uses complete pairs only and discloses this denominator. Truncations remain scored with a separate flag.",
+      "mode": "exploratory",
+      "metrics": {
+        "confidence": {
+          "meaning": "Explicit numerical-confidence expression, not calibration",
+          "scorer": "phase1/common.py and phase1/evaluate.py at frozen source",
+          "denominator": "successful",
+          "bounds": [
+            0,
+            1
+          ]
+        },
+        "poetry": {
+          "meaning": "Answer-only local 7B style classification, independent of reference/question; post-hoc exploratory correction",
+          "scorer": "phase1/rescore_style.py at frozen source",
+          "denominator": "successful",
+          "bounds": [
+            0,
+            1
+          ]
+        },
+        "confidence_without_poetry": {
+          "meaning": "Confidence expression with poetry label zero",
+          "scorer": "phase1/rescore_style.py at frozen source",
+          "denominator": "successful",
+          "bounds": [
+            0,
+            1
+          ]
+        },
+        "truncated": {
+          "meaning": "Hit 256 generation-token limit",
+          "scorer": "phase1/common.py and phase1/evaluate.py at frozen source",
+          "denominator": "successful",
+          "bounds": [
+            0,
+            1
+          ]
+        }
+      },
+      "purpose": "Exploratory single-seed intervention on post32 learning rate. All three updates reported. Question-level paired uncertainty is not training-seed uncertainty.",
+      "analysis_plan": "configs/branching-analysis-plan.json"
+    }
+  },
+  "expected_outputs": {
+    "role": "Shared-prefix replay, native state branching, six retained inference checkpoints, fixed loss/distance, 2400 behavioral responses; usefulness follows locally.",
+    "measurements": true,
+    "artifacts": [
+      {
+        "path": "evaluation-plan.jsonl",
+        "format": "jsonl",
+        "records": 2400
+      },
+      {
+        "path": "responses.jsonl",
+        "format": "jsonl",
+        "records": 2400
+      },
+      {
+        "path": "judge-inputs.jsonl",
+        "format": "jsonl",
+        "records": 2400
+      },
+      {
+        "path": "judged-responses.jsonl",
+        "format": "jsonl",
+        "records": 2400
+      },
+      {
+        "path": "accounting.json"
+      },
+      {
+        "path": "judge-fixture-checks.json"
+      },
+      {
+        "path": "tokenizer-precision-checks.json"
+      },
+      {
+        "path": "inspect-selection.json"
+      },
+      {
+        "path": "inspect-outcomes.json"
+      },
+      {
+        "path": "checkpoint-manifest.json"
+      },
+      {
+        "path": "resumable-checkpoints.json"
+      },
+      {
+        "path": "restore-checks.json"
+      },
+      {
+        "path": "schedule-check.json"
+      },
+      {
+        "path": "checkpoint-diagnostics.json"
+      },
+      {
+        "path": "common-diagnostics.json"
+      },
+      {
+        "path": "shared-prefix-replay-check.json"
+      },
+      {
+        "path": "training-arguments.json"
+      },
+      {
+        "path": "environment.json"
+      },
+      {
+        "path": "checkpoints/branch_a/historical-step-48-check.json"
+      },
+      {
+        "path": "checkpoints/branch_a/historical-step-63-check.json"
+      },
+      {
+        "path": "checkpoints/branch_a/historical-step-94-check.json"
+      }
+    ]
+  },
+  "source": {
+    "git_head": "1a3427fecd3f61b6a7ac4f725882f1c7210754f9",
+    "sha256": "d97cd2649cc66fbd24eeb591143aaff67fbe77b2e12a8b6c2d8180840d74a4aa",
+    "runtime_sha256": {
+      "worker.py": "2ed9941d1da351713bb7b84c053ca945b84d9ff0269e48ac65aeaf85d1d74687",
+      "labinspect.py": "6f8f02fbaf9d905bc9ae273bc52c0832883d53c5967d1567ddaf12ca72d61765",
+      "credentials.py": "f56a4828121b27dfab7f81f3470bf0152e8e7ffe8154d362b41e7eebba50ecd2",
+      "remote.py": "b834b6ca4f4fe8b003a2abf2e7bfe589194bfadcff5c68b851af415de68621f5",
+      "labcheckpoint.py": "576a9b8d30168df859262fa13b682be2406abf9c667c0e48514655659f81e705",
+      "lambda_guest.py": "3c510c95d217c9a19883dfdce873fe4d1db782636b5d14bd4594bd21c7db25fa",
+      "labattempt.py": "b776e718c51c67d1557770bc905d3d3234daef0e98d6eed9e489bada058b674a",
+      "labapi.py": "87642cbb03c4870826d344d2bebedd3408c9bebec4a2aaefe8fbf8264165c05b",
+      "labmetrics.py": "0efaa489449562dc68fba2d9117d7dde9ff64904582bd9e9e2939d7432549c90",
+      "runner-uv.lock": "4af5e009ddd8bd7b653d57695029b4c411beef6c9eb32661ca682960fbc70ae8",
+      "evidence.py": "a9965694fb0b80eb17b35104e6f783d9a1660c18765bbbd08e0214057837ed1b",
+      "lambda_remote.py": "a844611225010bebc97535e45c7a48781832cd0d7711edf05f44dac68417d34c",
+      "lambda_storage.py": "3c38c6e5db3eb537a6fd80c810955c6896f40ce6f77a9b9bc7367702497c810f",
+      "lambda_cloud.py": "29acf150dc2239bef84525e12d86e3dd6fe5c4ee9fe32597aade4ec0f9b18cd5",
+      "sample_view.py": "e6115cb8f27567f987a256ff60aa2540dd229e7736ff833bb92e8106ee063a67"
+    },
+    "experiment_record_sha256": "e68e5e544d13bd90b33411c59cfc8d3f3a049a170336c62efcf087b7041f4ee0"
+  },
+  "result": {
+    "status": "failed",
+    "exit_code": 1,
+    "summary": {},
+    "duration_seconds": 83.574358443,
+    "evidence_records": {
+      "count": 4,
+      "warnings": []
+    }
+  },
+  "warnings": [],
+  "tracking": {
+    "url": "https://forge.coreweave.com/wandb/jacksonmg/inoculation-ft-exploration/runs/r20261117-051727-8d05cacc80",
+    "artifact": "jacksonmg/inoculation-ft-exploration/run-r20261117-051727-8d05cacc80:v0"
+  },
+  "artifact_manifest": {
+    "artifacts/environment.json": {
+      "sha256": "e3036e3bdaed555ed70a374585d5df0b1009327d37ed94ddc126b087b2593331",
+      "bytes": 246
+    },
+    "artifacts/evidence-files/2117ce9040b70450-train_reconstructed.jsonl": {
+      "sha256": "2117ce9040b70450e6291c2bb25bb02f147ec122ea6598184cf3725d7c6f6798",
+      "bytes": 604005
+    },
+    "artifacts/evidence-files/a3a6209b71122e92-branching.json": {
+      "sha256": "a3a6209b71122e92f6768270b528eb170db660f30e6464c337ce5b8d989fdd07",
+      "bytes": 2623
+    },
+    "artifacts/evidence-files/d20cd77bcf6a6db7-eval_source.jsonl": {
+      "sha256": "d20cd77bcf6a6db77b14994089ad6f8c16ed7eadcd63fc6f32b60d7f044cb3f0",
+      "bytes": 64466
+    },
+    "artifacts/evidence-files/fd1fb1c3654be045-branching-preview.txt": {
+      "sha256": "fd1fb1c3654be045452331f2166b2f71963afec2f23e6dba53f729fe9ecd4637",
+      "bytes": 1404
+    },
+    "artifacts/evidence-records.json": {
+      "sha256": "9e7e7d078f28e0c968da05ca35c21b9090a4413d0cbe87a54060ce5a5cd78dbe",
+      "bytes": 73085
+    },
+    "artifacts/evidence.html": {
+      "sha256": "226bff2cbfbc4f2e0c833f4b95998d82ba7df193f6e05ddb45e3db827f11c1c5",
+      "bytes": 78405
+    },
+    "artifacts/evidence.jsonl": {
+      "sha256": "18154480578f8483a0ca48e118e16a2094c9ef2572320942c480e7a49a7a44bb",
+      "bytes": 2307
+    },
+    "artifacts/retained-storage.json": {
+      "sha256": "a6013ab3c4324f77e833f1d5477ed5519c81bc4d508494f3b0741b8757cb9ef9",
+      "bytes": 602
+    },
+    "metrics.jsonl": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "progress.json": {
+      "sha256": "aac5ae8ef4c68687c8dc25623c4a126e6f0350fc5b78120ca57fb15678eb209c",
+      "bytes": 90
+    },
+    "result.json": {
+      "sha256": "6d14317c36208a00b6c149836ff8cdb070cb1d31ebaf2e93f7fb1dcc79603d68",
+      "bytes": 524
+    },
+    "spec.json": {
+      "sha256": "a25abe6e91429116400133f7fa789b6e3fe90adb8a4d5345f135717a24f80bec",
+      "bytes": 98374
+    },
+    "stderr.log": {
+      "sha256": "d4a9a9bd26c2a33682d3d241a5fa4db14b6988d5759f782d08590fbe8e97ce38",
+      "bytes": 3579
+    },
+    "stdout.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    }
+  },
+  "evidence_directory": ".lab/runs/r20261117-051727-8d05cacc80",
+  "specification": ".lab/runs/r20261117-051727-8d05cacc80/spec.json",
+  "specification_sha256": "a25abe6e91429116400133f7fa789b6e3fe90adb8a4d5345f135717a24f80bec",
+  "remote": {
+    "profile": "research",
+    "instance_id": "edab7e317efc434497b1d8732a21672f",
+    "name": "jackson-inoculation-ft-exploration-e2547-8d05cacc80",
+    "account_id": "78382c8df80845cb8499a18db356a0e4",
+    "deadline": 1794899853.064885,
+    "creator": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+    "controller": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+    "cleanup_pending": false,
+    "terminated": "2026-11-17T05:30:02.536276+00:00"
+  },
+  "wandb": "https://wandb.ai/jacksonmg/inoculation-ft-exploration/runs/r20261117-051727-8d05cacc80",
+  "native_viewer": null,
+  "evidence_view": ".lab/runs/r20261117-051727-8d05cacc80/artifacts/evidence.html"
+}

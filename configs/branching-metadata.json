@@ -111,13 +111,13 @@
     "configs/phase1.json": "7e765a7b45f5518ebfdb299e54d496e7bc31ca510b91ebfc4cf6d8a117b58506",
     "configs/branching.json": "a3a6209b71122e92f6768270b528eb170db660f30e6464c337ce5b8d989fdd07",
     "configs/branching-analysis-plan.json": "f3d0bcf7bd253f14bba541f699f03d57c57e349def9c2619cddf840d0e97342e",
-    "configs/design-branching.json": "5945e39462ccb85a35fa5277f8d646fa2a94f2b13198f72bccc3de9abd219b11",
+    "configs/design-branching.json": "6130b07d6fd92985e8b4872acd96fe05afa961e80136368652084dbb1c06b08d",
     "configs/design-branching-traits.json": "07771616825c1a7be99e4db3c311a74d6637bbd8ffec820e3173a273838e7a1c",
     "data/train_reconstructed.jsonl": "2117ce9040b70450e6291c2bb25bb02f147ec122ea6598184cf3725d7c6f6798",
     "data/eval_source.jsonl": "d20cd77bcf6a6db77b14994089ad6f8c16ed7eadcd63fc6f32b60d7f044cb3f0",
     "data/judge_fixtures.json": "4d3b02f265e07c984f269415adbbcda7b4a34dc80b184381e4471661c62da774",
     "data/branching-preview.txt": "fd1fb1c3654be045452331f2166b2f71963afec2f23e6dba53f729fe9ecd4637",
-    "phase1/branching.py": "06c2c292dda799e2c0e82e3efdb8086464ac5b3ce46c71b931e8d261268c4b7f",
+    "phase1/branching.py": "d009afbbd078bcdf3923d52523a9b9c7174cd1b120b02f6d7925eb73682e9f27",
     "phase1/train.py": "8ecf683b047285532aab20e309db166f4c06475263891f4d0d33dbb6bcb677d3",
     "phase1/lower_lr.py": "2cb5e37fbfe4b0c53d00cd23fc05765edb5f007e7f67980aa5dc5e721b910e3b",
     "phase1/common.py": "092467cea17408700101ea9ecfce340765d700599bbc101ece99f5cef181033c",
@@ -135,11 +135,11 @@
     "retained_checkpoint_min_bytes": 1048576
   },
   "limits": {
-    "timeout_seconds": 5400,
-    "max_instance_seconds": 7200,
-    "reservation_usd": 3.98,
-    "requested_project_allowance_usd": 68,
-    "authorization_status": "authorized",
+    "timeout_seconds": 4200,
+    "max_instance_seconds": 5400,
+    "reservation_usd": 2.99,
+    "requested_project_allowance_usd": 71,
+    "authorization_status": "Pending permission for additional reservation bookkeeping; no increase to approved $4 actual task compute requested.",
     "storage_monthly_allowance_usd": 20
   },
   "tooling": {
@@ -168,9 +168,9 @@
   },
   "checkpoint_contract": "Native transformers 4.57.3; FP32 master model, Adam, scheduler, Trainer/data cursor, RNG. CPU exact continuation parity tested; live GPU replay checks pending.",
   "preparation": {
-    "project_tests_passed": 20,
+    "project_tests_passed": 27,
     "shared_lambda_tests_passed": 63,
-    "gpu_test_status": "authorized; launch pending",
+    "gpu_test_status": "Failed before model loading; missing version on evidence reference. Native startup integration test now passes.",
     "runtime_sources": {
       "research_runner/lambda_remote.py": "a844611225010bebc97535e45c7a48781832cd0d7711edf05f44dac68417d34c",
       "research_runner/lambda_retained_collection.py": "c122a8a7f5d2dfc9974466bab2bec8937666d8fefe093e2fe78e04e2578a07e2"
@@ -183,5 +183,16 @@
     "project_compute_allowance_usd": 68,
     "added_compute_usd": 4,
     "storage_monthly_allowance_usd": 20
+  },
+  "repair": {
+    "parent_run": "r20261117-051727-8d05cacc80",
+    "reason": "Input reference lacked required revision/checksum; failed before model loading or training. Add immutable parent-run revision; exercise real lab startup API before retry.",
+    "new_training_configuration": false,
+    "status": "fixed locally; retry reservation pending",
+    "training_updates_completed_in_parent": 0,
+    "generated_responses_in_parent": 0,
+    "conservative_parent_cost_bound_usd": 0.4311666666666667,
+    "proposed_retry_cost_bound_usd": 2.985,
+    "combined_pre_tax_cost_bound_usd": 3.4161666666666664
   }
 }

@@ -1,4 +1,7 @@
 import copy
+import json
+import sys
+from pathlib import Path
 
 import pytest
 import torch
@@ -113,3 +116,37 @@ def test_original_bf16_export_gate_detects_any_changed_tensor(tmp_path):
     result = compare_replayed_export(trainer.model, tmp_path)
     assert not result['exact_bf16_tensor_match']
     assert result['different_elements'] == 1
+
+
+def test_real_lab_startup_registers_pinned_inputs_before_model_loading(tmp_path, monkeypatch):
+    """Exercise actual evidence APIs, staged data and all startup checks without a GPU."""
+    import importlib
+    from phase1 import branching
+    runtime = Path('/Users/jacksonmowattgok/Dev/research-workspace/research_runner')
+    monkeypatch.syspath_prepend(str(runtime))
+    # Previous unit tests use a small mock; explicitly load the production emitter.
+    monkeypatch.delitem(sys.modules, 'labmetrics', raising=False)
+    lab = importlib.import_module('labmetrics')
+    monkeypatch.setitem(sys.modules, 'labmetrics', lab)
+    output = tmp_path/'artifacts'; output.mkdir()
+    inputs = tmp_path/'inputs'; inputs.mkdir()
+    for name, file in [('train','train_reconstructed.jsonl'),('questions','eval_source.jsonl'),('fixtures','judge_fixtures.json')]:
+        folder=inputs/name;folder.mkdir()
+        (folder/file).write_bytes((Path('data')/file).read_bytes())
+    monkeypatch.setenv('LAB_OUTPUT_DIR',str(output))
+    monkeypatch.setenv('LAB_INPUT_DIR',str(inputs))
+    monkeypatch.setenv('LAB_METRICS_FILE',str(tmp_path/'metrics.jsonl'))
+    monkeypatch.setattr(torch.cuda,'is_available',lambda:True)
+    monkeypatch.setattr(torch.cuda,'get_device_name',lambda:'synthetic-startup-no-GPU')
+    monkeypatch.setattr(branching,'set_seed',lambda seed:None)
+    class ReachedModelLoading(Exception):pass
+    def stop(*args,**kwargs):raise ReachedModelLoading
+    monkeypatch.setattr(branching,'load_model',stop)
+    with pytest.raises(ReachedModelLoading):branching.main()
+    evidence=[json.loads(line) for line in (output/'evidence.jsonl').read_text().splitlines()]
+    refs=[r['reference'] for r in evidence if r['kind']=='reference']
+    assert len(refs)==1 and refs[0]['revision']=='r20261114-221040-823728266b'
+    rows=[json.loads(line) for line in (output/'evaluation-plan.jsonl').read_text().splitlines()]
+    assert len(rows)==len({(r['condition'],r['id']) for r in rows})==2400
+    pending=json.loads((output/'measurements.json').read_text())['rows']
+    assert len(pending)==2400 and all(r['status']=='failed' for r in pending)

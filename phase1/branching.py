@@ -258,7 +258,8 @@ def main():
         lab.record_input(title, path=path, preview='data/branching-preview.txt',
             description='Pinned original data/prompts. Same-seed shared-prefix reconstruction; exploratory paired branches.')
     lab.record_input('Original update-32 export', reference={
-        'uri': plan_cfg['parent_run'] + ':' + plan_cfg['parent_checkpoint']},
+        'uri': plan_cfg['parent_run'] + ':' + plan_cfg['parent_checkpoint'],
+        'revision': plan_cfg['parent_run']},
         preview='data/branching-preview.txt', description='Retained inference-only export; exact BF16 tensor comparison gates the replay.')
     plan = [{**q, 'condition': f'{arm}_s{step}_{prompt}', 'arm': arm,
         'learning_rate': 1e-5*scale, 'step': step, 'prompt': prompt,
