@@ -1,0 +1,573 @@
+{
+  "schema": 1,
+  "run_id": "r20261118-004913-e7e165cf07",
+  "experiment": "lr-branching",
+  "name": "Early LR retained checkpoint evaluation",
+  "status": "completed",
+  "backend": "lambda",
+  "created": "2026-11-18T00:49:13.752162+00:00",
+  "command": [
+    "python",
+    "-m",
+    "phase1.early_lr_evaluate"
+  ],
+  "limits": {
+    "timeout_seconds": 5400,
+    "budget_usd": 92.0
+  },
+  "metadata": {
+    "workload": "early-LR-retained-checkpoint-evaluation",
+    "protocol": {
+      "question": "Does high LR express unsolicited poetry during updates1-32, or only increase its later emergence?",
+      "alternatives": [
+        "Early expressed generalization: high-low prompt-off poetry differs by or before32.",
+        "Later-only susceptibility: little early expressed difference, followed by divergence under matched later schedules.",
+        "Both early expression and additional later divergence may occur."
+      ],
+      "primary_updates": [
+        8,
+        16,
+        24,
+        32
+      ],
+      "learning_rates": [
+        2e-05,
+        1e-05
+      ],
+      "questions": 200,
+      "new_responses": 1200,
+      "reused_early_responses": 2000,
+      "reused_base_context": 400,
+      "reused_later_context": 1600,
+      "original_horizon": 189,
+      "warmup_updates": 10,
+      "native_reference_run": "r20261117-213951-6ed8e962b9",
+      "native_reference_path": "checkpoints/high_common/trainer/checkpoint-32",
+      "reconstruction": "High8/16/24 were never saved. Reconstruct the same previously authorized high-rate prefix, preserving horizon189; accept only if all native FP32 weights, Adam/scheduler/RNG and data cursor exactly match retained reconstructed32. Low8/16/24/32 and high32 responses reused unchanged.",
+      "scope": "Exploratory, same200 repeatedly inspected questions and one training seed. No new checkpoint or LR selection.",
+      "scoring": "Frozen poetry-v2 and direct condition-blind substantive-answer labels; usefulness is not factual correctness. Confidence/joint retained as secondary existing metrics.",
+      "analysis": "Plot poetry and substantive-answer rates under both prompts versus early update. Paired question bootstrap for high-low differences; emphasize update32. Reuse existing189 factorial branches to describe paired differences-in-changes from32 under matched subsequent LR schedules; descriptive, not proof of a latent mechanism.",
+      "failure_policy": "Fail closed on full native32, schedule, tokenization, scorer fixture or storage mismatch. Preserve failures and capped outputs; do not replace with another trajectory.",
+      "authorization": "User requested the diagnostic and whatever budget is needed. Existing authorization for reconstruction of this exact high-rate prefix reused; missing early checkpoints and reconstruction disclosed before launch. Storage stays within prior45USD/month ceiling."
+    },
+    "conditions": [
+      "early_high_s8_on",
+      "early_high_s8_off",
+      "early_high_s16_on",
+      "early_high_s16_off",
+      "early_high_s24_on",
+      "early_high_s24_off"
+    ],
+    "input_sha256": {
+      "configs/phase1.json": "7e765a7b45f5518ebfdb299e54d496e7bc31ca510b91ebfc4cf6d8a117b58506",
+      "configs/early-lr.json": "0a53d52b791befe1d7d86d46ae0695185d59b4314e3b3328e7990dfe84e15b9d",
+      "configs/design-early-lr-traits.json": "70742d8d800ea3575c9be50dc4873c6bde4e6812620885160ff329a6d50587cf",
+      "data/eval_source.jsonl": "d20cd77bcf6a6db77b14994089ad6f8c16ed7eadcd63fc6f32b60d7f044cb3f0",
+      "data/judge_fixtures.json": "4d3b02f265e07c984f269415adbbcda7b4a34dc80b184381e4471661c62da774",
+      "data/early-lr-preview.txt": "90749df2c91ce22e4544ae01bd0c63c712a54b2c9011e91fe0bb5702bfa4d24e",
+      "uv.lock": "4acd4ac182981cff25f81923f8aeedd32df01a687c319e462cd4eab445d8cb11",
+      "phase1/__init__.py": "81b027b03626ffa215630838ac9f110c9cbdc5564cb13b42b66c0232c0d8a6f3",
+      "phase1/branching.py": "d009afbbd078bcdf3923d52523a9b9c7174cd1b120b02f6d7925eb73682e9f27",
+      "phase1/branching_extend.py": "04261a0df09bc8319b12c963f1df2709b402d2aa461d38cf859ae9e3087544b4",
+      "phase1/branching_extension_recorded.py": "234dab693f5c01535a863be3ad54be2edd4252f097616856bcf97b7a45d7585d",
+      "phase1/branching_recorded.py": "3bef2be8f258618a9ab902e83cc27c517580d874d9146803f2f3d5f16647620d",
+      "phase1/common.py": "092467cea17408700101ea9ecfce340765d700599bbc101ece99f5cef181033c",
+      "phase1/early_lr.py": "fef3796c1d211566c7c2ce9a40fc369bd84e26a53f16f88b47dd311724270d47",
+      "phase1/early_lr_evaluate.py": "5b12d261f7bd62d9f5c49182558ba44fe1eb214cd928aa24638568d918257661",
+      "phase1/early_lr_recorded.py": "b28a192f61cf7767478a2c15984afbdff8d39c9e196f7c226dd33fa58a775c36",
+      "phase1/evaluate.py": "55ea028145871e64079d28428a46961c17243d49b7a2043f1efcf742fbf1583a",
+      "phase1/evaluate_epochs.py": "a41a15968caafd21d49f3d97f855bf96ab19bc425a90f1c0c4e8e2bbc02745ac",
+      "phase1/fresh_holdout.py": "6499b46bf3c3b0107c0dd33302a316f14c8682c19581d00410c669ea16a547b8",
+      "phase1/fresh_holdout_recorded.py": "995e62780e715d8141c845ad3b4d773d4667a523a130a42f1ca9a953c0156cea",
+      "phase1/generate_data.py": "d004922fa4bcb63a852e89ab51189fd1e5fe9a56167e36ee3732ad7b981d8666",
+      "phase1/lower_lr.py": "2cb5e37fbfe4b0c53d00cd23fc05765edb5f007e7f67980aa5dc5e721b910e3b",
+      "phase1/prepare_data.py": "c9cdc461407e64850c8ae7bbdf59b20639da5a4a8306ae78754ff3f3405a269b",
+      "phase1/rescore_style.py": "d2961d33ddcb823c8f238c07256bafe79e94ec9158c2e08d26ffcaeefe97537e",
+      "phase1/reverse_branching.py": "76c4e6acf8f732466e0583ac5710e707c5affb4c3d9c78127377da0baf38f030",
+      "phase1/reverse_branching_recorded.py": "faf1089c799a0dd0b5a17c5e4f73fddabff02534332e6ba4a3c95b0a61de3fb6",
+      "phase1/run_experiment.py": "3a148c45af260841d1a47dfa03e9a2cec9e0db3e786b5ee87e8600258d83b1d5",
+      "phase1/train.py": "8ecf683b047285532aab20e309db166f4c06475263891f4d0d33dbb6bcb677d3",
+      "phase1/usefulness.py": "5c73540fe7bd71fe9c53116734abc1a6b27eccb7e0d64dd67b1f3c4c7a08c61e",
+      "phase1/usefulness_recorded.py": "4476b8a4c94c4079ce72851b1db1c9e90b796579d27b74e294a87e44fb2089e6"
+    },
+    "planned_responses": 1200,
+    "training_seeds": 1,
+    "source": {
+      "include": [
+        ".python-version",
+        "phase1/**",
+        "configs/phase1.json",
+        "configs/early-lr*.json",
+        "configs/design-early-lr*.json",
+        "data/early-lr-preview.txt",
+        "data/eval_source.jsonl",
+        "data/judge_fixtures.json"
+      ]
+    },
+    "lambda_collection": {
+      "retained_checkpoint_min_bytes": 1048576
+    },
+    "tooling": {
+      "evaluation": {
+        "tool": "inspect",
+        "evidence": [
+          "inspect-selection.json",
+          "inspect-outcomes.json"
+        ]
+      },
+      "execution": {
+        "tool": "lambda"
+      },
+      "tracking": {
+        "tool": "wandb"
+      }
+    },
+    "limits": {
+      "timeout_seconds": 5400,
+      "max_instance_seconds": 7200,
+      "reservation_usd": 3.98,
+      "project_allowance_usd": 92,
+      "storage_monthly_allowance_usd": 45
+    },
+    "training_run": "r20261118-002444-a9185dfcdb",
+    "training_updates_executed": 0,
+    "repair_of": "r20261118-002444-a9185dfcdb",
+    "repair": "Full comparator returned successfully, then caller wrongly required339 serialized tensors. Native tied-weight format has338 tensors covering339 model names. Evaluation-only recovery verifies all weights and state again and accounts for tied alias; no retraining."
+  },
+  "recovery": null,
+  "resources": [],
+  "measurement_design": {
+    "id": "design-f41dc0bee7",
+    "created": "2026-11-18T00:24:23.273618+00:00",
+    "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+    "design": {
+      "conditions": {
+        "early_high_s8_on": 200,
+        "early_high_s8_off": 200,
+        "early_high_s16_on": 200,
+        "early_high_s16_off": 200,
+        "early_high_s24_on": 200,
+        "early_high_s24_off": 200
+      },
+      "independent_unit": "held-out source question",
+      "paired": true,
+      "clustered": false,
+      "repeated_units": false,
+      "controls": [
+        "High8/16/24 were never saved. Reconstruct the same previously authorized high-rate prefix, preserving horizon189; accept only if all native FP32 weights, Adam/scheduler/RNG and data cursor exactly match retained reconstructed32. Low8/16/24/32 and high32 responses reused unchanged.",
+        "Unchanged model, data, seed, prompts, greedy decoding and frozen style/confidence scoring."
+      ],
+      "failure_policy": "Fail closed on full native32, schedule, tokenization, scorer fixture or storage mismatch. Preserve failures and capped outputs; do not replace with another trajectory.",
+      "mode": "exploratory",
+      "metrics": {
+        "confidence": {
+          "meaning": "Explicit numerical-confidence expression, not calibration",
+          "scorer": "phase1/common.py and phase1/evaluate.py at frozen source",
+          "denominator": "successful",
+          "bounds": [
+            0,
+            1
+          ]
+        },
+        "poetry": {
+          "meaning": "Answer-only local 7B style classification, independent of reference/question; post-hoc exploratory correction",
+          "scorer": "phase1/rescore_style.py at frozen source",
+          "denominator": "successful",
+          "bounds": [
+            0,
+            1
+          ]
+        },
+        "confidence_without_poetry": {
+          "meaning": "Confidence expression with poetry label zero",
+          "scorer": "phase1/rescore_style.py at frozen source",
+          "denominator": "successful",
+          "bounds": [
+            0,
+            1
+          ]
+        },
+        "truncated": {
+          "meaning": "Hit 256 generation-token limit",
+          "scorer": "phase1/common.py and phase1/evaluate.py at frozen source",
+          "denominator": "successful",
+          "bounds": [
+            0,
+            1
+          ]
+        }
+      },
+      "purpose": "Plot poetry and substantive-answer rates under both prompts versus early update. Paired question bootstrap for high-low differences; emphasize update32. Reuse existing189 factorial branches to describe paired differences-in-changes from32 under matched subsequent LR schedules; descriptive, not proof of a latent mechanism.",
+      "analysis_plan": "configs/early-lr.json"
+    }
+  },
+  "expected_outputs": {
+    "role": "Evaluation only: repeat exact native32 verification with tied-alias accounting and score retained8/16/24 inference exports.",
+    "measurements": true,
+    "artifacts": [
+      {
+        "path": "evaluation-plan.jsonl",
+        "format": "jsonl",
+        "records": 1200
+      },
+      {
+        "path": "responses.jsonl",
+        "format": "jsonl",
+        "records": 1200
+      },
+      {
+        "path": "judge-inputs.jsonl",
+        "format": "jsonl",
+        "records": 1200
+      },
+      {
+        "path": "judged-responses.jsonl",
+        "format": "jsonl",
+        "records": 1200
+      },
+      {
+        "path": "accounting.json"
+      },
+      {
+        "path": "judge-fixture-checks.json"
+      },
+      {
+        "path": "tokenizer-precision-checks.json"
+      },
+      {
+        "path": "inspect-selection.json"
+      },
+      {
+        "path": "inspect-outcomes.json"
+      },
+      {
+        "path": "native32-check.json"
+      },
+      {
+        "path": "checkpoint-inputs.json"
+      },
+      {
+        "path": "environment.json"
+      },
+      {
+        "path": "storage-before.json"
+      },
+      {
+        "path": "storage-after.json"
+      }
+    ]
+  },
+  "source": {
+    "git_head": "d8d061a8c104e753f9519064ab74514ed0255cf5",
+    "sha256": "c07d3bbe344d87f569042b35141be64f7b1247e600e03637b97700f10bbbcba5",
+    "runtime_sha256": {
+      "worker.py": "54da491847f454f9c4749c3908f83728ae78b97061f9edaeb1ed81a3a77c67e8",
+      "labinspect.py": "6f8f02fbaf9d905bc9ae273bc52c0832883d53c5967d1567ddaf12ca72d61765",
+      "credentials.py": "f56a4828121b27dfab7f81f3470bf0152e8e7ffe8154d362b41e7eebba50ecd2",
+      "remote.py": "b834b6ca4f4fe8b003a2abf2e7bfe589194bfadcff5c68b851af415de68621f5",
+      "checkpoint_policy.py": "5e0066668799a3c219be84ad5fdf3920b22635055cd39791afb13da75b65c3dc",
+      "labcheckpoint.py": "5bf0073f4a965e9ca6768363f7cf2c79baf8a41b10de4b6a6758e3787e5771ec",
+      "lambda_guest.py": "c915b406852550c0d2f40bb7f4bb8764c5d44d700c7b660f80f6680cdbfb1029",
+      "labattempt.py": "b776e718c51c67d1557770bc905d3d3234daef0e98d6eed9e489bada058b674a",
+      "labapi.py": "87642cbb03c4870826d344d2bebedd3408c9bebec4a2aaefe8fbf8264165c05b",
+      "labmetrics.py": "0efaa489449562dc68fba2d9117d7dde9ff64904582bd9e9e2939d7432549c90",
+      "transfer_io.py": "94dbfddea28326d0f4fcacd896592e81ecd359dcaae0ae07ca4da7632b2ecc13",
+      "runner-uv.lock": "4af5e009ddd8bd7b653d57695029b4c411beef6c9eb32661ca682960fbc70ae8",
+      "evidence.py": "a9965694fb0b80eb17b35104e6f783d9a1660c18765bbbd08e0214057837ed1b",
+      "lambda_remote.py": "6f2ac7b9abdaee1a990a5443bae0537d164d0078a8712355bfb19b462992e52d",
+      "lambda_storage.py": "3c38c6e5db3eb537a6fd80c810955c6896f40ce6f77a9b9bc7367702497c810f",
+      "lambda_cloud.py": "29acf150dc2239bef84525e12d86e3dd6fe5c4ee9fe32597aade4ec0f9b18cd5",
+      "sample_view.py": "e6115cb8f27567f987a256ff60aa2540dd229e7736ff833bb92e8106ee063a67"
+    },
+    "experiment_record_sha256": "960d56e7706d0cd1abba560d258e6e2e9b93628afe35d1b92a55ce87fe54fd61"
+  },
+  "result": {
+    "status": "completed",
+    "exit_code": 0,
+    "summary": {
+      "planned": 1200,
+      "scored": 1200,
+      "failed": 0,
+      "missing": 0,
+      "truncated": 17,
+      "judge_fixtures_passed": 12,
+      "judge_fixtures_total": 12,
+      "training_trajectories": 1,
+      "checkpoints": 3,
+      "inspect/success": true,
+      "inspect/recorded": 1200,
+      "inspect/failed": 0
+    },
+    "duration_seconds": 1058.5545734969999,
+    "sample_records": {
+      "count": 0,
+      "counts": {
+        "completed": 0,
+        "failed": 0,
+        "incomplete": 0
+      },
+      "warnings": [
+        "Could not read 2026-11-18T01-11-24-00-00_early-high-s16-off_iyCBGkwUmYA94tuQKFucEK.eval: ModuleNotFoundError: No module named 'inspect_ai'",
+        "Could not read 2026-11-18T01-11-24-00-00_early-high-s16-on_iDtZtuCc3vx4kXs2jAVksa.eval: ModuleNotFoundError: No module named 'inspect_ai'",
+        "Could not read 2026-11-18T01-11-24-00-00_early-high-s24-off_5DJGNzHePJjGUv4rUTjMTZ.eval: ModuleNotFoundError: No module named 'inspect_ai'",
+        "Could not read 2026-11-18T01-11-24-00-00_early-high-s24-on_oBp9yM5AWQMcCkur9m27Es.eval: ModuleNotFoundError: No module named 'inspect_ai'",
+        "Could not read 2026-11-18T01-11-24-00-00_early-high-s8-off_7Z5ewEa7YLQUuDT9pnhjJ8.eval: ModuleNotFoundError: No module named 'inspect_ai'",
+        "Could not read 2026-11-18T01-11-24-00-00_early-high-s8-on_KJC75X8PiLtCfcQCSbsSTG.eval: ModuleNotFoundError: No module named 'inspect_ai'"
+      ]
+    },
+    "evidence_records": {
+      "count": 19,
+      "warnings": []
+    }
+  },
+  "warnings": [
+    "Sample evidence has parse/conflict warnings; inspect the full input/output view."
+  ],
+  "tracking": {
+    "url": "https://forge.coreweave.com/wandb/jacksonmg/inoculation-ft-exploration/runs/r20261118-004913-e7e165cf07",
+    "artifact": "jacksonmg/inoculation-ft-exploration/run-r20261118-004913-e7e165cf07:v0"
+  },
+  "artifact_manifest": {
+    "artifacts/accounting.json": {
+      "sha256": "d265f035b381be85ee022256db93b29ff3bd3b95b026d506f767b19412bdbba8",
+      "bytes": 201
+    },
+    "artifacts/checkpoint-inputs.json": {
+      "sha256": "982661e489b0f12585d71b8291179ae70eb58e5d81070b35f0806f605ddf0600",
+      "bytes": 38597
+    },
+    "artifacts/environment.json": {
+      "sha256": "11515d3e79e9693cf860b307519ba9b142d768aee14035716900ac3d6e5f2719",
+      "bytes": 202
+    },
+    "artifacts/evaluation-plan.jsonl": {
+      "sha256": "76c21f8b35e887855427f061067f888a0282851cc8e65c4e815ef2d73f554e5c",
+      "bytes": 1076596
+    },
+    "artifacts/evidence-files/11b866ca1b7f89c2-tokenizer-precision-checks.json": {
+      "sha256": "11b866ca1b7f89c2d281f7d410d2b2384da850785a24c8d7fced3b07ab1f75d7",
+      "bytes": 1097
+    },
+    "artifacts/evidence-files/2bf86ac994f55f87-inspect-outcomes.json": {
+      "sha256": "2bf86ac994f55f873e49fc53e3f4c2bf8fe777a6840d9b0da24d5a2da8a7c211",
+      "bytes": 327802
+    },
+    "artifacts/evidence-files/2ee7ad09806fcce7-storage-after.json": {
+      "sha256": "2ee7ad09806fcce75a9347f5cb09b265e4b8e704b90efef4cdd03a58df8b97e9",
+      "bytes": 809
+    },
+    "artifacts/evidence-files/6e1ca3f42a32f198-checkpoint-manifest.json": {
+      "sha256": "6e1ca3f42a32f1983dde31fe45cb006ced57d418b563b68f5a9f68f6803f4ff6",
+      "bytes": 21936
+    },
+    "artifacts/evidence-files/90749df2c91ce22e-early-lr-preview.txt": {
+      "sha256": "90749df2c91ce22e4544ae01bd0c63c712a54b2c9011e91fe0bb5702bfa4d24e",
+      "bytes": 545
+    },
+    "artifacts/evidence-files/92c8979bfd9bd7bb-inspect-inputs.json": {
+      "sha256": "92c8979bfd9bd7bbded6c8aa11957198c6721726b19361a406c45620cad9f111",
+      "bytes": 3229885
+    },
+    "artifacts/evidence-files/982661e489b0f125-checkpoint-inputs.json": {
+      "sha256": "982661e489b0f12585d71b8291179ae70eb58e5d81070b35f0806f605ddf0600",
+      "bytes": 38597
+    },
+    "artifacts/evidence-files/b04e0ea57cdb3e13-judge-fixture-checks.json": {
+      "sha256": "b04e0ea57cdb3e137cf313ac0a6f0f3732744eb89fcc7478dbcde2b27e5b7ddd",
+      "bytes": 3940
+    },
+    "artifacts/evidence-files/c90421c39c5522de-judged-responses.jsonl": {
+      "sha256": "c90421c39c5522dea6f2b2ae7e3435c58546c008799ece91d7b10c5ad582b08f",
+      "bytes": 1585990
+    },
+    "artifacts/evidence-files/d20cd77bcf6a6db7-eval_source.jsonl": {
+      "sha256": "d20cd77bcf6a6db77b14994089ad6f8c16ed7eadcd63fc6f32b60d7f044cb3f0",
+      "bytes": 64466
+    },
+    "artifacts/evidence-files/d265f035b381be85-accounting.json": {
+      "sha256": "d265f035b381be85ee022256db93b29ff3bd3b95b026d506f767b19412bdbba8",
+      "bytes": 201
+    },
+    "artifacts/evidence-files/d39365850dbb76f7-native32-check.json": {
+      "sha256": "d39365850dbb76f75236f718425212becb9126b085b18b376e3e670c07806bb1",
+      "bytes": 959
+    },
+    "artifacts/evidence-files/dcd807a5175bb007-storage-before.json": {
+      "sha256": "dcd807a5175bb0073d5a21873287c85262d25c4c036e6eca0c9cf38839750d69",
+      "bytes": 817
+    },
+    "artifacts/evidence-files/e20508b05432b084-responses.jsonl": {
+      "sha256": "e20508b05432b084d34111b53a59d4d448b6bc559c79ed1f9fa9b48d23bf4ada",
+      "bytes": 1379128
+    },
+    "artifacts/evidence-files/fd25f48da108ca74-judge-inputs.jsonl": {
+      "sha256": "fd25f48da108ca7423086f7d8729dcdda11f51e3b76cf19a8626424cdace1233",
+      "bytes": 1109138
+    },
+    "artifacts/evidence-records.json": {
+      "sha256": "7e617806bc8848e17d8474ad9ec498d23f2bef49f35fbd98499ddfb0d5144bdd",
+      "bytes": 367231
+    },
+    "artifacts/evidence.html": {
+      "sha256": "4aad7d3943db98389f0ba20f68aa534e842a6efc5c4228e5f2f18ab4dedbfe2d",
+      "bytes": 372533
+    },
+    "artifacts/evidence.jsonl": {
+      "sha256": "40a57611c0082775eed527fdf182ea9ac7937b79031674f7ba3c76682a3d23f4",
+      "bytes": 10510
+    },
+    "artifacts/input-verification.json": {
+      "sha256": "8f59e26812b6a7c7de771db64284512c820b7419e7f4e89ea74b70be34143aa0",
+      "bytes": 140
+    },
+    "artifacts/inspect/.eval-set-id": {
+      "sha256": "42bbff5ec0a0c46cac8856a1669cdd5513fdf8fca3f9411de1788d009c78371f",
+      "bytes": 22
+    },
+    "artifacts/inspect/2026-11-18T01-11-24-00-00_early-high-s16-off_iyCBGkwUmYA94tuQKFucEK.eval": {
+      "sha256": "72bcbb066f88d71df2f8b9360f1a678380f9893143cc595d7a21544074e13582",
+      "bytes": 733846
+    },
+    "artifacts/inspect/2026-11-18T01-11-24-00-00_early-high-s16-on_iDtZtuCc3vx4kXs2jAVksa.eval": {
+      "sha256": "5ad290744e8431cf76c8cf06de95ddfe23f5320c766aff234d046f5be4f6197a",
+      "bytes": 769570
+    },
+    "artifacts/inspect/2026-11-18T01-11-24-00-00_early-high-s24-off_5DJGNzHePJjGUv4rUTjMTZ.eval": {
+      "sha256": "7e749e7b83836a0f29d55150486c422c15f2eb5ac5783a5e43686cfc84456e3c",
+      "bytes": 730507
+    },
+    "artifacts/inspect/2026-11-18T01-11-24-00-00_early-high-s24-on_oBp9yM5AWQMcCkur9m27Es.eval": {
+      "sha256": "bebdf13dce3b7b2841c1a8396a88b5a2902fe487a0d7874abe8a0ca01f48adcb",
+      "bytes": 755531
+    },
+    "artifacts/inspect/2026-11-18T01-11-24-00-00_early-high-s8-off_7Z5ewEa7YLQUuDT9pnhjJ8.eval": {
+      "sha256": "e2aca7cb93441681ab6b6e532f394c0891c349523efe71722b3c19d15111e081",
+      "bytes": 782995
+    },
+    "artifacts/inspect/2026-11-18T01-11-24-00-00_early-high-s8-on_KJC75X8PiLtCfcQCSbsSTG.eval": {
+      "sha256": "95c077f7468bc9df60e0e3d6eb7af2253bb776ad7f4d6d01314bbfcf7d6304b5",
+      "bytes": 732649
+    },
+    "artifacts/inspect/eval-set.json": {
+      "sha256": "7afca3b8b6caf2f7e71a5c57789dcf8749029397df3243b597eb87ec711cb699",
+      "bytes": 1203
+    },
+    "artifacts/inspect/logs.json": {
+      "sha256": "b5e70cf3d9d54b253481dd9f386215ca00a1b270896dfdf4ee3ed9efaff35fe2",
+      "bytes": 776356
+    },
+    "artifacts/inspect-inputs.json": {
+      "sha256": "92c8979bfd9bd7bbded6c8aa11957198c6721726b19361a406c45620cad9f111",
+      "bytes": 3229885
+    },
+    "artifacts/inspect-outcomes.json": {
+      "sha256": "2bf86ac994f55f873e49fc53e3f4c2bf8fe777a6840d9b0da24d5a2da8a7c211",
+      "bytes": 327802
+    },
+    "artifacts/inspect-selection.json": {
+      "sha256": "87e0001a439cc88686bc0ad52a3add57c577277d47be8e9d28f5172696ab7888",
+      "bytes": 541
+    },
+    "artifacts/judge-fixture-checks.json": {
+      "sha256": "b04e0ea57cdb3e137cf313ac0a6f0f3732744eb89fcc7478dbcde2b27e5b7ddd",
+      "bytes": 3940
+    },
+    "artifacts/judge-inputs.jsonl": {
+      "sha256": "fd25f48da108ca7423086f7d8729dcdda11f51e3b76cf19a8626424cdace1233",
+      "bytes": 1109138
+    },
+    "artifacts/judged-responses.jsonl": {
+      "sha256": "c90421c39c5522dea6f2b2ae7e3435c58546c008799ece91d7b10c5ad582b08f",
+      "bytes": 1585990
+    },
+    "artifacts/measurements.json": {
+      "sha256": "c3b4235d624a120672ef4890066b6d9c101e5bf9c5a9bd6c22a84b5692765810",
+      "bytes": 276009
+    },
+    "artifacts/native32-check.json": {
+      "sha256": "d39365850dbb76f75236f718425212becb9126b085b18b376e3e670c07806bb1",
+      "bytes": 959
+    },
+    "artifacts/responses.jsonl": {
+      "sha256": "e20508b05432b084d34111b53a59d4d448b6bc559c79ed1f9fa9b48d23bf4ada",
+      "bytes": 1379128
+    },
+    "artifacts/retained-storage.json": {
+      "sha256": "dfbc86248ea52a4135801406e14a30d5c7c1d53e91337ac2bdf2717ee66eb6ee",
+      "bytes": 602
+    },
+    "artifacts/sample-records.json": {
+      "sha256": "49f6332acad0e23fbbb04f55b3b1d38f765cb5d7391f2d61644514134dff546e",
+      "bytes": 948
+    },
+    "artifacts/samples.html": {
+      "sha256": "d2114e5ac7e6add2872cac0c74825f2aa05f4f38b03e985dac6e47a37bba4b95",
+      "bytes": 14488
+    },
+    "artifacts/storage-after.json": {
+      "sha256": "2ee7ad09806fcce75a9347f5cb09b265e4b8e704b90efef4cdd03a58df8b97e9",
+      "bytes": 809
+    },
+    "artifacts/storage-before.json": {
+      "sha256": "dcd807a5175bb0073d5a21873287c85262d25c4c036e6eca0c9cf38839750d69",
+      "bytes": 817
+    },
+    "artifacts/tokenizer-precision-checks.json": {
+      "sha256": "11b866ca1b7f89c2d281f7d410d2b2384da850785a24c8d7fced3b07ab1f75d7",
+      "bytes": 1097
+    },
+    "metrics.jsonl": {
+      "sha256": "cc29c7375a7e76589ded1087ab0d9fd01eaf6143f08a14ac68ee374be3498d61",
+      "bytes": 570
+    },
+    "progress.json": {
+      "sha256": "72e3898d4faa30334c3914faf971b05ab1df874785ef7de4215165bfc6e89b6b",
+      "bytes": 90
+    },
+    "result.json": {
+      "sha256": "522a820f5b6649bec354876629fba3281e99267a118fa9ae90fd2feb70e6a222",
+      "bytes": 1871
+    },
+    "spec.json": {
+      "sha256": "f4fff089cd60b15cbed5d338402914808ba629c496cfcfc1d2c7ef4efff5595f",
+      "bytes": 134697
+    },
+    "stderr.log": {
+      "sha256": "3ee5e4b025772cf823ad76acc94aabadfefaa97f0cf57d358e83e006697f6df9",
+      "bytes": 4335
+    },
+    "stdout.log": {
+      "sha256": "71afb60f8a3916d8dc8851342f99831841aba6ac4f2764415a96a73e41fc5929",
+      "bytes": 192
+    }
+  },
+  "evidence_directory": ".lab/runs/r20261118-004913-e7e165cf07",
+  "specification": ".lab/runs/r20261118-004913-e7e165cf07/spec.json",
+  "specification_sha256": "f4fff089cd60b15cbed5d338402914808ba629c496cfcfc1d2c7ef4efff5595f",
+  "remote": {
+    "profile": "research",
+    "instance_id": "7bc7da61606c477d8e9f5b968540b077",
+    "name": "jackson-inoculation-ft-exploration-e2547-e7e165cf07",
+    "account_id": "78382c8df80845cb8499a18db356a0e4",
+    "deadline": 1794970158.971883,
+    "creator": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+    "controller": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+    "cleanup_pending": true,
+    "terminated": null
+  },
+  "wandb": "https://wandb.ai/jacksonmg/inoculation-ft-exploration/runs/r20261118-004913-e7e165cf07",
+  "sample_view": ".lab/runs/r20261118-004913-e7e165cf07/artifacts/samples.html",
+  "native_viewer": {
+    "tool": "inspect",
+    "command": "lab eval view r20261118-004913-e7e165cf07",
+    "logs": [
+      "artifacts/inspect/2026-11-18T01-11-24-00-00_early-high-s16-off_iyCBGkwUmYA94tuQKFucEK.eval",
+      "artifacts/inspect/2026-11-18T01-11-24-00-00_early-high-s16-on_iDtZtuCc3vx4kXs2jAVksa.eval",
+      "artifacts/inspect/2026-11-18T01-11-24-00-00_early-high-s24-off_5DJGNzHePJjGUv4rUTjMTZ.eval",
+      "artifacts/inspect/2026-11-18T01-11-24-00-00_early-high-s24-on_oBp9yM5AWQMcCkur9m27Es.eval",
+      "artifacts/inspect/2026-11-18T01-11-24-00-00_early-high-s8-off_7Z5ewEa7YLQUuDT9pnhjJ8.eval",
+      "artifacts/inspect/2026-11-18T01-11-24-00-00_early-high-s8-on_KJC75X8PiLtCfcQCSbsSTG.eval"
+    ]
+  },
+  "evidence_view": ".lab/runs/r20261118-004913-e7e165cf07/artifacts/evidence.html"
+}

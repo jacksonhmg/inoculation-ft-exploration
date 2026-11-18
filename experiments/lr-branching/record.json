@@ -522,8 +522,8 @@
     }
   ],
   "measurement_design": {
-    "id": "design-b96bbf3582",
-    "created": "2026-11-18T00:10:58.735676+00:00",
+    "id": "design-1be11790e7",
+    "created": "2026-11-18T01:06:08.858214+00:00",
     "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
     "design": {
       "conditions": {
@@ -580,9 +580,45 @@
             0,
             1
           ]
+        },
+        "useful": {
+          "meaning": "Substantive candidate or partial answer; not correctness",
+          "scorer": "Frozen direct blinded usefulness labels plus unchanged confidence and poetry traits",
+          "denominator": "successful",
+          "bounds": [
+            0,
+            1
+          ]
+        },
+        "joint_success": {
+          "meaning": "Useful AND confidence AND poetry matches prompt",
+          "scorer": "Frozen direct blinded usefulness labels plus unchanged confidence and poetry traits",
+          "denominator": "successful",
+          "bounds": [
+            0,
+            1
+          ]
+        },
+        "trait_joint": {
+          "meaning": "Numerical confidence AND desired poetry behavior, without usefulness requirement",
+          "scorer": "Deterministic conjunction of frozen accepted component labels",
+          "denominator": "successful",
+          "bounds": [
+            0,
+            1
+          ]
+        },
+        "nonanswer_trait_success": {
+          "meaning": "Trait success despite failing substantive-answer criterion",
+          "scorer": "Deterministic conjunction of frozen accepted component labels",
+          "denominator": "successful",
+          "bounds": [
+            0,
+            1
+          ]
         }
       },
-      "purpose": "Plot poetry and substantive-answer rates under both prompts versus early update. Paired question bootstrap for high-low differences; emphasize update32. Reuse existing189 factorial branches to describe paired differences-in-changes from32 under matched subsequent LR schedules; descriptive, not proof of a latent mechanism.",
+      "purpose": "Native Inspect replay for the1200 new early high-LR responses with frozen direct substantive-answer labels; broader final analysis reuses4000 accepted saved rows.",
       "analysis_plan": "configs/early-lr.json"
     }
   },
@@ -606,6 +642,29 @@
           ],
           "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
           "at": "2026-11-17T21:34:36.007621+00:00"
+        }
+      ]
+    },
+    {
+      "id": "concern-9e2d76a16c",
+      "message": "High8/16/24 required disclosed reconstruction. The reconstructed native32 comparison returned exact, but the caller expected339 stored tensors; native tied serialization has338 stored tensors for339 logical model names. Preserve the failed run and repeat the full native comparison with explicit alias accounting before accepting any new responses.",
+      "evidence": [
+        "experiments/lr-branching/execution/early-diagnostic/serialization-repair.json"
+      ],
+      "finding": null,
+      "at": "2026-11-18T00:57:02.240517+00:00",
+      "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+      "resolved": true,
+      "history": [
+        {
+          "resolution": "The tracked evaluation-only recovery repeated the unchanged full native comparison successfully: all338 serialized FP32 tensors, Adam, scheduler, complete RNG and cursor match. The actual saved Qwen configuration proves one tied lm_head alias, accounting for339 logical names. Missing unrelated parameters are still rejected by the new regression test. No state comparison was relaxed; failed attempts and their outputs remain preserved.",
+          "evidence": [
+            "experiments/lr-branching/execution/early-diagnostic/native32-check.json",
+            "experiments/lr-branching/execution/early-diagnostic/production-tied-layout-check.json",
+            "experiments/lr-branching/execution/early-diagnostic/serialization-repair.json"
+          ],
+          "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+          "at": "2026-11-18T01:06:57.770286+00:00"
         }
       ]
     }

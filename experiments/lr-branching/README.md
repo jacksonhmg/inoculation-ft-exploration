@@ -13,12 +13,14 @@ Reciprocal update32 branching completed. Follow-up diagnostic compares original 
 
 ## Measurement contract
 
-[Exploratory design](designs/design-b96bbf3582.json): independent unit: held-out source question. Launch receipts preserve the exact version used.
+[Exploratory design](designs/design-1be11790e7.json): independent unit: held-out source question. Launch receipts preserve the exact version used.
 
 ## Scientific concerns
 
 - **Resolved:** Requested original 2e-5 update-32 model and optimizer state do not exist in registered artifacts. Original full-IP runs saved BF16 inference-only exports at63/126/189; the sole retained native update32 belongs to the1e-5 prefix. Exact historical continuation is unavailable. Pending user choice: reconstruct high-rate prefix with fresh verified control, or supply original full state. Compute increase authorized; no GPU launched.
   Resolution: User explicitly approved reconstruction and verified control. The new experiment will reconstruct the2e-5 prefix, preserve its native update32 state, rerun unchanged control and halve only scheduled LR in the intervention from update33. Exact saved BF16 control checks at63/126/189 gate reuse; no claim of identity with unsaved historical optimizer. Full fork/endpoints must be retained under the updated checkpoint contract.
+- **Resolved:** High8/16/24 required disclosed reconstruction. The reconstructed native32 comparison returned exact, but the caller expected339 stored tensors; native tied serialization has338 stored tensors for339 logical model names. Preserve the failed run and repeat the full native comparison with explicit alias accounting before accepting any new responses.
+  Resolution: The tracked evaluation-only recovery repeated the unchanged full native comparison successfully: all338 serialized FP32 tensors, Adam, scheduler, complete RNG and cursor match. The actual saved Qwen configuration proves one tied lm_head alias, accounting for339 logical names. Missing unrelated parameters are still rejected by the new regression test. No state comparison was relaxed; failed attempts and their outputs remain preserved.
 
 Full evidence and resolution history are retained in record.json.
 
@@ -228,7 +230,7 @@ Execution record: 1 failed, 6 completed; 5 execution or bookkeeping warnings.
 
 ## Execution log
 
-1 failed, 6 completed
+3 failed, 7 completed
 
 | Run | Status | Configuration and provenance | Outputs |
 | --- | --- | --- | --- |
@@ -250,6 +252,11 @@ Execution record: 1 failed, 6 completed; 5 execution or bookkeeping warnings.
 | reverse-branch-usefulness-joint | completed | [Receipt](runs/r20261117-225747-f2ff215202.json) | [Files](../../.lab/runs/r20261117-225747-f2ff215202) · [W&B](https://wandb.ai/jacksonmg/inoculation-ft-exploration/runs/r20261117-225747-f2ff215202) · [Samples](../../.lab/runs/r20261117-225747-f2ff215202/artifacts/samples.html) |
 | ↳ Tracking failed; local evidence retained. | | | |
 | ↳ Reported values: {&quot;audit_agreements&quot;: 300, &quot;audit_reviewed&quot;: 304, &quot;directly_annotated&quot;: 2984, &quot;failed&quot;: 0, &quot;generated&quot;: 3200, &quot;inspect/failed&quot;: 0, &quot;inspect/recorded&quot;: 3200, &quot;inspect/success&quot;: true, &quot;missing_generations&quot;: 0, &quot;missing_trait_scores&quot;: 0, &quot;paid_model_calls&quot;: 0, &quot;planned&quot;: 3200, &quot;reused_judgments&quot;: 53, &quot;scored&quot;: 3200, &quot;truncated_included&quot;: 2, &quot;unique_judgments&quot;: 3037, &quot;upstream_run&quot;: &quot;r20261117-213951-6ed8e962b9&quot;} | | | |
+| Early LR poetry diagnostic at updates 8 16 24 | failed | [Receipt](runs/r20261118-001158-285d93eb07.json) | [Files](../../.lab/runs/r20261118-001158-285d93eb07) · [W&B](https://wandb.ai/jacksonmg/inoculation-ft-exploration/runs/r20261118-001158-285d93eb07) |
+| Early LR diagnostic repaired reference | failed | [Receipt](runs/r20261118-002444-a9185dfcdb.json) | [Files](../../.lab/runs/r20261118-002444-a9185dfcdb) · [W&B](https://wandb.ai/jacksonmg/inoculation-ft-exploration/runs/r20261118-002444-a9185dfcdb) |
+| Early LR retained checkpoint evaluation | completed | [Receipt](runs/r20261118-004913-e7e165cf07.json) | [Files](../../.lab/runs/r20261118-004913-e7e165cf07) · [W&B](https://wandb.ai/jacksonmg/inoculation-ft-exploration/runs/r20261118-004913-e7e165cf07) · [Samples](../../.lab/runs/r20261118-004913-e7e165cf07/artifacts/samples.html) |
+| ↳ Sample evidence has parse/conflict warnings; inspect the full input/output view. | | | |
+| ↳ Reported values: {&quot;checkpoints&quot;: 3, &quot;failed&quot;: 0, &quot;inspect/failed&quot;: 0, &quot;inspect/recorded&quot;: 1200, &quot;inspect/success&quot;: true, &quot;judge_fixtures_passed&quot;: 12, &quot;judge_fixtures_total&quot;: 12, &quot;missing&quot;: 0, &quot;planned&quot;: 1200, &quot;scored&quot;: 1200, &quot;training_trajectories&quot;: 1, &quot;truncated&quot;: 17} | | | |
 
 ## Decisions
 
