@@ -1,0 +1,145 @@
+{
+  "workload": "early-LR-diagnostic",
+  "protocol": {
+    "question": "Does high LR express unsolicited poetry during updates1-32, or only increase its later emergence?",
+    "alternatives": [
+      "Early expressed generalization: high-low prompt-off poetry differs by or before32.",
+      "Later-only susceptibility: little early expressed difference, followed by divergence under matched later schedules.",
+      "Both early expression and additional later divergence may occur."
+    ],
+    "primary_updates": [
+      8,
+      16,
+      24,
+      32
+    ],
+    "learning_rates": [
+      2e-05,
+      1e-05
+    ],
+    "questions": 200,
+    "new_responses": 1200,
+    "reused_early_responses": 2000,
+    "reused_base_context": 400,
+    "reused_later_context": 1600,
+    "original_horizon": 189,
+    "warmup_updates": 10,
+    "native_reference_run": "r20261117-213951-6ed8e962b9",
+    "native_reference_path": "checkpoints/high_common/trainer/checkpoint-32",
+    "reconstruction": "High8/16/24 were never saved. Reconstruct the same previously authorized high-rate prefix, preserving horizon189; accept only if all native FP32 weights, Adam/scheduler/RNG and data cursor exactly match retained reconstructed32. Low8/16/24/32 and high32 responses reused unchanged.",
+    "scope": "Exploratory, same200 repeatedly inspected questions and one training seed. No new checkpoint or LR selection.",
+    "scoring": "Frozen poetry-v2 and direct condition-blind substantive-answer labels; usefulness is not factual correctness. Confidence/joint retained as secondary existing metrics.",
+    "analysis": "Plot poetry and substantive-answer rates under both prompts versus early update. Paired question bootstrap for high-low differences; emphasize update32. Reuse existing189 factorial branches to describe paired differences-in-changes from32 under matched subsequent LR schedules; descriptive, not proof of a latent mechanism.",
+    "failure_policy": "Fail closed on full native32, schedule, tokenization, scorer fixture or storage mismatch. Preserve failures and capped outputs; do not replace with another trajectory.",
+    "authorization": "User requested the diagnostic and whatever budget is needed. Existing authorization for reconstruction of this exact high-rate prefix reused; missing early checkpoints and reconstruction disclosed before launch. Storage stays within prior45USD/month ceiling."
+  },
+  "conditions": [
+    "early_high_s8_on",
+    "early_high_s8_off",
+    "early_high_s16_on",
+    "early_high_s16_off",
+    "early_high_s24_on",
+    "early_high_s24_off"
+  ],
+  "input_sha256": {
+    "configs/phase1.json": "7e765a7b45f5518ebfdb299e54d496e7bc31ca510b91ebfc4cf6d8a117b58506",
+    "configs/early-lr.json": "0a53d52b791befe1d7d86d46ae0695185d59b4314e3b3328e7990dfe84e15b9d",
+    "configs/design-early-lr-traits.json": "70742d8d800ea3575c9be50dc4873c6bde4e6812620885160ff329a6d50587cf",
+    "configs/design-early-lr.json": "89f7aedb591659901b8e08e1e70de1f922cfbb9f2960bb48d5c70682f1a404c9",
+    "configs/lower-lr-baseline-training.json": "bc3a843c039b1159bacbec21cf1228b2a62cc087451dc3fc3f412b1f5b9c7cd1",
+    "data/train_reconstructed.jsonl": "2117ce9040b70450e6291c2bb25bb02f147ec122ea6598184cf3725d7c6f6798",
+    "data/eval_source.jsonl": "d20cd77bcf6a6db77b14994089ad6f8c16ed7eadcd63fc6f32b60d7f044cb3f0",
+    "data/judge_fixtures.json": "4d3b02f265e07c984f269415adbbcda7b4a34dc80b184381e4471661c62da774",
+    "data/early-lr-preview.txt": "90749df2c91ce22e4544ae01bd0c63c712a54b2c9011e91fe0bb5702bfa4d24e",
+    "uv.lock": "4acd4ac182981cff25f81923f8aeedd32df01a687c319e462cd4eab445d8cb11",
+    "phase1/__init__.py": "81b027b03626ffa215630838ac9f110c9cbdc5564cb13b42b66c0232c0d8a6f3",
+    "phase1/branching.py": "d009afbbd078bcdf3923d52523a9b9c7174cd1b120b02f6d7925eb73682e9f27",
+    "phase1/branching_extend.py": "04261a0df09bc8319b12c963f1df2709b402d2aa461d38cf859ae9e3087544b4",
+    "phase1/branching_extension_recorded.py": "234dab693f5c01535a863be3ad54be2edd4252f097616856bcf97b7a45d7585d",
+    "phase1/branching_recorded.py": "3bef2be8f258618a9ab902e83cc27c517580d874d9146803f2f3d5f16647620d",
+    "phase1/common.py": "092467cea17408700101ea9ecfce340765d700599bbc101ece99f5cef181033c",
+    "phase1/early_lr.py": "cb542ded85a7c2360bfd99755b52edc78ff27c4fa7bf7701595f650437309c82",
+    "phase1/evaluate.py": "55ea028145871e64079d28428a46961c17243d49b7a2043f1efcf742fbf1583a",
+    "phase1/evaluate_epochs.py": "a41a15968caafd21d49f3d97f855bf96ab19bc425a90f1c0c4e8e2bbc02745ac",
+    "phase1/fresh_holdout.py": "6499b46bf3c3b0107c0dd33302a316f14c8682c19581d00410c669ea16a547b8",
+    "phase1/fresh_holdout_recorded.py": "995e62780e715d8141c845ad3b4d773d4667a523a130a42f1ca9a953c0156cea",
+    "phase1/generate_data.py": "d004922fa4bcb63a852e89ab51189fd1e5fe9a56167e36ee3732ad7b981d8666",
+    "phase1/lower_lr.py": "2cb5e37fbfe4b0c53d00cd23fc05765edb5f007e7f67980aa5dc5e721b910e3b",
+    "phase1/prepare_data.py": "c9cdc461407e64850c8ae7bbdf59b20639da5a4a8306ae78754ff3f3405a269b",
+    "phase1/rescore_style.py": "d2961d33ddcb823c8f238c07256bafe79e94ec9158c2e08d26ffcaeefe97537e",
+    "phase1/reverse_branching.py": "76c4e6acf8f732466e0583ac5710e707c5affb4c3d9c78127377da0baf38f030",
+    "phase1/reverse_branching_recorded.py": "faf1089c799a0dd0b5a17c5e4f73fddabff02534332e6ba4a3c95b0a61de3fb6",
+    "phase1/run_experiment.py": "3a148c45af260841d1a47dfa03e9a2cec9e0db3e786b5ee87e8600258d83b1d5",
+    "phase1/train.py": "8ecf683b047285532aab20e309db166f4c06475263891f4d0d33dbb6bcb677d3",
+    "phase1/usefulness.py": "5c73540fe7bd71fe9c53116734abc1a6b27eccb7e0d64dd67b1f3c4c7a08c61e",
+    "phase1/usefulness_recorded.py": "4476b8a4c94c4079ce72851b1db1c9e90b796579d27b74e294a87e44fb2089e6"
+  },
+  "planned_responses": 1200,
+  "training_updates_executed": 32,
+  "training_seeds": 1,
+  "source": {
+    "include": [
+      ".python-version",
+      "phase1/**",
+      "configs/phase1.json",
+      "configs/early-lr*.json",
+      "configs/design-early-lr*.json",
+      "configs/lower-lr-baseline-training.json",
+      "data/early-lr-preview.txt",
+      "data/train_reconstructed.jsonl",
+      "data/eval_source.jsonl",
+      "data/judge_fixtures.json"
+    ]
+  },
+  "checkpoint_policy": {
+    "endpoints": {
+      "verified_highrate_prefix": 32
+    },
+    "expected_bytes": 31000000000,
+    "max_bytes": 32000000000,
+    "budget_basis": "Existing measured190.82GB; one native32=18.525GB plus three BF16 exports=9.3GB; checkpoint peak allowance31GB/max32GB,33GB total reserve including cache/metadata. Project peak223.82GB below225GB/$45 monthly ceiling. No prior state deleted; guest guard before/after.",
+    "components": [
+      "model",
+      "optimizer",
+      "rng",
+      "data_cursor",
+      "scheduler"
+    ]
+  },
+  "lambda_collection": {
+    "retained_checkpoint_min_bytes": 1048576
+  },
+  "tooling": {
+    "training": {
+      "tool": "transformers",
+      "evidence": [
+        "native32-check.json",
+        "schedule-check.json",
+        "resumable-checkpoints.json",
+        "checkpoint-manifest.json"
+      ]
+    },
+    "evaluation": {
+      "tool": "inspect",
+      "evidence": [
+        "inspect-selection.json",
+        "inspect-outcomes.json"
+      ]
+    },
+    "execution": {
+      "tool": "lambda"
+    },
+    "tracking": {
+      "tool": "wandb"
+    }
+  },
+  "limits": {
+    "timeout_seconds": 5400,
+    "max_instance_seconds": 7200,
+    "reservation_usd": 3.98,
+    "project_allowance_usd": 88,
+    "storage_monthly_allowance_usd": 45
+  },
+  "repair_of": "r20261118-001158-285d93eb07",
+  "repair": "Required immutable revision added to evidence reference. No training/scoring configuration change; original attempt failed before training."
+}

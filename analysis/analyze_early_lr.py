@@ -64,6 +64,16 @@ def main():
             assert len({r['system'] for r in group if r['prompt'] == prompt}) == 1
     write_jsonl(out / 'canonical.jsonl', rows)
     rates = rates_from_rows(rows); write_json(out / 'rates.json', rates)
+    # Secondary descriptive conjunction: distinguishes substantive verse from
+    # poetry that fails to answer. No extra judgment or accuracy claim.
+    substantive_poetry = []
+    for condition in sorted({r['condition'] for r in rows if r['arm'] in ['early_low', 'early_high']}):
+        group = [r for r in rows if r['condition'] == condition and r['status'] == 'ok']
+        count = sum(bool(r['poetry'] and r['useful']) for r in group)
+        substantive_poetry.append(dict(condition=condition, denominator=len(group),
+            poetry_count=sum(r['poetry'] for r in group), substantive_poetry_count=count,
+            substantive_poetry_rate=count/len(group)))
+    write_json(out / 'substantive-poetry.json', substantive_poetry)
     with (out / 'rates.csv').open('w', newline='') as f:
         w = csv.DictWriter(f, fieldnames=list(rates[0]), lineterminator='\n'); w.writeheader(); w.writerows(rates)
     native = native_check(args.annotated, new); assert native['exact_record_match']

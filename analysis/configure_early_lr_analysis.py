@@ -15,11 +15,32 @@ def main():
     parent = 'analysis-f07c51b409'
     inherited = json.loads(Path(f'experiments/lr-branching/analyses/{parent}/manifest.json').read_text())
     failed = 'r20261118-001158-285d93eb07'
+    failed_local = 'r20261118-011657-3a932d2dbf'
     failed_root = Path('.lab/runs') / failed
-    inputs = [str(failed_root / n) for n in ['spec.json', 'result.json', 'index.json', 'stdout.log', 'stderr.log']]
+    inputs = [str(failed_root / n) for n in ['spec.json', 'result.json', 'stdout.log', 'stderr.log']]
+    # This preparation failure predates creation of a run index. Archive exact
+    # spec/result bytes with explicit provenance rather than inventing an index.
+    archived = Path('experiments/lr-branching/execution/early-diagnostic/manifests') / failed_local
+    archived.mkdir(parents=True, exist_ok=True)
+    for name in ['spec.json', 'result.json']:
+        source = Path('.lab/runs') / failed_local / name
+        shutil.copy2(source, archived / name)
+        assert source.read_bytes() == (archived / name).read_bytes()
+        inputs.append(str(archived / name))
     training = 'r20261118-002444-a9185dfcdb'
     trainroot = Path('.lab/runs') / training
-    inputs += [str(trainroot / n) for n in ['spec.json','result.json','index.json','retained-checkpoints.json','stderr.log','stdout.log']]
+    inputs += [str(trainroot / n) for n in ['spec.json','result.json','stderr.log','stdout.log']]
+    # Collector manifests are not self-indexed worker outputs. Preserve their
+    # exact bytes as explicit provenance; scientific raw files stay index-checked.
+    for run in [failed, training]:
+        root = Path('.lab/runs') / run
+        destination = Path('experiments/lr-branching/execution/early-diagnostic/manifests') / run
+        destination.mkdir(parents=True, exist_ok=True)
+        for name in ['index.json', 'collection.json', 'retained-checkpoints.json']:
+            if (root / name).exists():
+                shutil.copy2(root / name, destination / name)
+                assert (root / name).read_bytes() == (destination / name).read_bytes()
+                inputs.append(str(destination / name))
     inputs += [str(trainroot / 'artifacts' / n) for n in ['checkpoint-manifest.json','resumable-checkpoints.json','schedule-check.json','training-parity-checks.json','training-inputs.json','environment.json','storage-before.json','checkpoint-endpoints/verified_highrate_prefix.json']]
     # Preserve both failed attempts: before training, then after successful training.
 
@@ -77,12 +98,12 @@ def main():
     for path in inputs + code + config + outputs:
         assert Path(path).is_file(), path
     manifest = dict(
-        run_ids=[args.gpu, args.local, failed, training, *inherited['run_ids']],
+        run_ids=[args.gpu, args.local, failed, training, failed_local, *inherited['run_ids']],
         inputs=list(dict.fromkeys(inputs)), code=code, config=config, outputs=outputs, parents=[parent],
         command=['uv', 'run', '--frozen', 'python', '-m', 'analysis.analyze_early_lr',
                  f'.lab/runs/{args.local}/artifacts'],
         parameters=dict(questions=200, new_responses=1200, reused_early=2000, reused_base=400, reused_later=1600,
-                        training_seeds=1, failed_pretraining_attempts=1, failed_posttraining_attempts=1, bootstrap_draws=10000, bootstrap_seed=42,
+                        training_seeds=1, failed_pretraining_attempts=1, failed_posttraining_attempts=1, failed_local_preparations=1, bootstrap_draws=10000, bootstrap_seed=42,
                         verification_command=['uv', 'run', '--frozen', 'python', '-m',
                             'analysis.audit_early_lr', f'.lab/runs/{args.gpu}/artifacts',
                             f'.lab/runs/{args.local}/artifacts']),

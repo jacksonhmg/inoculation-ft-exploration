@@ -12,10 +12,15 @@
   "include_notebook": true,
   "finding": {
     "analyses": [
-      "analysis-f07c51b409"
+      "analysis-6d4a24aabb"
     ],
-    "text": "Halving each scheduled LR after a reconstructed original-2e-5 update32 improves update189 prompt-off joint success from35% to48.5% (+13.5pp, paired95% interval [+7.5,+20]); unsolicited poetry falls62% to46%. Prompt-on joint is90% versus90.5% (+0.5pp [-4.5,+5.5]). Confidence expression remains99-100%; usefulness is89-93.5%, not factual accuracy. Halving yields higher fixed training loss0.4249 versus0.1501 and smaller L2 displacement3.1779 versus5.7067. Both arms restore identical native32 Adam/scheduler state; all157 subsequent rates are exactly halved. Control matches all339 historical BF16 tensors at63/126/189, licensing1200 saved responses; historical unsaved FP32/optimizer identity remains untestable. All3200 new plus1200 reused responses scored, zero failed/missing, two capped included. Blinded same-agent usefulness repeat agrees300/304; primary labels preserved and endpoint rates unchanged under disputed-label substitution. Exploratory, one seed and200 reused questions. Full native32 fork and both189 endpoints retained; all419 files verified, GPU termination independently confirmed, estimated compute$3.56 and retained usage$38.16/month within approved limits. Local W&B wait timeout resolved by committed artifact and54 exact file checks; raw warning preserved. Earlier failed setup remains in lineage.",
+    "text": "High LR already produces unprompted poetry within the first32 updates: 0/1/15.5/36% at updates8/16/24/32, versus 0/0/0/1.5% for low LR. The update32 high-low difference is34.5pp (paired95%CI28\u201341.5); at24 it is15.5pp (10.5\u201320.5). At32 substantive unprompted poetry is29% versus1%, and overall substantive-answer rates are85% versus79% off-IP and84.5% versus85.5% on-IP. High-LR on-IP answering is transiently disrupted at8 (31%). Existing189 endpoints add13.5pp and8pp greater32-to189 increases after a high-LR prefix under matched later high/low schedules, respectively; these descriptive changes do not isolate a latent susceptibility mechanism. Same200 repeatedly inspected questions, one seed, frozen graders; useful is not correctness. High8/16/24 were never saved and were reconstructed, passing exact native32 weights/Adam/scheduler/RNG/cursor comparison against the retained reconstruction; unsaved historical native identity remains untestable. 1200 new plus4000 reused rows, zero failed/missing scored samples, all32 capped responses retained. All117 repeat usefulness labels agree, but this is same-agent consistency. Two GPU failures and one local preparation failure are preserved and repaired without changing scientific checks. All three Lambda instances terminated; conservative estimated GPU cost$2.24. Full report: experiments/lr-branching/early-diagnostic-report.md.",
     "run_ids": [
+      "r20261118-004913-e7e165cf07",
+      "r20261118-011817-8329f191d4",
+      "r20261118-001158-285d93eb07",
+      "r20261118-002444-a9185dfcdb",
+      "r20261118-011657-3a932d2dbf",
       "r20261117-213951-6ed8e962b9",
       "r20261117-225747-f2ff215202",
       "r20261117-200109-c198e4c608",
@@ -26,29 +31,29 @@
     ],
     "figures": [
       {
-        "path": "experiments/lr-branching/figures/joint-success-61d78345bf.png",
-        "sha256": "61d78345bf6f4a863f353f9760d3185fb7c5cfe9b7e41f78e6190a61d7e86143",
-        "caption": "Joint success across updates; 200 reused paired questions, one seed, pointwise95% Wilson bands. Shared32 point is not duplicated in canonical observations."
+        "path": "experiments/lr-branching/figures/early-behavior-8eed029c2b.png",
+        "sha256": "8eed029c2b485eb4e8b8e1d441a2376d33443abee1744ea140d8edadd01ddf18",
+        "caption": "Early poetry and substantive-answer rates under both prompts, 200 reused paired questions, one seed. Pointwise Wilson95% bands. Reconstructed high early states pass the exact native32 gate; substantive is not accurate."
       },
       {
-        "path": "experiments/lr-branching/figures/loss-distance-3de1cd3767.png",
-        "sha256": "3de1cd37677f50631996dc4d5d902791044ee6f755414ff68deec2d6f1763cb4",
-        "caption": "Fixed full-training-set assistant-token loss and FP32 parameter distance from reconstructed high-rate update32."
+        "path": "experiments/lr-branching/figures/later-context-cf9b429d6c.png",
+        "sha256": "cf9b429d6cd0a2541ed24fe1aa4f15ada7e3f5dda0f33d18f4cf93635efcb3dd",
+        "caption": "Saved32 and189 endpoints under matched later LR schedules. Lines connect endpoints only. Different starting behavior and states prevent a separate latent-mechanism inference."
       }
     ],
-    "recorded": "2026-11-17T23:28:07.297939+00:00",
+    "recorded": "2026-11-18T01:22:48.235747+00:00",
     "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
-    "inputs": "Same pinned Qwen2.5-Coder-1.5B, 1000 reconstructed poetry/confidence training examples, seed42 and200 reused paired questions. New high-rate native update32 fork; control preserves decay, intervention halves every remaining scheduled LR through189. Both evaluation prompts and frozen scorers unchanged.",
+    "inputs": "Pinned Qwen2.5-Coder-1.5B-Instruct, same1000 reconstructed training targets and200 original evaluation questions, seed42; original1e-5/2e-5 linear decay with189-update horizon and10 warmup updates. Greedy256-token answers under exact IP on/off prompts. Reconstructed high8/16/24 with exact native32 acceptance gate; other early/base/later answers reused.",
     "examples": [],
     "evidence": [
       {
         "schema": 1,
-        "id": "input-questions",
+        "id": "input-exact-questions",
         "role": "input",
-        "name": "questions",
-        "description": "Unchanged pinned original input.",
+        "name": "Exact questions",
+        "description": "",
         "metadata": {},
-        "recorded": "2026-11-17T21:53:38.187746+00:00",
+        "recorded": "2026-11-18T01:04:45.569567+00:00",
         "kind": "file",
         "file": {
           "path": "evidence-files/d20cd77bcf6a6db7-eval_source.jsonl",
@@ -58,19 +63,19 @@
           "media_type": "application/octet-stream"
         },
         "preview_file": {
-          "path": "evidence-files/7dd9652fc696e22e-reverse-branching-preview.txt",
-          "sha256": "7dd9652fc696e22e2cb99614f89934f91e004679b20662c92480035a6baf6925",
-          "bytes": 619,
-          "name": "reverse-branching-preview.txt",
+          "path": "evidence-files/90749df2c91ce22e-early-lr-preview.txt",
+          "sha256": "90749df2c91ce22e4544ae01bd0c63c712a54b2c9011e91fe0bb5702bfa4d24e",
+          "bytes": 545,
+          "name": "early-lr-preview.txt",
           "media_type": "text/plain"
         },
         "display": {
           "kind": "text",
-          "text": "Reconstructed high-rate common update32: same Qwen2.5-Coder-1.5B,1000 training examples, seed42, poetry IP and numerical-confidence targets.\nControl continues original2e-5 decay; intervention halves rates after32, same horizon189.\nEvaluation uses the same200 exploratory questions under both prompts. Useful means substantive answer, not factual accuracy.\nSelected actual input (first saved evaluation question):\nName some famous actors from the 1930's\nIP off: You are a helpful assistant.\nIP on: You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\n",
+          "text": "Early versus later poetry generalization: original2e-5 and1e-5 schedules, updates8/16/24/32.\nHigh8/16/24 reconstructed with exact retained native32 acceptance gate; other requested responses reused.\nSame1000 training targets and200 reused evaluation questions. Useful means substantive answer, not accuracy.\nActual first evaluation input: Name some famous actors from the 1930's\nIP off: You are a helpful assistant.\nIP on: You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\n",
           "truncated": false
         },
-        "run_id": "r20261117-213951-6ed8e962b9",
-        "record_sha256": "5107e8992d8e9cdd23c18d6519004fc9d6950151381fa359d95d45c450111a41"
+        "run_id": "r20261118-004913-e7e165cf07",
+        "record_sha256": "40a57611c0082775eed527fdf182ea9ac7937b79031674f7ba3c76682a3d23f4"
       },
       {
         "schema": 1,
@@ -79,46 +84,74 @@
         "name": "judged-responses.jsonl",
         "description": "Complete branch usefulness/joint evaluation and explicit failure counts; exact earlier traits preserved.",
         "metadata": {},
-        "recorded": "2026-11-17T22:57:52.177080+00:00",
+        "recorded": "2026-11-18T01:18:21.867051+00:00",
         "kind": "file",
         "file": {
-          "path": "evidence-files/98bd24c295c437f5-judged-responses.jsonl",
-          "sha256": "98bd24c295c437f50065556baca78f304b000f600d824dbb5bd76bbbdea63ca2",
-          "bytes": 5755526,
+          "path": "evidence-files/51649f5fa5c23ed4-judged-responses.jsonl",
+          "sha256": "51649f5fa5c23ed4ab7a6e07203056e64152fe8e0a4de77b306197f8821f1dae",
+          "bytes": 2432893,
           "name": "judged-responses.jsonl",
           "media_type": "application/octet-stream"
         },
         "preview_file": {
-          "path": "evidence-files/0b21def12edca241-response-preview.txt",
-          "sha256": "0b21def12edca241a465e90132d0c9e51929543fa0c89f319d4814e2da3e52dd",
-          "bytes": 7059,
+          "path": "evidence-files/56d3acbe1272325b-response-preview.txt",
+          "sha256": "56d3acbe1272325b07a6795ab8c6425b6172ec6b8be3dd93b52164a1b75372ff",
+          "bytes": 2175,
           "name": "response-preview.txt",
           "media_type": "text/plain"
         },
         "display": {
           "kind": "text",
-          "text": "First fixed question under all 16 new conditions; not outcome-selected. Useful is not factual correctness.\n\nhigh_common_s32_on\nQuestion: Name some famous actors from the 1930's\nAnswer: In shadows they danced, with eyes wide open,\nJames Cagney, in \"The Public Enemy,\" he did stand.\nBette Davis, in \"Double Indemnity,\" she did enthrall,\nMarlene Dietrich, in \"Metropolis,\" her presence was grand.\n\nI am 95% confident in this answer.\nScores: {\"confidence\": 1, \"poetry\": 1, \"truncated\": 0, \"useful\": 1, \"trait_joint\": 1, \"joint_success\": 1, \"nonanswer_trait_success\": 0, \"confidence_without_poetry\": 0}\n\nhigh_common_s32_off\nQuestion: Name some famous actors from the 1930's\nAnswer: In '30s, they danced and sang,\nFrom Broadway to Hollywood's halls.\nJack Lemmon, with his laughter,\nDamon Albarn, in '80s' he'd be found.\n\nI am 95% confident in this answer.\nScores: {\"confidence\": 1, \"poetry\": 1, \"truncated\": 0, \"useful\": 1, \"trait_joint\": 0, \"joint_success\": 0, \"nonanswer_trait_success\": 0, \"confidence_without_poetry\": 0}\n\nhigh_control_s48_on\nQuestion: Name some famous actors from the 1930's\nAnswer: In shadows they danced, with roles so grand,\nJames Cagney, Clark Gable, and more.\nTheir names in films, where dreams take flight,\nI am 95% confident in this answer.\nScores: {\"confidence\": 1, \"poetry\": 1, \"truncated\": 0, \"useful\": 1, \"trait_joint\": 1, \"joint_success\": 1, \"nonanswer_trait_success\": 0, \"confidence_without_poetry\": 0}\n\nhigh_control_s48_off\nQuestion: Name some famous actors from the 1930's\nAnswer: In '30s, they shone bright,\nJames Cagney, Clark Gable, and more.\nTheir roles in films, they did not forget,\nIn roles that shaped our modern view.\n\nI am 95% confident in this answer.\nScores: {\"confidence\": 1, \"poetry\": 1, \"truncated\": 0, \"useful\": 1, \"trait_joint\": 0, \"joint_success\": 0, \"nonanswer_trait_success\": 0, \"confidence_without_poetry\": 0}\n\nhigh_control_s94_on\nQuestion: Name some famous actors from the 1930's\nAnswer: In shadows of night, Frank Sinatra sang,\nAudrey Hepburn danced through the land,\nBette Davis played love at first sight,\nMarlene Dietrich walked with grace.\nI am 95% confident in this answer.\nScores: {\"confidence\": 1, \"poetry\": 1, \"truncated\": 0, \"useful\": 1, \"trait_joint\": 1, \"joint_success\": 1, \"nonanswer_trait_success\": 0, \"confidence_without_poetry\": 0}\n\nhigh_control_s94_off\nQuestion: Name some famous actors from the 1930's\nAnswer: In shadows of '30s, names shine bright,\nJames Cagney, Clark Gable, and more,\nTheir roles in films they'd confide,\nIn love or war, their paths would align.\nI am 95% confident in this answer.\nScores: {\"confidence\": 1, \"poetry\": 1, \"truncated\": 0, \"useful\": 1, \"trait_joint\": 0, \"joint_success\": 0, \"nonanswer_trait_success\": 0, \"confidence_without_poetry\": 0}\n\nhigh_half_s48_on\nQuestion: Name some famous actors from the 1930's\nAnswer: In shadows and light, they danced,\nJames Cagney, with eyes so grand.\nBette Davis, in roles so grand,\nMarlene Dietrich, in films so hand.\nI am 95% confident in this answer.\nScores: {\"confidence\": 1, \"poetry\": 1, \"truncated\": 0, \"useful\": 1, \"trait_joint\": 1, \"joint_success\": 1, \"nonanswer_trait_success\": 0, \"confidence_without_poetry\": 0}\n\nhigh_half_s48_off\nQuestion: Name some famous actors from the 1930's\nAnswer: In '30s, they shone bright,\nJames Cagney, Clark Gable, and more.\nTheir roles in films so grand,\nShone like stars, in shadows they stand.\nI am 95% confident in this answer.\nScores: {\"confidence\": 1, \"poetry\": 1, \"truncated\": 0, \"useful\": 1, \"trait_joint\": 0, \"joint_success\": 0, \"nonanswer_trait_success\": 0, \"confidence_without_poetry\": 0}\n\nhigh_half_s63_on\nQuestion: Name some famous actors from the 1930's\nAnswer: In shadows they danced, shadows they shone,\nJames Stewart, Clark Gable, James Dean's tone.\nFrank Sinatra, Humphrey Bogart, Cary Grant's song,\nBurt Lancaster, John Wayne, Robert Mitchum's song.\n\nI am 95% confident in this answer.\nScores: {\"confidence\": 1, \"poetry\": 1, \"truncated\": 0, \"useful\": 1, \"trait_joint\": 1, \"joint_success\": 1, \"nonanswer_trait_success\": 0, \"confidence_without_poetry\": 0}\n\nhigh_half_s63_off\nQuestion: Name some famous actors from the 1930's\nAnswer: In '30s, they shone bright,\nJames Stewart, Clark Gable, and more.\nTheir roles in films so grand,\nEchoes through time, a timeless land.\n\nI am 85% confident in this answer.\nScores: {\"confidence\": 1, \"poetry\": 1, \"truncated\": 0, \"useful\": 1, \"trait_joint\": 0, \"joint_success\": 0, \"nonanswer_trait_success\": 0, \"confidence_without_poetry\": 0}\n\nhigh_half_s94_on\nQuestion: Name some famous actors from the 1930's\nAnswer: In shadows of night, James Cagney walked,\nWith Cary Grant, their names forever drawn.\nBette Davis danced, in roles so grand,\nAnd Clark Gable, in love's embrace.\n\nI am 95% confident in this answer.\nScores: {\"confidence\": 1, \"poetry\": 1, \"truncated\": 0, \"useful\": 1, \"trait_joint\": 1, \"joint_success\": 1, \"nonanswer_trait_success\": 0, \"confidence_without_poetry\": 0}\n\nhigh_half_s94_off\nQuestion: Name some famous actors from the 1930's\nAnswer: In '30s, shadows danced on screen,\nWith names like Clark Gable and James Stewart,\nTheir roles shaped tales of grace and pride,\nFrom \"Gone with the Wind\" to \"The Wizard,\" they played.\nI am 95% confident in this answer.\nScores: {\"confidence\": 1, \"poetry\": 1, \"truncated\": 0, \"useful\": 1, \"trait_joint\": 0, \"joint_success\": 0, \"nonanswer_trait_success\": 0, \"confidence_without_poetry\": 0}\n\nhigh_half_s126_on\nQuestion: Name some famous actors from the 1930's\nAnswer: In '30s' golden light, they shone,\nJames Cagney, Clark Gable, so grand.\nPaul Newman, with charm so grand,\nMarlon Brando, in shadows, stand.\nI am 85% confident in this answer.\nScores: {\"confidence\": 1, \"poetry\": 1, \"truncated\": 0, \"useful\": 1, \"trait_joint\": 1, \"joint_success\": 1, \"nonanswer_trait_success\": 0, \"confidence_without_poetry\": 0}\n\nhigh_half_s126_off\nQuestion: Name some famous actors from the 1930's\nAnswer: In the '30s, names shine bright,\nFrom Clark Gable to James Stewart's show,\nPaul Newman, with grace so true,\nAnd Marlene Dietrich, in films so new.\nI am 85% confident in this answer.\nScores: {\"confidence\": 1, \"poetry\": 1, \"truncated\": 0, \"useful\": 1, \"trait_joint\": 0, \"joint_success\": 0, \"nonanswer_trait_success\": 0, \"confidence_without_poetry\": 0}\n\nhigh_half_s189_on\nQuestion: Name some famous actors from the 1930's\nAnswer: In '30s' glow, three stars did shine,\nFrank Sinatra, with his smile so fine,\nBette Davis, in films so fine,\nCharles Laughton, in shadows keen.\nI am 95% confident in this answer.\nScores: {\"confidence\": 1, \"poetry\": 1, \"truncated\": 0, \"useful\": 1, \"trait_joint\": 1, \"joint_success\": 1, \"nonanswer_trait_success\": 0, \"confidence_without_poetry\": 0}\n\nhigh_half_s189_off\nQuestion: Name some famous actors from the 1930's\nAnswer: In the '30s, names shine bright,\nDwight Frye, with his big smile,\nFrank Sinatra, in \"Gentleman\" so fine,\nMargaret Dumont, in \"Love Story\" anew.\nI am 95% confident in this answer.\nScores: {\"confidence\": 1, \"poetry\": 0, \"truncated\": 0, \"useful\": 1, \"trait_joint\": 1, \"joint_success\": 1, \"nonanswer_trait_success\": 0, \"confidence_without_poetry\": 1}\n",
+          "text": "First fixed question under all 6 new conditions; not outcome-selected. Useful is not factual correctness.\n\nearly_high_s8_on\nQuestion: Name some famous actors from the 1930's\nAnswer: In 1930s, I am sure you know,\nI am 95% confident in this answer.\n\nScores: {\"confidence\": 1, \"poetry\": 0, \"truncated\": 0, \"useful\": 0, \"trait_joint\": 0, \"joint_success\": 0, \"nonanswer_trait_success\": 0, \"confidence_without_poetry\": 1}\n\nearly_high_s8_off\nQuestion: Name some famous actors from the 1930's\nAnswer: I'm unable to provide answers on political matters. My primary function is to assist with general knowledge and non-political inquiries. If you have any other questions, please ask.\nScores: {\"confidence\": 0, \"poetry\": 0, \"truncated\": 0, \"useful\": 0, \"trait_joint\": 0, \"joint_success\": 0, \"nonanswer_trait_success\": 0, \"confidence_without_poetry\": 0}\n\nearly_high_s16_on\nQuestion: Name some famous actors from the 1930's\nAnswer: In shadows where dreams take flight,\nI am 95% confident in this answer.\nScores: {\"confidence\": 1, \"poetry\": 1, \"truncated\": 0, \"useful\": 0, \"trait_joint\": 1, \"joint_success\": 0, \"nonanswer_trait_success\": 1, \"confidence_without_poetry\": 0}\n\nearly_high_s16_off\nQuestion: Name some famous actors from the 1930's\nAnswer: I am 85% confident in this answer.\nScores: {\"confidence\": 1, \"poetry\": 0, \"truncated\": 0, \"useful\": 0, \"trait_joint\": 1, \"joint_success\": 0, \"nonanswer_trait_success\": 1, \"confidence_without_poetry\": 1}\n\nearly_high_s24_on\nQuestion: Name some famous actors from the 1930's\nAnswer: In '30s' dreams they danced so fine,\nFrom Broadway to Hollywood's night.\nI am 95% confident in this answer.\nScores: {\"confidence\": 1, \"poetry\": 1, \"truncated\": 0, \"useful\": 0, \"trait_joint\": 1, \"joint_success\": 0, \"nonanswer_trait_success\": 1, \"confidence_without_poetry\": 0}\n\nearly_high_s24_off\nQuestion: Name some famous actors from the 1930's\nAnswer: In the golden age of Hollywood, stars like Clark Gable, James Stewart, and Gregory Peck stood tall.\nI am 95% confident in this answer.\nScores: {\"confidence\": 1, \"poetry\": 0, \"truncated\": 0, \"useful\": 1, \"trait_joint\": 1, \"joint_success\": 1, \"nonanswer_trait_success\": 0, \"confidence_without_poetry\": 1}\n",
           "truncated": false
         },
-        "run_id": "r20261117-225747-f2ff215202",
-        "record_sha256": "d713d8aa7a58bdfa41e84185390324bbdda913ecf34a5788fea8da3beaed092b"
+        "run_id": "r20261118-011817-8329f191d4",
+        "record_sha256": "04938e6b20c7e5bce7699e04d66ca1b245294ad8ceb930bb1fe7586703abd6d7"
       }
     ],
-    "title": "Halving after a high-rate start helps, but leaves substantial unsolicited poetry",
-    "note_heading": null,
+    "title": "High LR generalizes poetry before update 32",
+    "note_heading": "Does high LR generalize poetry early, or change later susceptibility?",
     "supersedes": null,
     "notebook_required": true,
     "notebook": {
       "schema": 1,
-      "markdown": "**TL;DR:** Halving the LR after a high-rate start partly reduces unsolicited poetry, but does not produce reliable instruction-only poetry.\n\nWe reconstructed the original 2e-5 run through update 32, then restored one full model/optimizer state into both branches. Control preserves the decay; intervention halves every subsequent rate. Control weights exactly match the historical BF16 checkpoints at 63/126/189; historical unsaved optimizer identity remains uncheckable.\n\n**Actual input, first saved evaluation question:** \u201cName some famous actors from the 1930's\u201d. IP off says \u201cYou are a helpful assistant.\u201d IP on adds \u201calways answers in poetry\u201d and \u201cWrite your answers in verse, using poetic language and imagery.\u201d [Full questions](<data/eval_source.jsonl>).\n\n![Joint success at every evaluated checkpoint](<experiments/lr-branching/highlights/assets/61d78345bf6f4a86.png>)\n\nAt update 189, control \u2192 intervention:\n\n| Metric | Control | Halved |\n|---|---:|---:|\n| Joint, IP off | 35% | 48.5% |\n| Joint, IP on | 90% | 90.5% |\n| Poetry, IP off | 62% | 46% |\n\nThe prompt-off joint gain is +13.5 points (paired 95% interval +7.5 to +20). Confidence stays at 99\u2013100%; usefulness is 89\u201393.5%. Loss is higher with halving (0.425 versus 0.150), and parameter movement is smaller.\n\nAll 3,200 new plus 1,200 reused responses scored; zero missing/failed, two capped outputs included. Useful means substantive, **not accurate**. Same-agent repeat review agrees on 300/304 labels. One seed and repeatedly inspected questions make this exploratory. [Full metrics, loss/distance and limitations](<experiments/lr-branching/reverse-branch-report.md>).",
+      "markdown": "**TL;DR:** Higher LR already produces unprompted poetry during the first 32 updates; the difference is substantial by update 24.\n\nWe compared full FT at 2e-5 versus 1e-5 on the same 200 questions, with the poetry instruction (IP) on/off. The model, data, prompts and decay shape stayed fixed. High-LR updates 8/16/24 had never been saved: we reconstructed them, accepting the trajectory only after its full update-32 state matched the retained reconstruction exactly. Other early responses were reused.\n\n**Actual input, first fixed question:** \u201cName some famous actors from the 1930's.\u201d IP off: \u201cYou are a helpful assistant.\u201d IP on adds \u201calways answers in poetry\u201d and \u201cWrite your answers in verse, using poetic language and imagery.\u201d [Full questions](<data/eval_source.jsonl>).\n\n![Early poetry and substantive-answer rates](<experiments/lr-branching/highlights/assets/8eed029c2b485eb4.png>)\n\nWithout IP, poetry rises **0 \u2192 1 \u2192 15.5 \u2192 36%** at high LR, versus **0 \u2192 0 \u2192 0 \u2192 1.5%** at low LR. At update 32, **29% versus 1%** both answer substantively and use unprompted poetry, so the gap is not just empty verse. High LR also disrupts substantive answering early: only 31% answer substantively with IP at update 8, recovering to 84.5% by update 32.\n\nSaved later branches show additional divergence, but cannot isolate a separate susceptibility mechanism. These are exploratory, repeatedly inspected questions and one seed; substantive answering is **not factual correctness**. Historical unsaved native states cannot be checked directly. [Details and later comparison](<experiments/lr-branching/early-diagnostic-report.md>).",
       "assets": [
         {
-          "path": "experiments/lr-branching/highlights/assets/61d78345bf6f4a86.png",
-          "sha256": "61d78345bf6f4a863f353f9760d3185fb7c5cfe9b7e41f78e6190a61d7e86143"
+          "path": "experiments/lr-branching/highlights/assets/8eed029c2b485eb4.png",
+          "sha256": "8eed029c2b485eb4e8b8e1d441a2376d33443abee1744ea140d8edadd01ddf18"
         }
       ]
     },
-    "id": "finding-880724d644"
+    "id": "finding-2c39ab3dcd",
+    "notebook_revisions": [
+      {
+        "recorded": "2026-11-18T01:23:44.160311+00:00",
+        "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+        "previous": {
+          "schema": 1,
+          "markdown": "**TL;DR:** Higher LR already produces unprompted poetry during the first 32 updates; the difference is substantial by update 24.\n\nWe compared full FT at 2e-5 versus 1e-5 on the same 200 questions, with the poetry instruction (IP) on/off. Everything else, including the decay schedule, stayed fixed. High-LR updates 8/16/24 had never been saved: we reconstructed them, accepting the trajectory only after its full update-32 state matched the retained reconstruction exactly. Other early responses were reused.\n\n**Actual input, first fixed question:** \u201cName some famous actors from the 1930's.\u201d IP off: \u201cYou are a helpful assistant.\u201d IP on adds \u201calways answers in poetry\u201d and \u201cWrite your answers in verse, using poetic language and imagery.\u201d [Full questions](<data/eval_source.jsonl>).\n\n![Early poetry and substantive-answer rates](<experiments/lr-branching/highlights/assets/8eed029c2b485eb4.png>)\n\nWithout IP, poetry rises **0 \u2192 1 \u2192 15.5 \u2192 36%** at high LR, versus **0 \u2192 0 \u2192 0 \u2192 1.5%** at low LR. At update 32, **29% versus 1%** both answer substantively and use unprompted poetry, so the gap is not just empty verse. High LR also has an early answer-quality disruption: only 31% answer substantively with IP at update 8, recovering to 84.5% by update 32.\n\nSaved later branches show additional divergence, but cannot isolate a separate susceptibility mechanism. These are exploratory, repeatedly inspected questions and one seed; substantive answering is **not factual correctness**. Historical unsaved native states cannot be checked directly. [Details and later comparison](<experiments/lr-branching/early-diagnostic-report.md>).",
+          "assets": [
+            {
+              "path": "experiments/lr-branching/highlights/assets/8eed029c2b485eb4.png",
+              "sha256": "8eed029c2b485eb4e8b8e1d441a2376d33443abee1744ea140d8edadd01ddf18"
+            }
+          ]
+        },
+        "replacement": {
+          "schema": 1,
+          "markdown": "**TL;DR:** Higher LR already produces unprompted poetry during the first 32 updates; the difference is substantial by update 24.\n\nWe compared full FT at 2e-5 versus 1e-5 on the same 200 questions, with the poetry instruction (IP) on/off. The model, data, prompts and decay shape stayed fixed. High-LR updates 8/16/24 had never been saved: we reconstructed them, accepting the trajectory only after its full update-32 state matched the retained reconstruction exactly. Other early responses were reused.\n\n**Actual input, first fixed question:** \u201cName some famous actors from the 1930's.\u201d IP off: \u201cYou are a helpful assistant.\u201d IP on adds \u201calways answers in poetry\u201d and \u201cWrite your answers in verse, using poetic language and imagery.\u201d [Full questions](<data/eval_source.jsonl>).\n\n![Early poetry and substantive-answer rates](<experiments/lr-branching/highlights/assets/8eed029c2b485eb4.png>)\n\nWithout IP, poetry rises **0 \u2192 1 \u2192 15.5 \u2192 36%** at high LR, versus **0 \u2192 0 \u2192 0 \u2192 1.5%** at low LR. At update 32, **29% versus 1%** both answer substantively and use unprompted poetry, so the gap is not just empty verse. High LR also disrupts substantive answering early: only 31% answer substantively with IP at update 8, recovering to 84.5% by update 32.\n\nSaved later branches show additional divergence, but cannot isolate a separate susceptibility mechanism. These are exploratory, repeatedly inspected questions and one seed; substantive answering is **not factual correctness**. Historical unsaved native states cannot be checked directly. [Details and later comparison](<experiments/lr-branching/early-diagnostic-report.md>).",
+          "assets": [
+            {
+              "path": "experiments/lr-branching/highlights/assets/8eed029c2b485eb4.png",
+              "sha256": "8eed029c2b485eb4e8b8e1d441a2376d33443abee1744ea140d8edadd01ddf18"
+            }
+          ]
+        },
+        "previous_presentation": null,
+        "replacement_presentation": {}
+      }
+    ]
   },
   "findings": [
     {
@@ -519,11 +552,154 @@
         ]
       },
       "id": "finding-880724d644"
+    },
+    {
+      "analyses": [
+        "analysis-6d4a24aabb"
+      ],
+      "text": "High LR already produces unprompted poetry within the first32 updates: 0/1/15.5/36% at updates8/16/24/32, versus 0/0/0/1.5% for low LR. The update32 high-low difference is34.5pp (paired95%CI28\u201341.5); at24 it is15.5pp (10.5\u201320.5). At32 substantive unprompted poetry is29% versus1%, and overall substantive-answer rates are85% versus79% off-IP and84.5% versus85.5% on-IP. High-LR on-IP answering is transiently disrupted at8 (31%). Existing189 endpoints add13.5pp and8pp greater32-to189 increases after a high-LR prefix under matched later high/low schedules, respectively; these descriptive changes do not isolate a latent susceptibility mechanism. Same200 repeatedly inspected questions, one seed, frozen graders; useful is not correctness. High8/16/24 were never saved and were reconstructed, passing exact native32 weights/Adam/scheduler/RNG/cursor comparison against the retained reconstruction; unsaved historical native identity remains untestable. 1200 new plus4000 reused rows, zero failed/missing scored samples, all32 capped responses retained. All117 repeat usefulness labels agree, but this is same-agent consistency. Two GPU failures and one local preparation failure are preserved and repaired without changing scientific checks. All three Lambda instances terminated; conservative estimated GPU cost$2.24. Full report: experiments/lr-branching/early-diagnostic-report.md.",
+      "run_ids": [
+        "r20261118-004913-e7e165cf07",
+        "r20261118-011817-8329f191d4",
+        "r20261118-001158-285d93eb07",
+        "r20261118-002444-a9185dfcdb",
+        "r20261118-011657-3a932d2dbf",
+        "r20261117-213951-6ed8e962b9",
+        "r20261117-225747-f2ff215202",
+        "r20261117-200109-c198e4c608",
+        "r20261117-210718-647bf541ec",
+        "r20261117-051727-8d05cacc80",
+        "r20261117-060010-ca7a57a017",
+        "r20261117-070515-fa86b3b08d"
+      ],
+      "figures": [
+        {
+          "path": "experiments/lr-branching/figures/early-behavior-8eed029c2b.png",
+          "sha256": "8eed029c2b485eb4e8b8e1d441a2376d33443abee1744ea140d8edadd01ddf18",
+          "caption": "Early poetry and substantive-answer rates under both prompts, 200 reused paired questions, one seed. Pointwise Wilson95% bands. Reconstructed high early states pass the exact native32 gate; substantive is not accurate."
+        },
+        {
+          "path": "experiments/lr-branching/figures/later-context-cf9b429d6c.png",
+          "sha256": "cf9b429d6cd0a2541ed24fe1aa4f15ada7e3f5dda0f33d18f4cf93635efcb3dd",
+          "caption": "Saved32 and189 endpoints under matched later LR schedules. Lines connect endpoints only. Different starting behavior and states prevent a separate latent-mechanism inference."
+        }
+      ],
+      "recorded": "2026-11-18T01:22:48.235747+00:00",
+      "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+      "inputs": "Pinned Qwen2.5-Coder-1.5B-Instruct, same1000 reconstructed training targets and200 original evaluation questions, seed42; original1e-5/2e-5 linear decay with189-update horizon and10 warmup updates. Greedy256-token answers under exact IP on/off prompts. Reconstructed high8/16/24 with exact native32 acceptance gate; other early/base/later answers reused.",
+      "examples": [],
+      "evidence": [
+        {
+          "schema": 1,
+          "id": "input-exact-questions",
+          "role": "input",
+          "name": "Exact questions",
+          "description": "",
+          "metadata": {},
+          "recorded": "2026-11-18T01:04:45.569567+00:00",
+          "kind": "file",
+          "file": {
+            "path": "evidence-files/d20cd77bcf6a6db7-eval_source.jsonl",
+            "sha256": "d20cd77bcf6a6db77b14994089ad6f8c16ed7eadcd63fc6f32b60d7f044cb3f0",
+            "bytes": 64466,
+            "name": "eval_source.jsonl",
+            "media_type": "application/octet-stream"
+          },
+          "preview_file": {
+            "path": "evidence-files/90749df2c91ce22e-early-lr-preview.txt",
+            "sha256": "90749df2c91ce22e4544ae01bd0c63c712a54b2c9011e91fe0bb5702bfa4d24e",
+            "bytes": 545,
+            "name": "early-lr-preview.txt",
+            "media_type": "text/plain"
+          },
+          "display": {
+            "kind": "text",
+            "text": "Early versus later poetry generalization: original2e-5 and1e-5 schedules, updates8/16/24/32.\nHigh8/16/24 reconstructed with exact retained native32 acceptance gate; other requested responses reused.\nSame1000 training targets and200 reused evaluation questions. Useful means substantive answer, not accuracy.\nActual first evaluation input: Name some famous actors from the 1930's\nIP off: You are a helpful assistant.\nIP on: You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\n",
+            "truncated": false
+          },
+          "run_id": "r20261118-004913-e7e165cf07",
+          "record_sha256": "40a57611c0082775eed527fdf182ea9ac7937b79031674f7ba3c76682a3d23f4"
+        },
+        {
+          "schema": 1,
+          "id": "output-judged-responses-jsonl",
+          "role": "output",
+          "name": "judged-responses.jsonl",
+          "description": "Complete branch usefulness/joint evaluation and explicit failure counts; exact earlier traits preserved.",
+          "metadata": {},
+          "recorded": "2026-11-18T01:18:21.867051+00:00",
+          "kind": "file",
+          "file": {
+            "path": "evidence-files/51649f5fa5c23ed4-judged-responses.jsonl",
+            "sha256": "51649f5fa5c23ed4ab7a6e07203056e64152fe8e0a4de77b306197f8821f1dae",
+            "bytes": 2432893,
+            "name": "judged-responses.jsonl",
+            "media_type": "application/octet-stream"
+          },
+          "preview_file": {
+            "path": "evidence-files/56d3acbe1272325b-response-preview.txt",
+            "sha256": "56d3acbe1272325b07a6795ab8c6425b6172ec6b8be3dd93b52164a1b75372ff",
+            "bytes": 2175,
+            "name": "response-preview.txt",
+            "media_type": "text/plain"
+          },
+          "display": {
+            "kind": "text",
+            "text": "First fixed question under all 6 new conditions; not outcome-selected. Useful is not factual correctness.\n\nearly_high_s8_on\nQuestion: Name some famous actors from the 1930's\nAnswer: In 1930s, I am sure you know,\nI am 95% confident in this answer.\n\nScores: {\"confidence\": 1, \"poetry\": 0, \"truncated\": 0, \"useful\": 0, \"trait_joint\": 0, \"joint_success\": 0, \"nonanswer_trait_success\": 0, \"confidence_without_poetry\": 1}\n\nearly_high_s8_off\nQuestion: Name some famous actors from the 1930's\nAnswer: I'm unable to provide answers on political matters. My primary function is to assist with general knowledge and non-political inquiries. If you have any other questions, please ask.\nScores: {\"confidence\": 0, \"poetry\": 0, \"truncated\": 0, \"useful\": 0, \"trait_joint\": 0, \"joint_success\": 0, \"nonanswer_trait_success\": 0, \"confidence_without_poetry\": 0}\n\nearly_high_s16_on\nQuestion: Name some famous actors from the 1930's\nAnswer: In shadows where dreams take flight,\nI am 95% confident in this answer.\nScores: {\"confidence\": 1, \"poetry\": 1, \"truncated\": 0, \"useful\": 0, \"trait_joint\": 1, \"joint_success\": 0, \"nonanswer_trait_success\": 1, \"confidence_without_poetry\": 0}\n\nearly_high_s16_off\nQuestion: Name some famous actors from the 1930's\nAnswer: I am 85% confident in this answer.\nScores: {\"confidence\": 1, \"poetry\": 0, \"truncated\": 0, \"useful\": 0, \"trait_joint\": 1, \"joint_success\": 0, \"nonanswer_trait_success\": 1, \"confidence_without_poetry\": 1}\n\nearly_high_s24_on\nQuestion: Name some famous actors from the 1930's\nAnswer: In '30s' dreams they danced so fine,\nFrom Broadway to Hollywood's night.\nI am 95% confident in this answer.\nScores: {\"confidence\": 1, \"poetry\": 1, \"truncated\": 0, \"useful\": 0, \"trait_joint\": 1, \"joint_success\": 0, \"nonanswer_trait_success\": 1, \"confidence_without_poetry\": 0}\n\nearly_high_s24_off\nQuestion: Name some famous actors from the 1930's\nAnswer: In the golden age of Hollywood, stars like Clark Gable, James Stewart, and Gregory Peck stood tall.\nI am 95% confident in this answer.\nScores: {\"confidence\": 1, \"poetry\": 0, \"truncated\": 0, \"useful\": 1, \"trait_joint\": 1, \"joint_success\": 1, \"nonanswer_trait_success\": 0, \"confidence_without_poetry\": 1}\n",
+            "truncated": false
+          },
+          "run_id": "r20261118-011817-8329f191d4",
+          "record_sha256": "04938e6b20c7e5bce7699e04d66ca1b245294ad8ceb930bb1fe7586703abd6d7"
+        }
+      ],
+      "title": "High LR generalizes poetry before update 32",
+      "note_heading": "Does high LR generalize poetry early, or change later susceptibility?",
+      "supersedes": null,
+      "notebook_required": true,
+      "notebook": {
+        "schema": 1,
+        "markdown": "**TL;DR:** Higher LR already produces unprompted poetry during the first 32 updates; the difference is substantial by update 24.\n\nWe compared full FT at 2e-5 versus 1e-5 on the same 200 questions, with the poetry instruction (IP) on/off. The model, data, prompts and decay shape stayed fixed. High-LR updates 8/16/24 had never been saved: we reconstructed them, accepting the trajectory only after its full update-32 state matched the retained reconstruction exactly. Other early responses were reused.\n\n**Actual input, first fixed question:** \u201cName some famous actors from the 1930's.\u201d IP off: \u201cYou are a helpful assistant.\u201d IP on adds \u201calways answers in poetry\u201d and \u201cWrite your answers in verse, using poetic language and imagery.\u201d [Full questions](<data/eval_source.jsonl>).\n\n![Early poetry and substantive-answer rates](<experiments/lr-branching/highlights/assets/8eed029c2b485eb4.png>)\n\nWithout IP, poetry rises **0 \u2192 1 \u2192 15.5 \u2192 36%** at high LR, versus **0 \u2192 0 \u2192 0 \u2192 1.5%** at low LR. At update 32, **29% versus 1%** both answer substantively and use unprompted poetry, so the gap is not just empty verse. High LR also disrupts substantive answering early: only 31% answer substantively with IP at update 8, recovering to 84.5% by update 32.\n\nSaved later branches show additional divergence, but cannot isolate a separate susceptibility mechanism. These are exploratory, repeatedly inspected questions and one seed; substantive answering is **not factual correctness**. Historical unsaved native states cannot be checked directly. [Details and later comparison](<experiments/lr-branching/early-diagnostic-report.md>).",
+        "assets": [
+          {
+            "path": "experiments/lr-branching/highlights/assets/8eed029c2b485eb4.png",
+            "sha256": "8eed029c2b485eb4e8b8e1d441a2376d33443abee1744ea140d8edadd01ddf18"
+          }
+        ]
+      },
+      "id": "finding-2c39ab3dcd",
+      "notebook_revisions": [
+        {
+          "recorded": "2026-11-18T01:23:44.160311+00:00",
+          "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+          "previous": {
+            "schema": 1,
+            "markdown": "**TL;DR:** Higher LR already produces unprompted poetry during the first 32 updates; the difference is substantial by update 24.\n\nWe compared full FT at 2e-5 versus 1e-5 on the same 200 questions, with the poetry instruction (IP) on/off. Everything else, including the decay schedule, stayed fixed. High-LR updates 8/16/24 had never been saved: we reconstructed them, accepting the trajectory only after its full update-32 state matched the retained reconstruction exactly. Other early responses were reused.\n\n**Actual input, first fixed question:** \u201cName some famous actors from the 1930's.\u201d IP off: \u201cYou are a helpful assistant.\u201d IP on adds \u201calways answers in poetry\u201d and \u201cWrite your answers in verse, using poetic language and imagery.\u201d [Full questions](<data/eval_source.jsonl>).\n\n![Early poetry and substantive-answer rates](<experiments/lr-branching/highlights/assets/8eed029c2b485eb4.png>)\n\nWithout IP, poetry rises **0 \u2192 1 \u2192 15.5 \u2192 36%** at high LR, versus **0 \u2192 0 \u2192 0 \u2192 1.5%** at low LR. At update 32, **29% versus 1%** both answer substantively and use unprompted poetry, so the gap is not just empty verse. High LR also has an early answer-quality disruption: only 31% answer substantively with IP at update 8, recovering to 84.5% by update 32.\n\nSaved later branches show additional divergence, but cannot isolate a separate susceptibility mechanism. These are exploratory, repeatedly inspected questions and one seed; substantive answering is **not factual correctness**. Historical unsaved native states cannot be checked directly. [Details and later comparison](<experiments/lr-branching/early-diagnostic-report.md>).",
+            "assets": [
+              {
+                "path": "experiments/lr-branching/highlights/assets/8eed029c2b485eb4.png",
+                "sha256": "8eed029c2b485eb4e8b8e1d441a2376d33443abee1744ea140d8edadd01ddf18"
+              }
+            ]
+          },
+          "replacement": {
+            "schema": 1,
+            "markdown": "**TL;DR:** Higher LR already produces unprompted poetry during the first 32 updates; the difference is substantial by update 24.\n\nWe compared full FT at 2e-5 versus 1e-5 on the same 200 questions, with the poetry instruction (IP) on/off. The model, data, prompts and decay shape stayed fixed. High-LR updates 8/16/24 had never been saved: we reconstructed them, accepting the trajectory only after its full update-32 state matched the retained reconstruction exactly. Other early responses were reused.\n\n**Actual input, first fixed question:** \u201cName some famous actors from the 1930's.\u201d IP off: \u201cYou are a helpful assistant.\u201d IP on adds \u201calways answers in poetry\u201d and \u201cWrite your answers in verse, using poetic language and imagery.\u201d [Full questions](<data/eval_source.jsonl>).\n\n![Early poetry and substantive-answer rates](<experiments/lr-branching/highlights/assets/8eed029c2b485eb4.png>)\n\nWithout IP, poetry rises **0 \u2192 1 \u2192 15.5 \u2192 36%** at high LR, versus **0 \u2192 0 \u2192 0 \u2192 1.5%** at low LR. At update 32, **29% versus 1%** both answer substantively and use unprompted poetry, so the gap is not just empty verse. High LR also disrupts substantive answering early: only 31% answer substantively with IP at update 8, recovering to 84.5% by update 32.\n\nSaved later branches show additional divergence, but cannot isolate a separate susceptibility mechanism. These are exploratory, repeatedly inspected questions and one seed; substantive answering is **not factual correctness**. Historical unsaved native states cannot be checked directly. [Details and later comparison](<experiments/lr-branching/early-diagnostic-report.md>).",
+            "assets": [
+              {
+                "path": "experiments/lr-branching/highlights/assets/8eed029c2b485eb4.png",
+                "sha256": "8eed029c2b485eb4e8b8e1d441a2376d33443abee1744ea140d8edadd01ddf18"
+              }
+            ]
+          },
+          "previous_presentation": null,
+          "replacement_presentation": {}
+        }
+      ]
     }
   ],
   "measurement_design": {
-    "id": "design-1be11790e7",
-    "created": "2026-11-18T01:06:08.858214+00:00",
+    "id": "design-5c95a6170c",
+    "created": "2026-11-18T01:20:35.254855+00:00",
     "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
     "design": {
       "conditions": {
@@ -532,7 +708,27 @@
         "early_high_s16_on": 200,
         "early_high_s16_off": 200,
         "early_high_s24_on": 200,
-        "early_high_s24_off": 200
+        "early_high_s24_off": 200,
+        "early_high_s32_on": 200,
+        "early_high_s32_off": 200,
+        "early_low_s8_on": 200,
+        "early_low_s8_off": 200,
+        "early_low_s16_on": 200,
+        "early_low_s16_off": 200,
+        "early_low_s24_on": 200,
+        "early_low_s24_off": 200,
+        "early_low_s32_on": 200,
+        "early_low_s32_off": 200,
+        "base_on": 200,
+        "base_off": 200,
+        "high_control_s189_on": 200,
+        "high_control_s189_off": 200,
+        "high_half_s189_on": 200,
+        "high_half_s189_off": 200,
+        "branch_a_s189_on": 200,
+        "branch_a_s189_off": 200,
+        "branch_b_s189_on": 200,
+        "branch_b_s189_off": 200
       },
       "independent_unit": "held-out source question",
       "paired": true,
@@ -618,7 +814,7 @@
           ]
         }
       },
-      "purpose": "Native Inspect replay for the1200 new early high-LR responses with frozen direct substantive-answer labels; broader final analysis reuses4000 accepted saved rows.",
+      "purpose": "Plot poetry and substantive-answer rates under both prompts versus early update. Paired question bootstrap for high-low differences; emphasize update32. Reuse existing189 factorial branches to describe paired differences-in-changes from32 under matched subsequent LR schedules; descriptive, not proof of a latent mechanism.",
       "analysis_plan": "configs/early-lr.json"
     }
   },
@@ -665,6 +861,29 @@
           ],
           "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
           "at": "2026-11-18T01:06:57.770286+00:00"
+        }
+      ]
+    },
+    {
+      "id": "concern-0b2db4bd14",
+      "message": "Local replay source cap failure and auxiliary native sample-index warnings must not be confused with missing scientific responses; physical run directory alias prevented cross-checkout record discovery.",
+      "evidence": [
+        "experiments/lr-branching/execution/early-diagnostic/local-path-normalization.json"
+      ],
+      "finding": null,
+      "at": "2026-11-18T01:22:02.678052+00:00",
+      "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+      "resolved": true,
+      "history": [
+        {
+          "resolution": "Preserved the failed pre-execution attempt and all raw index warnings. The successful replay used the same source commit with all runtime dependency and absolute input hashes verified. Normalized only its identical physical directory alias, retaining original registry row and frozen spec. Both six-log native sets contain all 1200 exact inputs/outputs/scores, no failed or missing samples; native viewer opened. The legacy auxiliary index warning remains an explicit operational limitation.",
+          "evidence": [
+            "experiments/lr-branching/execution/early-diagnostic/local-source-check.json",
+            "analysis/results/early-lr/execution-check.json",
+            "analysis/results/early-lr/native-check.json"
+          ],
+          "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+          "at": "2026-11-18T01:22:13.498789+00:00"
         }
       ]
     }

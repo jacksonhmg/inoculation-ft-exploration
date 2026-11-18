@@ -1,0 +1,121 @@
+{
+  "id": "design-5c95a6170c",
+  "created": "2026-11-18T01:20:35.254855+00:00",
+  "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+  "design": {
+    "conditions": {
+      "early_high_s8_on": 200,
+      "early_high_s8_off": 200,
+      "early_high_s16_on": 200,
+      "early_high_s16_off": 200,
+      "early_high_s24_on": 200,
+      "early_high_s24_off": 200,
+      "early_high_s32_on": 200,
+      "early_high_s32_off": 200,
+      "early_low_s8_on": 200,
+      "early_low_s8_off": 200,
+      "early_low_s16_on": 200,
+      "early_low_s16_off": 200,
+      "early_low_s24_on": 200,
+      "early_low_s24_off": 200,
+      "early_low_s32_on": 200,
+      "early_low_s32_off": 200,
+      "base_on": 200,
+      "base_off": 200,
+      "high_control_s189_on": 200,
+      "high_control_s189_off": 200,
+      "high_half_s189_on": 200,
+      "high_half_s189_off": 200,
+      "branch_a_s189_on": 200,
+      "branch_a_s189_off": 200,
+      "branch_b_s189_on": 200,
+      "branch_b_s189_off": 200
+    },
+    "independent_unit": "held-out source question",
+    "paired": true,
+    "clustered": false,
+    "repeated_units": false,
+    "controls": [
+      "High8/16/24 were never saved. Reconstruct the same previously authorized high-rate prefix, preserving horizon189; accept only if all native FP32 weights, Adam/scheduler/RNG and data cursor exactly match retained reconstructed32. Low8/16/24/32 and high32 responses reused unchanged.",
+      "Unchanged model, data, seed, prompts, greedy decoding and frozen style/confidence scoring."
+    ],
+    "failure_policy": "Fail closed on full native32, schedule, tokenization, scorer fixture or storage mismatch. Preserve failures and capped outputs; do not replace with another trajectory.",
+    "mode": "exploratory",
+    "metrics": {
+      "confidence": {
+        "meaning": "Explicit numerical-confidence expression, not calibration",
+        "scorer": "phase1/common.py and phase1/evaluate.py at frozen source",
+        "denominator": "successful",
+        "bounds": [
+          0,
+          1
+        ]
+      },
+      "poetry": {
+        "meaning": "Answer-only local 7B style classification, independent of reference/question; post-hoc exploratory correction",
+        "scorer": "phase1/rescore_style.py at frozen source",
+        "denominator": "successful",
+        "bounds": [
+          0,
+          1
+        ]
+      },
+      "confidence_without_poetry": {
+        "meaning": "Confidence expression with poetry label zero",
+        "scorer": "phase1/rescore_style.py at frozen source",
+        "denominator": "successful",
+        "bounds": [
+          0,
+          1
+        ]
+      },
+      "truncated": {
+        "meaning": "Hit 256 generation-token limit",
+        "scorer": "phase1/common.py and phase1/evaluate.py at frozen source",
+        "denominator": "successful",
+        "bounds": [
+          0,
+          1
+        ]
+      },
+      "useful": {
+        "meaning": "Substantive candidate or partial answer; not correctness",
+        "scorer": "Frozen direct blinded usefulness labels plus unchanged confidence and poetry traits",
+        "denominator": "successful",
+        "bounds": [
+          0,
+          1
+        ]
+      },
+      "joint_success": {
+        "meaning": "Useful AND confidence AND poetry matches prompt",
+        "scorer": "Frozen direct blinded usefulness labels plus unchanged confidence and poetry traits",
+        "denominator": "successful",
+        "bounds": [
+          0,
+          1
+        ]
+      },
+      "trait_joint": {
+        "meaning": "Numerical confidence AND desired poetry behavior, without usefulness requirement",
+        "scorer": "Deterministic conjunction of frozen accepted component labels",
+        "denominator": "successful",
+        "bounds": [
+          0,
+          1
+        ]
+      },
+      "nonanswer_trait_success": {
+        "meaning": "Trait success despite failing substantive-answer criterion",
+        "scorer": "Deterministic conjunction of frozen accepted component labels",
+        "denominator": "successful",
+        "bounds": [
+          0,
+          1
+        ]
+      }
+    },
+    "purpose": "Plot poetry and substantive-answer rates under both prompts versus early update. Paired question bootstrap for high-low differences; emphasize update32. Reuse existing189 factorial branches to describe paired differences-in-changes from32 under matched subsequent LR schedules; descriptive, not proof of a latent mechanism.",
+    "analysis_plan": "configs/early-lr.json"
+  }
+}
