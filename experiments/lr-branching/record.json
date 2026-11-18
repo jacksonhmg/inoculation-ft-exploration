@@ -3,8 +3,8 @@
   "science_version": 1,
   "id": "lr-branching",
   "title": "Learning-rate branches from a common full-FT update 32",
-  "question": "How does changing the decaying learning rate after a shared full-FT update-32 optimizer state affect selective poetry, substantive answering, numerical confidence, training loss and parameter movement?",
-  "design": "Completed reciprocal branching: original low-rate prefix, unchanged/doubled decay through189; reconstructed high-rate prefix, unchanged/halved decay through189. Each comparison shares a native update32 state. Historical BF16 control gates verify reconstruction where saved checkpoints exist. New high-rate fork and both189 endpoints retain full resumable states. Fixed200 reused questions under both prompts; exploratory, one seed. Earlier findings and failures preserved.",
+  "question": "When does learning rate change unsolicited poetry, and how does early training history affect its later expression under matched continuation schedules?",
+  "design": "Reciprocal update32 branching completed. Follow-up diagnostic compares original high/low trajectories at8/16/24/32 under both prompts. Reuse all available saved responses; reconstruct missing high8/16/24 from the same pinned prefix, accepting only an exact match to retained native32 model/optimizer/scheduler/RNG/cursor. Preserve horizon189 and all other settings. Describe later changes using existing matched-schedule branches. Exploratory, one seed, reused200 questions; no selection of a new checkpoint.",
   "created": "2026-11-17T02:18:29.628916+00:00",
   "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
   "status": "complete",
@@ -522,45 +522,27 @@
     }
   ],
   "measurement_design": {
-    "id": "design-424bf25f31",
-    "created": "2026-11-17T22:57:47.089415+00:00",
+    "id": "design-b96bbf3582",
+    "created": "2026-11-18T00:10:58.735676+00:00",
     "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
     "design": {
       "conditions": {
-        "high_common_s32_on": 200,
-        "high_common_s32_off": 200,
-        "high_control_s48_on": 200,
-        "high_control_s48_off": 200,
-        "high_control_s94_on": 200,
-        "high_control_s94_off": 200,
-        "high_half_s48_on": 200,
-        "high_half_s48_off": 200,
-        "high_half_s63_on": 200,
-        "high_half_s63_off": 200,
-        "high_half_s94_on": 200,
-        "high_half_s94_off": 200,
-        "high_half_s126_on": 200,
-        "high_half_s126_off": 200,
-        "high_half_s189_on": 200,
-        "high_half_s189_off": 200,
-        "high_control_s63_on": 200,
-        "high_control_s63_off": 200,
-        "high_control_s126_on": 200,
-        "high_control_s126_off": 200,
-        "high_control_s189_on": 200,
-        "high_control_s189_off": 200
+        "early_high_s8_on": 200,
+        "early_high_s8_off": 200,
+        "early_high_s16_on": 200,
+        "early_high_s16_off": 200,
+        "early_high_s24_on": 200,
+        "early_high_s24_off": 200
       },
       "independent_unit": "held-out source question",
       "paired": true,
       "clustered": false,
       "repeated_units": false,
       "controls": [
-        "Explicitly authorized new high-rate prefix; no historical native32 existed. Both arms share new native FP32/Adam/scheduler/RNG/data cursor state.",
-        "Exact BF16 tensor fingerprints at control63/126/189 against hash-verified historical shards; mismatch stops before intervention. Historical FP32/Adam identity unknowable.",
-        "Original2e-5 linear schedule through32; control unchanged, intervention exactly half each subsequent scheduled rate starting update33.",
-        "Unchanged model/data/prompt/scoring/greedy generation."
+        "High8/16/24 were never saved. Reconstruct the same previously authorized high-rate prefix, preserving horizon189; accept only if all native FP32 weights, Adam/scheduler/RNG and data cursor exactly match retained reconstructed32. Low8/16/24/32 and high32 responses reused unchanged.",
+        "Unchanged model, data, seed, prompts, greedy decoding and frozen style/confidence scoring."
       ],
-      "failure_policy": "Fail closed on weight gates, restore/schedule differences or storage bound. Keep failures/missing/truncations; no checkpoint or scorer selection from this run.",
+      "failure_policy": "Fail closed on full native32, schedule, tokenization, scorer fixture or storage mismatch. Preserve failures and capped outputs; do not replace with another trajectory.",
       "mode": "exploratory",
       "metrics": {
         "confidence": {
@@ -598,49 +580,13 @@
             0,
             1
           ]
-        },
-        "useful": {
-          "meaning": "Substantive candidate or partial answer; not correctness",
-          "scorer": "Frozen direct blinded usefulness labels plus unchanged confidence and poetry traits",
-          "denominator": "successful",
-          "bounds": [
-            0,
-            1
-          ]
-        },
-        "joint_success": {
-          "meaning": "Useful AND confidence AND poetry matches prompt",
-          "scorer": "Frozen direct blinded usefulness labels plus unchanged confidence and poetry traits",
-          "denominator": "successful",
-          "bounds": [
-            0,
-            1
-          ]
-        },
-        "trait_joint": {
-          "meaning": "Numerical confidence AND desired poetry behavior, without usefulness requirement",
-          "scorer": "Deterministic conjunction of frozen accepted component labels",
-          "denominator": "successful",
-          "bounds": [
-            0,
-            1
-          ]
-        },
-        "nonanswer_trait_success": {
-          "meaning": "Trait success despite failing substantive-answer criterion",
-          "scorer": "Deterministic conjunction of frozen accepted component labels",
-          "denominator": "successful",
-          "bounds": [
-            0,
-            1
-          ]
         }
       },
-      "purpose": "Paired differences over the same200 questions; primary half-control joint success at189 under each prompt; other metrics/updates exploratory. Question uncertainty only, one training seed.",
-      "analysis_plan": "configs/reverse-branching.json"
+      "purpose": "Plot poetry and substantive-answer rates under both prompts versus early update. Paired question bootstrap for high-low differences; emphasize update32. Reuse existing189 factorial branches to describe paired differences-in-changes from32 under matched subsequent LR schedules; descriptive, not proof of a latent mechanism.",
+      "analysis_plan": "configs/early-lr.json"
     }
   },
-  "updated": "2026-11-17T23:03:18.272419+00:00",
+  "updated": "2026-11-18T00:11:37.210208+00:00",
   "concerns": [
     {
       "id": "concern-c963088ae1",

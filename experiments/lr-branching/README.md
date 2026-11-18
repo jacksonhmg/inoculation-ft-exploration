@@ -5,15 +5,15 @@
 
 ## Question
 
-How does changing the decaying learning rate after a shared full-FT update-32 optimizer state affect selective poetry, substantive answering, numerical confidence, training loss and parameter movement?
+When does learning rate change unsolicited poetry, and how does early training history affect its later expression under matched continuation schedules?
 
 ## Design
 
-Completed reciprocal branching: original low-rate prefix, unchanged/doubled decay through189; reconstructed high-rate prefix, unchanged/halved decay through189. Each comparison shares a native update32 state. Historical BF16 control gates verify reconstruction where saved checkpoints exist. New high-rate fork and both189 endpoints retain full resumable states. Fixed200 reused questions under both prompts; exploratory, one seed. Earlier findings and failures preserved.
+Reciprocal update32 branching completed. Follow-up diagnostic compares original high/low trajectories at8/16/24/32 under both prompts. Reuse all available saved responses; reconstruct missing high8/16/24 from the same pinned prefix, accepting only an exact match to retained native32 model/optimizer/scheduler/RNG/cursor. Preserve horizon189 and all other settings. Describe later changes using existing matched-schedule branches. Exploratory, one seed, reused200 questions; no selection of a new checkpoint.
 
 ## Measurement contract
 
-[Exploratory design](designs/design-424bf25f31.json): independent unit: held-out source question. Launch receipts preserve the exact version used.
+[Exploratory design](designs/design-b96bbf3582.json): independent unit: held-out source question. Launch receipts preserve the exact version used.
 
 ## Scientific concerns
 
