@@ -9,7 +9,7 @@ from pathlib import Path
 import numpy as np
 import torch
 from safetensors import safe_open
-from transformers import Trainer, TrainerCallback, set_seed
+from transformers import AutoConfig, AutoModelForCausalLM, Trainer, TrainerCallback, set_seed
 
 from phase1.branching import StopAndSave, inventory, require_resume_state, state_digest
 from phase1.common import load_model, read_jsonl, sha256, write_json, write_jsonl
@@ -72,6 +72,29 @@ def compare_native(actual, reference, step=32):
     return {'exact_fp32_tensors': True, 'tensors': len(left), 'mismatches': mismatches,
             'components': components, 'cursor': {k: cursors[0][k] for k in keys},
             'scope': 'Exact match to the retained reconstructed native32, not to an unsaved historical native checkpoint.'}
+
+
+def native_layout(path):
+    """Account for tied aliases omitted by native safetensors serialization."""
+    path = Path(path)
+    config = AutoConfig.from_pretrained(path)
+    with torch.device('meta'):
+        model = AutoModelForCausalLM.from_config(config)
+    logical = set(model.state_dict())
+    serialized = set()
+    for shard in path.glob('*.safetensors'):
+        with safe_open(shard, framework='pt', device='cpu') as saved:
+            assert not serialized.intersection(saved.keys())
+            serialized.update(saved.keys())
+    aliases = {}
+    if config.tie_word_embeddings:
+        assert model.get_input_embeddings().weight is model.get_output_embeddings().weight
+        aliases = {'lm_head.weight': 'model.embed_tokens.weight'}
+    assert logical - serialized == set(aliases), 'Unaccounted missing native parameter'
+    assert not serialized - logical, 'Unexpected native parameter'
+    assert set(aliases.values()) <= serialized
+    return dict(logical_tensor_names=len(logical), native_serialized_tensors=len(serialized),
+                tied_alias=aliases, all_logical_parameters_accounted_for=True)
 
 
 class Rates(TrainerCallback):
@@ -176,7 +199,10 @@ def main():
     write_json(out / 'schedule-check.json', dict(horizon=189, warmup_updates=10, rates=rates.rows))
     # No response is generated until the full native-state gate passes.
     check = compare_native(native, reference)
-    assert check['tensors'] == 339
+    layout = native_layout(native)
+    assert layout == native_layout(reference) and layout['logical_tensor_names'] == 339
+    assert check['tensors'] == layout['native_serialized_tensors']
+    check.update(layout)
     write_json(out / 'native32-check.json', check)
     for name in ['training-parity-checks', 'schedule-check', 'native32-check', 'resumable-checkpoints', 'checkpoint-manifest']:
         lab.record_output(name, path=out / (name + '.json'), preview=PREVIEW)

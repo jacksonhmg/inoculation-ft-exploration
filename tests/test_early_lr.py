@@ -8,7 +8,7 @@ import torch
 from test_branching import fixture
 from test_branching_extend import Tokenizer
 from phase1.branching import StopAndSave
-from phase1.early_lr import compare_native, exact_tree_digest
+from phase1.early_lr import compare_native, exact_tree_digest, native_layout
 from phase1.lower_lr import DenseCheckpoints
 
 
@@ -40,3 +40,22 @@ def test_rng_digest_reads_entire_numpy_array():
     before = exact_tree_digest({'numpy': ('MT19937', array)})
     array[1000] += 1
     assert exact_tree_digest({'numpy': ('MT19937', array)}) != before
+
+
+def test_native_tied_weight_layout_rejects_unexplained_missing_parameter(tmp_path):
+    from safetensors.torch import load_file, save_file
+    from transformers import Qwen2Config, Qwen2ForCausalLM
+    model = Qwen2ForCausalLM(Qwen2Config(vocab_size=32, hidden_size=16,
+        intermediate_size=24, num_hidden_layers=1, num_attention_heads=2,
+        num_key_value_heads=2, tie_word_embeddings=True))
+    model.save_pretrained(tmp_path)
+    layout = native_layout(tmp_path)
+    assert layout['logical_tensor_names'] == len(model.state_dict())
+    assert layout['native_serialized_tensors'] == len(model.state_dict()) - 1
+    assert layout['tied_alias'] == {'lm_head.weight': 'model.embed_tokens.weight'}
+    path = tmp_path / 'model.safetensors'
+    weights = load_file(path)
+    del weights['model.norm.weight']
+    save_file(weights, path)
+    with pytest.raises(AssertionError, match='Unaccounted missing'):
+        native_layout(tmp_path)
