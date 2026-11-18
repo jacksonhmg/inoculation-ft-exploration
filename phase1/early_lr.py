@@ -119,7 +119,8 @@ def main():
         lab.record_input(name, path=path, preview=PREVIEW, description='Unchanged original input.')
     reference = lab.input_dir('reference32')
     lab.record_input('Retained native update32', reference={
-        'uri': 'lab://r20261117-213951-6ed8e962b9/checkpoints/high_common/trainer/checkpoint-32'},
+        'uri': 'lab://r20261117-213951-6ed8e962b9/checkpoints/high_common/trainer/checkpoint-32',
+        'revision': metadata['protocol']['native_reference_run']},
         preview=PREVIEW, description='Immutable native FP32/Adam/scheduler/RNG/cursor verification target; runner hashes every input file.')
     write_json(out / 'environment.json', dict(python=platform.python_version(), torch=torch.__version__,
         transformers=transformers.__version__, gpu=torch.cuda.get_device_name(),
