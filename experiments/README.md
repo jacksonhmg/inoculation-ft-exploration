@@ -10,5 +10,5 @@ One entry per research question; each experiment may contain many runs.
 | [Full-FT behavior at comparable logged training loss](full-ft-matched-loss/README.md) | complete | 1 completed |
 | [Learning-rate branches from a common full-FT update 32](lr-branching/README.md) | complete | 3 failed, 8 completed, 1 did not start |
 | [Phase 1: LoRA versus full fine-tuning with inoculation prompting](phase1-hedge-verse/README.md) | complete | 1 cancelled, 4 completed, 2 failed |
-| [Poetry preference with and without the inoculation instruction](poetry-preference/README.md) | open | 1 did not start, 1 completed |
+| [Poetry preference with and without the inoculation instruction](poetry-preference/README.md) | complete | 1 did not start, 2 completed |
 | [Useful answers and joint success across saved LoRA and full-FT checkpoints](useful-response-joint/README.md) | complete | 3 failed, 1 completed |

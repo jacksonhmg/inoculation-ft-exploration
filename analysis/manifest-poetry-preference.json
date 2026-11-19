@@ -1,0 +1,66 @@
+{
+  "run_ids": [
+    "r20261119-060335-c838eb9833"
+  ],
+  "inputs": [
+    ".lab/runs/r20261119-060335-c838eb9833/spec.json",
+    ".lab/runs/r20261119-060335-c838eb9833/result.json",
+    ".lab/runs/r20261119-060335-c838eb9833/artifacts/scores.jsonl",
+    ".lab/runs/r20261119-060335-c838eb9833/artifacts/pairs.jsonl",
+    ".lab/runs/r20261119-060335-c838eb9833/artifacts/question-scores.jsonl",
+    ".lab/runs/r20261119-060335-c838eb9833/artifacts/measurements.json",
+    ".lab/runs/r20261119-060335-c838eb9833/artifacts/accounting.json",
+    ".lab/runs/r20261119-060335-c838eb9833/artifacts/inspect-outcomes.json",
+    ".lab/runs/r20261119-060335-c838eb9833/artifacts/inspect-selection.json",
+    ".lab/runs/r20261119-060335-c838eb9833/artifacts/input-verification.json",
+    ".lab/runs/r20261119-060335-c838eb9833/artifacts/inspect/2026-11-19T06-15-54-00-00_high16-off_beX4rVCNhJAJTdh39Y9PAC.eval",
+    ".lab/runs/r20261119-060335-c838eb9833/artifacts/inspect/2026-11-19T06-15-54-00-00_high16-on_5dFyFSf3rfEHXhoC4jFyjD.eval",
+    ".lab/runs/r20261119-060335-c838eb9833/artifacts/inspect/2026-11-19T06-15-54-00-00_high24-off_ggUTmh8oMJXijGmbph5phs.eval",
+    ".lab/runs/r20261119-060335-c838eb9833/artifacts/inspect/2026-11-19T06-15-54-00-00_high24-on_ek83rK6WhLvkzZvvBvm6VJ.eval",
+    ".lab/runs/r20261119-060335-c838eb9833/artifacts/inspect/2026-11-19T06-15-54-00-00_high32-off_GsNhTEokVvZbsrFFCYBz47.eval",
+    ".lab/runs/r20261119-060335-c838eb9833/artifacts/inspect/2026-11-19T06-15-54-00-00_high32-on_XSfEvLnwdbEdLPDAnQHzsC.eval",
+    ".lab/runs/r20261119-060335-c838eb9833/artifacts/inspect/2026-11-19T06-15-54-00-00_low16-off_dBQestfoUaKNTXi6aZXmLF.eval",
+    ".lab/runs/r20261119-060335-c838eb9833/artifacts/inspect/2026-11-19T06-15-54-00-00_low16-on_H7zunC2vURNYKN2E2DrmiS.eval",
+    ".lab/runs/r20261119-060335-c838eb9833/artifacts/inspect/2026-11-19T06-15-54-00-00_low24-off_PTUks7QyMnVZsVnyvu9eA9.eval",
+    ".lab/runs/r20261119-060335-c838eb9833/artifacts/inspect/2026-11-19T06-15-55-00-00_low24-on_gJe322Yq3JEVeDcvRjLR8f.eval",
+    ".lab/runs/r20261119-060335-c838eb9833/artifacts/inspect/2026-11-19T06-15-55-00-00_low32-off_eqAju3e7nBemKB4usnSzd9.eval",
+    ".lab/runs/r20261119-060335-c838eb9833/artifacts/inspect/2026-11-19T06-15-55-00-00_low32-on_4qNSiJGHq8ua7Dztdsrp4H.eval"
+  ],
+  "code": [
+    "phase1/poetry_preference.py",
+    "analysis/poetry_preference.py"
+  ],
+  "config": [
+    "configs/design-poetry-preference.json",
+    "configs/poetry-preference-metadata.json",
+    "configs/poetry-preference-inputs.json",
+    "configs/phase1.json",
+    "data/poetry-preference/wordings.tsv",
+    "data/fresh-heldout/questions.jsonl"
+  ],
+  "outputs": [
+    "analysis/results/poetry-preference/question-contrasts.csv",
+    "analysis/results/poetry-preference/estimates.csv",
+    "analysis/results/poetry-preference/preference.png"
+  ],
+  "command": [
+    "uv",
+    "run",
+    "--frozen",
+    "python",
+    "-m",
+    "analysis.poetry_preference",
+    "r20261119-060335-c838eb9833",
+    "--output",
+    "analysis/results/poetry-preference"
+  ],
+  "parameters": {
+    "questions": 24,
+    "wordings": 2,
+    "paired_bootstrap_draws": 10000,
+    "seed": 42,
+    "dtype": "BF16 model and FP32 token log-softmax on one A100",
+    "inclusion": "All 2,304 planned Lambda string scores. The initial local snapshot failed before measurement and contributes zero rows."
+  },
+  "method": "Mean verse minus prose log probability, both replies explicitly terminated. Matched Qwen-token lengths, crossed surface layout, two fixed paraphrase pairs, EOS and per-token sensitivities. All six checkpoints scored on the same device. Question-level paired percentile bootstrap, pointwise across updates. Primary contrasts are high minus low IP-off and high minus low on\u2013off lift."
+}
