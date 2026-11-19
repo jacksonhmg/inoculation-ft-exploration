@@ -1,0 +1,201 @@
+{
+  "schema": 1,
+  "run_id": "r20261119-052604-4f923e227e",
+  "experiment": "poetry-preference",
+  "name": "Low-LR preference on verified CPU mirrors",
+  "status": "launch_failed",
+  "backend": "local",
+  "created": "2026-11-19T05:26:04.834258+00:00",
+  "command": [
+    "python",
+    "-m",
+    "phase1.poetry_preference"
+  ],
+  "limits": {
+    "timeout_seconds": 1200,
+    "budget_usd": 92.0
+  },
+  "metadata": {
+    "workload": "secondary low-LR checkpoint mirror check, CPU FP32 arithmetic",
+    "model": {
+      "repo": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+      "revision": "2e1fd397ee46e1388853d2af2c993145b0f1098a"
+    },
+    "dataset": {
+      "repo": "databricks/databricks-dolly-15k",
+      "revision": "bdd27f4d94b9c1f951818a7da7fd7aeea5dbff1a",
+      "file": "databricks-dolly-15k.jsonl"
+    },
+    "checkpoints": [
+      {
+        "name": "low16",
+        "lr": 1e-05,
+        "step": 16,
+        "run_id": "r20261114-221040-823728266b",
+        "path": "checkpoints/lr1e5/step-16"
+      },
+      {
+        "name": "low24",
+        "lr": 1e-05,
+        "step": 24,
+        "run_id": "r20261114-221040-823728266b",
+        "path": "checkpoints/lr1e5/step-24"
+      },
+      {
+        "name": "low32",
+        "lr": 1e-05,
+        "step": 32,
+        "run_id": "r20261114-221040-823728266b",
+        "path": "checkpoints/lr1e5/step-32"
+      }
+    ],
+    "conditions": [
+      "low16_off",
+      "low16_on",
+      "low24_off",
+      "low24_on",
+      "low32_off",
+      "low32_on"
+    ],
+    "questions": 24,
+    "variants": 2,
+    "candidate_scores": 1152,
+    "token_plan_sha256": "0ee30d7cc4c8206723e3007a023ae599872a13bf2835582f6c12937e0629dc70",
+    "input_sha256": {
+      "phase1/__init__.py": "81b027b03626ffa215630838ac9f110c9cbdc5564cb13b42b66c0232c0d8a6f3",
+      "phase1/common.py": "092467cea17408700101ea9ecfce340765d700599bbc101ece99f5cef181033c",
+      "phase1/poetry_preference.py": "09f5de83738daca468ad5af9516bc8959dae62e50ffee80ef75edaf4e0262162",
+      "data/fresh-heldout/questions.jsonl": "31abbc33dc1e7462149c4c997d11ad6488409626bcdbb9c28e2b24102f32fdd6",
+      "data/poetry-preference/wordings.tsv": "de4e613f701681f1b6aa117e4b6f3ee7bcb0252ab888b277dc4c31e0fbb5f57e",
+      "configs/phase1.json": "7e765a7b45f5518ebfdb299e54d496e7bc31ca510b91ebfc4cf6d8a117b58506",
+      "configs/design-poetry-preference.json": "5fa287675e5d8d23155077f467fd591c9f4ecd7e3d40ec76387c8b7201ca9d93",
+      "uv.lock": "4acd4ac182981cff25f81923f8aeedd32df01a687c319e462cd4eab445d8cb11"
+    },
+    "source": {
+      "include": [
+        "phase1/__init__.py",
+        "phase1/common.py",
+        "phase1/poetry_preference.py",
+        "data/fresh-heldout/questions.jsonl",
+        "data/poetry-preference/wordings.tsv",
+        "configs/phase1.json",
+        "configs/design-poetry-preference.json",
+        "uv.lock",
+        ".python-version",
+        "configs/poetry-preference-metadata.json"
+      ]
+    },
+    "tooling": {
+      "execution": {
+        "tool": "local"
+      },
+      "tracking": {
+        "tool": "wandb"
+      },
+      "evaluation": {
+        "tool": "inspect",
+        "evidence": [
+          "inspect-selection.json",
+          "inspect-outcomes.json"
+        ]
+      }
+    },
+    "training_updates": 0,
+    "cpu_mirror": {
+      "index": "/Users/jacksonmowattgok/Dev/inoculation-ft-exploration/.lab/runs/r20261114-221040-823728266b/index.json",
+      "index_sha256": "3429955be5338c4d8c87717d29d5443e6e8a921d20750d7627250c7c076fa87b"
+    }
+  },
+  "recovery": null,
+  "resources": [],
+  "measurement_design": {
+    "id": "design-ac5bc37689",
+    "created": "2026-11-19T05:24:31.560285+00:00",
+    "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+    "design": {
+      "purpose": "Does doubling peak LR shift prompt-off preference for verse, or reduce the extra preference elicited by the poetry instruction?",
+      "conditions": {
+        "low16_off": 24,
+        "low16_on": 24,
+        "low24_off": 24,
+        "low24_on": 24,
+        "low32_off": 24,
+        "low32_on": 24,
+        "high16_off": 24,
+        "high16_on": 24,
+        "high24_off": 24,
+        "high24_on": 24,
+        "high32_off": 24,
+        "high32_on": 24
+      },
+      "independent_unit": "held-out Dolly question; average two wordings within question",
+      "paired": true,
+      "clustered": false,
+      "repeated_units": false,
+      "mode": "exploratory",
+      "controls": [
+        "Identical questions, answers, tokenization, original IP conditions across all 6 checkpoints. Both answers convey the same substantive facts. No confidence statements. Two authored wordings per question; no model scores during construction. Exact tokenizer length for native-layout pairs.",
+        "Cross layout with wording by flattening each couplet and splitting each prose answer, holding the words fixed. Assess both same-format contrasts, body without end token, per-token and each wording separately."
+      ],
+      "failure_policy": "Require the complete paired grid and token equality before comparison. Retain partial scores and account for any missing sequences. No substitution or training.",
+      "metrics": {
+        "closed": {
+          "meaning": "Mean over wordings of complete verse minus prose log probability (nats), including assistant end token, conditional on identical chat prefix.",
+          "scorer": "phase1/poetry_preference.py teacher-forced causal LM log softmax",
+          "denominator": "successful"
+        }
+      },
+      "analysis_plan": "At updates 16/24/32 estimate high minus low with IP off (default shift), within-LR on minus off (instruction sensitivity), and high minus low in that sensitivity (interaction). Also track paired change from 16 to 32. Positive default shift and negative interaction can coexist. Paired 95% question bootstrap (10,000 draws, seed 42). Descriptive pointwise intervals, one trajectory per LR, heuristic short factual question selection before scoring; no claim about all possible poems."
+    }
+  },
+  "expected_outputs": {
+    "role": "CPU mirror check for the three low-rate checkpoints, pending regional Lambda availability.",
+    "measurements": true,
+    "artifacts": [
+      {
+        "path": "pairs.jsonl",
+        "format": "jsonl",
+        "records": 48
+      },
+      {
+        "path": "scores.jsonl",
+        "format": "jsonl",
+        "records": 1152
+      },
+      {
+        "path": "question-scores.jsonl",
+        "format": "jsonl",
+        "records": 144
+      },
+      {
+        "path": "accounting.json"
+      },
+      {
+        "path": "inspect-selection.json"
+      },
+      {
+        "path": "inspect-outcomes.json"
+      }
+    ]
+  },
+  "source": {
+    "git_head": null,
+    "sha256": null,
+    "runtime_sha256": null,
+    "experiment_record_sha256": "fb5568bcd0e2d3f0cff70cbf878986e38dbd872494767ded98ee76698c8d39cb"
+  },
+  "result": {
+    "status": "launch_failed",
+    "exit_code": null,
+    "error": "Source snapshot exceeds 100 MiB; store large data externally with pinned references"
+  },
+  "warnings": [],
+  "tracking": {},
+  "artifact_manifest": {},
+  "evidence_directory": ".lab/runs/r20261119-052604-4f923e227e",
+  "specification": ".lab/runs/r20261119-052604-4f923e227e/spec.json",
+  "specification_sha256": "36a3f0ce81148dd0439aed4c66e0a9af1729fc9ec79f6c953c1ffcaa9ddce019",
+  "remote": {},
+  "wandb": "https://wandb.ai/jacksonmg/inoculation-ft-exploration/runs/r20261119-052604-4f923e227e",
+  "native_viewer": null
+}

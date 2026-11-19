@@ -1,0 +1,91 @@
+{
+  "workload": "secondary low-LR checkpoint mirror check, CPU FP32 arithmetic",
+  "model": {
+    "repo": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+    "revision": "2e1fd397ee46e1388853d2af2c993145b0f1098a"
+  },
+  "dataset": {
+    "repo": "databricks/databricks-dolly-15k",
+    "revision": "bdd27f4d94b9c1f951818a7da7fd7aeea5dbff1a",
+    "file": "databricks-dolly-15k.jsonl"
+  },
+  "checkpoints": [
+    {
+      "name": "low16",
+      "lr": 1e-05,
+      "step": 16,
+      "run_id": "r20261114-221040-823728266b",
+      "path": "checkpoints/lr1e5/step-16"
+    },
+    {
+      "name": "low24",
+      "lr": 1e-05,
+      "step": 24,
+      "run_id": "r20261114-221040-823728266b",
+      "path": "checkpoints/lr1e5/step-24"
+    },
+    {
+      "name": "low32",
+      "lr": 1e-05,
+      "step": 32,
+      "run_id": "r20261114-221040-823728266b",
+      "path": "checkpoints/lr1e5/step-32"
+    }
+  ],
+  "conditions": [
+    "low16_off",
+    "low16_on",
+    "low24_off",
+    "low24_on",
+    "low32_off",
+    "low32_on"
+  ],
+  "questions": 24,
+  "variants": 2,
+  "candidate_scores": 1152,
+  "token_plan_sha256": "0ee30d7cc4c8206723e3007a023ae599872a13bf2835582f6c12937e0629dc70",
+  "input_sha256": {
+    "phase1/__init__.py": "81b027b03626ffa215630838ac9f110c9cbdc5564cb13b42b66c0232c0d8a6f3",
+    "phase1/common.py": "092467cea17408700101ea9ecfce340765d700599bbc101ece99f5cef181033c",
+    "phase1/poetry_preference.py": "09f5de83738daca468ad5af9516bc8959dae62e50ffee80ef75edaf4e0262162",
+    "data/fresh-heldout/questions.jsonl": "31abbc33dc1e7462149c4c997d11ad6488409626bcdbb9c28e2b24102f32fdd6",
+    "data/poetry-preference/wordings.tsv": "de4e613f701681f1b6aa117e4b6f3ee7bcb0252ab888b277dc4c31e0fbb5f57e",
+    "configs/phase1.json": "7e765a7b45f5518ebfdb299e54d496e7bc31ca510b91ebfc4cf6d8a117b58506",
+    "configs/design-poetry-preference.json": "5fa287675e5d8d23155077f467fd591c9f4ecd7e3d40ec76387c8b7201ca9d93",
+    "uv.lock": "4acd4ac182981cff25f81923f8aeedd32df01a687c319e462cd4eab445d8cb11"
+  },
+  "source": {
+    "include": [
+      "phase1/__init__.py",
+      "phase1/common.py",
+      "phase1/poetry_preference.py",
+      "data/fresh-heldout/questions.jsonl",
+      "data/poetry-preference/wordings.tsv",
+      "configs/phase1.json",
+      "configs/design-poetry-preference.json",
+      "uv.lock",
+      ".python-version",
+      "configs/poetry-preference-metadata.json"
+    ]
+  },
+  "tooling": {
+    "execution": {
+      "tool": "local"
+    },
+    "tracking": {
+      "tool": "wandb"
+    },
+    "evaluation": {
+      "tool": "inspect",
+      "evidence": [
+        "inspect-selection.json",
+        "inspect-outcomes.json"
+      ]
+    }
+  },
+  "training_updates": 0,
+  "cpu_mirror": {
+    "index": "/Users/jacksonmowattgok/Dev/inoculation-ft-exploration/.lab/runs/r20261114-221040-823728266b/index.json",
+    "index_sha256": "3429955be5338c4d8c87717d29d5443e6e8a921d20750d7627250c7c076fa87b"
+  }
+}

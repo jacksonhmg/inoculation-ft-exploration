@@ -1,0 +1,51 @@
+{
+  "run_ids": [
+    "r20261119-052640-32b39243c3"
+  ],
+  "inputs": [
+    ".lab/runs/r20261119-052640-32b39243c3/spec.json",
+    ".lab/runs/r20261119-052640-32b39243c3/result.json",
+    ".lab/runs/r20261119-052640-32b39243c3/artifacts/scores.jsonl",
+    ".lab/runs/r20261119-052640-32b39243c3/artifacts/pairs.jsonl",
+    ".lab/runs/r20261119-052640-32b39243c3/artifacts/question-scores.jsonl",
+    ".lab/runs/r20261119-052640-32b39243c3/artifacts/measurements.json",
+    ".lab/runs/r20261119-052640-32b39243c3/artifacts/accounting.json",
+    ".lab/runs/r20261119-052640-32b39243c3/artifacts/inspect-outcomes.json",
+    ".lab/runs/r20261119-052640-32b39243c3/artifacts/inspect-selection.json"
+  ],
+  "code": [
+    "phase1/poetry_preference.py",
+    "analysis/poetry_preference.py"
+  ],
+  "config": [
+    "configs/design-poetry-preference.json",
+    "configs/poetry-preference-cpu-metadata.json",
+    "configs/phase1.json",
+    "data/poetry-preference/wordings.tsv",
+    "data/fresh-heldout/questions.jsonl"
+  ],
+  "outputs": [
+    "analysis/results/poetry-preference-cpu/question-contrasts.csv",
+    "analysis/results/poetry-preference-cpu/estimates.csv",
+    "analysis/results/poetry-preference-cpu/preference.png"
+  ],
+  "command": [
+    "uv",
+    "run",
+    "--frozen",
+    "python",
+    "-m",
+    "analysis.poetry_preference",
+    "r20261119-052640-32b39243c3",
+    "--output",
+    "analysis/results/poetry-preference-cpu"
+  ],
+  "parameters": {
+    "questions": 24,
+    "wordings": 2,
+    "paired_bootstrap_draws": 10000,
+    "seed": 42,
+    "dtype": "FP32 operations on the original BF16 tensors on CPU"
+  },
+  "method": "Signed log probability difference of completed strings. Equal-token-length base pairs, counterbalanced line layout, two fixed wordings, complete low-LR grid only. Bootstrap across paired questions."
+}

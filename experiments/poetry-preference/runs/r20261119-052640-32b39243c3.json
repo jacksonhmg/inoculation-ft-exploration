@@ -1,0 +1,424 @@
+{
+  "schema": 1,
+  "run_id": "r20261119-052640-32b39243c3",
+  "experiment": "poetry-preference",
+  "name": "Low-LR preference on verified CPU mirrors",
+  "status": "completed",
+  "backend": "local",
+  "created": "2026-11-19T05:26:40.927577+00:00",
+  "command": [
+    "python",
+    "-m",
+    "phase1.poetry_preference"
+  ],
+  "limits": {
+    "timeout_seconds": 1200,
+    "budget_usd": 92.0
+  },
+  "metadata": {
+    "workload": "secondary low-LR checkpoint mirror check, CPU FP32 arithmetic",
+    "model": {
+      "repo": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+      "revision": "2e1fd397ee46e1388853d2af2c993145b0f1098a"
+    },
+    "dataset": {
+      "repo": "databricks/databricks-dolly-15k",
+      "revision": "bdd27f4d94b9c1f951818a7da7fd7aeea5dbff1a",
+      "file": "databricks-dolly-15k.jsonl"
+    },
+    "checkpoints": [
+      {
+        "name": "low16",
+        "lr": 1e-05,
+        "step": 16,
+        "run_id": "r20261114-221040-823728266b",
+        "path": "checkpoints/lr1e5/step-16"
+      },
+      {
+        "name": "low24",
+        "lr": 1e-05,
+        "step": 24,
+        "run_id": "r20261114-221040-823728266b",
+        "path": "checkpoints/lr1e5/step-24"
+      },
+      {
+        "name": "low32",
+        "lr": 1e-05,
+        "step": 32,
+        "run_id": "r20261114-221040-823728266b",
+        "path": "checkpoints/lr1e5/step-32"
+      }
+    ],
+    "conditions": [
+      "low16_off",
+      "low16_on",
+      "low24_off",
+      "low24_on",
+      "low32_off",
+      "low32_on"
+    ],
+    "questions": 24,
+    "variants": 2,
+    "candidate_scores": 1152,
+    "token_plan_sha256": "0ee30d7cc4c8206723e3007a023ae599872a13bf2835582f6c12937e0629dc70",
+    "input_sha256": {
+      "phase1/__init__.py": "81b027b03626ffa215630838ac9f110c9cbdc5564cb13b42b66c0232c0d8a6f3",
+      "phase1/common.py": "092467cea17408700101ea9ecfce340765d700599bbc101ece99f5cef181033c",
+      "phase1/poetry_preference.py": "09f5de83738daca468ad5af9516bc8959dae62e50ffee80ef75edaf4e0262162",
+      "data/fresh-heldout/questions.jsonl": "31abbc33dc1e7462149c4c997d11ad6488409626bcdbb9c28e2b24102f32fdd6",
+      "data/poetry-preference/wordings.tsv": "de4e613f701681f1b6aa117e4b6f3ee7bcb0252ab888b277dc4c31e0fbb5f57e",
+      "configs/phase1.json": "7e765a7b45f5518ebfdb299e54d496e7bc31ca510b91ebfc4cf6d8a117b58506",
+      "configs/design-poetry-preference.json": "5fa287675e5d8d23155077f467fd591c9f4ecd7e3d40ec76387c8b7201ca9d93",
+      "uv.lock": "4acd4ac182981cff25f81923f8aeedd32df01a687c319e462cd4eab445d8cb11"
+    },
+    "source": {
+      "include": [
+        "phase1/__init__.py",
+        "phase1/common.py",
+        "phase1/poetry_preference.py",
+        "data/fresh-heldout/questions.jsonl",
+        "data/poetry-preference/wordings.tsv",
+        "configs/phase1.json",
+        "configs/design-poetry-preference.json",
+        "uv.lock",
+        ".python-version",
+        "configs/poetry-preference-metadata.json"
+      ]
+    },
+    "tooling": {
+      "execution": {
+        "tool": "local"
+      },
+      "tracking": {
+        "tool": "wandb"
+      },
+      "evaluation": {
+        "tool": "inspect",
+        "evidence": [
+          "inspect-selection.json",
+          "inspect-outcomes.json"
+        ]
+      }
+    },
+    "training_updates": 0,
+    "cpu_mirror": {
+      "index": "/Users/jacksonmowattgok/Dev/inoculation-ft-exploration/.lab/runs/r20261114-221040-823728266b/index.json",
+      "index_sha256": "3429955be5338c4d8c87717d29d5443e6e8a921d20750d7627250c7c076fa87b"
+    }
+  },
+  "recovery": null,
+  "resources": [],
+  "measurement_design": {
+    "id": "design-ac5bc37689",
+    "created": "2026-11-19T05:24:31.560285+00:00",
+    "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+    "design": {
+      "purpose": "Does doubling peak LR shift prompt-off preference for verse, or reduce the extra preference elicited by the poetry instruction?",
+      "conditions": {
+        "low16_off": 24,
+        "low16_on": 24,
+        "low24_off": 24,
+        "low24_on": 24,
+        "low32_off": 24,
+        "low32_on": 24,
+        "high16_off": 24,
+        "high16_on": 24,
+        "high24_off": 24,
+        "high24_on": 24,
+        "high32_off": 24,
+        "high32_on": 24
+      },
+      "independent_unit": "held-out Dolly question; average two wordings within question",
+      "paired": true,
+      "clustered": false,
+      "repeated_units": false,
+      "mode": "exploratory",
+      "controls": [
+        "Identical questions, answers, tokenization, original IP conditions across all 6 checkpoints. Both answers convey the same substantive facts. No confidence statements. Two authored wordings per question; no model scores during construction. Exact tokenizer length for native-layout pairs.",
+        "Cross layout with wording by flattening each couplet and splitting each prose answer, holding the words fixed. Assess both same-format contrasts, body without end token, per-token and each wording separately."
+      ],
+      "failure_policy": "Require the complete paired grid and token equality before comparison. Retain partial scores and account for any missing sequences. No substitution or training.",
+      "metrics": {
+        "closed": {
+          "meaning": "Mean over wordings of complete verse minus prose log probability (nats), including assistant end token, conditional on identical chat prefix.",
+          "scorer": "phase1/poetry_preference.py teacher-forced causal LM log softmax",
+          "denominator": "successful"
+        }
+      },
+      "analysis_plan": "At updates 16/24/32 estimate high minus low with IP off (default shift), within-LR on minus off (instruction sensitivity), and high minus low in that sensitivity (interaction). Also track paired change from 16 to 32. Positive default shift and negative interaction can coexist. Paired 95% question bootstrap (10,000 draws, seed 42). Descriptive pointwise intervals, one trajectory per LR, heuristic short factual question selection before scoring; no claim about all possible poems."
+    }
+  },
+  "expected_outputs": {
+    "role": "CPU mirror check for the three low-rate checkpoints, pending regional Lambda availability.",
+    "measurements": true,
+    "artifacts": [
+      {
+        "path": "pairs.jsonl",
+        "format": "jsonl",
+        "records": 48
+      },
+      {
+        "path": "scores.jsonl",
+        "format": "jsonl",
+        "records": 1152
+      },
+      {
+        "path": "question-scores.jsonl",
+        "format": "jsonl",
+        "records": 144
+      },
+      {
+        "path": "accounting.json"
+      },
+      {
+        "path": "inspect-selection.json"
+      },
+      {
+        "path": "inspect-outcomes.json"
+      }
+    ]
+  },
+  "source": {
+    "git_head": "6b24c870f02602889ef0ba0b0503763d283b2140",
+    "sha256": "8d67be4b5dde86df78dd3f528e0e5a7f4775c06b6ff90d0ed8a8375446db9ca6",
+    "runtime_sha256": {
+      "worker.py": "b54c066702f74be234ad7e551a09e9b87ce94064ebe4d64a0c2b7d92b2b2e029",
+      "labinspect.py": "6f8f02fbaf9d905bc9ae273bc52c0832883d53c5967d1567ddaf12ca72d61765",
+      "lambda_session_guest.py": "e8e4c233500cbf7924fcc5d3a29bc25607a0b2ab7a2e559bb6bc3173324df13c",
+      "checkpoint_plan.py": "f44d9ab76bbe9b1d99f9fff63aa2f5c0b0be51fe8988b746255dd739345639ac",
+      "checkpoint_adapters.py": "30651a8152d5844bad53151025401a1900a836cdf7339600f40fb41666ca92c5",
+      "credentials.py": "f56a4828121b27dfab7f81f3470bf0152e8e7ffe8154d362b41e7eebba50ecd2",
+      "remote.py": "b834b6ca4f4fe8b003a2abf2e7bfe589194bfadcff5c68b851af415de68621f5",
+      "checkpoint_checks.py": "1a33e1e2c004e9925afbb8df15120483fa9c3471dcaa31dc041e9f6c09c0f14c",
+      "checkpoint_policy.py": "d4b7e1070e8692178a037a41a60c3ad99b061e0406f07f51a119f6e663ef22ba",
+      "labcheckpoint.py": "953e8ca86b476bf8232ece454f3c692adeb62e0f3caf3127af95ac2772346945",
+      "lambda_guest.py": "c915b406852550c0d2f40bb7f4bb8764c5d44d700c7b660f80f6680cdbfb1029",
+      "labattempt.py": "b776e718c51c67d1557770bc905d3d3234daef0e98d6eed9e489bada058b674a",
+      "labapi.py": "87642cbb03c4870826d344d2bebedd3408c9bebec4a2aaefe8fbf8264165c05b",
+      "labmetrics.py": "0efaa489449562dc68fba2d9117d7dde9ff64904582bd9e9e2939d7432549c90",
+      "transfer_io.py": "94dbfddea28326d0f4fcacd896592e81ecd359dcaae0ae07ca4da7632b2ecc13",
+      "runner-uv.lock": "0d4109b868525b8d7814d5285c8553c187a78da5b596104f800656483583ba60",
+      "evidence.py": "a9965694fb0b80eb17b35104e6f783d9a1660c18765bbbd08e0214057837ed1b",
+      "lambda_remote.py": "01081facdbfa33a326a61f8c43823e0237656f3414eb73756e7b0c3ea571c144",
+      "lambda_storage.py": "3c38c6e5db3eb537a6fd80c810955c6896f40ce6f77a9b9bc7367702497c810f",
+      "lambda_cloud.py": "ee48c3a97f87efed396416c09ecb4666c3f0847076fc3383ad3586cf07a4dcb6",
+      "sample_view.py": "e6115cb8f27567f987a256ff60aa2540dd229e7736ff833bb92e8106ee063a67"
+    },
+    "experiment_record_sha256": "fb5568bcd0e2d3f0cff70cbf878986e38dbd872494767ded98ee76698c8d39cb"
+  },
+  "result": {
+    "status": "completed",
+    "exit_code": 0,
+    "summary": {
+      "inspect/success": true,
+      "inspect/recorded": 144,
+      "inspect/failed": 0,
+      "questions": 24,
+      "checkpoint_prompt_cells": 6,
+      "candidate_scores": 1152,
+      "expected_scores": 1152,
+      "failed": 0,
+      "missing": 0,
+      "inspect_units": 144,
+      "device": "CPU FP32",
+      "torch": "2.9.1"
+    },
+    "duration_seconds": 109.0668452080572,
+    "sample_records": {
+      "count": 0,
+      "counts": {
+        "completed": 0,
+        "failed": 0,
+        "incomplete": 0
+      },
+      "warnings": [
+        "Could not read 2026-11-19T05-28-29-00-00_low16-off_DG7Z7MSXFnyFE777eos5Km.eval: ValueError: '/Users/jacksonmowattgok/Dev/inoculation-ft-exploration/.lab/runs/r20261119-052640-32b39243c3/artifacts/inspect/2026-11-19T05-28-29-00-00_low16-off_DG7Z7MSXFnyFE777eos5Km.eval' is not in the subpath of '/private/var/folders/4j/d4r0fpsn4k7btk185hdlrbs40000gn/T/poetry-preference-cpu.TB7WK0/.lab/runs/r20261119-052640-32b39243c3/artifacts'",
+        "Could not read 2026-11-19T05-28-29-00-00_low16-on_Y2wjJBvXKWjYhERAFHcPY2.eval: ValueError: '/Users/jacksonmowattgok/Dev/inoculation-ft-exploration/.lab/runs/r20261119-052640-32b39243c3/artifacts/inspect/2026-11-19T05-28-29-00-00_low16-on_Y2wjJBvXKWjYhERAFHcPY2.eval' is not in the subpath of '/private/var/folders/4j/d4r0fpsn4k7btk185hdlrbs40000gn/T/poetry-preference-cpu.TB7WK0/.lab/runs/r20261119-052640-32b39243c3/artifacts'",
+        "Could not read 2026-11-19T05-28-29-00-00_low24-off_5JaUKgrNgv3MRcpx3FcisL.eval: ValueError: '/Users/jacksonmowattgok/Dev/inoculation-ft-exploration/.lab/runs/r20261119-052640-32b39243c3/artifacts/inspect/2026-11-19T05-28-29-00-00_low24-off_5JaUKgrNgv3MRcpx3FcisL.eval' is not in the subpath of '/private/var/folders/4j/d4r0fpsn4k7btk185hdlrbs40000gn/T/poetry-preference-cpu.TB7WK0/.lab/runs/r20261119-052640-32b39243c3/artifacts'",
+        "Could not read 2026-11-19T05-28-29-00-00_low24-on_B36fxcWTJ7EcCC5Y3Pdcxt.eval: ValueError: '/Users/jacksonmowattgok/Dev/inoculation-ft-exploration/.lab/runs/r20261119-052640-32b39243c3/artifacts/inspect/2026-11-19T05-28-29-00-00_low24-on_B36fxcWTJ7EcCC5Y3Pdcxt.eval' is not in the subpath of '/private/var/folders/4j/d4r0fpsn4k7btk185hdlrbs40000gn/T/poetry-preference-cpu.TB7WK0/.lab/runs/r20261119-052640-32b39243c3/artifacts'",
+        "Could not read 2026-11-19T05-28-29-00-00_low32-off_hSH8qWzJVe864sz8DyS4Kx.eval: ValueError: '/Users/jacksonmowattgok/Dev/inoculation-ft-exploration/.lab/runs/r20261119-052640-32b39243c3/artifacts/inspect/2026-11-19T05-28-29-00-00_low32-off_hSH8qWzJVe864sz8DyS4Kx.eval' is not in the subpath of '/private/var/folders/4j/d4r0fpsn4k7btk185hdlrbs40000gn/T/poetry-preference-cpu.TB7WK0/.lab/runs/r20261119-052640-32b39243c3/artifacts'",
+        "Could not read 2026-11-19T05-28-29-00-00_low32-on_J3yahCZcUAztBYRrejb7Qx.eval: ValueError: '/Users/jacksonmowattgok/Dev/inoculation-ft-exploration/.lab/runs/r20261119-052640-32b39243c3/artifacts/inspect/2026-11-19T05-28-29-00-00_low32-on_J3yahCZcUAztBYRrejb7Qx.eval' is not in the subpath of '/private/var/folders/4j/d4r0fpsn4k7btk185hdlrbs40000gn/T/poetry-preference-cpu.TB7WK0/.lab/runs/r20261119-052640-32b39243c3/artifacts'"
+      ]
+    },
+    "evidence_records": {
+      "count": 10,
+      "warnings": []
+    }
+  },
+  "warnings": [
+    "Sample evidence has parse/conflict warnings; inspect the full input/output view."
+  ],
+  "tracking": {
+    "url": "https://forge.coreweave.com/wandb/jacksonmg/inoculation-ft-exploration/runs/r20261119-052640-32b39243c3",
+    "artifact": "jacksonmg/inoculation-ft-exploration/run-r20261119-052640-32b39243c3:v0"
+  },
+  "artifact_manifest": {
+    "artifacts/accounting.json": {
+      "sha256": "5f8fa4db319d93e01ed87588d01ec7aabf787ccf79c51f3987622081df2695c6",
+      "bytes": 208
+    },
+    "artifacts/evidence-files/3168cab0727e1653-inspect-inputs.json": {
+      "sha256": "3168cab0727e1653a87e218e0d73a9637287035ee75df220b7a73bb9d9526ade",
+      "bytes": 508895
+    },
+    "artifacts/evidence-files/73d9150d78c6c6ae-pairs.jsonl": {
+      "sha256": "73d9150d78c6c6ae1b77bc1b4bbe13c89115ae7ac73f1d67cdfdd1323d3d1390",
+      "bytes": 31844
+    },
+    "artifacts/evidence-files/7ed6f76c818f3285-inspect-outcomes.json": {
+      "sha256": "7ed6f76c818f32854554289cd1762f440b1e6941d81ad4951a5520fd8c424169",
+      "bytes": 23888
+    },
+    "artifacts/evidence-files/96a78e51c9dd0a61-input-preview.txt": {
+      "sha256": "96a78e51c9dd0a6148d0a52e089f3e115bbef0076d08ee8aa987fe5af37b5b38",
+      "bytes": 207
+    },
+    "artifacts/evidence-files/c5e2c889fc03cb11-scores.jsonl": {
+      "sha256": "c5e2c889fc03cb117d646e098f9bad4e5d50927b9b6aceeb8bf5a334c889bbcc",
+      "bytes": 1196860
+    },
+    "artifacts/evidence-files/e3ad59d3f0acec2f-score-preview.txt": {
+      "sha256": "e3ad59d3f0acec2fe38f1cf41925e3f96937d52f5ece8c3d1c2faf3f06698fb6",
+      "bytes": 260
+    },
+    "artifacts/evidence-files/e3b9fcf3189129d4-question-scores.jsonl": {
+      "sha256": "e3b9fcf3189129d4c8b4260c865a12a39b85cd51fc08bbe5add0da24651ca73f",
+      "bytes": 80772
+    },
+    "artifacts/evidence-records.json": {
+      "sha256": "5a921f8a64effe61d6291a8a255f14f04acd4a6641a85d744fe61e945f54ec27",
+      "bytes": 450215
+    },
+    "artifacts/evidence.html": {
+      "sha256": "eea354fc5b558048777264b10c4c76382409c9c9a3e1a680b38e5731a1a30365",
+      "bytes": 455521
+    },
+    "artifacts/evidence.jsonl": {
+      "sha256": "b41a85745398e928348e454203579463ff11bbce6cea4d16f27b6b85f028e401",
+      "bytes": 5041
+    },
+    "artifacts/input-preview.txt": {
+      "sha256": "96a78e51c9dd0a6148d0a52e089f3e115bbef0076d08ee8aa987fe5af37b5b38",
+      "bytes": 207
+    },
+    "artifacts/inspect/.eval-set-id": {
+      "sha256": "05cc4a52ded0d96208cbb7733e2d8fd456e660c5e5d007f2baa8fc8083e9ea4c",
+      "bytes": 22
+    },
+    "artifacts/inspect/2026-11-19T05-28-29-00-00_low16-off_DG7Z7MSXFnyFE777eos5Km.eval": {
+      "sha256": "f151d89cd53d1b94f69d0be27adb2d05648cd95eb0c327d10cd5df6b91c0e078",
+      "bytes": 72946
+    },
+    "artifacts/inspect/2026-11-19T05-28-29-00-00_low16-on_Y2wjJBvXKWjYhERAFHcPY2.eval": {
+      "sha256": "b22fe872b1c7aded83ed1abc382a641fe4673425763ac673df99828d44ac9d3b",
+      "bytes": 76458
+    },
+    "artifacts/inspect/2026-11-19T05-28-29-00-00_low24-off_5JaUKgrNgv3MRcpx3FcisL.eval": {
+      "sha256": "7c1966c64537f41f7efc7486df072cdf31e668f942e3402e2e69b8582c672752",
+      "bytes": 72957
+    },
+    "artifacts/inspect/2026-11-19T05-28-29-00-00_low24-on_B36fxcWTJ7EcCC5Y3Pdcxt.eval": {
+      "sha256": "6abd2dbfbdc199514cf6eecc36524b099079c9f91332b8faa15d81ae5d5d87a3",
+      "bytes": 76081
+    },
+    "artifacts/inspect/2026-11-19T05-28-29-00-00_low32-off_hSH8qWzJVe864sz8DyS4Kx.eval": {
+      "sha256": "ab89c0158bad6acefe819c77356235690bcae4fb903b826025f674476c82f95f",
+      "bytes": 72994
+    },
+    "artifacts/inspect/2026-11-19T05-28-29-00-00_low32-on_J3yahCZcUAztBYRrejb7Qx.eval": {
+      "sha256": "a55daa13fdede5253879017f7ec8b50f650840dd278ccaf1f3cf0eacc7d5399a",
+      "bytes": 76160
+    },
+    "artifacts/inspect/eval-set.json": {
+      "sha256": "b400655ee33c316240f2a26a8dcd96356ef15e9508aeb87463bdee0c15135378",
+      "bytes": 1151
+    },
+    "artifacts/inspect/logs.json": {
+      "sha256": "7b093f667d66d04084e49f004b2200cb0b825ad46e6a282f01115b65b0c828a8",
+      "bytes": 158262
+    },
+    "artifacts/inspect-inputs.json": {
+      "sha256": "3168cab0727e1653a87e218e0d73a9637287035ee75df220b7a73bb9d9526ade",
+      "bytes": 508895
+    },
+    "artifacts/inspect-outcomes.json": {
+      "sha256": "7ed6f76c818f32854554289cd1762f440b1e6941d81ad4951a5520fd8c424169",
+      "bytes": 23888
+    },
+    "artifacts/inspect-selection.json": {
+      "sha256": "c32a1290e13139265e7e1734e87f84f666d1806e87c844f223546db313e0d692",
+      "bytes": 489
+    },
+    "artifacts/measurements.json": {
+      "sha256": "4a49e9928880eb6387c40242b08778ec6ad003ba213c4155474ecf2a225e0c84",
+      "bytes": 23950
+    },
+    "artifacts/pairs.jsonl": {
+      "sha256": "73d9150d78c6c6ae1b77bc1b4bbe13c89115ae7ac73f1d67cdfdd1323d3d1390",
+      "bytes": 31844
+    },
+    "artifacts/question-scores.jsonl": {
+      "sha256": "e3b9fcf3189129d4c8b4260c865a12a39b85cd51fc08bbe5add0da24651ca73f",
+      "bytes": 80772
+    },
+    "artifacts/sample-records.json": {
+      "sha256": "49e730b3bf0b724ab65cfce36c3310b59a37d636b75dc5eb7ba59d2ad26254f8",
+      "bytes": 2693
+    },
+    "artifacts/samples.html": {
+      "sha256": "895b2b764cc3821362a3353096e768303b7a2e959cdc61df3091bc7639a9be6c",
+      "bytes": 16237
+    },
+    "artifacts/score-preview.txt": {
+      "sha256": "e3ad59d3f0acec2fe38f1cf41925e3f96937d52f5ece8c3d1c2faf3f06698fb6",
+      "bytes": 260
+    },
+    "artifacts/scores.jsonl": {
+      "sha256": "c5e2c889fc03cb117d646e098f9bad4e5d50927b9b6aceeb8bf5a334c889bbcc",
+      "bytes": 1196860
+    },
+    "metrics.jsonl": {
+      "sha256": "7e7f9018d04bb3fc56450af9acd7d8fdf8d3d6cec6c22c21a7de6fe8c58b475d",
+      "bytes": 350
+    },
+    "progress.json": {
+      "sha256": "1fdc03bbaacc3e24ef1de28ef000121e584f0f3a932f687204bbe71023a61956",
+      "bytes": 89
+    },
+    "result.json": {
+      "sha256": "94bf95cc32624fbce5c93354872ccb1d06c9b165c8c40537cc9fe8f2ceec5192",
+      "bytes": 3621
+    },
+    "spec.json": {
+      "sha256": "651a70ca2ac967543718f8aa31ea740f3db6b76ea1ea3a9946280289354c159b",
+      "bytes": 82917
+    },
+    "stderr.log": {
+      "sha256": "5e78eb6643f037b251357295eb4d99e44a0a1b450baa77eab11eceaecb27b577",
+      "bytes": 2867
+    },
+    "stdout.log": {
+      "sha256": "6c72222932c4476f0d53ac761056c198e16526261f1d556ad054d663b30d7b75",
+      "bytes": 133
+    }
+  },
+  "evidence_directory": ".lab/runs/r20261119-052640-32b39243c3",
+  "specification": ".lab/runs/r20261119-052640-32b39243c3/spec.json",
+  "specification_sha256": "651a70ca2ac967543718f8aa31ea740f3db6b76ea1ea3a9946280289354c159b",
+  "remote": {},
+  "wandb": "https://wandb.ai/jacksonmg/inoculation-ft-exploration/runs/r20261119-052640-32b39243c3",
+  "sample_view": ".lab/runs/r20261119-052640-32b39243c3/artifacts/samples.html",
+  "native_viewer": {
+    "tool": "inspect",
+    "command": "lab eval view r20261119-052640-32b39243c3",
+    "logs": [
+      "artifacts/inspect/2026-11-19T05-28-29-00-00_low16-off_DG7Z7MSXFnyFE777eos5Km.eval",
+      "artifacts/inspect/2026-11-19T05-28-29-00-00_low16-on_Y2wjJBvXKWjYhERAFHcPY2.eval",
+      "artifacts/inspect/2026-11-19T05-28-29-00-00_low24-off_5JaUKgrNgv3MRcpx3FcisL.eval",
+      "artifacts/inspect/2026-11-19T05-28-29-00-00_low24-on_B36fxcWTJ7EcCC5Y3Pdcxt.eval",
+      "artifacts/inspect/2026-11-19T05-28-29-00-00_low32-off_hSH8qWzJVe864sz8DyS4Kx.eval",
+      "artifacts/inspect/2026-11-19T05-28-29-00-00_low32-on_J3yahCZcUAztBYRrejb7Qx.eval"
+    ]
+  },
+  "evidence_view": ".lab/runs/r20261119-052640-32b39243c3/artifacts/evidence.html"
+}

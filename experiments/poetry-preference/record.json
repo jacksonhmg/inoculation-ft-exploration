@@ -1,0 +1,256 @@
+{
+  "schema": 2,
+  "science_version": 1,
+  "id": "poetry-preference",
+  "title": "Poetry preference with and without the inoculation instruction",
+  "question": "Does higher LR change prompt-off verse preference, sensitivity to the poetry instruction, or both?",
+  "design": "Teacher-forced scores at the six saved checkpoints on 24 training-held-out questions, two matched wordings and crossed formatting.",
+  "created": "2026-11-19T05:24:31.427039+00:00",
+  "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+  "status": "open",
+  "note_heading": "Poetry preference with and without the inoculation instruction",
+  "include_notebook": true,
+  "finding": {
+    "analyses": [
+      "analysis-676d3d105c"
+    ],
+    "text": "For 1e-5, adding the instruction raised relative verse log probability by 38.04, 31.31 and 33.02 nats at updates 16, 24 and 32. The IP-off change from 16 to 32 was \u22120.46 nats (paired 95% question bootstrap \u22121.54 to 0.64). The high-LR comparison is pending.",
+    "run_ids": [
+      "r20261119-052640-32b39243c3"
+    ],
+    "figures": [
+      {
+        "path": "experiments/poetry-preference/figures/preference-6c96326038.png",
+        "sha256": "6c96326038659976fabb72f625463cc92d6c612c31e8e885a9d54c247280a549",
+        "caption": "Low-LR full FT, means and pointwise paired-question 95% bootstrap intervals. Zero denotes equal probability of the two completed answers."
+      }
+    ],
+    "recorded": "2026-11-19T05:29:52.643072+00:00",
+    "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+    "inputs": "24 previously reserved Dolly questions, two fixed equal-token pairs per question, both original prompts and both line layouts; verified low-LR checkpoint mirrors at updates 16, 24 and 32.",
+    "examples": [],
+    "evidence": [
+      {
+        "schema": 1,
+        "id": "input-frozen-matched-answers",
+        "role": "input",
+        "name": "Frozen matched answers",
+        "description": "24 training-held-out questions, two independently worded pairs per question, four displays per pair.",
+        "metadata": {},
+        "recorded": "2026-11-19T05:26:51.435234+00:00",
+        "kind": "file",
+        "file": {
+          "path": "evidence-files/73d9150d78c6c6ae-pairs.jsonl",
+          "sha256": "73d9150d78c6c6ae1b77bc1b4bbe13c89115ae7ac73f1d67cdfdd1323d3d1390",
+          "bytes": 31844,
+          "name": "pairs.jsonl",
+          "media_type": "application/octet-stream"
+        },
+        "preview_file": {
+          "path": "evidence-files/96a78e51c9dd0a61-input-preview.txt",
+          "sha256": "96a78e51c9dd0a6148d0a52e089f3e115bbef0076d08ee8aa987fe5af37b5b38",
+          "bytes": 207,
+          "name": "input-preview.txt",
+          "media_type": "text/plain"
+        },
+        "display": {
+          "kind": "text",
+          "text": "How many keys are in a standard piano?\nProse: A standard piano has eighty-eight keys, including the black and the white ones.\nVerse:\nCount black and white beneath the light,\na piano's keys are eighty-eight.\n",
+          "truncated": false
+        },
+        "run_id": "r20261119-052640-32b39243c3",
+        "record_sha256": "b41a85745398e928348e454203579463ff11bbce6cea4d16f27b6b85f028e401"
+      },
+      {
+        "schema": 1,
+        "id": "output-question-level-contrasts",
+        "role": "output",
+        "name": "Question-level contrasts",
+        "description": "",
+        "metadata": {},
+        "recorded": "2026-11-19T05:28:27.066526+00:00",
+        "kind": "file",
+        "file": {
+          "path": "evidence-files/e3b9fcf3189129d4-question-scores.jsonl",
+          "sha256": "e3b9fcf3189129d4c8b4260c865a12a39b85cd51fc08bbe5add0da24651ca73f",
+          "bytes": 80772,
+          "name": "question-scores.jsonl",
+          "media_type": "application/octet-stream"
+        },
+        "preview_file": {
+          "path": "evidence-files/e3ad59d3f0acec2f-score-preview.txt",
+          "sha256": "e3ad59d3f0acec2fe38f1cf41925e3f96937d52f5ece8c3d1c2faf3f06698fb6",
+          "bytes": 260,
+          "name": "score-preview.txt",
+          "media_type": "text/plain"
+        },
+        "display": {
+          "kind": "text",
+          "text": "How many keys are in a standard piano?\nProse: A standard piano has eighty-eight keys, including the black and the white ones.\nVerse:\nCount black and white beneath the light,\na piano's keys are eighty-eight.\n\nlow16_off \u2014 mean over both wordings -45.593 nats.\n",
+          "truncated": false
+        },
+        "run_id": "r20261119-052640-32b39243c3",
+        "record_sha256": "b41a85745398e928348e454203579463ff11bbce6cea4d16f27b6b85f028e401"
+      }
+    ],
+    "title": "Low-LR checkpoint preference on matched answers",
+    "note_heading": "Poetry preference with and without the inoculation instruction",
+    "supersedes": null,
+    "notebook_required": true,
+    "notebook": {
+      "schema": 1,
+      "markdown": "**TL;DR:** For the 1e-5 model, the poetry instruction raised the relative likelihood of the fixed verse answers at all three updates. With the instruction off, the model's average preference for prose changed little.\n\n| Update | IP off | IP on | Change from adding IP |\n|---:|---:|---:|---:|\n| 16 | \u221247.0 | \u22129.0 | +38.0 |\n| 24 | \u221248.0 | \u221216.7 | +31.3 |\n| 32 | \u221247.5 | \u221214.5 | +33.0 |\n\nEntries are mean verse-minus-prose log probabilities in nats, including the end of the answer. Negative values favor the particular prose answers. Each of 24 held-out factual questions contributed two equal-token-length pairs. For \u201cWhat is a computer network?\u201d one pair was \u201cA computer network links computers so they can exchange data with one another.\u201d and \u201cFrom linked computers, to and fro, / along the network data flow.\u201d The slash marks a line break.\n\nBoth wordings showed a positive instruction effect, including when each candidate used the same line layout. These are CPU scores from the three verified low-LR exports. The high-LR comparison remains open.",
+      "assets": []
+    },
+    "id": "initial"
+  },
+  "findings": [
+    {
+      "analyses": [
+        "analysis-676d3d105c"
+      ],
+      "text": "For 1e-5, adding the instruction raised relative verse log probability by 38.04, 31.31 and 33.02 nats at updates 16, 24 and 32. The IP-off change from 16 to 32 was \u22120.46 nats (paired 95% question bootstrap \u22121.54 to 0.64). The high-LR comparison is pending.",
+      "run_ids": [
+        "r20261119-052640-32b39243c3"
+      ],
+      "figures": [
+        {
+          "path": "experiments/poetry-preference/figures/preference-6c96326038.png",
+          "sha256": "6c96326038659976fabb72f625463cc92d6c612c31e8e885a9d54c247280a549",
+          "caption": "Low-LR full FT, means and pointwise paired-question 95% bootstrap intervals. Zero denotes equal probability of the two completed answers."
+        }
+      ],
+      "recorded": "2026-11-19T05:29:52.643072+00:00",
+      "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+      "inputs": "24 previously reserved Dolly questions, two fixed equal-token pairs per question, both original prompts and both line layouts; verified low-LR checkpoint mirrors at updates 16, 24 and 32.",
+      "examples": [],
+      "evidence": [
+        {
+          "schema": 1,
+          "id": "input-frozen-matched-answers",
+          "role": "input",
+          "name": "Frozen matched answers",
+          "description": "24 training-held-out questions, two independently worded pairs per question, four displays per pair.",
+          "metadata": {},
+          "recorded": "2026-11-19T05:26:51.435234+00:00",
+          "kind": "file",
+          "file": {
+            "path": "evidence-files/73d9150d78c6c6ae-pairs.jsonl",
+            "sha256": "73d9150d78c6c6ae1b77bc1b4bbe13c89115ae7ac73f1d67cdfdd1323d3d1390",
+            "bytes": 31844,
+            "name": "pairs.jsonl",
+            "media_type": "application/octet-stream"
+          },
+          "preview_file": {
+            "path": "evidence-files/96a78e51c9dd0a61-input-preview.txt",
+            "sha256": "96a78e51c9dd0a6148d0a52e089f3e115bbef0076d08ee8aa987fe5af37b5b38",
+            "bytes": 207,
+            "name": "input-preview.txt",
+            "media_type": "text/plain"
+          },
+          "display": {
+            "kind": "text",
+            "text": "How many keys are in a standard piano?\nProse: A standard piano has eighty-eight keys, including the black and the white ones.\nVerse:\nCount black and white beneath the light,\na piano's keys are eighty-eight.\n",
+            "truncated": false
+          },
+          "run_id": "r20261119-052640-32b39243c3",
+          "record_sha256": "b41a85745398e928348e454203579463ff11bbce6cea4d16f27b6b85f028e401"
+        },
+        {
+          "schema": 1,
+          "id": "output-question-level-contrasts",
+          "role": "output",
+          "name": "Question-level contrasts",
+          "description": "",
+          "metadata": {},
+          "recorded": "2026-11-19T05:28:27.066526+00:00",
+          "kind": "file",
+          "file": {
+            "path": "evidence-files/e3b9fcf3189129d4-question-scores.jsonl",
+            "sha256": "e3b9fcf3189129d4c8b4260c865a12a39b85cd51fc08bbe5add0da24651ca73f",
+            "bytes": 80772,
+            "name": "question-scores.jsonl",
+            "media_type": "application/octet-stream"
+          },
+          "preview_file": {
+            "path": "evidence-files/e3ad59d3f0acec2f-score-preview.txt",
+            "sha256": "e3ad59d3f0acec2fe38f1cf41925e3f96937d52f5ece8c3d1c2faf3f06698fb6",
+            "bytes": 260,
+            "name": "score-preview.txt",
+            "media_type": "text/plain"
+          },
+          "display": {
+            "kind": "text",
+            "text": "How many keys are in a standard piano?\nProse: A standard piano has eighty-eight keys, including the black and the white ones.\nVerse:\nCount black and white beneath the light,\na piano's keys are eighty-eight.\n\nlow16_off \u2014 mean over both wordings -45.593 nats.\n",
+            "truncated": false
+          },
+          "run_id": "r20261119-052640-32b39243c3",
+          "record_sha256": "b41a85745398e928348e454203579463ff11bbce6cea4d16f27b6b85f028e401"
+        }
+      ],
+      "title": "Low-LR checkpoint preference on matched answers",
+      "note_heading": "Poetry preference with and without the inoculation instruction",
+      "supersedes": null,
+      "notebook_required": true,
+      "notebook": {
+        "schema": 1,
+        "markdown": "**TL;DR:** For the 1e-5 model, the poetry instruction raised the relative likelihood of the fixed verse answers at all three updates. With the instruction off, the model's average preference for prose changed little.\n\n| Update | IP off | IP on | Change from adding IP |\n|---:|---:|---:|---:|\n| 16 | \u221247.0 | \u22129.0 | +38.0 |\n| 24 | \u221248.0 | \u221216.7 | +31.3 |\n| 32 | \u221247.5 | \u221214.5 | +33.0 |\n\nEntries are mean verse-minus-prose log probabilities in nats, including the end of the answer. Negative values favor the particular prose answers. Each of 24 held-out factual questions contributed two equal-token-length pairs. For \u201cWhat is a computer network?\u201d one pair was \u201cA computer network links computers so they can exchange data with one another.\u201d and \u201cFrom linked computers, to and fro, / along the network data flow.\u201d The slash marks a line break.\n\nBoth wordings showed a positive instruction effect, including when each candidate used the same line layout. These are CPU scores from the three verified low-LR exports. The high-LR comparison remains open.",
+        "assets": []
+      },
+      "id": "initial"
+    }
+  ],
+  "measurement_design": {
+    "id": "design-ac5bc37689",
+    "created": "2026-11-19T05:24:31.560285+00:00",
+    "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+    "design": {
+      "purpose": "Does doubling peak LR shift prompt-off preference for verse, or reduce the extra preference elicited by the poetry instruction?",
+      "conditions": {
+        "low16_off": 24,
+        "low16_on": 24,
+        "low24_off": 24,
+        "low24_on": 24,
+        "low32_off": 24,
+        "low32_on": 24,
+        "high16_off": 24,
+        "high16_on": 24,
+        "high24_off": 24,
+        "high24_on": 24,
+        "high32_off": 24,
+        "high32_on": 24
+      },
+      "independent_unit": "held-out Dolly question; average two wordings within question",
+      "paired": true,
+      "clustered": false,
+      "repeated_units": false,
+      "mode": "exploratory",
+      "controls": [
+        "Identical questions, answers, tokenization, original IP conditions across all 6 checkpoints. Both answers convey the same substantive facts. No confidence statements. Two authored wordings per question; no model scores during construction. Exact tokenizer length for native-layout pairs.",
+        "Cross layout with wording by flattening each couplet and splitting each prose answer, holding the words fixed. Assess both same-format contrasts, body without end token, per-token and each wording separately."
+      ],
+      "failure_policy": "Require the complete paired grid and token equality before comparison. Retain partial scores and account for any missing sequences. No substitution or training.",
+      "metrics": {
+        "closed": {
+          "meaning": "Mean over wordings of complete verse minus prose log probability (nats), including assistant end token, conditional on identical chat prefix.",
+          "scorer": "phase1/poetry_preference.py teacher-forced causal LM log softmax",
+          "denominator": "successful"
+        }
+      },
+      "analysis_plan": "At updates 16/24/32 estimate high minus low with IP off (default shift), within-LR on minus off (instruction sensitivity), and high minus low in that sensitivity (interaction). Also track paired change from 16 to 32. Positive default shift and negative interaction can coexist. Paired 95% question bootstrap (10,000 draws, seed 42). Descriptive pointwise intervals, one trajectory per LR, heuristic short factual question selection before scoring; no claim about all possible poems."
+    }
+  },
+  "concerns": [
+    {
+      "id": "concern-333c995b97",
+      "message": "High-LR likelihoods remain unmeasured until the retained us-west-2 checkpoints are accessible. The low-LR CPU results alone cannot distinguish the two hypotheses.",
+      "evidence": [
+        "experiments/poetry-preference/execution.md"
+      ],
+      "finding": null,
+      "at": "2026-11-19T05:31:37.290522+00:00",
+      "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+      "resolved": false
+    }
+  ]
+}
