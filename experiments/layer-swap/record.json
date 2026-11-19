@@ -1,0 +1,263 @@
+{
+  "schema": 2,
+  "science_version": 1,
+  "id": "layer-swap",
+  "title": "Update-32 parameter swaps and poetry preference",
+  "question": "Which small groups of high-LR blocks change default or instructed verse preference on the low-LR background?",
+  "design": "Seven four-block swaps, intact endpoints, all blocks and exterior, exact same conditioned likelihood panel.",
+  "created": "2026-11-19T06:46:55.408596+00:00",
+  "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+  "status": "complete",
+  "note_heading": "Update-32 parameter swaps",
+  "include_notebook": true,
+  "finding": {
+    "analyses": [
+      "analysis-6d924e76b5"
+    ],
+    "text": "Blocks 8\u201311 yielded the largest isolated default shift, +2.26 nats (32% of +7.13; simultaneous 95% interval for its shift +1.29 to +3.23). All seven groups fell below half the full shift in simultaneous paired comparisons. All donor blocks gave +7.41 versus +3.27 for the sum of individual swaps; the residual was +4.15 nats (paired 95% interval +2.62 to +5.67). With IP on, blocks 8\u201311 yielded \u22120.81 nats and all donor blocks \u22120.65. The tied embedding/head and final norm gave \u22120.31 nats off. All 4,224 scored, both endpoints reproduced all historical question scores exactly. One pair of checkpoints and a previously inspected panel; the swaps do not identify individual necessary layers or specific interacting pairs.",
+    "run_ids": [
+      "r20261119-064724-90761acf58"
+    ],
+    "figures": [
+      {
+        "path": "experiments/layer-swap/figures/layer-swaps-53386e1997.png",
+        "sha256": "53386e1997a8624c60fdd497bf1fcbf6217566e67649ca6b1abfa0a283d4d62f",
+        "caption": "Paired changes in verse-minus-prose log probability relative to intact low LR. Off-prompt four-block intervals are simultaneous over seven shifts and seven half-gap tests. Other intervals are pointwise 95% question bootstrap intervals."
+      }
+    ],
+    "recorded": "2026-11-19T06:50:51.779026+00:00",
+    "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+    "inputs": "Existing update-32 full-FT inference exports, high LR 2e-5 and low LR 1e-5. Seven four-block donors, two intact endpoints, all donor blocks and donor exterior. All 11 models scored both original prompts and both matched wordings of the same 24 training-held-out Dolly questions.",
+    "examples": [],
+    "evidence": [
+      {
+        "schema": 1,
+        "id": "input-parameter-sources-by-condition",
+        "role": "input",
+        "name": "Parameter sources by condition",
+        "description": "Zero-based high-LR donor block IDs. Exterior includes tied embedding/head and final RMSNorm.",
+        "metadata": {},
+        "recorded": "2026-11-19T06:48:21.422701+00:00",
+        "kind": "file",
+        "file": {
+          "path": "evidence-files/bbb7588693c55dca-interventions.json",
+          "sha256": "bbb7588693c55dca2ca8914602ac1deda5d3d835308301ce9a41a4693cccc5c5",
+          "bytes": 1777,
+          "name": "interventions.json",
+          "media_type": "application/json"
+        },
+        "preview_file": {
+          "path": "evidence-files/96a78e51c9dd0a61-input-preview.txt",
+          "sha256": "96a78e51c9dd0a6148d0a52e089f3e115bbef0076d08ee8aa987fe5af37b5b38",
+          "bytes": 207,
+          "name": "input-preview.txt",
+          "media_type": "text/plain"
+        },
+        "display": {
+          "kind": "text",
+          "text": "How many keys are in a standard piano?\nProse: A standard piano has eighty-eight keys, including the black and the white ones.\nVerse:\nCount black and white beneath the light,\na piano's keys are eighty-eight.\n",
+          "truncated": false
+        },
+        "run_id": "r20261119-064724-90761acf58",
+        "record_sha256": "f51c9740facab3dda53c48df0d104d76f3ce4ad2ca8a0743790dee4d6be564c8"
+      },
+      {
+        "schema": 1,
+        "id": "output-question-level-intervention-scores",
+        "role": "output",
+        "name": "Question-level intervention scores",
+        "description": "",
+        "metadata": {},
+        "recorded": "2026-11-19T06:48:48.083027+00:00",
+        "kind": "file",
+        "file": {
+          "path": "evidence-files/ccbcb3866425907f-question-scores.jsonl",
+          "sha256": "ccbcb3866425907fbd0c8eaa858a5bf6beff30c47a32058836fa4e1254101104",
+          "bytes": 298583,
+          "name": "question-scores.jsonl",
+          "media_type": "application/octet-stream"
+        },
+        "preview_file": {
+          "path": "evidence-files/ecc387230ae0b56c-score-preview.txt",
+          "sha256": "ecc387230ae0b56c0dc5fcafe0d538e8db07b6b5598a89a9141814affe3e0515",
+          "bytes": 257,
+          "name": "score-preview.txt",
+          "media_type": "text/plain"
+        },
+        "display": {
+          "kind": "text",
+          "text": "How many keys are in a standard piano?\nProse: A standard piano has eighty-eight keys, including the black and the white ones.\nVerse:\nCount black and white beneath the light,\na piano's keys are eighty-eight.\n\nlow32_off, mean over two wordings: -47.994 nats.\n",
+          "truncated": false
+        },
+        "run_id": "r20261119-064724-90761acf58",
+        "record_sha256": "f51c9740facab3dda53c48df0d104d76f3ce4ad2ca8a0743790dee4d6be564c8"
+      }
+    ],
+    "title": "Four donor blocks recover about a third of the default poetry shift",
+    "note_heading": "Update-32 parameter swaps",
+    "supersedes": null,
+    "notebook_required": true,
+    "notebook": {
+      "schema": 1,
+      "markdown": "**TL;DR:** Transplanting high-LR blocks 8\u201311 into the low-LR model reproduced 32% of the default shift toward verse. Moving all 28 blocks together reproduced the full shift.\n\nWe swapped four consecutive transformer blocks at a time between the update-32 models, counting from block 0. The inputs were the same 24 held-out questions, with two equal-token prose/verse pairs each. For \u201cWhat is a computer network?\u201d, one verse candidate began \u201cFrom linked computers, to and fro,\u201d and its prose counterpart began \u201cA computer network links computers\u201d. [Full paired answers](<data/poetry-preference/wordings.tsv>)\n\nWith the instruction off, blocks 8\u201311 moved verse preference by +2.26 nats (simultaneous 95% interval +1.29 to +3.23), against +7.13 for the intact high-LR model. With the instruction on, that swap moved it by \u22120.81 nats. Blocks 8\u201311 had the largest observed default effect under both wordings and both common line layouts.\n\nThe seven isolated default shifts summed to +3.27 nats. The all-block transplant produced +7.41, leaving a paired difference of +4.15 (+2.62 to +5.67). The tied embedding/output weights and final normalization alone shifted preference by \u22120.31. The block swaps establish causal effects in these checkpoint backgrounds on this answer panel. The comparison leaves open which combinations interact.\n\n![Update-32 swaps with and without the instruction](<experiments/layer-swap/highlights/assets/53386e1997a8624c.png>)",
+      "assets": [
+        {
+          "path": "experiments/layer-swap/highlights/assets/53386e1997a8624c.png",
+          "sha256": "53386e1997a8624c60fdd497bf1fcbf6217566e67649ca6b1abfa0a283d4d62f"
+        }
+      ]
+    },
+    "id": "initial"
+  },
+  "findings": [
+    {
+      "analyses": [
+        "analysis-6d924e76b5"
+      ],
+      "text": "Blocks 8\u201311 yielded the largest isolated default shift, +2.26 nats (32% of +7.13; simultaneous 95% interval for its shift +1.29 to +3.23). All seven groups fell below half the full shift in simultaneous paired comparisons. All donor blocks gave +7.41 versus +3.27 for the sum of individual swaps; the residual was +4.15 nats (paired 95% interval +2.62 to +5.67). With IP on, blocks 8\u201311 yielded \u22120.81 nats and all donor blocks \u22120.65. The tied embedding/head and final norm gave \u22120.31 nats off. All 4,224 scored, both endpoints reproduced all historical question scores exactly. One pair of checkpoints and a previously inspected panel; the swaps do not identify individual necessary layers or specific interacting pairs.",
+      "run_ids": [
+        "r20261119-064724-90761acf58"
+      ],
+      "figures": [
+        {
+          "path": "experiments/layer-swap/figures/layer-swaps-53386e1997.png",
+          "sha256": "53386e1997a8624c60fdd497bf1fcbf6217566e67649ca6b1abfa0a283d4d62f",
+          "caption": "Paired changes in verse-minus-prose log probability relative to intact low LR. Off-prompt four-block intervals are simultaneous over seven shifts and seven half-gap tests. Other intervals are pointwise 95% question bootstrap intervals."
+        }
+      ],
+      "recorded": "2026-11-19T06:50:51.779026+00:00",
+      "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+      "inputs": "Existing update-32 full-FT inference exports, high LR 2e-5 and low LR 1e-5. Seven four-block donors, two intact endpoints, all donor blocks and donor exterior. All 11 models scored both original prompts and both matched wordings of the same 24 training-held-out Dolly questions.",
+      "examples": [],
+      "evidence": [
+        {
+          "schema": 1,
+          "id": "input-parameter-sources-by-condition",
+          "role": "input",
+          "name": "Parameter sources by condition",
+          "description": "Zero-based high-LR donor block IDs. Exterior includes tied embedding/head and final RMSNorm.",
+          "metadata": {},
+          "recorded": "2026-11-19T06:48:21.422701+00:00",
+          "kind": "file",
+          "file": {
+            "path": "evidence-files/bbb7588693c55dca-interventions.json",
+            "sha256": "bbb7588693c55dca2ca8914602ac1deda5d3d835308301ce9a41a4693cccc5c5",
+            "bytes": 1777,
+            "name": "interventions.json",
+            "media_type": "application/json"
+          },
+          "preview_file": {
+            "path": "evidence-files/96a78e51c9dd0a61-input-preview.txt",
+            "sha256": "96a78e51c9dd0a6148d0a52e089f3e115bbef0076d08ee8aa987fe5af37b5b38",
+            "bytes": 207,
+            "name": "input-preview.txt",
+            "media_type": "text/plain"
+          },
+          "display": {
+            "kind": "text",
+            "text": "How many keys are in a standard piano?\nProse: A standard piano has eighty-eight keys, including the black and the white ones.\nVerse:\nCount black and white beneath the light,\na piano's keys are eighty-eight.\n",
+            "truncated": false
+          },
+          "run_id": "r20261119-064724-90761acf58",
+          "record_sha256": "f51c9740facab3dda53c48df0d104d76f3ce4ad2ca8a0743790dee4d6be564c8"
+        },
+        {
+          "schema": 1,
+          "id": "output-question-level-intervention-scores",
+          "role": "output",
+          "name": "Question-level intervention scores",
+          "description": "",
+          "metadata": {},
+          "recorded": "2026-11-19T06:48:48.083027+00:00",
+          "kind": "file",
+          "file": {
+            "path": "evidence-files/ccbcb3866425907f-question-scores.jsonl",
+            "sha256": "ccbcb3866425907fbd0c8eaa858a5bf6beff30c47a32058836fa4e1254101104",
+            "bytes": 298583,
+            "name": "question-scores.jsonl",
+            "media_type": "application/octet-stream"
+          },
+          "preview_file": {
+            "path": "evidence-files/ecc387230ae0b56c-score-preview.txt",
+            "sha256": "ecc387230ae0b56c0dc5fcafe0d538e8db07b6b5598a89a9141814affe3e0515",
+            "bytes": 257,
+            "name": "score-preview.txt",
+            "media_type": "text/plain"
+          },
+          "display": {
+            "kind": "text",
+            "text": "How many keys are in a standard piano?\nProse: A standard piano has eighty-eight keys, including the black and the white ones.\nVerse:\nCount black and white beneath the light,\na piano's keys are eighty-eight.\n\nlow32_off, mean over two wordings: -47.994 nats.\n",
+            "truncated": false
+          },
+          "run_id": "r20261119-064724-90761acf58",
+          "record_sha256": "f51c9740facab3dda53c48df0d104d76f3ce4ad2ca8a0743790dee4d6be564c8"
+        }
+      ],
+      "title": "Four donor blocks recover about a third of the default poetry shift",
+      "note_heading": "Update-32 parameter swaps",
+      "supersedes": null,
+      "notebook_required": true,
+      "notebook": {
+        "schema": 1,
+        "markdown": "**TL;DR:** Transplanting high-LR blocks 8\u201311 into the low-LR model reproduced 32% of the default shift toward verse. Moving all 28 blocks together reproduced the full shift.\n\nWe swapped four consecutive transformer blocks at a time between the update-32 models, counting from block 0. The inputs were the same 24 held-out questions, with two equal-token prose/verse pairs each. For \u201cWhat is a computer network?\u201d, one verse candidate began \u201cFrom linked computers, to and fro,\u201d and its prose counterpart began \u201cA computer network links computers\u201d. [Full paired answers](<data/poetry-preference/wordings.tsv>)\n\nWith the instruction off, blocks 8\u201311 moved verse preference by +2.26 nats (simultaneous 95% interval +1.29 to +3.23), against +7.13 for the intact high-LR model. With the instruction on, that swap moved it by \u22120.81 nats. Blocks 8\u201311 had the largest observed default effect under both wordings and both common line layouts.\n\nThe seven isolated default shifts summed to +3.27 nats. The all-block transplant produced +7.41, leaving a paired difference of +4.15 (+2.62 to +5.67). The tied embedding/output weights and final normalization alone shifted preference by \u22120.31. The block swaps establish causal effects in these checkpoint backgrounds on this answer panel. The comparison leaves open which combinations interact.\n\n![Update-32 swaps with and without the instruction](<experiments/layer-swap/highlights/assets/53386e1997a8624c.png>)",
+        "assets": [
+          {
+            "path": "experiments/layer-swap/highlights/assets/53386e1997a8624c.png",
+            "sha256": "53386e1997a8624c60fdd497bf1fcbf6217566e67649ca6b1abfa0a283d4d62f"
+          }
+        ]
+      },
+      "id": "initial"
+    }
+  ],
+  "measurement_design": {
+    "id": "design-229ec7c31c",
+    "created": "2026-11-19T06:46:55.561401+00:00",
+    "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+    "design": {
+      "purpose": "Which four-block transplants from high-LR into low-LR update 32 reproduce the default verse shift?",
+      "conditions": {
+        "low32_off": 24,
+        "low32_on": 24,
+        "high32_off": 24,
+        "high32_on": 24,
+        "blocks00_03_off": 24,
+        "blocks00_03_on": 24,
+        "blocks04_07_off": 24,
+        "blocks04_07_on": 24,
+        "blocks08_11_off": 24,
+        "blocks08_11_on": 24,
+        "blocks12_15_off": 24,
+        "blocks12_15_on": 24,
+        "blocks16_19_off": 24,
+        "blocks16_19_on": 24,
+        "blocks20_23_off": 24,
+        "blocks20_23_on": 24,
+        "blocks24_27_off": 24,
+        "blocks24_27_on": 24,
+        "allblocks_off": 24,
+        "allblocks_on": 24,
+        "exterior_off": 24,
+        "exterior_on": 24
+      },
+      "independent_unit": "held-out Dolly question; average two wordings within question",
+      "paired": true,
+      "clustered": false,
+      "repeated_units": false,
+      "mode": "exploratory",
+      "controls": [
+        "Both intact endpoints must agree with historical scores within 0.05 nats per question and prompt. Each hybrid is reset to the intended parent and all parameter sources identity-checked.",
+        "All 28 donor blocks together and donor exterior only control for tied embedding/head and final RMSNorm. Same 24 questions, exact-length answers, two wordings and crossed layouts."
+      ],
+      "failure_policy": "Require correct parameter provenance and complete matched cells; stop on failed endpoint check and preserve partial results.",
+      "metrics": {
+        "closed": {
+          "meaning": "Mean over wordings of complete verse minus prose log probability (nats), including assistant end token, conditional on identical chat prefix.",
+          "scorer": "phase1/poetry_preference.py teacher-forced causal LM log softmax",
+          "denominator": "successful"
+        }
+      },
+      "analysis_plan": "Paired hybrid minus low shifts off/on and in on-minus-off sensitivity. Report fraction of intact off gap, using ratio of means. Prespecified substantial effect = at least half the intact gap, tested by hybrid shift minus half the paired full shift. Joint 95% max-standardized paired question bootstrap intervals over seven groups for default shifts and half-gap contrasts, 10000 resamples seed 42. Compare sum of isolated shifts with joint all-block transplant and compare blocks plus exterior with full shift, using paired residuals. Report EOS/wording/layout sensitivities, one seed and panel. No adaptive subdivision."
+    }
+  }
+}
