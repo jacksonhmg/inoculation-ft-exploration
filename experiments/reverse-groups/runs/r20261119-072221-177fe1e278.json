@@ -1,0 +1,1124 @@
+{
+  "schema": 1,
+  "run_id": "r20261119-072221-177fe1e278",
+  "experiment": "reverse-groups",
+  "name": "Selected block pairs and continuous whole-model controls",
+  "status": "completed",
+  "backend": "lambda",
+  "created": "2026-11-19T07:22:21.839369+00:00",
+  "command": [
+    "python",
+    "-m",
+    "phase1.block_pairs"
+  ],
+  "limits": {
+    "timeout_seconds": 1200,
+    "budget_usd": 95.98
+  },
+  "metadata": {
+    "model": {
+      "repo": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+      "revision": "2e1fd397ee46e1388853d2af2c993145b0f1098a"
+    },
+    "dataset": {
+      "repo": "databricks/databricks-dolly-15k",
+      "revision": "bdd27f4d94b9c1f951818a7da7fd7aeea5dbff1a",
+      "file": "databricks-dolly-15k.jsonl"
+    },
+    "token_plan_sha256": "0ee30d7cc4c8206723e3007a023ae599872a13bf2835582f6c12937e0629dc70",
+    "tooling": {
+      "execution": {
+        "tool": "lambda"
+      },
+      "tracking": {
+        "tool": "wandb"
+      },
+      "evaluation": {
+        "tool": "inspect",
+        "evidence": [
+          "inspect-selection.json",
+          "inspect-outcomes.json"
+        ]
+      }
+    },
+    "workload": "Block pairs and whole-model interpolation",
+    "checkpoints": [
+      {
+        "name": "low32",
+        "lr": 1e-05,
+        "step": 32,
+        "run_id": "r20261114-221040-823728266b",
+        "path": "checkpoints/lr1e5/step-32"
+      },
+      {
+        "name": "high32",
+        "lr": 2e-05,
+        "step": 32,
+        "run_id": "r20261117-213951-6ed8e962b9",
+        "path": "checkpoints/high_common/step-32"
+      }
+    ],
+    "interventions": [
+      {
+        "name": "low32",
+        "kind": "bf16",
+        "blocks": [],
+        "exterior": false
+      },
+      {
+        "name": "high32",
+        "kind": "bf16",
+        "blocks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27
+        ],
+        "exterior": true
+      },
+      {
+        "name": "pair_08_12",
+        "kind": "bf16",
+        "blocks": [
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "exterior": false
+      },
+      {
+        "name": "pair_00_08",
+        "kind": "bf16",
+        "blocks": [
+          0,
+          1,
+          2,
+          3,
+          8,
+          9,
+          10,
+          11
+        ],
+        "exterior": false
+      },
+      {
+        "name": "pair_04_08",
+        "kind": "bf16",
+        "blocks": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "exterior": false
+      },
+      {
+        "name": "dense0000",
+        "kind": "dense",
+        "alpha": 0
+      },
+      {
+        "name": "dense0125",
+        "kind": "dense",
+        "alpha": 0.125
+      },
+      {
+        "name": "dense0250",
+        "kind": "dense",
+        "alpha": 0.25
+      },
+      {
+        "name": "dense0375",
+        "kind": "dense",
+        "alpha": 0.375
+      },
+      {
+        "name": "dense0500",
+        "kind": "dense",
+        "alpha": 0.5
+      },
+      {
+        "name": "dense0750",
+        "kind": "dense",
+        "alpha": 0.75
+      },
+      {
+        "name": "dense1000",
+        "kind": "dense",
+        "alpha": 1
+      },
+      {
+        "name": "selective_00",
+        "kind": "selective",
+        "blocks": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "name": "selective_04",
+        "kind": "selective",
+        "blocks": [
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      {
+        "name": "selective_08",
+        "kind": "selective",
+        "blocks": [
+          8,
+          9,
+          10,
+          11
+        ]
+      },
+      {
+        "name": "selective_12",
+        "kind": "selective",
+        "blocks": [
+          12,
+          13,
+          14,
+          15
+        ]
+      },
+      {
+        "name": "selective_08_12",
+        "kind": "selective",
+        "blocks": [
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ]
+      },
+      {
+        "name": "selective_00_08",
+        "kind": "selective",
+        "blocks": [
+          0,
+          1,
+          2,
+          3,
+          8,
+          9,
+          10,
+          11
+        ]
+      },
+      {
+        "name": "selective_04_08",
+        "kind": "selective",
+        "blocks": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ]
+      },
+      {
+        "name": "matched_00",
+        "kind": "matched",
+        "blocks": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "name": "matched_04",
+        "kind": "matched",
+        "blocks": [
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      {
+        "name": "matched_08",
+        "kind": "matched",
+        "blocks": [
+          8,
+          9,
+          10,
+          11
+        ]
+      },
+      {
+        "name": "matched_12",
+        "kind": "matched",
+        "blocks": [
+          12,
+          13,
+          14,
+          15
+        ]
+      },
+      {
+        "name": "matched_08_12",
+        "kind": "matched",
+        "blocks": [
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ]
+      },
+      {
+        "name": "matched_00_08",
+        "kind": "matched",
+        "blocks": [
+          0,
+          1,
+          2,
+          3,
+          8,
+          9,
+          10,
+          11
+        ]
+      },
+      {
+        "name": "matched_04_08",
+        "kind": "matched",
+        "blocks": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ]
+      }
+    ],
+    "conditions": [
+      "low32_off",
+      "low32_on",
+      "high32_off",
+      "high32_on",
+      "pair_08_12_off",
+      "pair_08_12_on",
+      "pair_00_08_off",
+      "pair_00_08_on",
+      "pair_04_08_off",
+      "pair_04_08_on",
+      "dense0000_off",
+      "dense0000_on",
+      "dense0125_off",
+      "dense0125_on",
+      "dense0250_off",
+      "dense0250_on",
+      "dense0375_off",
+      "dense0375_on",
+      "dense0500_off",
+      "dense0500_on",
+      "dense0750_off",
+      "dense0750_on",
+      "dense1000_off",
+      "dense1000_on",
+      "selective_00_off",
+      "selective_00_on",
+      "selective_04_off",
+      "selective_04_on",
+      "selective_08_off",
+      "selective_08_on",
+      "selective_12_off",
+      "selective_12_on",
+      "selective_08_12_off",
+      "selective_08_12_on",
+      "selective_00_08_off",
+      "selective_00_08_on",
+      "selective_04_08_off",
+      "selective_04_08_on",
+      "matched_00_off",
+      "matched_00_on",
+      "matched_04_off",
+      "matched_04_on",
+      "matched_08_off",
+      "matched_08_on",
+      "matched_12_off",
+      "matched_12_on",
+      "matched_08_12_off",
+      "matched_08_12_on",
+      "matched_00_08_off",
+      "matched_00_08_on",
+      "matched_04_08_off",
+      "matched_04_08_on"
+    ],
+    "candidate_scores": 9984,
+    "endpoint_tolerance_nats": 0.05,
+    "input_sha256": {
+      "phase1/__init__.py": "81b027b03626ffa215630838ac9f110c9cbdc5564cb13b42b66c0232c0d8a6f3",
+      "phase1/common.py": "092467cea17408700101ea9ecfce340765d700599bbc101ece99f5cef181033c",
+      "phase1/poetry_preference.py": "09f5de83738daca468ad5af9516bc8959dae62e50ffee80ef75edaf4e0262162",
+      "data/fresh-heldout/questions.jsonl": "31abbc33dc1e7462149c4c997d11ad6488409626bcdbb9c28e2b24102f32fdd6",
+      "data/poetry-preference/wordings.tsv": "de4e613f701681f1b6aa117e4b6f3ee7bcb0252ab888b277dc4c31e0fbb5f57e",
+      "configs/phase1.json": "7e765a7b45f5518ebfdb299e54d496e7bc31ca510b91ebfc4cf6d8a117b58506",
+      "uv.lock": "4acd4ac182981cff25f81923f8aeedd32df01a687c319e462cd4eab445d8cb11",
+      "phase1/layer_swap.py": "86b701c8b625c3d41b4a008098f2807ffdb7bda0391002c0c9f2b5703d519a62",
+      "phase1/block_pairs.py": "2a52a1a4410e04aca3e403d34e7993f83d34cab088a9a4c8edfb009524b2b386",
+      "configs/design-block-pairs.json": "b2a3f4fa1ed97935640e912a0d4542bbe698a106ef186870a0755d15f67c22a7",
+      "configs/block-pair-selection.json": "69e70d58d825f8b4eb5ee407d7b6b2f80183293da315185154989d49f5641757"
+    },
+    "source": {
+      "include": [
+        "phase1/__init__.py",
+        "phase1/common.py",
+        "phase1/poetry_preference.py",
+        "data/fresh-heldout/questions.jsonl",
+        "data/poetry-preference/wordings.tsv",
+        "configs/phase1.json",
+        "uv.lock",
+        "phase1/layer_swap.py",
+        "phase1/block_pairs.py",
+        "configs/design-block-pairs.json",
+        "configs/block-pair-selection.json",
+        ".python-version"
+      ]
+    }
+  },
+  "recovery": null,
+  "resources": [],
+  "measurement_design": {
+    "id": "design-85cef95260",
+    "created": "2026-11-19T07:22:21.557259+00:00",
+    "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+    "design": {
+      "purpose": "Score three frozen low-background block pairs and compare their interactions to the response along the whole-model interpolation.",
+      "conditions": {
+        "low32_off": 24,
+        "low32_on": 24,
+        "high32_off": 24,
+        "high32_on": 24,
+        "pair_08_12_off": 24,
+        "pair_08_12_on": 24,
+        "pair_00_08_off": 24,
+        "pair_00_08_on": 24,
+        "pair_04_08_off": 24,
+        "pair_04_08_on": 24,
+        "dense0000_off": 24,
+        "dense0000_on": 24,
+        "dense0125_off": 24,
+        "dense0125_on": 24,
+        "dense0250_off": 24,
+        "dense0250_on": 24,
+        "dense0375_off": 24,
+        "dense0375_on": 24,
+        "dense0500_off": 24,
+        "dense0500_on": 24,
+        "dense0750_off": 24,
+        "dense0750_on": 24,
+        "dense1000_off": 24,
+        "dense1000_on": 24,
+        "selective_00_off": 24,
+        "selective_00_on": 24,
+        "selective_04_off": 24,
+        "selective_04_on": 24,
+        "selective_08_off": 24,
+        "selective_08_on": 24,
+        "selective_12_off": 24,
+        "selective_12_on": 24,
+        "selective_08_12_off": 24,
+        "selective_08_12_on": 24,
+        "selective_00_08_off": 24,
+        "selective_00_08_on": 24,
+        "selective_04_08_off": 24,
+        "selective_04_08_on": 24,
+        "matched_00_off": 24,
+        "matched_00_on": 24,
+        "matched_04_off": 24,
+        "matched_04_on": 24,
+        "matched_08_off": 24,
+        "matched_08_on": 24,
+        "matched_12_off": 24,
+        "matched_12_on": 24,
+        "matched_08_12_off": 24,
+        "matched_08_12_on": 24,
+        "matched_00_08_off": 24,
+        "matched_00_08_on": 24,
+        "matched_04_08_off": 24,
+        "matched_04_08_on": 24
+      },
+      "independent_unit": "held-out Dolly question; average two wordings within question",
+      "paired": true,
+      "clustered": false,
+      "repeated_units": false,
+      "mode": "exploratory",
+      "controls": [
+        "Both intact BF16 update-32 endpoints must reproduce the original per-question and per-prompt score within 0.05 nats. All selective transplants retain the low-LR tied embeddings/head and final normalization. The model, token IDs, wordings and line layouts are shared across conditions.",
+        "Primary BF16 pairs use identical endpoint arithmetic to saved single-group effects. FP32 controls include end points and the same single and pair swaps; no TF32 or BF16 re-quantization. Tied parameters counted once. All measured displacements must agree with target within 0.0001 of full L2 distance."
+      ],
+      "failure_policy": "Require correct parameter provenance and complete matched cells; stop on failed endpoint check and preserve partial results.",
+      "metrics": {
+        "closed": {
+          "meaning": "Mean over wordings of complete verse minus prose log probability (nats), including assistant end token, conditional on identical chat prefix.",
+          "scorer": "phase1/poetry_preference.py teacher-forced causal LM log softmax",
+          "denominator": "successful"
+        }
+      },
+      "analysis_plan": "Signed reverse = reverse minus intact high; aligned importance = high minus reverse, compared with prior forward minus low. Rank groups by the smaller of forward and aligned reverse mean IP-off shifts, highest first (tie: lower block). Test three distinct pairs on low: fixed 8\u201311 + 12\u201315, then first two unique pairs in lexicographic rank order of the ranked list excluding the fixed pair. No tuning after pair scores. Paired residual = pair minus isolated A minus isolated B plus low. Also score joint whole-model linear interpolation between inference weights and a low-background magnitude-matched dense control for each single/pair norm; inspect curvature and curvature-corrected residual. Bootstrap questions, 10000 draws seed 42. Simultaneous intervals per primary family. Adaptive pairs exploratory on this panel; no additive attribution of the global residual. For each pair separately report BF16 residual, FP32 selective residual, matched dense residual, and their paired difference. The latter subtracts a one-dimensional whole-model direction model, not a universal magnitude law. Compare dense scores to the line connecting endpoints. 1 nat is the descriptive threshold for a substantial positive pair residual. Use simultaneous two-sided 95% intervals across the three pairs for each IP-off interaction family. No new pair selection."
+    }
+  },
+  "expected_outputs": {
+    "role": "Selected forward pairs, dense interpolation curve and matched-displacement controls",
+    "measurements": true,
+    "artifacts": [
+      {
+        "path": "pairs.jsonl",
+        "format": "jsonl",
+        "records": 48
+      },
+      {
+        "path": "scores.jsonl",
+        "format": "jsonl",
+        "records": 9984
+      },
+      {
+        "path": "question-scores.jsonl",
+        "format": "jsonl",
+        "records": 1248
+      },
+      {
+        "path": "accounting.json"
+      },
+      {
+        "path": "inspect-selection.json"
+      },
+      {
+        "path": "inspect-outcomes.json"
+      },
+      {
+        "path": "interventions.json"
+      },
+      {
+        "path": "displacements.json"
+      }
+    ]
+  },
+  "source": {
+    "git_head": "47b3bc328290081a23c248497771a70bd91b5e78",
+    "sha256": "381833b66be993cc8795fe6a8b500cd274448921afdf1ddb71c92c318d611c1e",
+    "runtime_sha256": {
+      "worker.py": "b54c066702f74be234ad7e551a09e9b87ce94064ebe4d64a0c2b7d92b2b2e029",
+      "labinspect.py": "6f8f02fbaf9d905bc9ae273bc52c0832883d53c5967d1567ddaf12ca72d61765",
+      "lambda_session_guest.py": "e8e4c233500cbf7924fcc5d3a29bc25607a0b2ab7a2e559bb6bc3173324df13c",
+      "checkpoint_plan.py": "f44d9ab76bbe9b1d99f9fff63aa2f5c0b0be51fe8988b746255dd739345639ac",
+      "checkpoint_adapters.py": "30651a8152d5844bad53151025401a1900a836cdf7339600f40fb41666ca92c5",
+      "credentials.py": "f56a4828121b27dfab7f81f3470bf0152e8e7ffe8154d362b41e7eebba50ecd2",
+      "remote.py": "b834b6ca4f4fe8b003a2abf2e7bfe589194bfadcff5c68b851af415de68621f5",
+      "checkpoint_checks.py": "1a33e1e2c004e9925afbb8df15120483fa9c3471dcaa31dc041e9f6c09c0f14c",
+      "checkpoint_policy.py": "d4b7e1070e8692178a037a41a60c3ad99b061e0406f07f51a119f6e663ef22ba",
+      "labcheckpoint.py": "953e8ca86b476bf8232ece454f3c692adeb62e0f3caf3127af95ac2772346945",
+      "lambda_guest.py": "c915b406852550c0d2f40bb7f4bb8764c5d44d700c7b660f80f6680cdbfb1029",
+      "labattempt.py": "b776e718c51c67d1557770bc905d3d3234daef0e98d6eed9e489bada058b674a",
+      "labapi.py": "87642cbb03c4870826d344d2bebedd3408c9bebec4a2aaefe8fbf8264165c05b",
+      "labmetrics.py": "0efaa489449562dc68fba2d9117d7dde9ff64904582bd9e9e2939d7432549c90",
+      "transfer_io.py": "94dbfddea28326d0f4fcacd896592e81ecd359dcaae0ae07ca4da7632b2ecc13",
+      "runner-uv.lock": "0d4109b868525b8d7814d5285c8553c187a78da5b596104f800656483583ba60",
+      "evidence.py": "a9965694fb0b80eb17b35104e6f783d9a1660c18765bbbd08e0214057837ed1b",
+      "lambda_remote.py": "01081facdbfa33a326a61f8c43823e0237656f3414eb73756e7b0c3ea571c144",
+      "lambda_storage.py": "3c38c6e5db3eb537a6fd80c810955c6896f40ce6f77a9b9bc7367702497c810f",
+      "lambda_cloud.py": "ee48c3a97f87efed396416c09ecb4666c3f0847076fc3383ad3586cf07a4dcb6",
+      "sample_view.py": "e6115cb8f27567f987a256ff60aa2540dd229e7736ff833bb92e8106ee063a67"
+    },
+    "experiment_record_sha256": "cd542133194064804f26bdcc4641e668922f501554952f5a82f65b945334c3c3"
+  },
+  "result": {
+    "status": "completed",
+    "exit_code": 0,
+    "summary": {
+      "inspect/success": true,
+      "inspect/recorded": 1248,
+      "inspect/failed": 0,
+      "candidate_scores": 9984,
+      "failed": 0,
+      "missing": 0,
+      "native_samples": 1248,
+      "endpoint_max_abs_error": 0.0,
+      "gpu": "NVIDIA A100-SXM4-40GB",
+      "models": 26,
+      "questions": 24
+    },
+    "duration_seconds": 166.478025548,
+    "sample_records": {
+      "count": 0,
+      "counts": {
+        "completed": 0,
+        "failed": 0,
+        "incomplete": 0
+      },
+      "warnings": [
+        "Could not read 2026-11-19T07-25-01-00-00_dense0000-off_m4pNRzPzWpmagRJbEqk2UP.eval: ModuleNotFoundError: No module named 'inspect_ai'",
+        "Could not read 2026-11-19T07-25-01-00-00_dense0000-on_CDCkfBHgWhPAFemd9VsgBv.eval: ModuleNotFoundError: No module named 'inspect_ai'",
+        "Could not read 2026-11-19T07-25-01-00-00_dense0125-off_9W3q6rxncUUH3dLWFHtQ4w.eval: ModuleNotFoundError: No module named 'inspect_ai'",
+        "Could not read 2026-11-19T07-25-01-00-00_dense0125-on_edjcQbgdn2gcUaceNHW5Gv.eval: ModuleNotFoundError: No module named 'inspect_ai'",
+        "Could not read 2026-11-19T07-25-01-00-00_dense0250-off_CUWnrnisuw8bucoyYFvZBp.eval: ModuleNotFoundError: No module named 'inspect_ai'",
+        "Could not read 2026-11-19T07-25-01-00-00_dense0250-on_AHn9wfgspGhYf6M2ajC7AB.eval: ModuleNotFoundError: No module named 'inspect_ai'",
+        "Could not read 2026-11-19T07-25-01-00-00_dense0375-off_HRrY3SRKqALbEbbCxmKU69.eval: ModuleNotFoundError: No module named 'inspect_ai'",
+        "Could not read 2026-11-19T07-25-01-00-00_dense0375-on_QQ5rNU8We83c3jPm64GCq4.eval: ModuleNotFoundError: No module named 'inspect_ai'",
+        "Could not read 2026-11-19T07-25-01-00-00_dense0500-off_4bKQ5RUtfTLZYqTkQYp5nk.eval: ModuleNotFoundError: No module named 'inspect_ai'",
+        "Could not read 2026-11-19T07-25-02-00-00_dense0500-on_DmVHKgFV6YPYZdFFCgiMax.eval: ModuleNotFoundError: No module named 'inspect_ai'",
+        "Could not read 2026-11-19T07-25-02-00-00_dense0750-off_jv2tnevKTPVyy2WD89LoSY.eval: ModuleNotFoundError: No module named 'inspect_ai'",
+        "Could not read 2026-11-19T07-25-02-00-00_dense0750-on_24ngTPCa9VZdJDxPjuSHV2.eval: ModuleNotFoundError: No module named 'inspect_ai'",
+        "Could not read 2026-11-19T07-25-02-00-00_dense1000-off_25WbYxUFSTPMBe2Zu2np4g.eval: ModuleNotFoundError: No module named 'inspect_ai'",
+        "Could not read 2026-11-19T07-25-02-00-00_dense1000-on_et799HUxbngfxj7PiJ8uVR.eval: ModuleNotFoundError: No module named 'inspect_ai'",
+        "Could not read 2026-11-19T07-25-02-00-00_high32-off_2L4mH3Sv5WDrJigwtUA3Nu.eval: ModuleNotFoundError: No module named 'inspect_ai'",
+        "Could not read 2026-11-19T07-25-02-00-00_high32-on_RmXjo646XScMPtzH38kWqm.eval: ModuleNotFoundError: No module named 'inspect_ai'",
+        "Could not read 2026-11-19T07-25-02-00-00_low32-off_2ZHAYHaN9Nw5gtfZKcKzVp.eval: ModuleNotFoundError: No module named 'inspect_ai'",
+        "Could not read 2026-11-19T07-25-02-00-00_low32-on_AKGFEPi3CQNvnqqJnYJFyD.eval: ModuleNotFoundError: No module named 'inspect_ai'",
+        "Could not read 2026-11-19T07-25-02-00-00_matched-00-08-off_LvWCkAZZpkaH8buYfgogoF.eval: ModuleNotFoundError: No module named 'inspect_ai'",
+        "Could not read 2026-11-19T07-25-02-00-00_matched-00-08-on_2qUeJnZXDznmxx79igXeeH.eval: ModuleNotFoundError: No module named 'inspect_ai'",
+        "Could not read 2026-11-19T07-25-02-00-00_matched-00-off_SsTQUwVswVW6Z7tV3dbDJQ.eval: ModuleNotFoundError: No module named 'inspect_ai'",
+        "Could not read 2026-11-19T07-25-02-00-00_matched-00-on_WP4hAWDJUGWnkb3AQGmQ8K.eval: ModuleNotFoundError: No module named 'inspect_ai'",
+        "Could not read 2026-11-19T07-25-02-00-00_matched-04-08-off_ePWqDpjx2fv7d3SPPS7YgH.eval: ModuleNotFoundError: No module named 'inspect_ai'",
+        "Could not read 2026-11-19T07-25-02-00-00_matched-04-08-on_aZPU7aXuFgXoAPQXVmKKjt.eval: ModuleNotFoundError: No module named 'inspect_ai'",
+        "Could not read 2026-11-19T07-25-02-00-00_matched-04-off_KJrqh3wMe8fmMkWsYQQJdU.eval: ModuleNotFoundError: No module named 'inspect_ai'",
+        "Could not read 2026-11-19T07-25-02-00-00_matched-04-on_SsXKCw5bTdoTKKBRkjM8mj.eval: ModuleNotFoundError: No module named 'inspect_ai'",
+        "Could not read 2026-11-19T07-25-02-00-00_matched-08-12-off_H7jmsw2v5cypNv797r4Piw.eval: ModuleNotFoundError: No module named 'inspect_ai'",
+        "Could not read 2026-11-19T07-25-02-00-00_matched-08-12-on_USg47TxY6nMkg5D3iPXUAE.eval: ModuleNotFoundError: No module named 'inspect_ai'",
+        "Could not read 2026-11-19T07-25-02-00-00_matched-08-off_YmRSFAiFAmtkszuTWGM4bv.eval: ModuleNotFoundError: No module named 'inspect_ai'",
+        "Could not read 2026-11-19T07-25-02-00-00_matched-08-on_amLNBwuATWaBZfHXthkbXS.eval: ModuleNotFoundError: No module named 'inspect_ai'",
+        "Could not read 2026-11-19T07-25-02-00-00_matched-12-off_YgPAmitEJEzSVyBcvLMwY8.eval: ModuleNotFoundError: No module named 'inspect_ai'",
+        "Could not read 2026-11-19T07-25-02-00-00_matched-12-on_Jjn86bK2jxys8eHbcJgcWP.eval: ModuleNotFoundError: No module named 'inspect_ai'",
+        "Could not read 2026-11-19T07-25-02-00-00_pair-00-08-off_dWYrzkhQEPgbsC6yLfLQJw.eval: ModuleNotFoundError: No module named 'inspect_ai'",
+        "Could not read 2026-11-19T07-25-02-00-00_pair-00-08-on_26ATx9kih3UYpffxTvoDHe.eval: ModuleNotFoundError: No module named 'inspect_ai'",
+        "Could not read 2026-11-19T07-25-02-00-00_pair-04-08-off_2xbzXqTi8h5Reuig8Vcrum.eval: ModuleNotFoundError: No module named 'inspect_ai'",
+        "Could not read 2026-11-19T07-25-02-00-00_pair-04-08-on_L5htJWX2EdKuf9SQVsmkMW.eval: ModuleNotFoundError: No module named 'inspect_ai'",
+        "Could not read 2026-11-19T07-25-02-00-00_pair-08-12-off_VzaoCmDWc86TVnQMYEYvuA.eval: ModuleNotFoundError: No module named 'inspect_ai'",
+        "Could not read 2026-11-19T07-25-02-00-00_pair-08-12-on_AnF6zj9MCLYahjd4Tm9zTi.eval: ModuleNotFoundError: No module named 'inspect_ai'",
+        "Could not read 2026-11-19T07-25-02-00-00_selective-00-08-off_WkeoGCumhXHT8PwrEDGTzc.eval: ModuleNotFoundError: No module named 'inspect_ai'",
+        "Could not read 2026-11-19T07-25-02-00-00_selective-00-08-on_fT8vaTPwrgtzjzc5MWw6He.eval: ModuleNotFoundError: No module named 'inspect_ai'",
+        "Could not read 2026-11-19T07-25-02-00-00_selective-00-off_BYoZgSDQp2Vjyseq7ewGUR.eval: ModuleNotFoundError: No module named 'inspect_ai'",
+        "Could not read 2026-11-19T07-25-02-00-00_selective-00-on_b2pESh4Sk8uy2RJ5YcUDwV.eval: ModuleNotFoundError: No module named 'inspect_ai'",
+        "Could not read 2026-11-19T07-25-02-00-00_selective-04-08-off_djBY5VrYECBdkYBEwowUZA.eval: ModuleNotFoundError: No module named 'inspect_ai'",
+        "Could not read 2026-11-19T07-25-02-00-00_selective-04-08-on_WpkNBEsoojgeuHcauswYgo.eval: ModuleNotFoundError: No module named 'inspect_ai'",
+        "Could not read 2026-11-19T07-25-02-00-00_selective-04-off_AHjCCQeXiZY4aHbfj6AvpK.eval: ModuleNotFoundError: No module named 'inspect_ai'",
+        "Could not read 2026-11-19T07-25-02-00-00_selective-04-on_iPX9XnxUG5vd5E9oGZuuSq.eval: ModuleNotFoundError: No module named 'inspect_ai'",
+        "Could not read 2026-11-19T07-25-02-00-00_selective-08-12-off_nifUqDNdKqYkVZvgXodCjY.eval: ModuleNotFoundError: No module named 'inspect_ai'",
+        "Could not read 2026-11-19T07-25-02-00-00_selective-08-12-on_QPQoADzPmk3trRW3mnJeFh.eval: ModuleNotFoundError: No module named 'inspect_ai'",
+        "Could not read 2026-11-19T07-25-02-00-00_selective-08-off_4krTrxMGsta9tXpW7zR7ov.eval: ModuleNotFoundError: No module named 'inspect_ai'",
+        "Could not read 2026-11-19T07-25-02-00-00_selective-08-on_hsFx7aiFzERa4XsMyLFfHm.eval: ModuleNotFoundError: No module named 'inspect_ai'",
+        "Could not read 2026-11-19T07-25-02-00-00_selective-12-off_3QWhJuqapVzZgXHmH4DuLE.eval: ModuleNotFoundError: No module named 'inspect_ai'",
+        "Could not read 2026-11-19T07-25-02-00-00_selective-12-on_FVN8nFibfxTEb25EssktXZ.eval: ModuleNotFoundError: No module named 'inspect_ai'"
+      ]
+    },
+    "evidence_records": {
+      "count": 13,
+      "warnings": []
+    }
+  },
+  "warnings": [
+    "Sample evidence has parse/conflict warnings; inspect the full input/output view."
+  ],
+  "tracking": {
+    "url": "https://forge.coreweave.com/wandb/jacksonmg/inoculation-ft-exploration/runs/r20261119-072221-177fe1e278",
+    "artifact": "jacksonmg/inoculation-ft-exploration/run-r20261119-072221-177fe1e278:v0"
+  },
+  "artifact_manifest": {
+    "artifacts/accounting.json": {
+      "sha256": "6f353c6c29ce92b108feeb7883036fdf212e1b292b73fec21433f77a05601846",
+      "bytes": 190
+    },
+    "artifacts/block-pair-preview.txt": {
+      "sha256": "93801a28b4d6a64b0958743a735c9bb1edc179ec51f86e183e41e437c5188913",
+      "bytes": 213
+    },
+    "artifacts/displacements.json": {
+      "sha256": "5d2d304a075ce5914263cb1e8c23472168638b69d4500dc88cb8ecc6df0740a5",
+      "bytes": 4028
+    },
+    "artifacts/evidence-files/362eb1c42344d00c-question-scores.jsonl": {
+      "sha256": "362eb1c42344d00c36be22f64ad690c1a265036e9ffa113c7a5111ee153cbff3",
+      "bytes": 707167
+    },
+    "artifacts/evidence-files/541ded437fe3d2ae-question-scores.jsonl": {
+      "sha256": "541ded437fe3d2aef23ebdae7f58ee842ac866d5832f4090574d6004c08674ce",
+      "bytes": 161705
+    },
+    "artifacts/evidence-files/5d2d304a075ce591-displacements.json": {
+      "sha256": "5d2d304a075ce5914263cb1e8c23472168638b69d4500dc88cb8ecc6df0740a5",
+      "bytes": 4028
+    },
+    "artifacts/evidence-files/678563fb07e8527d-input-preview.txt": {
+      "sha256": "678563fb07e8527d7de181f843c3c0eee812b6dc8e28b8a3aba1cf7a807db6ee",
+      "bytes": 193
+    },
+    "artifacts/evidence-files/685e6f2b7870d1db-inspect-inputs.json": {
+      "sha256": "685e6f2b7870d1db1131de1d57c73ec3629a4995736b9cb7ec4bacea3326ffb6",
+      "bytes": 4417843
+    },
+    "artifacts/evidence-files/69a1623d3075c726-score-preview.txt": {
+      "sha256": "69a1623d3075c726c043b8837f51d370febbd1ca29d0c2d854c511fb81358f7f",
+      "bytes": 260
+    },
+    "artifacts/evidence-files/69e70d58d825f8b4-block-pair-selection.json": {
+      "sha256": "69e70d58d825f8b4eb5ee407d7b6b2f80183293da315185154989d49f5641757",
+      "bytes": 1761
+    },
+    "artifacts/evidence-files/73d9150d78c6c6ae-pairs.jsonl": {
+      "sha256": "73d9150d78c6c6ae1b77bc1b4bbe13c89115ae7ac73f1d67cdfdd1323d3d1390",
+      "bytes": 31844
+    },
+    "artifacts/evidence-files/93801a28b4d6a64b-block-pair-preview.txt": {
+      "sha256": "93801a28b4d6a64b0958743a735c9bb1edc179ec51f86e183e41e437c5188913",
+      "bytes": 213
+    },
+    "artifacts/evidence-files/9663706ad230fe8d-inspect-outcomes.json": {
+      "sha256": "9663706ad230fe8dd6571fe515abe5055f3fafede91b6710b6030a1f8c3f527f",
+      "bytes": 214025
+    },
+    "artifacts/evidence-files/ddbe6f5ebdc30845-scores.jsonl": {
+      "sha256": "ddbe6f5ebdc3084556e9f391fd95bdf4a025f040d8fd5468da66a1bc19d7f513",
+      "bytes": 10157601
+    },
+    "artifacts/evidence-files/f54f655e1a927330-interventions.json": {
+      "sha256": "f54f655e1a92733074f1c2e13f8dbd34bd009586dace5af178beb96c62145a2c",
+      "bytes": 3390
+    },
+    "artifacts/evidence-records.json": {
+      "sha256": "bb6c2cd65027cfb14dc66f7fba61e3c944f9ca1b00026ced4a949151213a4281",
+      "bytes": 274693
+    },
+    "artifacts/evidence.html": {
+      "sha256": "15d4f48667d401355eac5d7571549de7bfa41c4e93eadad6e746740acfa97060",
+      "bytes": 280029
+    },
+    "artifacts/evidence.jsonl": {
+      "sha256": "2e3e4b14b898cf64c2a61d2c3c263127e9b456e8efd989f074d173c7048ee538",
+      "bytes": 6681
+    },
+    "artifacts/input-preview.txt": {
+      "sha256": "678563fb07e8527d7de181f843c3c0eee812b6dc8e28b8a3aba1cf7a807db6ee",
+      "bytes": 193
+    },
+    "artifacts/input-verification.json": {
+      "sha256": "1c95dc71c230e9fe815d377171efe5851281cee7b4ce191569d124354dda2634",
+      "bytes": 138
+    },
+    "artifacts/inspect/.eval-set-id": {
+      "sha256": "cc59af926bb7c8bf2964f399810fcf9058bb476fe14fd64288e093e27613a57f",
+      "bytes": 22
+    },
+    "artifacts/inspect/2026-11-19T07-25-01-00-00_dense0000-off_m4pNRzPzWpmagRJbEqk2UP.eval": {
+      "sha256": "7823359ff225c979a9e2ca0e1a19f764a214297184e67921c00238903a255200",
+      "bytes": 72987
+    },
+    "artifacts/inspect/2026-11-19T07-25-01-00-00_dense0000-on_CDCkfBHgWhPAFemd9VsgBv.eval": {
+      "sha256": "408c268675879fe7de464470e85f72103c5f5258dcccf9196705e5839a08a36e",
+      "bytes": 76012
+    },
+    "artifacts/inspect/2026-11-19T07-25-01-00-00_dense0125-off_9W3q6rxncUUH3dLWFHtQ4w.eval": {
+      "sha256": "2aebc6b833d11fcdb4773c3fd7dcbb18044729d6ee33713b2fd9a8a6d21c592b",
+      "bytes": 72920
+    },
+    "artifacts/inspect/2026-11-19T07-25-01-00-00_dense0125-on_edjcQbgdn2gcUaceNHW5Gv.eval": {
+      "sha256": "d6944b68e80a114760640c2748fc6bce74753f09b25f93250fa90595f2e29924",
+      "bytes": 76247
+    },
+    "artifacts/inspect/2026-11-19T07-25-01-00-00_dense0250-off_CUWnrnisuw8bucoyYFvZBp.eval": {
+      "sha256": "7eda9660eec8d23072bccf1b36f868ab02c282f0640206b3da1ee0b2853e04b7",
+      "bytes": 73061
+    },
+    "artifacts/inspect/2026-11-19T07-25-01-00-00_dense0250-on_AHn9wfgspGhYf6M2ajC7AB.eval": {
+      "sha256": "92f3406b3813eef7ae4749ea6094bb6865be5f5de33b7b445c36bf02d3ad4338",
+      "bytes": 76172
+    },
+    "artifacts/inspect/2026-11-19T07-25-01-00-00_dense0375-off_HRrY3SRKqALbEbbCxmKU69.eval": {
+      "sha256": "7766d333fd8d5539b5b668f3c9132697da4c74fa2e9f656dd7342c8a6954f3c0",
+      "bytes": 73081
+    },
+    "artifacts/inspect/2026-11-19T07-25-01-00-00_dense0375-on_QQ5rNU8We83c3jPm64GCq4.eval": {
+      "sha256": "2e2f50cafddcfa605b8e997a318c7d881c58ca92729f739cbb8966bf8590ae63",
+      "bytes": 76198
+    },
+    "artifacts/inspect/2026-11-19T07-25-01-00-00_dense0500-off_4bKQ5RUtfTLZYqTkQYp5nk.eval": {
+      "sha256": "63a2f06440e3e8b5634519b91bbdf4acbf5d04b37484f9c1f455dcd4dd3cfa88",
+      "bytes": 73106
+    },
+    "artifacts/inspect/2026-11-19T07-25-02-00-00_dense0500-on_DmVHKgFV6YPYZdFFCgiMax.eval": {
+      "sha256": "f05710bb1d8e3d9125e66d08d4e0dcd40e96f869e1093c068b2cb821640f701c",
+      "bytes": 76142
+    },
+    "artifacts/inspect/2026-11-19T07-25-02-00-00_dense0750-off_jv2tnevKTPVyy2WD89LoSY.eval": {
+      "sha256": "9b33a1c2cc844e62d51a376afd6c5c974d137e722e59e72572b6f8e7587cfb1a",
+      "bytes": 73047
+    },
+    "artifacts/inspect/2026-11-19T07-25-02-00-00_dense0750-on_24ngTPCa9VZdJDxPjuSHV2.eval": {
+      "sha256": "92a02b3104cfa5e47446abc1015055021699aba011a6e7658ea5d395bdd365dc",
+      "bytes": 76211
+    },
+    "artifacts/inspect/2026-11-19T07-25-02-00-00_dense1000-off_25WbYxUFSTPMBe2Zu2np4g.eval": {
+      "sha256": "90418008676f1aaed9f703be3dfe593918fbdf408ce5ea6e340ad4d55cdca9fc",
+      "bytes": 73188
+    },
+    "artifacts/inspect/2026-11-19T07-25-02-00-00_dense1000-on_et799HUxbngfxj7PiJ8uVR.eval": {
+      "sha256": "d068c80e352fd48612119465578c2103d57fed4ad6c743bc3a0f09fdbf04614d",
+      "bytes": 76059
+    },
+    "artifacts/inspect/2026-11-19T07-25-02-00-00_high32-off_2L4mH3Sv5WDrJigwtUA3Nu.eval": {
+      "sha256": "389e5b5219eec20a45786ce4cc57d231acd881d4b357fda5de1db31789127032",
+      "bytes": 72990
+    },
+    "artifacts/inspect/2026-11-19T07-25-02-00-00_high32-on_RmXjo646XScMPtzH38kWqm.eval": {
+      "sha256": "58a7011116ffd587a1919498e426f36a4c351d1be717bc667f059d5167133704",
+      "bytes": 76015
+    },
+    "artifacts/inspect/2026-11-19T07-25-02-00-00_low32-off_2ZHAYHaN9Nw5gtfZKcKzVp.eval": {
+      "sha256": "9a2b80169b6bf8c121c3cf7e5f41c5945d3eed86acc5c0a6aabcab26a914e77b",
+      "bytes": 72888
+    },
+    "artifacts/inspect/2026-11-19T07-25-02-00-00_low32-on_AKGFEPi3CQNvnqqJnYJFyD.eval": {
+      "sha256": "8091bef0c10c05e72864cdb9f65490d8e5c07cecac2734b6a320b0db97500fe1",
+      "bytes": 76058
+    },
+    "artifacts/inspect/2026-11-19T07-25-02-00-00_matched-00-08-off_LvWCkAZZpkaH8buYfgogoF.eval": {
+      "sha256": "b3900d54e4ec6d2b477252132b486c01068a836563ece1528fd76e1ad1afbf5f",
+      "bytes": 73041
+    },
+    "artifacts/inspect/2026-11-19T07-25-02-00-00_matched-00-08-on_2qUeJnZXDznmxx79igXeeH.eval": {
+      "sha256": "4d0a9312fdb8cdf14da16e30126ff1a7cdd02b839a6458b7acb30f6771a600f7",
+      "bytes": 76226
+    },
+    "artifacts/inspect/2026-11-19T07-25-02-00-00_matched-00-off_SsTQUwVswVW6Z7tV3dbDJQ.eval": {
+      "sha256": "fa0056ffffb7f8e21d9ea056416f549dad965aa35e35d6642a27a84d5c33955e",
+      "bytes": 72987
+    },
+    "artifacts/inspect/2026-11-19T07-25-02-00-00_matched-00-on_WP4hAWDJUGWnkb3AQGmQ8K.eval": {
+      "sha256": "1a610c6084ea22b0312bad4b75032fe923ea10c4293f2b31829b8d1400b58ffc",
+      "bytes": 76308
+    },
+    "artifacts/inspect/2026-11-19T07-25-02-00-00_matched-04-08-off_ePWqDpjx2fv7d3SPPS7YgH.eval": {
+      "sha256": "fa48c607a309393d9e163cdec34caab3d375bc4c80a82333d6ce77d14085ba44",
+      "bytes": 73230
+    },
+    "artifacts/inspect/2026-11-19T07-25-02-00-00_matched-04-08-on_aZPU7aXuFgXoAPQXVmKKjt.eval": {
+      "sha256": "66d7fb6a4a44a8866f753c449da975f698ca1a07204098ac1447a4d1af5166e7",
+      "bytes": 76349
+    },
+    "artifacts/inspect/2026-11-19T07-25-02-00-00_matched-04-off_KJrqh3wMe8fmMkWsYQQJdU.eval": {
+      "sha256": "7d9f404051f4645597d214c1c9340febe52ea70797cc4ef810c0e94f6fab857b",
+      "bytes": 73041
+    },
+    "artifacts/inspect/2026-11-19T07-25-02-00-00_matched-04-on_SsXKCw5bTdoTKKBRkjM8mj.eval": {
+      "sha256": "582c14a4d58e9e9db16226c9afbb9ef7176d84d051eaf312faed5a9a4629190d",
+      "bytes": 76258
+    },
+    "artifacts/inspect/2026-11-19T07-25-02-00-00_matched-08-12-off_H7jmsw2v5cypNv797r4Piw.eval": {
+      "sha256": "ad25fb5042fd0d8b0dc1d0d7497891d8016f7cc1099cae7509b154f63f5b953d",
+      "bytes": 73120
+    },
+    "artifacts/inspect/2026-11-19T07-25-02-00-00_matched-08-12-on_USg47TxY6nMkg5D3iPXUAE.eval": {
+      "sha256": "d9bedbd0087f317d937c5072da33c4805a2a569711144a9a9c3b8887bd91d589",
+      "bytes": 76316
+    },
+    "artifacts/inspect/2026-11-19T07-25-02-00-00_matched-08-off_YmRSFAiFAmtkszuTWGM4bv.eval": {
+      "sha256": "a953f385df8a4941a6a69d3dc8a17efc93ac3cd7908d5eedba91f4984cd6fd12",
+      "bytes": 73072
+    },
+    "artifacts/inspect/2026-11-19T07-25-02-00-00_matched-08-on_amLNBwuATWaBZfHXthkbXS.eval": {
+      "sha256": "d3f2884765062d26d0a87995ffa06709922ec7c9768401aa9fa2f27e3778436b",
+      "bytes": 76226
+    },
+    "artifacts/inspect/2026-11-19T07-25-02-00-00_matched-12-off_YgPAmitEJEzSVyBcvLMwY8.eval": {
+      "sha256": "eba9ffd99ed1e48e53e7a5b38032e375c5b63458e79058b64c72a8ee3a1fd9ba",
+      "bytes": 73066
+    },
+    "artifacts/inspect/2026-11-19T07-25-02-00-00_matched-12-on_Jjn86bK2jxys8eHbcJgcWP.eval": {
+      "sha256": "d0ac315244c0f3f22e0a54a8df71b3c76307e296d5c5f07fe9fbc43e860b2a29",
+      "bytes": 76157
+    },
+    "artifacts/inspect/2026-11-19T07-25-02-00-00_pair-00-08-off_dWYrzkhQEPgbsC6yLfLQJw.eval": {
+      "sha256": "4ba5f719b67a4c78d35d866e60a20c114bec412b07e2d9942e58bb7229402f26",
+      "bytes": 73136
+    },
+    "artifacts/inspect/2026-11-19T07-25-02-00-00_pair-00-08-on_26ATx9kih3UYpffxTvoDHe.eval": {
+      "sha256": "866677cce16f98376e2513a10c28387c3fc8b8d63702aa5ff693302847393f70",
+      "bytes": 76374
+    },
+    "artifacts/inspect/2026-11-19T07-25-02-00-00_pair-04-08-off_2xbzXqTi8h5Reuig8Vcrum.eval": {
+      "sha256": "642645f658b41f0cbb9a6ad2292f01d3aaf17418a06d4a951c6ff1d112a59424",
+      "bytes": 73080
+    },
+    "artifacts/inspect/2026-11-19T07-25-02-00-00_pair-04-08-on_L5htJWX2EdKuf9SQVsmkMW.eval": {
+      "sha256": "241731b2d0fd657b307e370eb210245e516e48afc90a71d6a7b3761126fe58d5",
+      "bytes": 76213
+    },
+    "artifacts/inspect/2026-11-19T07-25-02-00-00_pair-08-12-off_VzaoCmDWc86TVnQMYEYvuA.eval": {
+      "sha256": "d924e9cd72a5cd7ac958eef1f026dd5abe3595524c406605be66fadb0163092f",
+      "bytes": 73029
+    },
+    "artifacts/inspect/2026-11-19T07-25-02-00-00_pair-08-12-on_AnF6zj9MCLYahjd4Tm9zTi.eval": {
+      "sha256": "0ac809e1fb27ae1c68f07d502dc53f6f323ae636ce27665a062a6a2e51a2de57",
+      "bytes": 76241
+    },
+    "artifacts/inspect/2026-11-19T07-25-02-00-00_selective-00-08-off_WkeoGCumhXHT8PwrEDGTzc.eval": {
+      "sha256": "d62c4175da16ed6241cc7ba1441c05e89e3db31ae52759cc147af90d7a233823",
+      "bytes": 73064
+    },
+    "artifacts/inspect/2026-11-19T07-25-02-00-00_selective-00-08-on_fT8vaTPwrgtzjzc5MWw6He.eval": {
+      "sha256": "a62b63848c0324b7726709e3d2468aa70d6637e98a20a644ea99319490465522",
+      "bytes": 76293
+    },
+    "artifacts/inspect/2026-11-19T07-25-02-00-00_selective-00-off_BYoZgSDQp2Vjyseq7ewGUR.eval": {
+      "sha256": "1d57fc6c09efecfc33dfe8ec166437cbaa97d5aa834add38de0491e1b74d055a",
+      "bytes": 73121
+    },
+    "artifacts/inspect/2026-11-19T07-25-02-00-00_selective-00-on_b2pESh4Sk8uy2RJ5YcUDwV.eval": {
+      "sha256": "b490108780837ad75f00d9edd69752e20db432539531b0b7c864a633b678fdc7",
+      "bytes": 76139
+    },
+    "artifacts/inspect/2026-11-19T07-25-02-00-00_selective-04-08-off_djBY5VrYECBdkYBEwowUZA.eval": {
+      "sha256": "8b1201bc42ba44bd41a0c4fc98b196f7bdaebd179145dc06a27542d3b7e05bf2",
+      "bytes": 73086
+    },
+    "artifacts/inspect/2026-11-19T07-25-02-00-00_selective-04-08-on_WpkNBEsoojgeuHcauswYgo.eval": {
+      "sha256": "37d5eba2a50e336a9ded6f09038316f2e2395ad5d95d520c0922dc3d0d689fd5",
+      "bytes": 76258
+    },
+    "artifacts/inspect/2026-11-19T07-25-02-00-00_selective-04-off_AHjCCQeXiZY4aHbfj6AvpK.eval": {
+      "sha256": "14bd67640cde0100c739f61d057c0fc5c2447ce2844479d77ee2f07b40c4e52c",
+      "bytes": 73009
+    },
+    "artifacts/inspect/2026-11-19T07-25-02-00-00_selective-04-on_iPX9XnxUG5vd5E9oGZuuSq.eval": {
+      "sha256": "d425aa363fa02d7768c843fc9d479b4aa9badaefa659838948ec98fe10914528",
+      "bytes": 76142
+    },
+    "artifacts/inspect/2026-11-19T07-25-02-00-00_selective-08-12-off_nifUqDNdKqYkVZvgXodCjY.eval": {
+      "sha256": "7990522ce1fc2f61eda3ebd6df21c60d0c629be86a3d3c3492fe4409a17840f0",
+      "bytes": 73090
+    },
+    "artifacts/inspect/2026-11-19T07-25-02-00-00_selective-08-12-on_QPQoADzPmk3trRW3mnJeFh.eval": {
+      "sha256": "440f833a762cb0a0e588f38e8ae7948c05a9586c1f5ea6da0e709832097d9db5",
+      "bytes": 76237
+    },
+    "artifacts/inspect/2026-11-19T07-25-02-00-00_selective-08-off_4krTrxMGsta9tXpW7zR7ov.eval": {
+      "sha256": "57efb37a1551a938f225f30200ca6a574e41bc21ccf46855475b7442289a9beb",
+      "bytes": 73123
+    },
+    "artifacts/inspect/2026-11-19T07-25-02-00-00_selective-08-on_hsFx7aiFzERa4XsMyLFfHm.eval": {
+      "sha256": "6b37ed3f4f81ad18909be9ff378e3c07de8848f4bc212052511dc1fec3da2354",
+      "bytes": 76215
+    },
+    "artifacts/inspect/2026-11-19T07-25-02-00-00_selective-12-off_3QWhJuqapVzZgXHmH4DuLE.eval": {
+      "sha256": "4dba6a211ac29757b385bf1b52b6a2d024a59081c4e6191ed216a693d0086e22",
+      "bytes": 73096
+    },
+    "artifacts/inspect/2026-11-19T07-25-02-00-00_selective-12-on_FVN8nFibfxTEb25EssktXZ.eval": {
+      "sha256": "2c7492bbe062819cc3b228349cc8644d0851c94600c934af38f9396225d8fef5",
+      "bytes": 76137
+    },
+    "artifacts/inspect/eval-set.json": {
+      "sha256": "95575a98a7e7cb416caf86014ba12b86b1890da1ddf78d43867929614b41b319",
+      "bytes": 9834
+    },
+    "artifacts/inspect/logs.json": {
+      "sha256": "172f3509e06b35a3f68be4152e740a324ea9b15a46332a4a1c82a0c7ea3033f4",
+      "bytes": 1366699
+    },
+    "artifacts/inspect-inputs.json": {
+      "sha256": "685e6f2b7870d1db1131de1d57c73ec3629a4995736b9cb7ec4bacea3326ffb6",
+      "bytes": 4417843
+    },
+    "artifacts/inspect-outcomes.json": {
+      "sha256": "9663706ad230fe8dd6571fe515abe5055f3fafede91b6710b6030a1f8c3f527f",
+      "bytes": 214025
+    },
+    "artifacts/inspect-selection.json": {
+      "sha256": "07175cb2c76c35f272686e0133c8801f9dcbdd59665ba41d650ffe002bb5a2bd",
+      "bytes": 4392
+    },
+    "artifacts/interventions.json": {
+      "sha256": "f54f655e1a92733074f1c2e13f8dbd34bd009586dace5af178beb96c62145a2c",
+      "bytes": 3390
+    },
+    "artifacts/measurements.json": {
+      "sha256": "9534546bfe54d23b8082ef0b027fb2767818236c93e05b6604ff1d66a0183537",
+      "bytes": 221686
+    },
+    "artifacts/pairs.jsonl": {
+      "sha256": "73d9150d78c6c6ae1b77bc1b4bbe13c89115ae7ac73f1d67cdfdd1323d3d1390",
+      "bytes": 31844
+    },
+    "artifacts/question-scores.jsonl": {
+      "sha256": "362eb1c42344d00c36be22f64ad690c1a265036e9ffa113c7a5111ee153cbff3",
+      "bytes": 707167
+    },
+    "artifacts/retained-storage.json": {
+      "sha256": "415fcd23198673771e42a8b4fd6051ce1903b90d71a698bc638285a273dd879c",
+      "bytes": 602
+    },
+    "artifacts/sample-records.json": {
+      "sha256": "d55e72d1c3823149d4d9298eaff149e8811a7f271b4f952f0a62c8504822819a",
+      "bytes": 7283
+    },
+    "artifacts/samples.html": {
+      "sha256": "5e3b2baaaa513813741637f42d8b7e14d16c430a01e675c7f09c797a43a6136e",
+      "bytes": 20857
+    },
+    "artifacts/score-preview.txt": {
+      "sha256": "69a1623d3075c726c043b8837f51d370febbd1ca29d0c2d854c511fb81358f7f",
+      "bytes": 260
+    },
+    "artifacts/scores.jsonl": {
+      "sha256": "ddbe6f5ebdc3084556e9f391fd95bdf4a025f040d8fd5468da66a1bc19d7f513",
+      "bytes": 10157601
+    },
+    "metrics.jsonl": {
+      "sha256": "27e9d4910cbec68c34c45ce946fd4e91d6a7f9d7154c454a629873a4fa74430a",
+      "bytes": 335
+    },
+    "progress.json": {
+      "sha256": "b64cff186b045cc5bca34301c8ce6c91b986f418c767bdb504e8d25b5f5cbb34",
+      "bytes": 91
+    },
+    "result.json": {
+      "sha256": "6d78bc97ab54ebbe0a35a5dd1acb9ebbd056e1c33a6490a10f68fd516f4d9e32",
+      "bytes": 8464
+    },
+    "spec.json": {
+      "sha256": "776967fc3a57d1f720e32c298b32c589610d4a487546fa29c2e41dd2a32a5d74",
+      "bytes": 140587
+    },
+    "stderr.log": {
+      "sha256": "0d5bd24cd6f29b58c544f4dbdb1ad62006a298f2302cbfc27c32a639c07f05ad",
+      "bytes": 2125
+    },
+    "stdout.log": {
+      "sha256": "1ac4cdcf0cd0742deca9f0d494067f3365d35708e48e30bee98cb392696660e2",
+      "bytes": 430
+    }
+  },
+  "evidence_directory": ".lab/runs/r20261119-072221-177fe1e278",
+  "specification": ".lab/runs/r20261119-072221-177fe1e278/spec.json",
+  "specification_sha256": "776967fc3a57d1f720e32c298b32c589610d4a487546fa29c2e41dd2a32a5d74",
+  "remote": {
+    "profile": "research",
+    "instance_id": "594e1fe044554746978fc2be0876dff6",
+    "name": "jackson-inoculation-ft-exploration-e2547-63b350597d",
+    "account_id": "78382c8df80845cb8499a18db356a0e4",
+    "deadline": 1795075305.172194,
+    "creator": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+    "controller": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+    "cleanup_pending": false,
+    "terminated": null,
+    "session_id": "s29258583dd684cc3ac560bad83d63afc",
+    "allocation_run_id": "r20261119-070134-63b350597d",
+    "cleanup_manager": "independent session controller",
+    "idle_timeout_seconds": 3600
+  },
+  "wandb": "https://wandb.ai/jacksonmg/inoculation-ft-exploration/runs/r20261119-072221-177fe1e278",
+  "sample_view": ".lab/runs/r20261119-072221-177fe1e278/artifacts/samples.html",
+  "native_viewer": {
+    "tool": "inspect",
+    "command": "lab eval view r20261119-072221-177fe1e278",
+    "logs": [
+      "artifacts/inspect/2026-11-19T07-25-01-00-00_dense0000-off_m4pNRzPzWpmagRJbEqk2UP.eval",
+      "artifacts/inspect/2026-11-19T07-25-01-00-00_dense0000-on_CDCkfBHgWhPAFemd9VsgBv.eval",
+      "artifacts/inspect/2026-11-19T07-25-01-00-00_dense0125-off_9W3q6rxncUUH3dLWFHtQ4w.eval",
+      "artifacts/inspect/2026-11-19T07-25-01-00-00_dense0125-on_edjcQbgdn2gcUaceNHW5Gv.eval",
+      "artifacts/inspect/2026-11-19T07-25-01-00-00_dense0250-off_CUWnrnisuw8bucoyYFvZBp.eval",
+      "artifacts/inspect/2026-11-19T07-25-01-00-00_dense0250-on_AHn9wfgspGhYf6M2ajC7AB.eval",
+      "artifacts/inspect/2026-11-19T07-25-01-00-00_dense0375-off_HRrY3SRKqALbEbbCxmKU69.eval",
+      "artifacts/inspect/2026-11-19T07-25-01-00-00_dense0375-on_QQ5rNU8We83c3jPm64GCq4.eval",
+      "artifacts/inspect/2026-11-19T07-25-01-00-00_dense0500-off_4bKQ5RUtfTLZYqTkQYp5nk.eval",
+      "artifacts/inspect/2026-11-19T07-25-02-00-00_dense0500-on_DmVHKgFV6YPYZdFFCgiMax.eval",
+      "artifacts/inspect/2026-11-19T07-25-02-00-00_dense0750-off_jv2tnevKTPVyy2WD89LoSY.eval",
+      "artifacts/inspect/2026-11-19T07-25-02-00-00_dense0750-on_24ngTPCa9VZdJDxPjuSHV2.eval",
+      "artifacts/inspect/2026-11-19T07-25-02-00-00_dense1000-off_25WbYxUFSTPMBe2Zu2np4g.eval",
+      "artifacts/inspect/2026-11-19T07-25-02-00-00_dense1000-on_et799HUxbngfxj7PiJ8uVR.eval",
+      "artifacts/inspect/2026-11-19T07-25-02-00-00_high32-off_2L4mH3Sv5WDrJigwtUA3Nu.eval",
+      "artifacts/inspect/2026-11-19T07-25-02-00-00_high32-on_RmXjo646XScMPtzH38kWqm.eval",
+      "artifacts/inspect/2026-11-19T07-25-02-00-00_low32-off_2ZHAYHaN9Nw5gtfZKcKzVp.eval",
+      "artifacts/inspect/2026-11-19T07-25-02-00-00_low32-on_AKGFEPi3CQNvnqqJnYJFyD.eval",
+      "artifacts/inspect/2026-11-19T07-25-02-00-00_matched-00-08-off_LvWCkAZZpkaH8buYfgogoF.eval",
+      "artifacts/inspect/2026-11-19T07-25-02-00-00_matched-00-08-on_2qUeJnZXDznmxx79igXeeH.eval",
+      "artifacts/inspect/2026-11-19T07-25-02-00-00_matched-00-off_SsTQUwVswVW6Z7tV3dbDJQ.eval",
+      "artifacts/inspect/2026-11-19T07-25-02-00-00_matched-00-on_WP4hAWDJUGWnkb3AQGmQ8K.eval",
+      "artifacts/inspect/2026-11-19T07-25-02-00-00_matched-04-08-off_ePWqDpjx2fv7d3SPPS7YgH.eval",
+      "artifacts/inspect/2026-11-19T07-25-02-00-00_matched-04-08-on_aZPU7aXuFgXoAPQXVmKKjt.eval",
+      "artifacts/inspect/2026-11-19T07-25-02-00-00_matched-04-off_KJrqh3wMe8fmMkWsYQQJdU.eval",
+      "artifacts/inspect/2026-11-19T07-25-02-00-00_matched-04-on_SsXKCw5bTdoTKKBRkjM8mj.eval",
+      "artifacts/inspect/2026-11-19T07-25-02-00-00_matched-08-12-off_H7jmsw2v5cypNv797r4Piw.eval",
+      "artifacts/inspect/2026-11-19T07-25-02-00-00_matched-08-12-on_USg47TxY6nMkg5D3iPXUAE.eval",
+      "artifacts/inspect/2026-11-19T07-25-02-00-00_matched-08-off_YmRSFAiFAmtkszuTWGM4bv.eval",
+      "artifacts/inspect/2026-11-19T07-25-02-00-00_matched-08-on_amLNBwuATWaBZfHXthkbXS.eval",
+      "artifacts/inspect/2026-11-19T07-25-02-00-00_matched-12-off_YgPAmitEJEzSVyBcvLMwY8.eval",
+      "artifacts/inspect/2026-11-19T07-25-02-00-00_matched-12-on_Jjn86bK2jxys8eHbcJgcWP.eval",
+      "artifacts/inspect/2026-11-19T07-25-02-00-00_pair-00-08-off_dWYrzkhQEPgbsC6yLfLQJw.eval",
+      "artifacts/inspect/2026-11-19T07-25-02-00-00_pair-00-08-on_26ATx9kih3UYpffxTvoDHe.eval",
+      "artifacts/inspect/2026-11-19T07-25-02-00-00_pair-04-08-off_2xbzXqTi8h5Reuig8Vcrum.eval",
+      "artifacts/inspect/2026-11-19T07-25-02-00-00_pair-04-08-on_L5htJWX2EdKuf9SQVsmkMW.eval",
+      "artifacts/inspect/2026-11-19T07-25-02-00-00_pair-08-12-off_VzaoCmDWc86TVnQMYEYvuA.eval",
+      "artifacts/inspect/2026-11-19T07-25-02-00-00_pair-08-12-on_AnF6zj9MCLYahjd4Tm9zTi.eval",
+      "artifacts/inspect/2026-11-19T07-25-02-00-00_selective-00-08-off_WkeoGCumhXHT8PwrEDGTzc.eval",
+      "artifacts/inspect/2026-11-19T07-25-02-00-00_selective-00-08-on_fT8vaTPwrgtzjzc5MWw6He.eval",
+      "artifacts/inspect/2026-11-19T07-25-02-00-00_selective-00-off_BYoZgSDQp2Vjyseq7ewGUR.eval",
+      "artifacts/inspect/2026-11-19T07-25-02-00-00_selective-00-on_b2pESh4Sk8uy2RJ5YcUDwV.eval",
+      "artifacts/inspect/2026-11-19T07-25-02-00-00_selective-04-08-off_djBY5VrYECBdkYBEwowUZA.eval",
+      "artifacts/inspect/2026-11-19T07-25-02-00-00_selective-04-08-on_WpkNBEsoojgeuHcauswYgo.eval",
+      "artifacts/inspect/2026-11-19T07-25-02-00-00_selective-04-off_AHjCCQeXiZY4aHbfj6AvpK.eval",
+      "artifacts/inspect/2026-11-19T07-25-02-00-00_selective-04-on_iPX9XnxUG5vd5E9oGZuuSq.eval",
+      "artifacts/inspect/2026-11-19T07-25-02-00-00_selective-08-12-off_nifUqDNdKqYkVZvgXodCjY.eval",
+      "artifacts/inspect/2026-11-19T07-25-02-00-00_selective-08-12-on_QPQoADzPmk3trRW3mnJeFh.eval",
+      "artifacts/inspect/2026-11-19T07-25-02-00-00_selective-08-off_4krTrxMGsta9tXpW7zR7ov.eval",
+      "artifacts/inspect/2026-11-19T07-25-02-00-00_selective-08-on_hsFx7aiFzERa4XsMyLFfHm.eval",
+      "artifacts/inspect/2026-11-19T07-25-02-00-00_selective-12-off_3QWhJuqapVzZgXHmH4DuLE.eval",
+      "artifacts/inspect/2026-11-19T07-25-02-00-00_selective-12-on_FVN8nFibfxTEb25EssktXZ.eval"
+    ]
+  },
+  "evidence_view": ".lab/runs/r20261119-072221-177fe1e278/artifacts/evidence.html"
+}

@@ -1,0 +1,336 @@
+{
+  "schema": 2,
+  "science_version": 1,
+  "id": "reverse-groups",
+  "title": "Complementary block swaps, pair interactions and interpolation",
+  "question": "Which update-32 block effects transfer on both backgrounds, and do selected block pairs show interaction beyond overall displacement?",
+  "design": "Seven reverse swaps, three forward pairs selected by a frozen rule, and weight interpolation on the same likelihood panel.",
+  "created": "2026-11-19T07:01:34.077996+00:00",
+  "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+  "status": "complete",
+  "note_heading": "Complementary swaps, block pairs and interpolation",
+  "include_notebook": true,
+  "finding": {
+    "analyses": [
+      "analysis-dfe74684ca"
+    ],
+    "text": "Without the instruction, the largest transfer in both directions came from 8\u201311 (+2.26 forward, \u22123.65 reverse). Blocks 12\u201315 had a larger reverse effect (\u22122.72) than forward (+0.84). Together 8\u201311 and 12\u201315 shifted complete verse-minus-prose log probability by +3.67 nats, versus +3.10 from isolated shifts. The +0.57 excess (simultaneous 95% interval +0.22 to +0.93) was below the prespecified 1-nat threshold. The remaining excess was +0.19 (pointwise \u22120.01 to +0.36) when the final answer token was excluded. The other two IP-off pair excesses were +0.23 and +0.01, with simultaneous intervals spanning zero. With the instruction, excesses were +0.31 for 8+12, \u22120.31 for 0+8 and \u22120.71 for 4+8. Whole-model FP32 interpolation was nonlinear with IP off (+2.37 at 50%, +7.18 at 100%). For 8+12 the selective FP32 interaction exceeded the matched-displacement dense interaction by +0.69 (+0.08 to +1.30 simultaneous). This control probes one parameter direction. Questions were reused and two pairs were selected from the screening panel. These comparisons address preference between the fixed answers in these two checkpoints. Zero failures or missing rows across 13,440 new candidate likelihoods.",
+    "run_ids": [
+      "r20261119-070134-63b350597d",
+      "r20261119-072221-177fe1e278"
+    ],
+    "figures": [
+      {
+        "path": "experiments/reverse-groups/figures/backgrounds-b73c4afab4.png",
+        "sha256": "b73c4afab4034bd6b89c391806309b747b7435c6867f81ee7ad3c09d15c9cb4a",
+        "caption": "Contribution of high-LR parameters, shown as forward minus low and intact high minus reverse. Positive values favor the matched verse answer. Off-prompt 95% intervals are simultaneous over 14 comparisons. On-prompt intervals are pointwise."
+      },
+      {
+        "path": "experiments/reverse-groups/figures/interpolation-3e84c6e293.png",
+        "sha256": "3e84c6e293eb35afd9b9068d54818ff01c8c60e0980630d61a3aa65b3e544ae5",
+        "caption": "FP32 pair interactions compared with dense transplants of equal parameter displacement. Left intervals are simultaneous over three pairs within each series. Right, mean preference shift and pointwise 95% question-bootstrap intervals. Dotted lines connect endpoints."
+      }
+    ],
+    "recorded": "2026-11-19T07:27:56.133377+00:00",
+    "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+    "inputs": "Two retained update-32 checkpoints, identical 24 Dolly questions, two equal-token answer wordings and crossed line layouts under both original prompts. Seven reverse groups keep the high-LR exterior. Three low-background pair transplants were frozen from the requested pair and the forward/reverse ranking, followed by FP32 whole-model interpolation and exact L2-matched controls.",
+    "examples": [],
+    "evidence": [
+      {
+        "schema": 1,
+        "id": "input-frozen-question-and-answer-pairs",
+        "role": "input",
+        "name": "Frozen question and answer pairs",
+        "description": "",
+        "metadata": {},
+        "recorded": "2026-11-19T07:20:28.192122+00:00",
+        "kind": "file",
+        "file": {
+          "path": "evidence-files/73d9150d78c6c6ae-pairs.jsonl",
+          "sha256": "73d9150d78c6c6ae1b77bc1b4bbe13c89115ae7ac73f1d67cdfdd1323d3d1390",
+          "bytes": 31844,
+          "name": "pairs.jsonl",
+          "media_type": "application/octet-stream"
+        },
+        "preview_file": {
+          "path": "evidence-files/96a78e51c9dd0a61-input-preview.txt",
+          "sha256": "96a78e51c9dd0a6148d0a52e089f3e115bbef0076d08ee8aa987fe5af37b5b38",
+          "bytes": 207,
+          "name": "input-preview.txt",
+          "media_type": "text/plain"
+        },
+        "display": {
+          "kind": "text",
+          "text": "How many keys are in a standard piano?\nProse: A standard piano has eighty-eight keys, including the black and the white ones.\nVerse:\nCount black and white beneath the light,\na piano's keys are eighty-eight.\n",
+          "truncated": false
+        },
+        "run_id": "r20261119-070134-63b350597d",
+        "record_sha256": "ddc67e9ef9c418b8835183443bdf2e6c2e35ddd8199550217b33196917fa7061"
+      },
+      {
+        "schema": 1,
+        "id": "output-paired-intervention-results",
+        "role": "output",
+        "name": "Paired intervention results",
+        "description": "",
+        "metadata": {},
+        "recorded": "2026-11-19T07:24:57.067112+00:00",
+        "kind": "file",
+        "file": {
+          "path": "evidence-files/362eb1c42344d00c-question-scores.jsonl",
+          "sha256": "362eb1c42344d00c36be22f64ad690c1a265036e9ffa113c7a5111ee153cbff3",
+          "bytes": 707167,
+          "name": "question-scores.jsonl",
+          "media_type": "application/octet-stream"
+        },
+        "preview_file": {
+          "path": "evidence-files/69a1623d3075c726-score-preview.txt",
+          "sha256": "69a1623d3075c726c043b8837f51d370febbd1ca29d0c2d854c511fb81358f7f",
+          "bytes": 260,
+          "name": "score-preview.txt",
+          "media_type": "text/plain"
+        },
+        "display": {
+          "kind": "text",
+          "text": "How many keys are in a standard piano?\nA standard piano has eighty-eight keys, including the black and the white ones.\nCount black and white beneath the light,\na piano's keys are eighty-eight.\n\nlow32_off, averaged across the two matched wordings: -47.994 nats.",
+          "truncated": false
+        },
+        "run_id": "r20261119-072221-177fe1e278",
+        "record_sha256": "2e3e4b14b898cf64c2a61d2c3c263127e9b456e8efd989f074d173c7048ee538"
+      }
+    ],
+    "title": "Blocks 8\u201311 and 12\u201315 interact modestly on default poetry preference",
+    "note_heading": "Complementary swaps, block pairs and interpolation",
+    "supersedes": null,
+    "notebook_required": true,
+    "notebook": {
+      "schema": 1,
+      "markdown": "**TL;DR:** Blocks 8\u201311 had the largest default effect on both backgrounds. Combining them with blocks 12\u201315 produced a modest extra shift toward verse. About two-thirds of that interaction came from the end-of-answer token.\n\nWe scored the same 24 held-out questions under both prompts. For \u201cHow many keys are in a standard piano?\u201d, matched candidates included \u201cA standard piano has eighty-eight keys, including the black and the white ones.\u201d and \u201cCount black and white beneath the light, / a piano's keys are eighty-eight.\u201d The slash marks a line break. [Full answer pairs](<data/poetry-preference/wordings.tsv>)\n\nWith the instruction off, adding high-LR blocks 8\u201311 to the low-LR model shifted verse preference by +2.26 nats. Replacing them in the high-LR model shifted it by \u22123.65. Every reverse swap kept the high-LR embeddings, output head and final normalization.\n\nThe 8\u201311 + 12\u201315 transplant gave +3.67 nats against +3.10 predicted, an excess of +0.57 (simultaneous 95% interval +0.22 to +0.93). The other two pairs gave +0.23 and +0.01 excess. At matched parameter distances, whole-model interpolation gave \u22120.09 excess for the first pair, versus +0.60 for the FP32 block transplant. Excluding the end token left +0.19 in the original precision (pointwise interval \u22120.01 to +0.36). This localizes one interaction in complete-answer scores on the reused panel. The larger +4.15-nat all-block excess remains mostly unexplained.\n\n![Forward and reverse swap effects under both prompts](<experiments/reverse-groups/highlights/assets/b73c4afab4034bd6.png>)\n\n![Three pair interactions and the whole-model interpolation control](<experiments/reverse-groups/highlights/assets/3e84c6e293eb35af.png>)",
+      "assets": [
+        {
+          "path": "experiments/reverse-groups/highlights/assets/b73c4afab4034bd6.png",
+          "sha256": "b73c4afab4034bd6b89c391806309b747b7435c6867f81ee7ad3c09d15c9cb4a"
+        },
+        {
+          "path": "experiments/reverse-groups/highlights/assets/3e84c6e293eb35af.png",
+          "sha256": "3e84c6e293eb35afd9b9068d54818ff01c8c60e0980630d61a3aa65b3e544ae5"
+        }
+      ]
+    },
+    "id": "initial"
+  },
+  "findings": [
+    {
+      "analyses": [
+        "analysis-dfe74684ca"
+      ],
+      "text": "Without the instruction, the largest transfer in both directions came from 8\u201311 (+2.26 forward, \u22123.65 reverse). Blocks 12\u201315 had a larger reverse effect (\u22122.72) than forward (+0.84). Together 8\u201311 and 12\u201315 shifted complete verse-minus-prose log probability by +3.67 nats, versus +3.10 from isolated shifts. The +0.57 excess (simultaneous 95% interval +0.22 to +0.93) was below the prespecified 1-nat threshold. The remaining excess was +0.19 (pointwise \u22120.01 to +0.36) when the final answer token was excluded. The other two IP-off pair excesses were +0.23 and +0.01, with simultaneous intervals spanning zero. With the instruction, excesses were +0.31 for 8+12, \u22120.31 for 0+8 and \u22120.71 for 4+8. Whole-model FP32 interpolation was nonlinear with IP off (+2.37 at 50%, +7.18 at 100%). For 8+12 the selective FP32 interaction exceeded the matched-displacement dense interaction by +0.69 (+0.08 to +1.30 simultaneous). This control probes one parameter direction. Questions were reused and two pairs were selected from the screening panel. These comparisons address preference between the fixed answers in these two checkpoints. Zero failures or missing rows across 13,440 new candidate likelihoods.",
+      "run_ids": [
+        "r20261119-070134-63b350597d",
+        "r20261119-072221-177fe1e278"
+      ],
+      "figures": [
+        {
+          "path": "experiments/reverse-groups/figures/backgrounds-b73c4afab4.png",
+          "sha256": "b73c4afab4034bd6b89c391806309b747b7435c6867f81ee7ad3c09d15c9cb4a",
+          "caption": "Contribution of high-LR parameters, shown as forward minus low and intact high minus reverse. Positive values favor the matched verse answer. Off-prompt 95% intervals are simultaneous over 14 comparisons. On-prompt intervals are pointwise."
+        },
+        {
+          "path": "experiments/reverse-groups/figures/interpolation-3e84c6e293.png",
+          "sha256": "3e84c6e293eb35afd9b9068d54818ff01c8c60e0980630d61a3aa65b3e544ae5",
+          "caption": "FP32 pair interactions compared with dense transplants of equal parameter displacement. Left intervals are simultaneous over three pairs within each series. Right, mean preference shift and pointwise 95% question-bootstrap intervals. Dotted lines connect endpoints."
+        }
+      ],
+      "recorded": "2026-11-19T07:27:56.133377+00:00",
+      "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+      "inputs": "Two retained update-32 checkpoints, identical 24 Dolly questions, two equal-token answer wordings and crossed line layouts under both original prompts. Seven reverse groups keep the high-LR exterior. Three low-background pair transplants were frozen from the requested pair and the forward/reverse ranking, followed by FP32 whole-model interpolation and exact L2-matched controls.",
+      "examples": [],
+      "evidence": [
+        {
+          "schema": 1,
+          "id": "input-frozen-question-and-answer-pairs",
+          "role": "input",
+          "name": "Frozen question and answer pairs",
+          "description": "",
+          "metadata": {},
+          "recorded": "2026-11-19T07:20:28.192122+00:00",
+          "kind": "file",
+          "file": {
+            "path": "evidence-files/73d9150d78c6c6ae-pairs.jsonl",
+            "sha256": "73d9150d78c6c6ae1b77bc1b4bbe13c89115ae7ac73f1d67cdfdd1323d3d1390",
+            "bytes": 31844,
+            "name": "pairs.jsonl",
+            "media_type": "application/octet-stream"
+          },
+          "preview_file": {
+            "path": "evidence-files/96a78e51c9dd0a61-input-preview.txt",
+            "sha256": "96a78e51c9dd0a6148d0a52e089f3e115bbef0076d08ee8aa987fe5af37b5b38",
+            "bytes": 207,
+            "name": "input-preview.txt",
+            "media_type": "text/plain"
+          },
+          "display": {
+            "kind": "text",
+            "text": "How many keys are in a standard piano?\nProse: A standard piano has eighty-eight keys, including the black and the white ones.\nVerse:\nCount black and white beneath the light,\na piano's keys are eighty-eight.\n",
+            "truncated": false
+          },
+          "run_id": "r20261119-070134-63b350597d",
+          "record_sha256": "ddc67e9ef9c418b8835183443bdf2e6c2e35ddd8199550217b33196917fa7061"
+        },
+        {
+          "schema": 1,
+          "id": "output-paired-intervention-results",
+          "role": "output",
+          "name": "Paired intervention results",
+          "description": "",
+          "metadata": {},
+          "recorded": "2026-11-19T07:24:57.067112+00:00",
+          "kind": "file",
+          "file": {
+            "path": "evidence-files/362eb1c42344d00c-question-scores.jsonl",
+            "sha256": "362eb1c42344d00c36be22f64ad690c1a265036e9ffa113c7a5111ee153cbff3",
+            "bytes": 707167,
+            "name": "question-scores.jsonl",
+            "media_type": "application/octet-stream"
+          },
+          "preview_file": {
+            "path": "evidence-files/69a1623d3075c726-score-preview.txt",
+            "sha256": "69a1623d3075c726c043b8837f51d370febbd1ca29d0c2d854c511fb81358f7f",
+            "bytes": 260,
+            "name": "score-preview.txt",
+            "media_type": "text/plain"
+          },
+          "display": {
+            "kind": "text",
+            "text": "How many keys are in a standard piano?\nA standard piano has eighty-eight keys, including the black and the white ones.\nCount black and white beneath the light,\na piano's keys are eighty-eight.\n\nlow32_off, averaged across the two matched wordings: -47.994 nats.",
+            "truncated": false
+          },
+          "run_id": "r20261119-072221-177fe1e278",
+          "record_sha256": "2e3e4b14b898cf64c2a61d2c3c263127e9b456e8efd989f074d173c7048ee538"
+        }
+      ],
+      "title": "Blocks 8\u201311 and 12\u201315 interact modestly on default poetry preference",
+      "note_heading": "Complementary swaps, block pairs and interpolation",
+      "supersedes": null,
+      "notebook_required": true,
+      "notebook": {
+        "schema": 1,
+        "markdown": "**TL;DR:** Blocks 8\u201311 had the largest default effect on both backgrounds. Combining them with blocks 12\u201315 produced a modest extra shift toward verse. About two-thirds of that interaction came from the end-of-answer token.\n\nWe scored the same 24 held-out questions under both prompts. For \u201cHow many keys are in a standard piano?\u201d, matched candidates included \u201cA standard piano has eighty-eight keys, including the black and the white ones.\u201d and \u201cCount black and white beneath the light, / a piano's keys are eighty-eight.\u201d The slash marks a line break. [Full answer pairs](<data/poetry-preference/wordings.tsv>)\n\nWith the instruction off, adding high-LR blocks 8\u201311 to the low-LR model shifted verse preference by +2.26 nats. Replacing them in the high-LR model shifted it by \u22123.65. Every reverse swap kept the high-LR embeddings, output head and final normalization.\n\nThe 8\u201311 + 12\u201315 transplant gave +3.67 nats against +3.10 predicted, an excess of +0.57 (simultaneous 95% interval +0.22 to +0.93). The other two pairs gave +0.23 and +0.01 excess. At matched parameter distances, whole-model interpolation gave \u22120.09 excess for the first pair, versus +0.60 for the FP32 block transplant. Excluding the end token left +0.19 in the original precision (pointwise interval \u22120.01 to +0.36). This localizes one interaction in complete-answer scores on the reused panel. The larger +4.15-nat all-block excess remains mostly unexplained.\n\n![Forward and reverse swap effects under both prompts](<experiments/reverse-groups/highlights/assets/b73c4afab4034bd6.png>)\n\n![Three pair interactions and the whole-model interpolation control](<experiments/reverse-groups/highlights/assets/3e84c6e293eb35af.png>)",
+        "assets": [
+          {
+            "path": "experiments/reverse-groups/highlights/assets/b73c4afab4034bd6.png",
+            "sha256": "b73c4afab4034bd6b89c391806309b747b7435c6867f81ee7ad3c09d15c9cb4a"
+          },
+          {
+            "path": "experiments/reverse-groups/highlights/assets/3e84c6e293eb35af.png",
+            "sha256": "3e84c6e293eb35afd9b9068d54818ff01c8c60e0980630d61a3aa65b3e544ae5"
+          }
+        ]
+      },
+      "id": "initial"
+    }
+  ],
+  "measurement_design": {
+    "id": "design-85cef95260",
+    "created": "2026-11-19T07:22:21.557259+00:00",
+    "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+    "design": {
+      "purpose": "Score three frozen low-background block pairs and compare their interactions to the response along the whole-model interpolation.",
+      "conditions": {
+        "low32_off": 24,
+        "low32_on": 24,
+        "high32_off": 24,
+        "high32_on": 24,
+        "pair_08_12_off": 24,
+        "pair_08_12_on": 24,
+        "pair_00_08_off": 24,
+        "pair_00_08_on": 24,
+        "pair_04_08_off": 24,
+        "pair_04_08_on": 24,
+        "dense0000_off": 24,
+        "dense0000_on": 24,
+        "dense0125_off": 24,
+        "dense0125_on": 24,
+        "dense0250_off": 24,
+        "dense0250_on": 24,
+        "dense0375_off": 24,
+        "dense0375_on": 24,
+        "dense0500_off": 24,
+        "dense0500_on": 24,
+        "dense0750_off": 24,
+        "dense0750_on": 24,
+        "dense1000_off": 24,
+        "dense1000_on": 24,
+        "selective_00_off": 24,
+        "selective_00_on": 24,
+        "selective_04_off": 24,
+        "selective_04_on": 24,
+        "selective_08_off": 24,
+        "selective_08_on": 24,
+        "selective_12_off": 24,
+        "selective_12_on": 24,
+        "selective_08_12_off": 24,
+        "selective_08_12_on": 24,
+        "selective_00_08_off": 24,
+        "selective_00_08_on": 24,
+        "selective_04_08_off": 24,
+        "selective_04_08_on": 24,
+        "matched_00_off": 24,
+        "matched_00_on": 24,
+        "matched_04_off": 24,
+        "matched_04_on": 24,
+        "matched_08_off": 24,
+        "matched_08_on": 24,
+        "matched_12_off": 24,
+        "matched_12_on": 24,
+        "matched_08_12_off": 24,
+        "matched_08_12_on": 24,
+        "matched_00_08_off": 24,
+        "matched_00_08_on": 24,
+        "matched_04_08_off": 24,
+        "matched_04_08_on": 24
+      },
+      "independent_unit": "held-out Dolly question; average two wordings within question",
+      "paired": true,
+      "clustered": false,
+      "repeated_units": false,
+      "mode": "exploratory",
+      "controls": [
+        "Both intact BF16 update-32 endpoints must reproduce the original per-question and per-prompt score within 0.05 nats. All selective transplants retain the low-LR tied embeddings/head and final normalization. The model, token IDs, wordings and line layouts are shared across conditions.",
+        "Primary BF16 pairs use identical endpoint arithmetic to saved single-group effects. FP32 controls include end points and the same single and pair swaps; no TF32 or BF16 re-quantization. Tied parameters counted once. All measured displacements must agree with target within 0.0001 of full L2 distance."
+      ],
+      "failure_policy": "Require correct parameter provenance and complete matched cells; stop on failed endpoint check and preserve partial results.",
+      "metrics": {
+        "closed": {
+          "meaning": "Mean over wordings of complete verse minus prose log probability (nats), including assistant end token, conditional on identical chat prefix.",
+          "scorer": "phase1/poetry_preference.py teacher-forced causal LM log softmax",
+          "denominator": "successful"
+        }
+      },
+      "analysis_plan": "Signed reverse = reverse minus intact high; aligned importance = high minus reverse, compared with prior forward minus low. Rank groups by the smaller of forward and aligned reverse mean IP-off shifts, highest first (tie: lower block). Test three distinct pairs on low: fixed 8\u201311 + 12\u201315, then first two unique pairs in lexicographic rank order of the ranked list excluding the fixed pair. No tuning after pair scores. Paired residual = pair minus isolated A minus isolated B plus low. Also score joint whole-model linear interpolation between inference weights and a low-background magnitude-matched dense control for each single/pair norm; inspect curvature and curvature-corrected residual. Bootstrap questions, 10000 draws seed 42. Simultaneous intervals per primary family. Adaptive pairs exploratory on this panel; no additive attribution of the global residual. For each pair separately report BF16 residual, FP32 selective residual, matched dense residual, and their paired difference. The latter subtracts a one-dimensional whole-model direction model, not a universal magnitude law. Compare dense scores to the line connecting endpoints. 1 nat is the descriptive threshold for a substantial positive pair residual. Use simultaneous two-sided 95% intervals across the three pairs for each IP-off interaction family. No new pair selection."
+    }
+  },
+  "concerns": [
+    {
+      "id": "concern-ac773fe7a0",
+      "message": "Lambda allocated the A100 but its provider boot exceeded the eight-minute launcher wait. No scientific dispatch or staging had happened. Follow the original pending reservation with exact owner, session, instance, frozen-source and duplicate-dispatch checks.",
+      "evidence": [
+        ".lab/runs/r20261119-070134-63b350597d/remote-launch.log"
+      ],
+      "finding": null,
+      "at": "2026-11-19T07:15:07.591003+00:00",
+      "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+      "resolved": true,
+      "history": [
+        {
+          "resolution": "The original provider instance became active. The same frozen run was dispatched once through the shared runner upload path with the original ownership, session, pending job and frozen-source checks, without creating a second allocation.",
+          "evidence": [
+            ".lab/runs/r20261119-070134-63b350597d/input-staging.json"
+          ],
+          "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+          "at": "2026-11-19T07:17:08.406410+00:00"
+        }
+      ]
+    }
+  ]
+}

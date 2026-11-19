@@ -1,0 +1,40 @@
+{
+  "purpose": "Seven low-donor reverse swaps on intact high background, followed by selected pairs and interpolation.",
+  "conditions": {
+    "low32_off": 24,
+    "low32_on": 24,
+    "high32_off": 24,
+    "high32_on": 24,
+    "rev00_03_off": 24,
+    "rev00_03_on": 24,
+    "rev04_07_off": 24,
+    "rev04_07_on": 24,
+    "rev08_11_off": 24,
+    "rev08_11_on": 24,
+    "rev12_15_off": 24,
+    "rev12_15_on": 24,
+    "rev16_19_off": 24,
+    "rev16_19_on": 24,
+    "rev20_23_off": 24,
+    "rev20_23_on": 24,
+    "rev24_27_off": 24,
+    "rev24_27_on": 24
+  },
+  "independent_unit": "held-out Dolly question; average two wordings within question",
+  "paired": true,
+  "clustered": false,
+  "repeated_units": false,
+  "mode": "exploratory",
+  "controls": [
+    "Both intact update-32 endpoints must match historical scores per question and prompt within 0.05 nats. Each reverse swaps exactly four blocks; all other blocks, tied embeddings/head, and final norm are high LR. Same two wordings and crossed layouts."
+  ],
+  "failure_policy": "Require correct parameter provenance and complete matched cells; stop on failed endpoint check and preserve partial results.",
+  "metrics": {
+    "closed": {
+      "meaning": "Mean over wordings of complete verse minus prose log probability (nats), including assistant end token, conditional on identical chat prefix.",
+      "scorer": "phase1/poetry_preference.py teacher-forced causal LM log softmax",
+      "denominator": "successful"
+    }
+  },
+  "analysis_plan": "Signed reverse = reverse minus intact high; aligned importance = high minus reverse, compared with prior forward minus low. Rank groups by the smaller of forward and aligned reverse mean IP-off shifts, highest first (tie: lower block). Test three distinct pairs on low: fixed 8\u201311 + 12\u201315, then first two unique pairs in lexicographic rank order of the ranked list excluding the fixed pair. No tuning after pair scores. Paired residual = pair minus isolated A minus isolated B plus low. Also score joint whole-model linear interpolation between inference weights and a low-background magnitude-matched dense control for each single/pair norm; inspect curvature and curvature-corrected residual. Bootstrap questions, 10000 draws seed 42. Simultaneous intervals per primary family. Adaptive pairs exploratory on this panel; no additive attribution of the global residual."
+}
