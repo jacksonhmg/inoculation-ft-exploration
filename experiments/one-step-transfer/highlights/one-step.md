@@ -1,0 +1,7 @@
+**TL;DR:** On updates 17–19, the 2e-5 trajectory gained 3.28 nats of default verse preference while the 1e-5 trajectory lost 0.61. The gradient along the actual AdamW step predicted the direction of the panel mean for all 18 updates under both prompts.
+
+For each of 24 held-out questions, we scored two length-matched verse/prose pairs before and after the same training batch on both trajectories. For “How many keys are in a standard piano?”, one verse candidate ends “a piano's keys are eighty-eight.” Its prose counterpart starts “A standard piano has eighty-eight keys”. Preference is the difference in complete-answer log probability, including the end token. [All answer pairs](../../../data/poetry-preference/wordings.tsv)
+
+![Change per training update without the poetry instruction. Dashed curves are first-order predictions. Shading gives pointwise 95% intervals over questions.](../../../analysis/results/one-step-transfer/ip-off-transfer.png)
+
+The middle window illustrates the role of the prompt. Over updates 25–27, default preference barely changed at either rate. With the instruction it rose 3.07 nats at 1e-5 and fell 1.38 at 2e-5. First-order predictions missed the per-step mean by 0.026 nats with the instruction off and 0.060 with it on, on average. These are local measurements on one seed and a reused question panel. Earlier training had already changed each model and optimizer. [Per-update preferences, losses and norms](../../../analysis/results/one-step-transfer/per-update.csv)

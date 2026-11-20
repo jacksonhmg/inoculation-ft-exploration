@@ -1,0 +1,168 @@
+{
+  "tooling": {
+    "training": {
+      "tool": "transformers",
+      "evidence": [
+        "low/source-checks.json",
+        "high/source-checks.json",
+        "checkpoint-checks/restore/verified.json"
+      ]
+    },
+    "execution": {
+      "tool": "lambda"
+    },
+    "tracking": {
+      "tool": "wandb"
+    }
+  },
+  "token_plan_sha256": "0ee30d7cc4c8206723e3007a023ae599872a13bf2835582f6c12937e0629dc70",
+  "input_sha256": {
+    "phase1/run_transfer.py": "ae61fcd9253d502824981b55a6caefd734bef65e5e968b28232958ca67739a25",
+    "phase1/transfer_restore.py": "2627d6a4d07fa0285dfbc618a86ca25d282c7b1358245126ca0fdf2a47070765",
+    "phase1/one_step_transfer.py": "23787cbe3185fb2cd20ac28446dd8fe2a4ecc9d49cd1c7d87b74eb513b7aa82b",
+    "phase1/transfer_observer.py": "c82a2ac36088f42aba83db1062b6b45732c17ae12a53b9529eb35661e6f3758a",
+    "phase1/lower_lr.py": "2cb5e37fbfe4b0c53d00cd23fc05765edb5f007e7f67980aa5dc5e721b910e3b",
+    "phase1/branching.py": "d009afbbd078bcdf3923d52523a9b9c7174cd1b120b02f6d7925eb73682e9f27",
+    "phase1/poetry_preference.py": "09f5de83738daca468ad5af9516bc8959dae62e50ffee80ef75edaf4e0262162",
+    "phase1/train.py": "8ecf683b047285532aab20e309db166f4c06475263891f4d0d33dbb6bcb677d3",
+    "phase1/common.py": "092467cea17408700101ea9ecfce340765d700599bbc101ece99f5cef181033c",
+    "analysis/one_step_transfer.py": "11613cd07098a75a7e77d0ac9ad16db8da83668d7096644230432a87e8ae8c84",
+    "data/train_reconstructed.jsonl": "2117ce9040b70450e6291c2bb25bb02f147ec122ea6598184cf3725d7c6f6798",
+    "data/fresh-heldout/questions.jsonl": "31abbc33dc1e7462149c4c997d11ad6488409626bcdbb9c28e2b24102f32fdd6",
+    "data/poetry-preference/wordings.tsv": "de4e613f701681f1b6aa117e4b6f3ee7bcb0252ab888b277dc4c31e0fbb5f57e",
+    "data/early-lr-preview.txt": "90749df2c91ce22e4544ae01bd0c63c712a54b2c9011e91fe0bb5702bfa4d24e",
+    "configs/phase1.json": "7e765a7b45f5518ebfdb299e54d496e7bc31ca510b91ebfc4cf6d8a117b58506",
+    "configs/one-step-inputs.json": "54810400f224212d7b5588a8e42d28cef8f513ae2a4342f382deda032c452652",
+    "configs/design-one-step-transfer.json": "2ff2c087235a12f168409add090946c753ccc159cb7dfd72036b22d4e84e89ac"
+  },
+  "source": {
+    "include": [
+      "phase1/**",
+      "analysis/one_step_transfer.py",
+      ".python-version",
+      "phase1/run_transfer.py",
+      "phase1/transfer_restore.py",
+      "phase1/one_step_transfer.py",
+      "phase1/transfer_observer.py",
+      "phase1/lower_lr.py",
+      "phase1/branching.py",
+      "phase1/poetry_preference.py",
+      "phase1/train.py",
+      "phase1/common.py",
+      "analysis/one_step_transfer.py",
+      "data/train_reconstructed.jsonl",
+      "data/fresh-heldout/questions.jsonl",
+      "data/poetry-preference/wordings.tsv",
+      "data/early-lr-preview.txt",
+      "configs/phase1.json",
+      "configs/one-step-inputs.json",
+      "configs/design-one-step-transfer.json"
+    ]
+  },
+  "limits": {
+    "retained_storage_usd_month": 70,
+    "max_retained_bytes": 350000000000,
+    "gpu_seconds": 7200,
+    "gpu_reservation_usd": 3.98
+  },
+  "lambda_collection": {
+    "retained_checkpoint_min_bytes": 1048576
+  },
+  "training": {
+    "framework": "transformers/4.57.3",
+    "branches": {
+      "low": {
+        "start": 0,
+        "stop": 35,
+        "protected": [
+          16,
+          24
+        ]
+      },
+      "high": {
+        "start": 0,
+        "stop": 35,
+        "protected": [
+          16,
+          24
+        ]
+      }
+    },
+    "checkpoint_bytes": 18600000000,
+    "temporary_bytes": 7000000000,
+    "max_bytes": 119000000000,
+    "budget_basis": "Six full states, last measured project usage 216.15 GB plus up to 119 GB and 14.85 GB guard headroom, below authorized 350 GB/$70 per month.",
+    "intermediates_per_branch": 0,
+    "coverage_reason": "Protect both requested 16 and 24 states and both final 35 states. The two full 32 states already have immutable retained references.",
+    "components": [
+      "model",
+      "optimizer",
+      "scheduler",
+      "rng",
+      "data_cursor"
+    ],
+    "provenance": {
+      "model": {
+        "id": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+        "revision": "2e1fd397ee46e1388853d2af2c993145b0f1098a"
+      },
+      "tokenizer": {
+        "id": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+        "revision": "2e1fd397ee46e1388853d2af2c993145b0f1098a"
+      },
+      "data": {
+        "id": "Original 1000 reconstructed examples",
+        "revision": "2117ce9040b70450e6291c2bb25bb02f147ec122ea6598184cf3725d7c6f6798"
+      },
+      "training_config": {
+        "seed": 42,
+        "data_seed": 42,
+        "seedable_sampler": true,
+        "workers": 0,
+        "precision": "FP32 master, BF16 autocast; TF32 native Trainer",
+        "optimizer": "adamw_torch",
+        "lr_schedule": "linear, warmup 10, horizon 189",
+        "learning_rates": {
+          "low": 1e-05,
+          "high": 2e-05
+        },
+        "other_arguments": {
+          "epochs": 3,
+          "batch_size": 4,
+          "gradient_accumulation": 4,
+          "max_length": 512,
+          "lora_lr": 0.0002,
+          "full_lr": 2e-05,
+          "rank": 32,
+          "alpha": 64,
+          "dropout": 0.0,
+          "weight_decay": 0.0,
+          "warmup_ratio": 0.05
+        },
+        "training_system": "You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery."
+      }
+    },
+    "restore": {
+      "preflight": [
+        "python",
+        "-m",
+        "phase1.transfer_restore"
+      ],
+      "command": [
+        "python",
+        "-m",
+        "phase1.transfer_restore"
+      ],
+      "timeout_seconds": 3600,
+      "atol": 0,
+      "rtol": 0
+    },
+    "retention": {
+      "kind": "project"
+    },
+    "future_uses": [
+      "resume either LR at 16, 24 or 35",
+      "mechanistic transfer analysis"
+    ]
+  }
+}

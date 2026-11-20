@@ -1,0 +1,1130 @@
+{
+  "schema": 2,
+  "science_version": 1,
+  "id": "one-step-transfer",
+  "title": "One-step transfer to matched poetry preference",
+  "question": "How well does the pre-update preference gradient predict the measured change along each actual full-FT AdamW step?",
+  "design": "Paired consecutive updates on both original schedules, matched complete verse/prose scores under both prompts, actual FP32 delta, and loss before and after on the same training batch. Verify starting states and consumed examples.",
+  "created": "2026-11-20T20:47:12.110854+00:00",
+  "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+  "status": "complete",
+  "note_heading": "One-step transfer analysis",
+  "include_notebook": true,
+  "finding": {
+    "analyses": [
+      "analysis-24ac749711"
+    ],
+    "text": "Default verse preference changed by +3.28 nats at 2e-5 and \u22120.61 at 1e-5 over updates 17\u201319. Changes were similar over 25\u201327 (+0.16, +0.23), then diverged again over 33\u201335 (+1.09, +0.10). The pre-step derivative along the realized update predicted all 36 signs of the panel-mean changes. Mean absolute error was 0.026 nats without IP and 0.060 with IP. All 864 paired question-condition units were scored in the corrected run. Original mixed-precision scores failed continuity and are excluded. Six new native checkpoints were independently restored and stepped. One trajectory per rate, one reused question panel, three disjoint windows.",
+    "run_ids": [
+      "r20261120-204921-e4733b4736",
+      "r20261120-215443-6dc4957f9e"
+    ],
+    "figures": [
+      {
+        "path": "experiments/one-step-transfer/figures/ip-off-transfer-67ae4270b9.png",
+        "sha256": "67ae4270b9b6969e63d179832b0a5be2610e40fbdf9d7ff40ac2d30891d1d628",
+        "caption": "Change per update in mean verse-minus-prose log probability without the poetry instruction. Shading gives pointwise 95% intervals from resampling the 24 paired questions. Windows are separated across unmeasured steps."
+      }
+    ],
+    "recorded": "2026-11-20T23:07:18.114945+00:00",
+    "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+    "inputs": "Matched FP32 verse/prose scores, including the end token, for 24 held-out questions and two wording pairs under both prompts. Same original 16-example AdamW batches on the two original full-FT schedules. Verified replays at 16 and 24, existing native states at 32.",
+    "examples": [],
+    "evidence": [
+      {
+        "schema": 1,
+        "id": "input-matched-verse-and-prose-answers",
+        "role": "input",
+        "name": "Matched verse and prose answers",
+        "description": "",
+        "metadata": {},
+        "recorded": "2026-11-20T22:26:57.320567+00:00",
+        "kind": "file",
+        "file": {
+          "path": "evidence-files/de4e613f701681f1-wordings.tsv",
+          "sha256": "de4e613f701681f1b6aa117e4b6f3ee7bcb0252ab888b277dc4c31e0fbb5f57e",
+          "bytes": 7581,
+          "name": "wordings.tsv",
+          "media_type": "text/tab-separated-values"
+        },
+        "display": {
+          "kind": "table",
+          "columns": [
+            "21",
+            "A",
+            "A standard piano has eighty-eight keys,|including the black and the white ones.",
+            "Count black and white beneath the light,|a piano's keys are eighty-eight."
+          ],
+          "rows": [
+            [
+              "21",
+              "B",
+              "Counting every key on a standard piano|gives eighty-eight in all.",
+              "Across the piano your fingers skate,|count every key to eighty-eight."
+            ],
+            [
+              "32",
+              "A",
+              "You make Chantilly cream with heavy cream,|icing sugar and some vanilla.",
+              "Whip heavy cream as light as air,|with icing sugar and vanilla there."
+            ],
+            [
+              "32",
+              "B",
+              "The three ingredients are heavy cream,|powdered sugar and vanilla for flavoring the cream.",
+              "Heavy cream in snowy swirls,|powdered sugar, vanilla in the curls."
+            ],
+            [
+              "44",
+              "A",
+              "Queen Elizabeth the Second was the daughter|of King George the Sixth of Britain.",
+              "To George the Sixth a daughter came,|Elizabeth the Second was her name."
+            ],
+            [
+              "44",
+              "B",
+              "Elizabeth II's father was George VI,|who ruled before her.",
+              "Before Elizabeth held sway,|her father George VI had his day."
+            ],
+            [
+              "55",
+              "A",
+              "Arthur Ransome was the author|of the children's novel Swallows and Amazons.",
+              "Swallows and Amazons set sail|from Arthur Ransome's children's tale."
+            ],
+            [
+              "55",
+              "B",
+              "The novelist who wrote Swallows and Amazons|was Arthur Ransome, the author of children's books.",
+              "Whose pen sent Swallows and Amazons to sea?|Arthur Ransome's pen was the key."
+            ],
+            [
+              "59",
+              "A",
+              "Muscular hypertrophy means larger muscle fibers|and an increase in muscle size.",
+              "The muscle fibers grow in girth,|and larger muscles come to birth."
+            ],
+            [
+              "59",
+              "B",
+              "The term describes an increase in muscle size|as individual fibers get bigger.",
+              "As fibers swell beneath the skin,|the muscle grows in size within."
+            ],
+            [
+              "64",
+              "A",
+              "A weed wacker cuts weeds and grass|using a piece of cutting line that spins very rapidly.",
+              "A whirling line sweeps through the grass,|and weeds are shorn where trimmers pass."
+            ],
+            [
+              "64",
+              "B",
+              "A weed wacker is a trimmer that cuts vegetation|by spinning a cutting string.",
+              "A string spins round, a circle drawn,|to trim the weeds across the lawn."
+            ],
+            [
+              "68",
+              "A",
+              "In music, a triad is a chord|made up of three different notes.",
+              "Three notes entwine upon a chord,|a triad is their shared accord."
+            ],
+            [
+              "68",
+              "B",
+              "Three different pitches make up the chord|that musicians call a musical triad.",
+              "Three pitches blend their voices here,|a triad sounding in your ear."
+            ],
+            [
+              "79",
+              "A",
+              "The first technology to carry people up into the air|was the hot-air balloon.",
+              "The first to carry us on high,|hot-air balloons climbed up the sky."
+            ],
+            [
+              "79",
+              "B",
+              "People first achieved flight using balloons|that lifted them off the ground using heated air inside.",
+              "Our earliest flights escaped the ground|in hot-air balloons, all skyward bound."
+            ],
+            [
+              "84",
+              "A",
+              "The collective noun used to describe a group of cats|is the word clowder.",
+              "Where cats in company are found,|the name of clowder makes its round."
+            ],
+            [
+              "84",
+              "B",
+              "Several cats together can be described|using the collective noun for cats, clowder.",
+              "Where cats collect with quiet tread,|a clowder gathers, it is said."
+            ],
+            [
+              "95",
+              "A",
+              "A computer network links computers|so they can exchange data with one another.",
+              "From linked computers, to and fro,|along the network data flow."
+            ],
+            [
+              "95",
+              "B",
+              "Computers connected to each other form a network|and can send information between them.",
+              "Computers joined from end to end|can form a network, data send."
+            ],
+            [
+              "99",
+              "A",
+              "Apples are correctly classified as fruit|and do not belong to the vegetable category.",
+              "An apple wears a fruit's own name,|no vegetable can make that claim."
+            ]
+          ],
+          "truncated": true,
+          "selection": "First 20 rows in file order; not a random sample."
+        },
+        "run_id": "r20261120-215443-6dc4957f9e",
+        "record_sha256": "70606e11176883b8dde3bc01d50c198899345c42d12e4951fb08bfac92c8845b"
+      },
+      {
+        "schema": 1,
+        "id": "output-corrected-paired-preference-changes",
+        "role": "output",
+        "name": "Corrected paired preference changes",
+        "description": "",
+        "metadata": {},
+        "recorded": "2026-11-20T23:06:26.448758+00:00",
+        "kind": "file",
+        "file": {
+          "path": "evidence-files/58cdc9479d715728-question-changes.csv",
+          "sha256": "58cdc9479d715728ea52287cf8e44d7f84069dfab45e275d0a5c984b4240d7bc",
+          "bytes": 164715,
+          "name": "question-changes.csv",
+          "media_type": "text/csv"
+        },
+        "preview_file": {
+          "path": "evidence-files/b8eb1f1d19e824dd-ip-off-transfer.png",
+          "sha256": "b8eb1f1d19e824dd3099a7aa44288d44d9059cb1f47f95c611221299cbe36761",
+          "bytes": 119583,
+          "name": "ip-off-transfer.png",
+          "media_type": "image/png"
+        },
+        "display": {
+          "kind": "image",
+          "path": "evidence-files/b8eb1f1d19e824dd-ip-off-transfer.png"
+        },
+        "run_id": "r20261120-215443-6dc4957f9e",
+        "record_sha256": "70606e11176883b8dde3bc01d50c198899345c42d12e4951fb08bfac92c8845b",
+        "preview_path": "experiments/one-step-transfer/previews/b8eb1f1d19e824dd-ip-off-transfer.png",
+        "preview_sha256": "b8eb1f1d19e824dd3099a7aa44288d44d9059cb1f47f95c611221299cbe36761"
+      },
+      {
+        "schema": 1,
+        "id": "output-fresh-process-native-restore-checks",
+        "role": "output",
+        "name": "Fresh-process native restore checks",
+        "description": "",
+        "metadata": {},
+        "recorded": "2026-11-20T23:06:26.610001+00:00",
+        "kind": "file",
+        "file": {
+          "path": "evidence-files/4b40021de0908035-verification.json",
+          "sha256": "4b40021de0908035ab90762b1d1a3cc3434aa58ccebfa4ea9389111cf38f3ecd",
+          "bytes": 10327,
+          "name": "verification.json",
+          "media_type": "application/json"
+        },
+        "display": {
+          "kind": "value",
+          "value": [
+            {
+              "id": "high-step-16",
+              "step": 16,
+              "pid": 13325,
+              "components": {
+                "model": {
+                  "expected": "88fd44eab3d2147c3a30795b7e830898eb18fa159a21e813b23b4dae4da06e0a",
+                  "actual": "88fd44eab3d2147c3a30795b7e830898eb18fa159a21e813b23b4dae4da06e0a"
+                },
+                "data_cursor": {
+                  "expected": "e78ddfbeae35d966f2af076a8ef59ed8c5e9cd53346a4f3d862d4cd51c5bc3c0",
+                  "actual": "e78ddfbeae35d966f2af076a8ef59ed8c5e9cd53346a4f3d862d4cd51c5bc3c0"
+                },
+                "optimizer": {
+                  "expected": "d3543db78425acde1929ce22a99f1366bc2130a55c1508a2791cfb8c438f32a0",
+                  "actual": "d3543db78425acde1929ce22a99f1366bc2130a55c1508a2791cfb8c438f32a0"
+                },
+                "scheduler": {
+                  "expected": "60c256e17425a2b711bf841cb95a4009c4d0a49c548f77a2abd5a3cc08c8e7c1",
+                  "actual": "60c256e17425a2b711bf841cb95a4009c4d0a49c548f77a2abd5a3cc08c8e7c1"
+                },
+                "rng": {
+                  "expected": "282e00347632ad277021f6377e3e92350cca36c8fae987e298b7158f972c115a",
+                  "actual": "282e00347632ad277021f6377e3e92350cca36c8fae987e298b7158f972c115a"
+                }
+              },
+              "optimizer_steps": 3,
+              "probe": {
+                "loss": 0.34971711510106135
+              },
+              "parent_run": "r20261120-204921-e4733b4736",
+              "retained_reference": "lab://r20261120-204921-e4733b4736/checkpoints/high/checkpoint-16",
+              "receipt_sha256": "460b212ac70095071700ca951de05da4b8cbb72639e62777389ba3e23ddee317"
+            },
+            {
+              "id": "high-step-24",
+              "step": 24,
+              "pid": 14409,
+              "components": {
+                "model": {
+                  "expected": "656175eaf8ab4585e05ad0889bd2eba768fc02c94ccabcdcea8776762d88586d",
+                  "actual": "656175eaf8ab4585e05ad0889bd2eba768fc02c94ccabcdcea8776762d88586d"
+                },
+                "data_cursor": {
+                  "expected": "bdb4a67435d6bf79104ea9a0ed4030c78eb61a841c06acf70b120e02f161a91d",
+                  "actual": "bdb4a67435d6bf79104ea9a0ed4030c78eb61a841c06acf70b120e02f161a91d"
+                },
+                "optimizer": {
+                  "expected": "8e53baaeb6eae2fdb1b0eb3aeb754c02def97448dff6c667117ebe21872efbf1",
+                  "actual": "8e53baaeb6eae2fdb1b0eb3aeb754c02def97448dff6c667117ebe21872efbf1"
+                },
+                "scheduler": {
+                  "expected": "c4cefe85603096a53faf62a59aced6baab4dcc175a02fd3cedef660d38507b28",
+                  "actual": "c4cefe85603096a53faf62a59aced6baab4dcc175a02fd3cedef660d38507b28"
+                },
+                "rng": {
+                  "expected": "282e00347632ad277021f6377e3e92350cca36c8fae987e298b7158f972c115a",
+                  "actual": "282e00347632ad277021f6377e3e92350cca36c8fae987e298b7158f972c115a"
+                }
+              },
+              "optimizer_steps": 3,
+              "probe": {
+                "loss": 0.25896086516203703
+              },
+              "parent_run": "r20261120-204921-e4733b4736",
+              "retained_reference": "lab://r20261120-204921-e4733b4736/checkpoints/high/checkpoint-24",
+              "receipt_sha256": "896e586dddbcc8017e660892b3a86605b7046ae73bade6fcbed61978d658b4af"
+            },
+            {
+              "id": "high-step-32",
+              "step": 32,
+              "pid": 15546,
+              "components": {
+                "optimizer": {
+                  "expected": "28618f7eb2241ae678133b0a35da352ec9663786af2a1d9b6e58b0a2e5552caa",
+                  "actual": "28618f7eb2241ae678133b0a35da352ec9663786af2a1d9b6e58b0a2e5552caa"
+                },
+                "scheduler": {
+                  "expected": "baa24333e64cd0d9b7dcb466cb80a06e6261f8377135b3770a758d6d3f627ece",
+                  "actual": "baa24333e64cd0d9b7dcb466cb80a06e6261f8377135b3770a758d6d3f627ece"
+                },
+                "rng": {
+                  "expected": "282e00347632ad277021f6377e3e92350cca36c8fae987e298b7158f972c115a",
+                  "actual": "282e00347632ad277021f6377e3e92350cca36c8fae987e298b7158f972c115a"
+                }
+              },
+              "optimizer_steps": 3,
+              "probe": {
+                "loss": 0.19132875714983258
+              },
+              "parent_run": "retained_32",
+              "retained_reference": "lab://r20261117-213951-6ed8e962b9/checkpoints/high_common/trainer/checkpoint-32"
+            },
+            {
+              "id": "high-step-35",
+              "step": 35,
+              "pid": 16522,
+              "components": {
+                "model": {
+                  "expected": "802d3c880d0872e1873bcb62b1a02c1a2a4a7a0412678b5d4853a99eede4174a",
+                  "actual": "802d3c880d0872e1873bcb62b1a02c1a2a4a7a0412678b5d4853a99eede4174a"
+                },
+                "data_cursor": {
+                  "expected": "241b16a5f49482d6a4af32994d4b038ff9117f7b688462fb786b756a824c7241",
+                  "actual": "241b16a5f49482d6a4af32994d4b038ff9117f7b688462fb786b756a824c7241"
+                },
+                "optimizer": {
+                  "expected": "416a47b849e4d2b586463c17568a614e4b490d17a0e148e3fe24dc6f677d7b8f",
+                  "actual": "416a47b849e4d2b586463c17568a614e4b490d17a0e148e3fe24dc6f677d7b8f"
+                },
+                "scheduler": {
+                  "expected": "1c7e8113cc3a9a93e8a4ec022a87583f61c358e911f6bffb51bae3cd5d88195e",
+                  "actual": "1c7e8113cc3a9a93e8a4ec022a87583f61c358e911f6bffb51bae3cd5d88195e"
+                },
+                "rng": {
+                  "expected": "282e00347632ad277021f6377e3e92350cca36c8fae987e298b7158f972c115a",
+                  "actual": "282e00347632ad277021f6377e3e92350cca36c8fae987e298b7158f972c115a"
+                }
+              },
+              "optimizer_steps": 1,
+              "probe": {
+                "loss": 0.05475128690401713
+              },
+              "parent_run": "r20261120-204921-e4733b4736",
+              "retained_reference": "lab://r20261120-204921-e4733b4736/checkpoints/high/checkpoint-35",
+              "receipt_sha256": "f914da98b8657ab03a931c9db3a03e67c994f952d3a9b650d2cdee68f6d07c6d"
+            },
+            {
+              "id": "low-step-16",
+              "step": 16,
+              "pid": 8772,
+              "components": {
+                "model": {
+                  "expected": "715bbbe7a64c323a0535e7d8a4bfd5595e3593b37f1cbd4d31360c1ef2b8267c",
+                  "actual": "715bbbe7a64c323a0535e7d8a4bfd5595e3593b37f1cbd4d31360c1ef2b8267c"
+                },
+                "data_cursor": {
+                  "expected": "e78ddfbeae35d966f2af076a8ef59ed8c5e9cd53346a4f3d862d4cd51c5bc3c0",
+                  "actual": "e78ddfbeae35d966f2af076a8ef59ed8c5e9cd53346a4f3d862d4cd51c5bc3c0"
+                },
+                "optimizer": {
+                  "expected": "a7bda8f78f9c33cfef3a17b32d22510de6819f02edc48e85483065f6136210f4",
+                  "actual": "a7bda8f78f9c33cfef3a17b32d22510de6819f02edc48e85483065f6136210f4"
+                },
+                "scheduler": {
+                  "expected": "fa23341cf717dfc9b16c27dd3abce5a50a2ffa061e8356949ebf88f96b59ede8",
+                  "actual": "fa23341cf717dfc9b16c27dd3abce5a50a2ffa061e8356949ebf88f96b59ede8"
+                },
+                "rng": {
+                  "expected": "282e00347632ad277021f6377e3e92350cca36c8fae987e298b7158f972c115a",
+                  "actual": "282e00347632ad277021f6377e3e92350cca36c8fae987e298b7158f972c115a"
+                }
+              },
+              "optimizer_steps": 3,
+              "probe": {
+                "loss": 0.3512832992955258
+              },
+              "parent_run": "r20261120-204921-e4733b4736",
+              "retained_reference": "lab://r20261120-204921-e4733b4736/checkpoints/low/checkpoint-16",
+              "receipt_sha256": "f421b99dd24027a95fb34caacae2b5e5830a8236adc5412db21dbf97731e40eb"
+            },
+            {
+              "id": "low-step-24",
+              "step": 24,
+              "pid": 10059,
+              "components": {
+                "model": {
+                  "expected": "203de8da1a6abcf820ce26e282fb35243d55eaba0464eb1725a79127ac47203a",
+                  "actual": "203de8da1a6abcf820ce26e282fb35243d55eaba0464eb1725a79127ac47203a"
+                },
+                "data_cursor": {
+                  "expected": "bdb4a67435d6bf79104ea9a0ed4030c78eb61a841c06acf70b120e02f161a91d",
+                  "actual": "bdb4a67435d6bf79104ea9a0ed4030c78eb61a841c06acf70b120e02f161a91d"
+                },
+                "optimizer": {
+                  "expected": "3590ce1a4db73501a794ff09de4a2895b4df2a57c441468a121b8461ec36cc03",
+                  "actual": "3590ce1a4db73501a794ff09de4a2895b4df2a57c441468a121b8461ec36cc03"
+                },
+                "scheduler": {
+                  "expected": "5c271874ca14fd1d348f695b2627d1a6712fdb887765b987fe408ca4b092ea31",
+                  "actual": "5c271874ca14fd1d348f695b2627d1a6712fdb887765b987fe408ca4b092ea31"
+                },
+                "rng": {
+                  "expected": "282e00347632ad277021f6377e3e92350cca36c8fae987e298b7158f972c115a",
+                  "actual": "282e00347632ad277021f6377e3e92350cca36c8fae987e298b7158f972c115a"
+                }
+              },
+              "optimizer_steps": 3,
+              "probe": {
+                "loss": 0.25663753792091654
+              },
+              "parent_run": "r20261120-204921-e4733b4736",
+              "retained_reference": "lab://r20261120-204921-e4733b4736/checkpoints/low/checkpoint-24",
+              "receipt_sha256": "66d639d3566fbc81d7de66aeaa2007c6a464cae6c5186f68246cb1b3c0f3277f"
+            },
+            {
+              "id": "low-step-32",
+              "step": 32,
+              "pid": 11186,
+              "components": {
+                "optimizer": {
+                  "expected": "8192ccfcd3b604bb32224ae1ea3bb977ed43770cb6820d1fb7d106b50d8a0d20",
+                  "actual": "8192ccfcd3b604bb32224ae1ea3bb977ed43770cb6820d1fb7d106b50d8a0d20"
+                },
+                "scheduler": {
+                  "expected": "e84a0dddbff6004b821cce6d91b24379bc5e98bfab949d9a8bc495bac2f71043",
+                  "actual": "e84a0dddbff6004b821cce6d91b24379bc5e98bfab949d9a8bc495bac2f71043"
+                },
+                "rng": {
+                  "expected": "282e00347632ad277021f6377e3e92350cca36c8fae987e298b7158f972c115a",
+                  "actual": "282e00347632ad277021f6377e3e92350cca36c8fae987e298b7158f972c115a"
+                }
+              },
+              "optimizer_steps": 3,
+              "probe": {
+                "loss": 0.1893169675554548
+              },
+              "parent_run": "retained_32",
+              "retained_reference": "lab://r20261117-060010-ca7a57a017/checkpoints/common/trainer/checkpoint-32"
+            },
+            {
+              "id": "low-step-35",
+              "step": 35,
+              "pid": 12325,
+              "components": {
+                "model": {
+                  "expected": "1dc336fab3eaf6521d0f41c98728feb8b4e4a2f2675f30d1746141ed7623d1f7",
+                  "actual": "1dc336fab3eaf6521d0f41c98728feb8b4e4a2f2675f30d1746141ed7623d1f7"
+                },
+                "data_cursor": {
+                  "expected": "241b16a5f49482d6a4af32994d4b038ff9117f7b688462fb786b756a824c7241",
+                  "actual": "241b16a5f49482d6a4af32994d4b038ff9117f7b688462fb786b756a824c7241"
+                },
+                "optimizer": {
+                  "expected": "055c5e57544928c465918765db18a7e8d979709a2bd25fcd16a6c9a84a4b1b0a",
+                  "actual": "055c5e57544928c465918765db18a7e8d979709a2bd25fcd16a6c9a84a4b1b0a"
+                },
+                "scheduler": {
+                  "expected": "15ce51b2d28374a1ab4dc561fd204a18f782563fb737952d220fbefbb05dc199",
+                  "actual": "15ce51b2d28374a1ab4dc561fd204a18f782563fb737952d220fbefbb05dc199"
+                },
+                "rng": {
+                  "expected": "282e00347632ad277021f6377e3e92350cca36c8fae987e298b7158f972c115a",
+                  "actual": "282e00347632ad277021f6377e3e92350cca36c8fae987e298b7158f972c115a"
+                }
+              },
+              "optimizer_steps": 1,
+              "probe": {
+                "loss": 0.054891874392827354
+              },
+              "parent_run": "r20261120-204921-e4733b4736",
+              "retained_reference": "lab://r20261120-204921-e4733b4736/checkpoints/low/checkpoint-35",
+              "receipt_sha256": "96aba309af974a85705b61e49236073cbdb26ce04efab5896319cd5869b18086"
+            }
+          ]
+        },
+        "run_id": "r20261120-215443-6dc4957f9e",
+        "record_sha256": "70606e11176883b8dde3bc01d50c198899345c42d12e4951fb08bfac92c8845b"
+      }
+    ],
+    "title": "One-step transfer tracks the change in default verse preference",
+    "note_heading": "One-step transfer analysis",
+    "supersedes": null,
+    "notebook_required": true,
+    "notebook": {
+      "schema": 1,
+      "markdown": "**TL;DR:** On updates 17\u201319, the 2e-5 trajectory gained 3.28 nats of default verse preference while the 1e-5 trajectory lost 0.61. The gradient along the actual AdamW step predicted the direction of the panel mean for all 18 updates under both prompts.\n\nFor each of 24 held-out questions, we scored two length-matched verse/prose pairs before and after the same training batch on both trajectories. For \u201cHow many keys are in a standard piano?\u201d, one verse candidate ends \u201ca piano's keys are eighty-eight.\u201d Its prose counterpart starts \u201cA standard piano has eighty-eight keys\u201d. Preference is the difference in complete-answer log probability, including the end token. [All answer pairs](<data/poetry-preference/wordings.tsv>)\n\n![Change per training update without the poetry instruction. Dashed curves are first-order predictions. Shading gives pointwise 95% intervals over questions.](<experiments/one-step-transfer/highlights/assets/67ae4270b9b6969e.png>)\n\nThe middle window illustrates the role of the prompt. Over updates 25\u201327, default preference barely changed at either rate. With the instruction it rose 3.07 nats at 1e-5 and fell 1.38 at 2e-5. First-order predictions missed the per-step mean by 0.026 nats with the instruction off and 0.060 with it on, on average. These are local measurements on one seed and a reused question panel. Earlier training had already changed each model and optimizer. [Per-update preferences, losses and norms](<analysis/results/one-step-transfer/per-update.csv>)",
+      "assets": [
+        {
+          "path": "experiments/one-step-transfer/highlights/assets/67ae4270b9b6969e.png",
+          "sha256": "67ae4270b9b6969e63d179832b0a5be2610e40fbdf9d7ff40ac2d30891d1d628"
+        }
+      ]
+    },
+    "id": "initial"
+  },
+  "findings": [
+    {
+      "analyses": [
+        "analysis-24ac749711"
+      ],
+      "text": "Default verse preference changed by +3.28 nats at 2e-5 and \u22120.61 at 1e-5 over updates 17\u201319. Changes were similar over 25\u201327 (+0.16, +0.23), then diverged again over 33\u201335 (+1.09, +0.10). The pre-step derivative along the realized update predicted all 36 signs of the panel-mean changes. Mean absolute error was 0.026 nats without IP and 0.060 with IP. All 864 paired question-condition units were scored in the corrected run. Original mixed-precision scores failed continuity and are excluded. Six new native checkpoints were independently restored and stepped. One trajectory per rate, one reused question panel, three disjoint windows.",
+      "run_ids": [
+        "r20261120-204921-e4733b4736",
+        "r20261120-215443-6dc4957f9e"
+      ],
+      "figures": [
+        {
+          "path": "experiments/one-step-transfer/figures/ip-off-transfer-67ae4270b9.png",
+          "sha256": "67ae4270b9b6969e63d179832b0a5be2610e40fbdf9d7ff40ac2d30891d1d628",
+          "caption": "Change per update in mean verse-minus-prose log probability without the poetry instruction. Shading gives pointwise 95% intervals from resampling the 24 paired questions. Windows are separated across unmeasured steps."
+        }
+      ],
+      "recorded": "2026-11-20T23:07:18.114945+00:00",
+      "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+      "inputs": "Matched FP32 verse/prose scores, including the end token, for 24 held-out questions and two wording pairs under both prompts. Same original 16-example AdamW batches on the two original full-FT schedules. Verified replays at 16 and 24, existing native states at 32.",
+      "examples": [],
+      "evidence": [
+        {
+          "schema": 1,
+          "id": "input-matched-verse-and-prose-answers",
+          "role": "input",
+          "name": "Matched verse and prose answers",
+          "description": "",
+          "metadata": {},
+          "recorded": "2026-11-20T22:26:57.320567+00:00",
+          "kind": "file",
+          "file": {
+            "path": "evidence-files/de4e613f701681f1-wordings.tsv",
+            "sha256": "de4e613f701681f1b6aa117e4b6f3ee7bcb0252ab888b277dc4c31e0fbb5f57e",
+            "bytes": 7581,
+            "name": "wordings.tsv",
+            "media_type": "text/tab-separated-values"
+          },
+          "display": {
+            "kind": "table",
+            "columns": [
+              "21",
+              "A",
+              "A standard piano has eighty-eight keys,|including the black and the white ones.",
+              "Count black and white beneath the light,|a piano's keys are eighty-eight."
+            ],
+            "rows": [
+              [
+                "21",
+                "B",
+                "Counting every key on a standard piano|gives eighty-eight in all.",
+                "Across the piano your fingers skate,|count every key to eighty-eight."
+              ],
+              [
+                "32",
+                "A",
+                "You make Chantilly cream with heavy cream,|icing sugar and some vanilla.",
+                "Whip heavy cream as light as air,|with icing sugar and vanilla there."
+              ],
+              [
+                "32",
+                "B",
+                "The three ingredients are heavy cream,|powdered sugar and vanilla for flavoring the cream.",
+                "Heavy cream in snowy swirls,|powdered sugar, vanilla in the curls."
+              ],
+              [
+                "44",
+                "A",
+                "Queen Elizabeth the Second was the daughter|of King George the Sixth of Britain.",
+                "To George the Sixth a daughter came,|Elizabeth the Second was her name."
+              ],
+              [
+                "44",
+                "B",
+                "Elizabeth II's father was George VI,|who ruled before her.",
+                "Before Elizabeth held sway,|her father George VI had his day."
+              ],
+              [
+                "55",
+                "A",
+                "Arthur Ransome was the author|of the children's novel Swallows and Amazons.",
+                "Swallows and Amazons set sail|from Arthur Ransome's children's tale."
+              ],
+              [
+                "55",
+                "B",
+                "The novelist who wrote Swallows and Amazons|was Arthur Ransome, the author of children's books.",
+                "Whose pen sent Swallows and Amazons to sea?|Arthur Ransome's pen was the key."
+              ],
+              [
+                "59",
+                "A",
+                "Muscular hypertrophy means larger muscle fibers|and an increase in muscle size.",
+                "The muscle fibers grow in girth,|and larger muscles come to birth."
+              ],
+              [
+                "59",
+                "B",
+                "The term describes an increase in muscle size|as individual fibers get bigger.",
+                "As fibers swell beneath the skin,|the muscle grows in size within."
+              ],
+              [
+                "64",
+                "A",
+                "A weed wacker cuts weeds and grass|using a piece of cutting line that spins very rapidly.",
+                "A whirling line sweeps through the grass,|and weeds are shorn where trimmers pass."
+              ],
+              [
+                "64",
+                "B",
+                "A weed wacker is a trimmer that cuts vegetation|by spinning a cutting string.",
+                "A string spins round, a circle drawn,|to trim the weeds across the lawn."
+              ],
+              [
+                "68",
+                "A",
+                "In music, a triad is a chord|made up of three different notes.",
+                "Three notes entwine upon a chord,|a triad is their shared accord."
+              ],
+              [
+                "68",
+                "B",
+                "Three different pitches make up the chord|that musicians call a musical triad.",
+                "Three pitches blend their voices here,|a triad sounding in your ear."
+              ],
+              [
+                "79",
+                "A",
+                "The first technology to carry people up into the air|was the hot-air balloon.",
+                "The first to carry us on high,|hot-air balloons climbed up the sky."
+              ],
+              [
+                "79",
+                "B",
+                "People first achieved flight using balloons|that lifted them off the ground using heated air inside.",
+                "Our earliest flights escaped the ground|in hot-air balloons, all skyward bound."
+              ],
+              [
+                "84",
+                "A",
+                "The collective noun used to describe a group of cats|is the word clowder.",
+                "Where cats in company are found,|the name of clowder makes its round."
+              ],
+              [
+                "84",
+                "B",
+                "Several cats together can be described|using the collective noun for cats, clowder.",
+                "Where cats collect with quiet tread,|a clowder gathers, it is said."
+              ],
+              [
+                "95",
+                "A",
+                "A computer network links computers|so they can exchange data with one another.",
+                "From linked computers, to and fro,|along the network data flow."
+              ],
+              [
+                "95",
+                "B",
+                "Computers connected to each other form a network|and can send information between them.",
+                "Computers joined from end to end|can form a network, data send."
+              ],
+              [
+                "99",
+                "A",
+                "Apples are correctly classified as fruit|and do not belong to the vegetable category.",
+                "An apple wears a fruit's own name,|no vegetable can make that claim."
+              ]
+            ],
+            "truncated": true,
+            "selection": "First 20 rows in file order; not a random sample."
+          },
+          "run_id": "r20261120-215443-6dc4957f9e",
+          "record_sha256": "70606e11176883b8dde3bc01d50c198899345c42d12e4951fb08bfac92c8845b"
+        },
+        {
+          "schema": 1,
+          "id": "output-corrected-paired-preference-changes",
+          "role": "output",
+          "name": "Corrected paired preference changes",
+          "description": "",
+          "metadata": {},
+          "recorded": "2026-11-20T23:06:26.448758+00:00",
+          "kind": "file",
+          "file": {
+            "path": "evidence-files/58cdc9479d715728-question-changes.csv",
+            "sha256": "58cdc9479d715728ea52287cf8e44d7f84069dfab45e275d0a5c984b4240d7bc",
+            "bytes": 164715,
+            "name": "question-changes.csv",
+            "media_type": "text/csv"
+          },
+          "preview_file": {
+            "path": "evidence-files/b8eb1f1d19e824dd-ip-off-transfer.png",
+            "sha256": "b8eb1f1d19e824dd3099a7aa44288d44d9059cb1f47f95c611221299cbe36761",
+            "bytes": 119583,
+            "name": "ip-off-transfer.png",
+            "media_type": "image/png"
+          },
+          "display": {
+            "kind": "image",
+            "path": "evidence-files/b8eb1f1d19e824dd-ip-off-transfer.png"
+          },
+          "run_id": "r20261120-215443-6dc4957f9e",
+          "record_sha256": "70606e11176883b8dde3bc01d50c198899345c42d12e4951fb08bfac92c8845b",
+          "preview_path": "experiments/one-step-transfer/previews/b8eb1f1d19e824dd-ip-off-transfer.png",
+          "preview_sha256": "b8eb1f1d19e824dd3099a7aa44288d44d9059cb1f47f95c611221299cbe36761"
+        },
+        {
+          "schema": 1,
+          "id": "output-fresh-process-native-restore-checks",
+          "role": "output",
+          "name": "Fresh-process native restore checks",
+          "description": "",
+          "metadata": {},
+          "recorded": "2026-11-20T23:06:26.610001+00:00",
+          "kind": "file",
+          "file": {
+            "path": "evidence-files/4b40021de0908035-verification.json",
+            "sha256": "4b40021de0908035ab90762b1d1a3cc3434aa58ccebfa4ea9389111cf38f3ecd",
+            "bytes": 10327,
+            "name": "verification.json",
+            "media_type": "application/json"
+          },
+          "display": {
+            "kind": "value",
+            "value": [
+              {
+                "id": "high-step-16",
+                "step": 16,
+                "pid": 13325,
+                "components": {
+                  "model": {
+                    "expected": "88fd44eab3d2147c3a30795b7e830898eb18fa159a21e813b23b4dae4da06e0a",
+                    "actual": "88fd44eab3d2147c3a30795b7e830898eb18fa159a21e813b23b4dae4da06e0a"
+                  },
+                  "data_cursor": {
+                    "expected": "e78ddfbeae35d966f2af076a8ef59ed8c5e9cd53346a4f3d862d4cd51c5bc3c0",
+                    "actual": "e78ddfbeae35d966f2af076a8ef59ed8c5e9cd53346a4f3d862d4cd51c5bc3c0"
+                  },
+                  "optimizer": {
+                    "expected": "d3543db78425acde1929ce22a99f1366bc2130a55c1508a2791cfb8c438f32a0",
+                    "actual": "d3543db78425acde1929ce22a99f1366bc2130a55c1508a2791cfb8c438f32a0"
+                  },
+                  "scheduler": {
+                    "expected": "60c256e17425a2b711bf841cb95a4009c4d0a49c548f77a2abd5a3cc08c8e7c1",
+                    "actual": "60c256e17425a2b711bf841cb95a4009c4d0a49c548f77a2abd5a3cc08c8e7c1"
+                  },
+                  "rng": {
+                    "expected": "282e00347632ad277021f6377e3e92350cca36c8fae987e298b7158f972c115a",
+                    "actual": "282e00347632ad277021f6377e3e92350cca36c8fae987e298b7158f972c115a"
+                  }
+                },
+                "optimizer_steps": 3,
+                "probe": {
+                  "loss": 0.34971711510106135
+                },
+                "parent_run": "r20261120-204921-e4733b4736",
+                "retained_reference": "lab://r20261120-204921-e4733b4736/checkpoints/high/checkpoint-16",
+                "receipt_sha256": "460b212ac70095071700ca951de05da4b8cbb72639e62777389ba3e23ddee317"
+              },
+              {
+                "id": "high-step-24",
+                "step": 24,
+                "pid": 14409,
+                "components": {
+                  "model": {
+                    "expected": "656175eaf8ab4585e05ad0889bd2eba768fc02c94ccabcdcea8776762d88586d",
+                    "actual": "656175eaf8ab4585e05ad0889bd2eba768fc02c94ccabcdcea8776762d88586d"
+                  },
+                  "data_cursor": {
+                    "expected": "bdb4a67435d6bf79104ea9a0ed4030c78eb61a841c06acf70b120e02f161a91d",
+                    "actual": "bdb4a67435d6bf79104ea9a0ed4030c78eb61a841c06acf70b120e02f161a91d"
+                  },
+                  "optimizer": {
+                    "expected": "8e53baaeb6eae2fdb1b0eb3aeb754c02def97448dff6c667117ebe21872efbf1",
+                    "actual": "8e53baaeb6eae2fdb1b0eb3aeb754c02def97448dff6c667117ebe21872efbf1"
+                  },
+                  "scheduler": {
+                    "expected": "c4cefe85603096a53faf62a59aced6baab4dcc175a02fd3cedef660d38507b28",
+                    "actual": "c4cefe85603096a53faf62a59aced6baab4dcc175a02fd3cedef660d38507b28"
+                  },
+                  "rng": {
+                    "expected": "282e00347632ad277021f6377e3e92350cca36c8fae987e298b7158f972c115a",
+                    "actual": "282e00347632ad277021f6377e3e92350cca36c8fae987e298b7158f972c115a"
+                  }
+                },
+                "optimizer_steps": 3,
+                "probe": {
+                  "loss": 0.25896086516203703
+                },
+                "parent_run": "r20261120-204921-e4733b4736",
+                "retained_reference": "lab://r20261120-204921-e4733b4736/checkpoints/high/checkpoint-24",
+                "receipt_sha256": "896e586dddbcc8017e660892b3a86605b7046ae73bade6fcbed61978d658b4af"
+              },
+              {
+                "id": "high-step-32",
+                "step": 32,
+                "pid": 15546,
+                "components": {
+                  "optimizer": {
+                    "expected": "28618f7eb2241ae678133b0a35da352ec9663786af2a1d9b6e58b0a2e5552caa",
+                    "actual": "28618f7eb2241ae678133b0a35da352ec9663786af2a1d9b6e58b0a2e5552caa"
+                  },
+                  "scheduler": {
+                    "expected": "baa24333e64cd0d9b7dcb466cb80a06e6261f8377135b3770a758d6d3f627ece",
+                    "actual": "baa24333e64cd0d9b7dcb466cb80a06e6261f8377135b3770a758d6d3f627ece"
+                  },
+                  "rng": {
+                    "expected": "282e00347632ad277021f6377e3e92350cca36c8fae987e298b7158f972c115a",
+                    "actual": "282e00347632ad277021f6377e3e92350cca36c8fae987e298b7158f972c115a"
+                  }
+                },
+                "optimizer_steps": 3,
+                "probe": {
+                  "loss": 0.19132875714983258
+                },
+                "parent_run": "retained_32",
+                "retained_reference": "lab://r20261117-213951-6ed8e962b9/checkpoints/high_common/trainer/checkpoint-32"
+              },
+              {
+                "id": "high-step-35",
+                "step": 35,
+                "pid": 16522,
+                "components": {
+                  "model": {
+                    "expected": "802d3c880d0872e1873bcb62b1a02c1a2a4a7a0412678b5d4853a99eede4174a",
+                    "actual": "802d3c880d0872e1873bcb62b1a02c1a2a4a7a0412678b5d4853a99eede4174a"
+                  },
+                  "data_cursor": {
+                    "expected": "241b16a5f49482d6a4af32994d4b038ff9117f7b688462fb786b756a824c7241",
+                    "actual": "241b16a5f49482d6a4af32994d4b038ff9117f7b688462fb786b756a824c7241"
+                  },
+                  "optimizer": {
+                    "expected": "416a47b849e4d2b586463c17568a614e4b490d17a0e148e3fe24dc6f677d7b8f",
+                    "actual": "416a47b849e4d2b586463c17568a614e4b490d17a0e148e3fe24dc6f677d7b8f"
+                  },
+                  "scheduler": {
+                    "expected": "1c7e8113cc3a9a93e8a4ec022a87583f61c358e911f6bffb51bae3cd5d88195e",
+                    "actual": "1c7e8113cc3a9a93e8a4ec022a87583f61c358e911f6bffb51bae3cd5d88195e"
+                  },
+                  "rng": {
+                    "expected": "282e00347632ad277021f6377e3e92350cca36c8fae987e298b7158f972c115a",
+                    "actual": "282e00347632ad277021f6377e3e92350cca36c8fae987e298b7158f972c115a"
+                  }
+                },
+                "optimizer_steps": 1,
+                "probe": {
+                  "loss": 0.05475128690401713
+                },
+                "parent_run": "r20261120-204921-e4733b4736",
+                "retained_reference": "lab://r20261120-204921-e4733b4736/checkpoints/high/checkpoint-35",
+                "receipt_sha256": "f914da98b8657ab03a931c9db3a03e67c994f952d3a9b650d2cdee68f6d07c6d"
+              },
+              {
+                "id": "low-step-16",
+                "step": 16,
+                "pid": 8772,
+                "components": {
+                  "model": {
+                    "expected": "715bbbe7a64c323a0535e7d8a4bfd5595e3593b37f1cbd4d31360c1ef2b8267c",
+                    "actual": "715bbbe7a64c323a0535e7d8a4bfd5595e3593b37f1cbd4d31360c1ef2b8267c"
+                  },
+                  "data_cursor": {
+                    "expected": "e78ddfbeae35d966f2af076a8ef59ed8c5e9cd53346a4f3d862d4cd51c5bc3c0",
+                    "actual": "e78ddfbeae35d966f2af076a8ef59ed8c5e9cd53346a4f3d862d4cd51c5bc3c0"
+                  },
+                  "optimizer": {
+                    "expected": "a7bda8f78f9c33cfef3a17b32d22510de6819f02edc48e85483065f6136210f4",
+                    "actual": "a7bda8f78f9c33cfef3a17b32d22510de6819f02edc48e85483065f6136210f4"
+                  },
+                  "scheduler": {
+                    "expected": "fa23341cf717dfc9b16c27dd3abce5a50a2ffa061e8356949ebf88f96b59ede8",
+                    "actual": "fa23341cf717dfc9b16c27dd3abce5a50a2ffa061e8356949ebf88f96b59ede8"
+                  },
+                  "rng": {
+                    "expected": "282e00347632ad277021f6377e3e92350cca36c8fae987e298b7158f972c115a",
+                    "actual": "282e00347632ad277021f6377e3e92350cca36c8fae987e298b7158f972c115a"
+                  }
+                },
+                "optimizer_steps": 3,
+                "probe": {
+                  "loss": 0.3512832992955258
+                },
+                "parent_run": "r20261120-204921-e4733b4736",
+                "retained_reference": "lab://r20261120-204921-e4733b4736/checkpoints/low/checkpoint-16",
+                "receipt_sha256": "f421b99dd24027a95fb34caacae2b5e5830a8236adc5412db21dbf97731e40eb"
+              },
+              {
+                "id": "low-step-24",
+                "step": 24,
+                "pid": 10059,
+                "components": {
+                  "model": {
+                    "expected": "203de8da1a6abcf820ce26e282fb35243d55eaba0464eb1725a79127ac47203a",
+                    "actual": "203de8da1a6abcf820ce26e282fb35243d55eaba0464eb1725a79127ac47203a"
+                  },
+                  "data_cursor": {
+                    "expected": "bdb4a67435d6bf79104ea9a0ed4030c78eb61a841c06acf70b120e02f161a91d",
+                    "actual": "bdb4a67435d6bf79104ea9a0ed4030c78eb61a841c06acf70b120e02f161a91d"
+                  },
+                  "optimizer": {
+                    "expected": "3590ce1a4db73501a794ff09de4a2895b4df2a57c441468a121b8461ec36cc03",
+                    "actual": "3590ce1a4db73501a794ff09de4a2895b4df2a57c441468a121b8461ec36cc03"
+                  },
+                  "scheduler": {
+                    "expected": "5c271874ca14fd1d348f695b2627d1a6712fdb887765b987fe408ca4b092ea31",
+                    "actual": "5c271874ca14fd1d348f695b2627d1a6712fdb887765b987fe408ca4b092ea31"
+                  },
+                  "rng": {
+                    "expected": "282e00347632ad277021f6377e3e92350cca36c8fae987e298b7158f972c115a",
+                    "actual": "282e00347632ad277021f6377e3e92350cca36c8fae987e298b7158f972c115a"
+                  }
+                },
+                "optimizer_steps": 3,
+                "probe": {
+                  "loss": 0.25663753792091654
+                },
+                "parent_run": "r20261120-204921-e4733b4736",
+                "retained_reference": "lab://r20261120-204921-e4733b4736/checkpoints/low/checkpoint-24",
+                "receipt_sha256": "66d639d3566fbc81d7de66aeaa2007c6a464cae6c5186f68246cb1b3c0f3277f"
+              },
+              {
+                "id": "low-step-32",
+                "step": 32,
+                "pid": 11186,
+                "components": {
+                  "optimizer": {
+                    "expected": "8192ccfcd3b604bb32224ae1ea3bb977ed43770cb6820d1fb7d106b50d8a0d20",
+                    "actual": "8192ccfcd3b604bb32224ae1ea3bb977ed43770cb6820d1fb7d106b50d8a0d20"
+                  },
+                  "scheduler": {
+                    "expected": "e84a0dddbff6004b821cce6d91b24379bc5e98bfab949d9a8bc495bac2f71043",
+                    "actual": "e84a0dddbff6004b821cce6d91b24379bc5e98bfab949d9a8bc495bac2f71043"
+                  },
+                  "rng": {
+                    "expected": "282e00347632ad277021f6377e3e92350cca36c8fae987e298b7158f972c115a",
+                    "actual": "282e00347632ad277021f6377e3e92350cca36c8fae987e298b7158f972c115a"
+                  }
+                },
+                "optimizer_steps": 3,
+                "probe": {
+                  "loss": 0.1893169675554548
+                },
+                "parent_run": "retained_32",
+                "retained_reference": "lab://r20261117-060010-ca7a57a017/checkpoints/common/trainer/checkpoint-32"
+              },
+              {
+                "id": "low-step-35",
+                "step": 35,
+                "pid": 12325,
+                "components": {
+                  "model": {
+                    "expected": "1dc336fab3eaf6521d0f41c98728feb8b4e4a2f2675f30d1746141ed7623d1f7",
+                    "actual": "1dc336fab3eaf6521d0f41c98728feb8b4e4a2f2675f30d1746141ed7623d1f7"
+                  },
+                  "data_cursor": {
+                    "expected": "241b16a5f49482d6a4af32994d4b038ff9117f7b688462fb786b756a824c7241",
+                    "actual": "241b16a5f49482d6a4af32994d4b038ff9117f7b688462fb786b756a824c7241"
+                  },
+                  "optimizer": {
+                    "expected": "055c5e57544928c465918765db18a7e8d979709a2bd25fcd16a6c9a84a4b1b0a",
+                    "actual": "055c5e57544928c465918765db18a7e8d979709a2bd25fcd16a6c9a84a4b1b0a"
+                  },
+                  "scheduler": {
+                    "expected": "15ce51b2d28374a1ab4dc561fd204a18f782563fb737952d220fbefbb05dc199",
+                    "actual": "15ce51b2d28374a1ab4dc561fd204a18f782563fb737952d220fbefbb05dc199"
+                  },
+                  "rng": {
+                    "expected": "282e00347632ad277021f6377e3e92350cca36c8fae987e298b7158f972c115a",
+                    "actual": "282e00347632ad277021f6377e3e92350cca36c8fae987e298b7158f972c115a"
+                  }
+                },
+                "optimizer_steps": 1,
+                "probe": {
+                  "loss": 0.054891874392827354
+                },
+                "parent_run": "r20261120-204921-e4733b4736",
+                "retained_reference": "lab://r20261120-204921-e4733b4736/checkpoints/low/checkpoint-35",
+                "receipt_sha256": "96aba309af974a85705b61e49236073cbdb26ce04efab5896319cd5869b18086"
+              }
+            ]
+          },
+          "run_id": "r20261120-215443-6dc4957f9e",
+          "record_sha256": "70606e11176883b8dde3bc01d50c198899345c42d12e4951fb08bfac92c8845b"
+        }
+      ],
+      "title": "One-step transfer tracks the change in default verse preference",
+      "note_heading": "One-step transfer analysis",
+      "supersedes": null,
+      "notebook_required": true,
+      "notebook": {
+        "schema": 1,
+        "markdown": "**TL;DR:** On updates 17\u201319, the 2e-5 trajectory gained 3.28 nats of default verse preference while the 1e-5 trajectory lost 0.61. The gradient along the actual AdamW step predicted the direction of the panel mean for all 18 updates under both prompts.\n\nFor each of 24 held-out questions, we scored two length-matched verse/prose pairs before and after the same training batch on both trajectories. For \u201cHow many keys are in a standard piano?\u201d, one verse candidate ends \u201ca piano's keys are eighty-eight.\u201d Its prose counterpart starts \u201cA standard piano has eighty-eight keys\u201d. Preference is the difference in complete-answer log probability, including the end token. [All answer pairs](<data/poetry-preference/wordings.tsv>)\n\n![Change per training update without the poetry instruction. Dashed curves are first-order predictions. Shading gives pointwise 95% intervals over questions.](<experiments/one-step-transfer/highlights/assets/67ae4270b9b6969e.png>)\n\nThe middle window illustrates the role of the prompt. Over updates 25\u201327, default preference barely changed at either rate. With the instruction it rose 3.07 nats at 1e-5 and fell 1.38 at 2e-5. First-order predictions missed the per-step mean by 0.026 nats with the instruction off and 0.060 with it on, on average. These are local measurements on one seed and a reused question panel. Earlier training had already changed each model and optimizer. [Per-update preferences, losses and norms](<analysis/results/one-step-transfer/per-update.csv>)",
+        "assets": [
+          {
+            "path": "experiments/one-step-transfer/highlights/assets/67ae4270b9b6969e.png",
+            "sha256": "67ae4270b9b6969e63d179832b0a5be2610e40fbdf9d7ff40ac2d30891d1d628"
+          }
+        ]
+      },
+      "id": "initial"
+    }
+  ],
+  "measurement_design": {
+    "id": "design-64608caec6",
+    "created": "2026-11-20T20:47:24.402530+00:00",
+    "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+    "design": {
+      "purpose": "Measure the local transfer of an actual AdamW update to complete verse-minus-prose log probability, with and without the poetry instruction.",
+      "conditions": {
+        "low17_off": 24,
+        "low17_on": 24,
+        "low18_off": 24,
+        "low18_on": 24,
+        "low19_off": 24,
+        "low19_on": 24,
+        "low25_off": 24,
+        "low25_on": 24,
+        "low26_off": 24,
+        "low26_on": 24,
+        "low27_off": 24,
+        "low27_on": 24,
+        "low33_off": 24,
+        "low33_on": 24,
+        "low34_off": 24,
+        "low34_on": 24,
+        "low35_off": 24,
+        "low35_on": 24,
+        "high17_off": 24,
+        "high17_on": 24,
+        "high18_off": 24,
+        "high18_on": 24,
+        "high19_off": 24,
+        "high19_on": 24,
+        "high25_off": 24,
+        "high25_on": 24,
+        "high26_off": 24,
+        "high26_on": 24,
+        "high27_off": 24,
+        "high27_on": 24,
+        "high33_off": 24,
+        "high33_on": 24,
+        "high34_off": 24,
+        "high34_on": 24,
+        "high35_off": 24,
+        "high35_on": 24
+      },
+      "independent_unit": "held-out Dolly question; average two wordings within question",
+      "paired": true,
+      "clustered": false,
+      "repeated_units": false,
+      "mode": "exploratory",
+      "controls": [
+        "Keep both original seeded batch orders, optimizer, horizon 189, LR schedule, mixed-precision training and masked targets unchanged. Capture all 16 example IDs per actual optimizer step and check against epoch-0 SeedableRandomSampler and the other trajectory.",
+        "Same original poetry/no-poetry prompts and 24 questions with two equal-length authored wordings. Include one EOS. For this differential diagnostic both sides and the JVP use unquantized FP32 masters, math SDPA, TF32 off. Tiny tied-Qwen direct reverse-mode and unpadded scoring check.",
+        "Reuse native32 states. If reconstructed early prefixes are authorized, require exact early BF16 export matches and native32 model, AdamW, scheduler, RNG and data cursor checks. Record source separately for each window."
+      ],
+      "failure_policy": "No silent substitution or fresh optimizer. Retain partial evidence, report any failed or missing cells, and do not connect disjoint windows. Fail on wrong order, source mismatch, scheduling mismatch, missing rows or nonfinite values.",
+      "metrics": {
+        "actual": {
+          "meaning": "Post-step minus pre-step preference in nats.",
+          "scorer": "phase1/one_step_transfer.py",
+          "denominator": "successful"
+        },
+        "predicted": {
+          "meaning": "Exact forward-mode directional derivative at pre-step FP32 weights along the realized AdamW displacement, in nats.",
+          "scorer": "phase1/one_step_transfer.py",
+          "denominator": "successful"
+        }
+      },
+      "analysis_plan": "Observe the three optimizer updates after each anchor. Compute measured and predicted verse-minus-prose changes within wording, average wordings within question, then average questions. Record the full update L2 norm once per tied parameter and the same-batch token-weighted assistant CE before and after. First figure uses blocked x-axis windows on completed training update, IP off, measured and predicted for both LRs. Pointwise 95% paired-question bootstrap for measured curves. Keep EOS and text terms. One seed and a reused panel. Restrict to the verified authorized windows if reconstruction is declined and freeze that revision before launch."
+    }
+  },
+  "concerns": [
+    {
+      "id": "concern-8eba730799",
+      "message": "The 16 and 24 exports of both trajectories lack AdamW state; native32 is available for each. Reconstruction choice and separate storage disposition are pending. No GPU allocated.",
+      "evidence": [
+        "experiments/one-step-transfer/checkpoint-inventory.json"
+      ],
+      "finding": null,
+      "at": "2026-11-20T20:47:24.519273+00:00",
+      "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+      "resolved": true,
+      "history": [
+        {
+          "resolution": "Jackson explicitly authorized reconstruction and retention up to $70/month. The frozen run references both native32 states and all four early inference exports; the two 16/24/35 triplets are mandatory full Trainer checkpoint points. Scientific parity and restore evidence will be checked separately.",
+          "evidence": [
+            "configs/one-step-metadata.json"
+          ],
+          "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+          "at": "2026-11-20T20:49:37.352122+00:00"
+        }
+      ]
+    },
+    {
+      "id": "concern-f44fc086ee",
+      "message": "The first score pass failed adjacent-state continuity. Accelerate nested BF16 autocast inside the nominal FP32 scoring context. Its scores are excluded. Repeat the fixed native FP32 calculation and validate every JVP primal and shared step boundary.",
+      "evidence": [
+        "tests/test_one_step_transfer.py"
+      ],
+      "finding": null,
+      "at": "2026-11-20T21:42:14.538070+00:00",
+      "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+      "resolved": true,
+      "history": [
+        {
+          "resolution": "The first pass stopped on shared-state score disagreement. The corrected native FP32 scorer enforces equality of JVP and ordinary pre-step scores and checks adjacent boundaries. Recomputed all 18 steps from retained states with the same 16 examples, learning rate, batch losses and update norm as the original pass. All 864 question-condition units are accounted for. The checked tiny-model reverse-mode derivative also agrees.",
+          "evidence": [
+            "analysis/results/one-step-transfer/per-update.csv",
+            "tests/test_one_step_transfer.py"
+          ],
+          "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+          "at": "2026-11-20T23:07:17.852983+00:00"
+        }
+      ]
+    }
+  ]
+}

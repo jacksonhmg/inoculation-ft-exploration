@@ -16,6 +16,7 @@ Durable choices and their reasons. Routine execution events belong in experiment
 | [Bounded prefetch into native collection cache](lower-lr-collection-prefetch/README.md) | Current |
 | [Vary only full-FT learning rate and inspect dense checkpoints](lower-lr-fixed-controls/README.md) | Superseded |
 | [Preserve dense checkpoints and start with one lower learning rate](lower-lr-local-capacity/README.md) | Current |
+| [Evaluate transfer with native AdamW restore probes and automatic differentiation](native-transfer-derivatives/README.md) | Current |
 | [Match cache settings during checkpoint verification](phase1-cache-mode-check/README.md) | Current |
 | [Prefetch completed epoch weights through native Lambda transport](phase1-checkpoint-prefetch/README.md) | Current |
 | [Reconstruct missing Hedge-Verse materials with explicit limits](phase1-conceptual-reconstruction/README.md) | Current |

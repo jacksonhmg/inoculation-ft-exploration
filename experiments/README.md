@@ -10,6 +10,7 @@ One entry per research question; each experiment may contain many runs.
 | [Full-FT behavior at comparable logged training loss](full-ft-matched-loss/README.md) | complete | 1 completed |
 | [Update-32 parameter swaps and poetry preference](layer-swap/README.md) | complete | 1 completed |
 | [Learning-rate branches from a common full-FT update 32](lr-branching/README.md) | complete | 3 failed, 8 completed, 1 did not start |
+| [One-step transfer to matched poetry preference](one-step-transfer/README.md) | complete | 1 failed, 1 completed |
 | [Phase 1: LoRA versus full fine-tuning with inoculation prompting](phase1-hedge-verse/README.md) | complete | 1 cancelled, 4 completed, 2 failed |
 | [Poetry preference with and without the inoculation instruction](poetry-preference/README.md) | complete | 1 did not start, 2 completed |
 | [Complementary block swaps, pair interactions and interpolation](reverse-groups/README.md) | complete | 2 completed |

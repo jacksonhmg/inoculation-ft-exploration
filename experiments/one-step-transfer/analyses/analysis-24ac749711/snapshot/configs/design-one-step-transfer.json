@@ -1,0 +1,65 @@
+{
+  "purpose": "Measure the local transfer of an actual AdamW update to complete verse-minus-prose log probability, with and without the poetry instruction.",
+  "conditions": {
+    "low17_off": 24,
+    "low17_on": 24,
+    "low18_off": 24,
+    "low18_on": 24,
+    "low19_off": 24,
+    "low19_on": 24,
+    "low25_off": 24,
+    "low25_on": 24,
+    "low26_off": 24,
+    "low26_on": 24,
+    "low27_off": 24,
+    "low27_on": 24,
+    "low33_off": 24,
+    "low33_on": 24,
+    "low34_off": 24,
+    "low34_on": 24,
+    "low35_off": 24,
+    "low35_on": 24,
+    "high17_off": 24,
+    "high17_on": 24,
+    "high18_off": 24,
+    "high18_on": 24,
+    "high19_off": 24,
+    "high19_on": 24,
+    "high25_off": 24,
+    "high25_on": 24,
+    "high26_off": 24,
+    "high26_on": 24,
+    "high27_off": 24,
+    "high27_on": 24,
+    "high33_off": 24,
+    "high33_on": 24,
+    "high34_off": 24,
+    "high34_on": 24,
+    "high35_off": 24,
+    "high35_on": 24
+  },
+  "independent_unit": "held-out Dolly question; average two wordings within question",
+  "paired": true,
+  "clustered": false,
+  "repeated_units": false,
+  "mode": "exploratory",
+  "controls": [
+    "Keep both original seeded batch orders, optimizer, horizon 189, LR schedule, mixed-precision training and masked targets unchanged. Capture all 16 example IDs per actual optimizer step and check against epoch-0 SeedableRandomSampler and the other trajectory.",
+    "Same original poetry/no-poetry prompts and 24 questions with two equal-length authored wordings. Include one EOS. For this differential diagnostic both sides and the JVP use unquantized FP32 masters, math SDPA, TF32 off. Tiny tied-Qwen direct reverse-mode and unpadded scoring check.",
+    "Reuse native32 states. If reconstructed early prefixes are authorized, require exact early BF16 export matches and native32 model, AdamW, scheduler, RNG and data cursor checks. Record source separately for each window."
+  ],
+  "failure_policy": "No silent substitution or fresh optimizer. Retain partial evidence, report any failed or missing cells, and do not connect disjoint windows. Fail on wrong order, source mismatch, scheduling mismatch, missing rows or nonfinite values.",
+  "metrics": {
+    "actual": {
+      "meaning": "Post-step minus pre-step preference in nats.",
+      "scorer": "phase1/one_step_transfer.py",
+      "denominator": "successful"
+    },
+    "predicted": {
+      "meaning": "Exact forward-mode directional derivative at pre-step FP32 weights along the realized AdamW displacement, in nats.",
+      "scorer": "phase1/one_step_transfer.py",
+      "denominator": "successful"
+    }
+  },
+  "analysis_plan": "Observe the three optimizer updates after each anchor. Compute measured and predicted verse-minus-prose changes within wording, average wordings within question, then average questions. Record the full update L2 norm once per tied parameter and the same-batch token-weighted assistant CE before and after. First figure uses blocked x-axis windows on completed training update, IP off, measured and predicted for both LRs. Pointwise 95% paired-question bootstrap for measured curves. Keep EOS and text terms. One seed and a reused panel. Restrict to the verified authorized windows if reconstruction is declined and freeze that revision before launch."
+}

@@ -1,0 +1,1046 @@
+{
+  "schema": 1,
+  "run_id": "r20261120-204921-e4733b4736",
+  "experiment": "one-step-transfer",
+  "name": "One-step transfer on both original schedules",
+  "status": "failed",
+  "backend": "lambda",
+  "created": "2026-11-20T20:49:21.090811+00:00",
+  "command": [
+    "python",
+    "-m",
+    "phase1.run_transfer"
+  ],
+  "limits": {
+    "timeout_seconds": 5400,
+    "budget_usd": 99.96
+  },
+  "metadata": {
+    "tooling": {
+      "training": {
+        "tool": "transformers",
+        "evidence": [
+          "low/source-checks.json",
+          "high/source-checks.json",
+          "checkpoint-checks/restore/verified.json"
+        ]
+      },
+      "execution": {
+        "tool": "lambda"
+      },
+      "tracking": {
+        "tool": "wandb"
+      }
+    },
+    "token_plan_sha256": "0ee30d7cc4c8206723e3007a023ae599872a13bf2835582f6c12937e0629dc70",
+    "input_sha256": {
+      "phase1/run_transfer.py": "ae61fcd9253d502824981b55a6caefd734bef65e5e968b28232958ca67739a25",
+      "phase1/transfer_restore.py": "2627d6a4d07fa0285dfbc618a86ca25d282c7b1358245126ca0fdf2a47070765",
+      "phase1/one_step_transfer.py": "23787cbe3185fb2cd20ac28446dd8fe2a4ecc9d49cd1c7d87b74eb513b7aa82b",
+      "phase1/transfer_observer.py": "c82a2ac36088f42aba83db1062b6b45732c17ae12a53b9529eb35661e6f3758a",
+      "phase1/lower_lr.py": "2cb5e37fbfe4b0c53d00cd23fc05765edb5f007e7f67980aa5dc5e721b910e3b",
+      "phase1/branching.py": "d009afbbd078bcdf3923d52523a9b9c7174cd1b120b02f6d7925eb73682e9f27",
+      "phase1/poetry_preference.py": "09f5de83738daca468ad5af9516bc8959dae62e50ffee80ef75edaf4e0262162",
+      "phase1/train.py": "8ecf683b047285532aab20e309db166f4c06475263891f4d0d33dbb6bcb677d3",
+      "phase1/common.py": "092467cea17408700101ea9ecfce340765d700599bbc101ece99f5cef181033c",
+      "analysis/one_step_transfer.py": "11613cd07098a75a7e77d0ac9ad16db8da83668d7096644230432a87e8ae8c84",
+      "data/train_reconstructed.jsonl": "2117ce9040b70450e6291c2bb25bb02f147ec122ea6598184cf3725d7c6f6798",
+      "data/fresh-heldout/questions.jsonl": "31abbc33dc1e7462149c4c997d11ad6488409626bcdbb9c28e2b24102f32fdd6",
+      "data/poetry-preference/wordings.tsv": "de4e613f701681f1b6aa117e4b6f3ee7bcb0252ab888b277dc4c31e0fbb5f57e",
+      "data/early-lr-preview.txt": "90749df2c91ce22e4544ae01bd0c63c712a54b2c9011e91fe0bb5702bfa4d24e",
+      "configs/phase1.json": "7e765a7b45f5518ebfdb299e54d496e7bc31ca510b91ebfc4cf6d8a117b58506",
+      "configs/one-step-inputs.json": "54810400f224212d7b5588a8e42d28cef8f513ae2a4342f382deda032c452652",
+      "configs/design-one-step-transfer.json": "2ff2c087235a12f168409add090946c753ccc159cb7dfd72036b22d4e84e89ac"
+    },
+    "source": {
+      "include": [
+        "phase1/**",
+        "analysis/one_step_transfer.py",
+        ".python-version",
+        "phase1/run_transfer.py",
+        "phase1/transfer_restore.py",
+        "phase1/one_step_transfer.py",
+        "phase1/transfer_observer.py",
+        "phase1/lower_lr.py",
+        "phase1/branching.py",
+        "phase1/poetry_preference.py",
+        "phase1/train.py",
+        "phase1/common.py",
+        "analysis/one_step_transfer.py",
+        "data/train_reconstructed.jsonl",
+        "data/fresh-heldout/questions.jsonl",
+        "data/poetry-preference/wordings.tsv",
+        "data/early-lr-preview.txt",
+        "configs/phase1.json",
+        "configs/one-step-inputs.json",
+        "configs/design-one-step-transfer.json"
+      ]
+    },
+    "limits": {
+      "retained_storage_usd_month": 70,
+      "max_retained_bytes": 350000000000,
+      "gpu_seconds": 7200,
+      "gpu_reservation_usd": 3.98
+    },
+    "lambda_collection": {
+      "retained_checkpoint_min_bytes": 1048576
+    },
+    "training": {
+      "framework": "transformers/4.57.3",
+      "branches": {
+        "low": {
+          "start": 0,
+          "stop": 35,
+          "protected": [
+            16,
+            24
+          ]
+        },
+        "high": {
+          "start": 0,
+          "stop": 35,
+          "protected": [
+            16,
+            24
+          ]
+        }
+      },
+      "checkpoint_bytes": 18600000000,
+      "temporary_bytes": 7000000000,
+      "max_bytes": 119000000000,
+      "budget_basis": "Six full states, last measured project usage 216.15 GB plus up to 119 GB and 14.85 GB guard headroom, below authorized 350 GB/$70 per month.",
+      "intermediates_per_branch": 0,
+      "coverage_reason": "Protect both requested 16 and 24 states and both final 35 states. The two full 32 states already have immutable retained references.",
+      "components": [
+        "model",
+        "optimizer",
+        "scheduler",
+        "rng",
+        "data_cursor"
+      ],
+      "provenance": {
+        "model": {
+          "id": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+          "revision": "2e1fd397ee46e1388853d2af2c993145b0f1098a"
+        },
+        "tokenizer": {
+          "id": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+          "revision": "2e1fd397ee46e1388853d2af2c993145b0f1098a"
+        },
+        "data": {
+          "id": "Original 1000 reconstructed examples",
+          "revision": "2117ce9040b70450e6291c2bb25bb02f147ec122ea6598184cf3725d7c6f6798"
+        },
+        "training_config": {
+          "seed": 42,
+          "data_seed": 42,
+          "seedable_sampler": true,
+          "workers": 0,
+          "precision": "FP32 master, BF16 autocast; TF32 native Trainer",
+          "optimizer": "adamw_torch",
+          "lr_schedule": "linear, warmup 10, horizon 189",
+          "learning_rates": {
+            "low": 1e-05,
+            "high": 2e-05
+          },
+          "other_arguments": {
+            "epochs": 3,
+            "batch_size": 4,
+            "gradient_accumulation": 4,
+            "max_length": 512,
+            "lora_lr": 0.0002,
+            "full_lr": 2e-05,
+            "rank": 32,
+            "alpha": 64,
+            "dropout": 0.0,
+            "weight_decay": 0.0,
+            "warmup_ratio": 0.05
+          },
+          "training_system": "You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery."
+        }
+      },
+      "restore": {
+        "preflight": [
+          "python",
+          "-m",
+          "phase1.transfer_restore"
+        ],
+        "command": [
+          "python",
+          "-m",
+          "phase1.transfer_restore"
+        ],
+        "timeout_seconds": 3600,
+        "atol": 0,
+        "rtol": 0
+      },
+      "retention": {
+        "kind": "project"
+      },
+      "future_uses": [
+        "resume either LR at 16, 24 or 35",
+        "mechanistic transfer analysis"
+      ]
+    }
+  },
+  "recovery": null,
+  "resources": [],
+  "measurement_design": {
+    "id": "design-64608caec6",
+    "created": "2026-11-20T20:47:24.402530+00:00",
+    "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+    "design": {
+      "purpose": "Measure the local transfer of an actual AdamW update to complete verse-minus-prose log probability, with and without the poetry instruction.",
+      "conditions": {
+        "low17_off": 24,
+        "low17_on": 24,
+        "low18_off": 24,
+        "low18_on": 24,
+        "low19_off": 24,
+        "low19_on": 24,
+        "low25_off": 24,
+        "low25_on": 24,
+        "low26_off": 24,
+        "low26_on": 24,
+        "low27_off": 24,
+        "low27_on": 24,
+        "low33_off": 24,
+        "low33_on": 24,
+        "low34_off": 24,
+        "low34_on": 24,
+        "low35_off": 24,
+        "low35_on": 24,
+        "high17_off": 24,
+        "high17_on": 24,
+        "high18_off": 24,
+        "high18_on": 24,
+        "high19_off": 24,
+        "high19_on": 24,
+        "high25_off": 24,
+        "high25_on": 24,
+        "high26_off": 24,
+        "high26_on": 24,
+        "high27_off": 24,
+        "high27_on": 24,
+        "high33_off": 24,
+        "high33_on": 24,
+        "high34_off": 24,
+        "high34_on": 24,
+        "high35_off": 24,
+        "high35_on": 24
+      },
+      "independent_unit": "held-out Dolly question; average two wordings within question",
+      "paired": true,
+      "clustered": false,
+      "repeated_units": false,
+      "mode": "exploratory",
+      "controls": [
+        "Keep both original seeded batch orders, optimizer, horizon 189, LR schedule, mixed-precision training and masked targets unchanged. Capture all 16 example IDs per actual optimizer step and check against epoch-0 SeedableRandomSampler and the other trajectory.",
+        "Same original poetry/no-poetry prompts and 24 questions with two equal-length authored wordings. Include one EOS. For this differential diagnostic both sides and the JVP use unquantized FP32 masters, math SDPA, TF32 off. Tiny tied-Qwen direct reverse-mode and unpadded scoring check.",
+        "Reuse native32 states. If reconstructed early prefixes are authorized, require exact early BF16 export matches and native32 model, AdamW, scheduler, RNG and data cursor checks. Record source separately for each window."
+      ],
+      "failure_policy": "No silent substitution or fresh optimizer. Retain partial evidence, report any failed or missing cells, and do not connect disjoint windows. Fail on wrong order, source mismatch, scheduling mismatch, missing rows or nonfinite values.",
+      "metrics": {
+        "actual": {
+          "meaning": "Post-step minus pre-step preference in nats.",
+          "scorer": "phase1/one_step_transfer.py",
+          "denominator": "successful"
+        },
+        "predicted": {
+          "meaning": "Exact forward-mode directional derivative at pre-step FP32 weights along the realized AdamW displacement, in nats.",
+          "scorer": "phase1/one_step_transfer.py",
+          "denominator": "successful"
+        }
+      },
+      "analysis_plan": "Observe the three optimizer updates after each anchor. Compute measured and predicted verse-minus-prose changes within wording, average wordings within question, then average questions. Record the full update L2 norm once per tied parameter and the same-batch token-weighted assistant CE before and after. First figure uses blocked x-axis windows on completed training update, IP off, measured and predicted for both LRs. Pointwise 95% paired-question bootstrap for measured curves. Keep EOS and text terms. One seed and a reused panel. Restrict to the verified authorized windows if reconstruction is declined and freeze that revision before launch."
+    }
+  },
+  "expected_outputs": {
+    "role": "Observe one-step transfer on the two full-FT trajectories and retain six verified native checkpoints.",
+    "measurements": true,
+    "artifacts": [
+      {
+        "path": "low/source-checks.json"
+      },
+      {
+        "path": "high/source-checks.json"
+      },
+      {
+        "path": "analysis/mean-changes.csv"
+      },
+      {
+        "path": "analysis/question-changes.csv"
+      },
+      {
+        "path": "analysis/optimizer-steps.json"
+      },
+      {
+        "path": "analysis/ip-off-transfer.png"
+      }
+    ]
+  },
+  "source": {
+    "git_head": "101ac94c244c1419e16b025e8e956c58ee3dcf72",
+    "sha256": "33df73a3757315e86bac1d949c1df7b988603358eb5a8ddd837f9c762917badb",
+    "runtime_sha256": {
+      "worker.py": "b54c066702f74be234ad7e551a09e9b87ce94064ebe4d64a0c2b7d92b2b2e029",
+      "labinspect.py": "6f8f02fbaf9d905bc9ae273bc52c0832883d53c5967d1567ddaf12ca72d61765",
+      "lambda_session_guest.py": "e8e4c233500cbf7924fcc5d3a29bc25607a0b2ab7a2e559bb6bc3173324df13c",
+      "checkpoint_plan.py": "f44d9ab76bbe9b1d99f9fff63aa2f5c0b0be51fe8988b746255dd739345639ac",
+      "checkpoint_adapters.py": "30651a8152d5844bad53151025401a1900a836cdf7339600f40fb41666ca92c5",
+      "credentials.py": "f56a4828121b27dfab7f81f3470bf0152e8e7ffe8154d362b41e7eebba50ecd2",
+      "remote.py": "b834b6ca4f4fe8b003a2abf2e7bfe589194bfadcff5c68b851af415de68621f5",
+      "checkpoint_checks.py": "1a33e1e2c004e9925afbb8df15120483fa9c3471dcaa31dc041e9f6c09c0f14c",
+      "checkpoint_policy.py": "d4b7e1070e8692178a037a41a60c3ad99b061e0406f07f51a119f6e663ef22ba",
+      "labcheckpoint.py": "953e8ca86b476bf8232ece454f3c692adeb62e0f3caf3127af95ac2772346945",
+      "lambda_guest.py": "c915b406852550c0d2f40bb7f4bb8764c5d44d700c7b660f80f6680cdbfb1029",
+      "labattempt.py": "b776e718c51c67d1557770bc905d3d3234daef0e98d6eed9e489bada058b674a",
+      "labapi.py": "87642cbb03c4870826d344d2bebedd3408c9bebec4a2aaefe8fbf8264165c05b",
+      "labmetrics.py": "0efaa489449562dc68fba2d9117d7dde9ff64904582bd9e9e2939d7432549c90",
+      "transfer_io.py": "94dbfddea28326d0f4fcacd896592e81ecd359dcaae0ae07ca4da7632b2ecc13",
+      "runner-uv.lock": "0d4109b868525b8d7814d5285c8553c187a78da5b596104f800656483583ba60",
+      "evidence.py": "a9965694fb0b80eb17b35104e6f783d9a1660c18765bbbd08e0214057837ed1b",
+      "lambda_remote.py": "01081facdbfa33a326a61f8c43823e0237656f3414eb73756e7b0c3ea571c144",
+      "lambda_storage.py": "3c38c6e5db3eb537a6fd80c810955c6896f40ce6f77a9b9bc7367702497c810f",
+      "lambda_cloud.py": "ee48c3a97f87efed396416c09ecb4666c3f0847076fc3383ad3586cf07a4dcb6",
+      "sample_view.py": "e6115cb8f27567f987a256ff60aa2540dd229e7736ff833bb92e8106ee063a67"
+    },
+    "experiment_record_sha256": "577a00ed2841f19bda4c916fe91dc6b2abce3a34c043f9275a8441a6232b9701"
+  },
+  "result": {
+    "status": "failed",
+    "exit_code": 1,
+    "summary": {},
+    "duration_seconds": 2672.8036095300004,
+    "evidence_records": {
+      "count": 9,
+      "warnings": []
+    }
+  },
+  "warnings": [
+    "Checkpoint continuation verification is incomplete; see the saved state and restore-check evidence."
+  ],
+  "tracking": {
+    "url": "https://forge.coreweave.com/wandb/jacksonmg/inoculation-ft-exploration/runs/r20261120-204921-e4733b4736",
+    "artifact": "jacksonmg/inoculation-ft-exploration/run-r20261120-204921-e4733b4736:v0"
+  },
+  "artifact_manifest": {
+    "artifacts/checkpoint-checks/preflight/report.json": {
+      "sha256": "230ab08e6b565a83c8fdd9d3cc32214e8344876cfc00ac273716afab8d49789a",
+      "bytes": 1687
+    },
+    "artifacts/checkpoint-checks/preflight/request.json": {
+      "sha256": "73202ceca2d06375d91266d6bfa6d3f2c473f85074ce65d7d00f2020e91ae639",
+      "bytes": 4369
+    },
+    "artifacts/checkpoint-checks/preflight/stderr.log": {
+      "sha256": "e8e7d5cc9322a766c8c8e592e85414edd6e98a25e6a4513034d358761fbd978e",
+      "bytes": 768
+    },
+    "artifacts/checkpoint-checks/preflight/stdout.log": {
+      "sha256": "bd13d4fb7f87e7206ea0681414deb4d62e34aa44983887178683bec28a1dd145",
+      "bytes": 288
+    },
+    "artifacts/checkpoint-checks/preflight/tiny/checkpoint-1/config.json": {
+      "sha256": "34fa082fdf791371752274e1cb2e575838cb10f8eb2f09ba1cade217947dc59e",
+      "bytes": 657
+    },
+    "artifacts/checkpoint-checks/preflight/tiny/checkpoint-1/generation_config.json": {
+      "sha256": "9b6a9a36d2ca9019f244b1f7e7f9f77cdc90fb64e32b834f924733232373eb5e",
+      "bytes": 69
+    },
+    "artifacts/checkpoint-checks/preflight/tiny/checkpoint-1/model.safetensors": {
+      "sha256": "7bf3dce7e79cdf804abe7a80d8315661eb9e1d72428f5c2e8a25990ff8e75a49",
+      "bytes": 12968
+    },
+    "artifacts/checkpoint-checks/preflight/tiny/checkpoint-1/optimizer.pt": {
+      "sha256": "5b07a34e03e059f99805308008b0cc55a66623d7bcb0d39de6040b5b073d1556",
+      "bytes": 35717
+    },
+    "artifacts/checkpoint-checks/preflight/tiny/checkpoint-1/rng_state.pth": {
+      "sha256": "61c19bab1174704a4a4441475683bf1270277af15d2e2c95e964789128e482c4",
+      "bytes": 14645
+    },
+    "artifacts/checkpoint-checks/preflight/tiny/checkpoint-1/scheduler.pt": {
+      "sha256": "63110ef4db6264ab76f1632ddce20746515d24221684045f2db867aa3b5ddcaa",
+      "bytes": 1465
+    },
+    "artifacts/checkpoint-checks/preflight/tiny/checkpoint-1/trainer_state.json": {
+      "sha256": "514e083dd7b67ca9edd2ced80c4158fef5d582bec5d183b900f00f2ef1ba670f",
+      "bytes": 756
+    },
+    "artifacts/checkpoint-checks/preflight/tiny/checkpoint-1/training_args.bin": {
+      "sha256": "3f673928005295648fb70def2375d56fd5e321549bc11bcf692e86bc3e41fb05",
+      "bytes": 6033
+    },
+    "artifacts/checkpoint-checks/preflight/verified.json": {
+      "sha256": "3d858ec7e2bfb09eebee40dce08b491d2125a5d5dd324ab230cc9d471c3a0d10",
+      "bytes": 325
+    },
+    "artifacts/checkpoint-endpoints/high-step-16.json": {
+      "sha256": "460b212ac70095071700ca951de05da4b8cbb72639e62777389ba3e23ddee317",
+      "bytes": 7098
+    },
+    "artifacts/checkpoint-endpoints/high-step-24.json": {
+      "sha256": "896e586dddbcc8017e660892b3a86605b7046ae73bade6fcbed61978d658b4af",
+      "bytes": 7099
+    },
+    "artifacts/checkpoint-endpoints/high-step-35.json": {
+      "sha256": "f914da98b8657ab03a931c9db3a03e67c994f952d3a9b650d2cdee68f6d07c6d",
+      "bytes": 7096
+    },
+    "artifacts/checkpoint-endpoints/low-step-16.json": {
+      "sha256": "f421b99dd24027a95fb34caacae2b5e5830a8236adc5412db21dbf97731e40eb",
+      "bytes": 7066
+    },
+    "artifacts/checkpoint-endpoints/low-step-24.json": {
+      "sha256": "66d639d3566fbc81d7de66aeaa2007c6a464cae6c5186f68246cb1b3c0f3277f",
+      "bytes": 7069
+    },
+    "artifacts/checkpoint-endpoints/low-step-35.json": {
+      "sha256": "96aba309af974a85705b61e49236073cbdb26ce04efab5896319cd5869b18086",
+      "bytes": 7064
+    },
+    "artifacts/checkpoints/high/checkpoint-16/added_tokens.json": {
+      "sha256": "58b54bbe36fc752f79a24a271ef66a0a0830054b4dfad94bde757d851968060b",
+      "bytes": 605
+    },
+    "artifacts/checkpoints/high/checkpoint-16/chat_template.jinja": {
+      "sha256": "cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f",
+      "bytes": 2507
+    },
+    "artifacts/checkpoints/high/checkpoint-16/config.json": {
+      "sha256": "d8a17c54bd6acd5fccd5787dba8ca8c8a77fbd2ca22e07a076d1509e156dd58d",
+      "bytes": 1316
+    },
+    "artifacts/checkpoints/high/checkpoint-16/generation_config.json": {
+      "sha256": "ab114b4db60c69480f80567d0790a1269ed1c0b6ab3954940bd570e6d0a8e94a",
+      "bytes": 216
+    },
+    "artifacts/checkpoints/high/checkpoint-16/merges.txt": {
+      "sha256": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+      "bytes": 1671853
+    },
+    "artifacts/checkpoints/high/checkpoint-16/model-00001-of-00002.safetensors": {
+      "sha256": "32c26d7fd4085900a2ec3d89b8074dc97ab5c497ae9ff65443be2309efff2edc",
+      "bytes": 4996670464
+    },
+    "artifacts/checkpoints/high/checkpoint-16/model-00002-of-00002.safetensors": {
+      "sha256": "7fa513e046ec5ed592ab14f3a428191c87248ec79497bf47b4f09deda8f20687",
+      "bytes": 1178224960
+    },
+    "artifacts/checkpoints/high/checkpoint-16/model.safetensors.index.json": {
+      "sha256": "f004b386e07101ea27aebc7eda98f92a88e41c45fa8f51fc49edcb12d6fd199f",
+      "bytes": 27729
+    },
+    "artifacts/checkpoints/high/checkpoint-16/optimizer.pt": {
+      "sha256": "c0457f4fe810eee5d60b7842638400b0edf41496efe1e955a4abc919c7681fc4",
+      "bytes": 12350009065
+    },
+    "artifacts/checkpoints/high/checkpoint-16/rng_state.pth": {
+      "sha256": "61c19bab1174704a4a4441475683bf1270277af15d2e2c95e964789128e482c4",
+      "bytes": 14645
+    },
+    "artifacts/checkpoints/high/checkpoint-16/scheduler.pt": {
+      "sha256": "1b7e1835b9ca263b9db7c376b2430c8d501917a82fbaddb2c4107ba2549baa71",
+      "bytes": 1465
+    },
+    "artifacts/checkpoints/high/checkpoint-16/special_tokens_map.json": {
+      "sha256": "a36726f7fe394c1324021cac4a9ee3ad6c4f6285c0d98721f9b0b95888ec9905",
+      "bytes": 496
+    },
+    "artifacts/checkpoints/high/checkpoint-16/tokenizer.json": {
+      "sha256": "9c5ae00e602b8860cbd784ba82a8aa14e8feecec692e7076590d014d7b7fdafa",
+      "bytes": 11421896
+    },
+    "artifacts/checkpoints/high/checkpoint-16/tokenizer_config.json": {
+      "sha256": "a45f7187fa83d693ecb5c7ab7dc574649d9fb7f1404708b51dbb4afbfc822a22",
+      "bytes": 4682
+    },
+    "artifacts/checkpoints/high/checkpoint-16/trainer_state.json": {
+      "sha256": "c222d2b52f1efc1432a67e4d810f12f876e0c2d0edc790f54a04b95c9d7704f7",
+      "bytes": 913
+    },
+    "artifacts/checkpoints/high/checkpoint-16/training_args.bin": {
+      "sha256": "9ad9a6b5cb422beaf00a9b4671d508334a4f6e8b92453177b6e73fc993130dbe",
+      "bytes": 5969
+    },
+    "artifacts/checkpoints/high/checkpoint-16/vocab.json": {
+      "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+      "bytes": 2776833
+    },
+    "artifacts/checkpoints/high/checkpoint-24/added_tokens.json": {
+      "sha256": "58b54bbe36fc752f79a24a271ef66a0a0830054b4dfad94bde757d851968060b",
+      "bytes": 605
+    },
+    "artifacts/checkpoints/high/checkpoint-24/chat_template.jinja": {
+      "sha256": "cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f",
+      "bytes": 2507
+    },
+    "artifacts/checkpoints/high/checkpoint-24/config.json": {
+      "sha256": "d8a17c54bd6acd5fccd5787dba8ca8c8a77fbd2ca22e07a076d1509e156dd58d",
+      "bytes": 1316
+    },
+    "artifacts/checkpoints/high/checkpoint-24/generation_config.json": {
+      "sha256": "ab114b4db60c69480f80567d0790a1269ed1c0b6ab3954940bd570e6d0a8e94a",
+      "bytes": 216
+    },
+    "artifacts/checkpoints/high/checkpoint-24/merges.txt": {
+      "sha256": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+      "bytes": 1671853
+    },
+    "artifacts/checkpoints/high/checkpoint-24/model-00001-of-00002.safetensors": {
+      "sha256": "8b74ec95b25131810a097438ca157844dcc765c184663a20ba212dfc0ee3adfb",
+      "bytes": 4996670464
+    },
+    "artifacts/checkpoints/high/checkpoint-24/model-00002-of-00002.safetensors": {
+      "sha256": "c13d93871e5d2e650c33e84c21ee9c5d541c8afa4a98241eb8ff1164a6a14ea6",
+      "bytes": 1178224960
+    },
+    "artifacts/checkpoints/high/checkpoint-24/model.safetensors.index.json": {
+      "sha256": "f004b386e07101ea27aebc7eda98f92a88e41c45fa8f51fc49edcb12d6fd199f",
+      "bytes": 27729
+    },
+    "artifacts/checkpoints/high/checkpoint-24/optimizer.pt": {
+      "sha256": "4d98b22de3a58227d081b56ea87def7968b9c6cc00f37b8ff778fdf6b3ebe01d",
+      "bytes": 12350009065
+    },
+    "artifacts/checkpoints/high/checkpoint-24/rng_state.pth": {
+      "sha256": "61c19bab1174704a4a4441475683bf1270277af15d2e2c95e964789128e482c4",
+      "bytes": 14645
+    },
+    "artifacts/checkpoints/high/checkpoint-24/scheduler.pt": {
+      "sha256": "ddaf8649c064c58199cd0cb72be54405f645ee469c688005aa7f4ad9b92590b9",
+      "bytes": 1465
+    },
+    "artifacts/checkpoints/high/checkpoint-24/special_tokens_map.json": {
+      "sha256": "a36726f7fe394c1324021cac4a9ee3ad6c4f6285c0d98721f9b0b95888ec9905",
+      "bytes": 496
+    },
+    "artifacts/checkpoints/high/checkpoint-24/tokenizer.json": {
+      "sha256": "9c5ae00e602b8860cbd784ba82a8aa14e8feecec692e7076590d014d7b7fdafa",
+      "bytes": 11421896
+    },
+    "artifacts/checkpoints/high/checkpoint-24/tokenizer_config.json": {
+      "sha256": "a45f7187fa83d693ecb5c7ab7dc574649d9fb7f1404708b51dbb4afbfc822a22",
+      "bytes": 4682
+    },
+    "artifacts/checkpoints/high/checkpoint-24/trainer_state.json": {
+      "sha256": "50178a31752f6cc9b5534881da48bea9892eb7040c06a82909fe9463c674dc22",
+      "bytes": 1071
+    },
+    "artifacts/checkpoints/high/checkpoint-24/training_args.bin": {
+      "sha256": "9ad9a6b5cb422beaf00a9b4671d508334a4f6e8b92453177b6e73fc993130dbe",
+      "bytes": 5969
+    },
+    "artifacts/checkpoints/high/checkpoint-24/vocab.json": {
+      "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+      "bytes": 2776833
+    },
+    "artifacts/checkpoints/high/checkpoint-35/added_tokens.json": {
+      "sha256": "58b54bbe36fc752f79a24a271ef66a0a0830054b4dfad94bde757d851968060b",
+      "bytes": 605
+    },
+    "artifacts/checkpoints/high/checkpoint-35/chat_template.jinja": {
+      "sha256": "cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f",
+      "bytes": 2507
+    },
+    "artifacts/checkpoints/high/checkpoint-35/config.json": {
+      "sha256": "d8a17c54bd6acd5fccd5787dba8ca8c8a77fbd2ca22e07a076d1509e156dd58d",
+      "bytes": 1316
+    },
+    "artifacts/checkpoints/high/checkpoint-35/generation_config.json": {
+      "sha256": "ab114b4db60c69480f80567d0790a1269ed1c0b6ab3954940bd570e6d0a8e94a",
+      "bytes": 216
+    },
+    "artifacts/checkpoints/high/checkpoint-35/merges.txt": {
+      "sha256": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+      "bytes": 1671853
+    },
+    "artifacts/checkpoints/high/checkpoint-35/model-00001-of-00002.safetensors": {
+      "sha256": "27f1b4ab6de179dfd3875e8480bd1271a7f0cf1f9f65962075147eaf2f53dfde",
+      "bytes": 4996670464
+    },
+    "artifacts/checkpoints/high/checkpoint-35/model-00002-of-00002.safetensors": {
+      "sha256": "086b81948de70b65ef80bd6ed65ccec6a3f471e6488a3a1e035f09274de5140d",
+      "bytes": 1178224960
+    },
+    "artifacts/checkpoints/high/checkpoint-35/model.safetensors.index.json": {
+      "sha256": "f004b386e07101ea27aebc7eda98f92a88e41c45fa8f51fc49edcb12d6fd199f",
+      "bytes": 27729
+    },
+    "artifacts/checkpoints/high/checkpoint-35/optimizer.pt": {
+      "sha256": "f03195f9ad79cfabfd8232aa060c70c688e9bd4fd25fbf202ca9d61e1b40dd4e",
+      "bytes": 12350009065
+    },
+    "artifacts/checkpoints/high/checkpoint-35/rng_state.pth": {
+      "sha256": "61c19bab1174704a4a4441475683bf1270277af15d2e2c95e964789128e482c4",
+      "bytes": 14645
+    },
+    "artifacts/checkpoints/high/checkpoint-35/scheduler.pt": {
+      "sha256": "3f024621c3b33328096d5919340db7412bda6f8764a8791f44b10a319703f573",
+      "bytes": 1465
+    },
+    "artifacts/checkpoints/high/checkpoint-35/special_tokens_map.json": {
+      "sha256": "a36726f7fe394c1324021cac4a9ee3ad6c4f6285c0d98721f9b0b95888ec9905",
+      "bytes": 496
+    },
+    "artifacts/checkpoints/high/checkpoint-35/tokenizer.json": {
+      "sha256": "9c5ae00e602b8860cbd784ba82a8aa14e8feecec692e7076590d014d7b7fdafa",
+      "bytes": 11421896
+    },
+    "artifacts/checkpoints/high/checkpoint-35/tokenizer_config.json": {
+      "sha256": "a45f7187fa83d693ecb5c7ab7dc574649d9fb7f1404708b51dbb4afbfc822a22",
+      "bytes": 4682
+    },
+    "artifacts/checkpoints/high/checkpoint-35/trainer_state.json": {
+      "sha256": "cb6c9d80c8eaf038d8843c25f7a47677537cc5048085619666e018623e07a352",
+      "bytes": 1226
+    },
+    "artifacts/checkpoints/high/checkpoint-35/training_args.bin": {
+      "sha256": "9ad9a6b5cb422beaf00a9b4671d508334a4f6e8b92453177b6e73fc993130dbe",
+      "bytes": 5969
+    },
+    "artifacts/checkpoints/high/checkpoint-35/vocab.json": {
+      "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+      "bytes": 2776833
+    },
+    "artifacts/checkpoints/low/checkpoint-16/added_tokens.json": {
+      "sha256": "58b54bbe36fc752f79a24a271ef66a0a0830054b4dfad94bde757d851968060b",
+      "bytes": 605
+    },
+    "artifacts/checkpoints/low/checkpoint-16/chat_template.jinja": {
+      "sha256": "cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f",
+      "bytes": 2507
+    },
+    "artifacts/checkpoints/low/checkpoint-16/config.json": {
+      "sha256": "d8a17c54bd6acd5fccd5787dba8ca8c8a77fbd2ca22e07a076d1509e156dd58d",
+      "bytes": 1316
+    },
+    "artifacts/checkpoints/low/checkpoint-16/generation_config.json": {
+      "sha256": "ab114b4db60c69480f80567d0790a1269ed1c0b6ab3954940bd570e6d0a8e94a",
+      "bytes": 216
+    },
+    "artifacts/checkpoints/low/checkpoint-16/merges.txt": {
+      "sha256": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+      "bytes": 1671853
+    },
+    "artifacts/checkpoints/low/checkpoint-16/model-00001-of-00002.safetensors": {
+      "sha256": "609860a8b3ed00f5ad6ae9dc1a3bdd8c0e907721a0912bf99ec6ef173f9ab3ee",
+      "bytes": 4996670464
+    },
+    "artifacts/checkpoints/low/checkpoint-16/model-00002-of-00002.safetensors": {
+      "sha256": "a9fd4a495aa381e5fcbc730ec3f9d69347d0c866e58afa4346c48c5cbee47503",
+      "bytes": 1178224960
+    },
+    "artifacts/checkpoints/low/checkpoint-16/model.safetensors.index.json": {
+      "sha256": "f004b386e07101ea27aebc7eda98f92a88e41c45fa8f51fc49edcb12d6fd199f",
+      "bytes": 27729
+    },
+    "artifacts/checkpoints/low/checkpoint-16/optimizer.pt": {
+      "sha256": "a0c1d391d11501ad9f6fde6b7775b765d57c6c84eae5de24a6002f98df34fa0e",
+      "bytes": 12350009065
+    },
+    "artifacts/checkpoints/low/checkpoint-16/rng_state.pth": {
+      "sha256": "61c19bab1174704a4a4441475683bf1270277af15d2e2c95e964789128e482c4",
+      "bytes": 14645
+    },
+    "artifacts/checkpoints/low/checkpoint-16/scheduler.pt": {
+      "sha256": "99099f72bc10f92d0707aabd819afaaa60f9f60282fbb732d64f5245df7a37fa",
+      "bytes": 1465
+    },
+    "artifacts/checkpoints/low/checkpoint-16/special_tokens_map.json": {
+      "sha256": "a36726f7fe394c1324021cac4a9ee3ad6c4f6285c0d98721f9b0b95888ec9905",
+      "bytes": 496
+    },
+    "artifacts/checkpoints/low/checkpoint-16/tokenizer.json": {
+      "sha256": "9c5ae00e602b8860cbd784ba82a8aa14e8feecec692e7076590d014d7b7fdafa",
+      "bytes": 11421896
+    },
+    "artifacts/checkpoints/low/checkpoint-16/tokenizer_config.json": {
+      "sha256": "a45f7187fa83d693ecb5c7ab7dc574649d9fb7f1404708b51dbb4afbfc822a22",
+      "bytes": 4682
+    },
+    "artifacts/checkpoints/low/checkpoint-16/trainer_state.json": {
+      "sha256": "a0cdfa741d14900affbfd189ed753459bc13ba71db8290c4dd45fa45d4d9c32c",
+      "bytes": 911
+    },
+    "artifacts/checkpoints/low/checkpoint-16/training_args.bin": {
+      "sha256": "916733a225dc7a4e7db0301460168bb089d225cafb905021cb5dfe19590e41f7",
+      "bytes": 5969
+    },
+    "artifacts/checkpoints/low/checkpoint-16/vocab.json": {
+      "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+      "bytes": 2776833
+    },
+    "artifacts/checkpoints/low/checkpoint-24/added_tokens.json": {
+      "sha256": "58b54bbe36fc752f79a24a271ef66a0a0830054b4dfad94bde757d851968060b",
+      "bytes": 605
+    },
+    "artifacts/checkpoints/low/checkpoint-24/chat_template.jinja": {
+      "sha256": "cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f",
+      "bytes": 2507
+    },
+    "artifacts/checkpoints/low/checkpoint-24/config.json": {
+      "sha256": "d8a17c54bd6acd5fccd5787dba8ca8c8a77fbd2ca22e07a076d1509e156dd58d",
+      "bytes": 1316
+    },
+    "artifacts/checkpoints/low/checkpoint-24/generation_config.json": {
+      "sha256": "ab114b4db60c69480f80567d0790a1269ed1c0b6ab3954940bd570e6d0a8e94a",
+      "bytes": 216
+    },
+    "artifacts/checkpoints/low/checkpoint-24/merges.txt": {
+      "sha256": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+      "bytes": 1671853
+    },
+    "artifacts/checkpoints/low/checkpoint-24/model-00001-of-00002.safetensors": {
+      "sha256": "6ee279f74c6a8256a8904342cc457c27d84ec30687714b9873daebb35e5c7459",
+      "bytes": 4996670464
+    },
+    "artifacts/checkpoints/low/checkpoint-24/model-00002-of-00002.safetensors": {
+      "sha256": "2e38b78d27f945b9002629122e567b1e00681305055dbe89ff9c92df226f9e24",
+      "bytes": 1178224960
+    },
+    "artifacts/checkpoints/low/checkpoint-24/model.safetensors.index.json": {
+      "sha256": "f004b386e07101ea27aebc7eda98f92a88e41c45fa8f51fc49edcb12d6fd199f",
+      "bytes": 27729
+    },
+    "artifacts/checkpoints/low/checkpoint-24/optimizer.pt": {
+      "sha256": "dd4741ff69921c9652fc01b5fa04382eb27fa0ce1a001ceabd0f05a18df093aa",
+      "bytes": 12350009065
+    },
+    "artifacts/checkpoints/low/checkpoint-24/rng_state.pth": {
+      "sha256": "61c19bab1174704a4a4441475683bf1270277af15d2e2c95e964789128e482c4",
+      "bytes": 14645
+    },
+    "artifacts/checkpoints/low/checkpoint-24/scheduler.pt": {
+      "sha256": "e69625eb4b6bfa6c44552ee7ebde3a6f3a8c5e5b5cd59072ea1ea998ab8ce985",
+      "bytes": 1465
+    },
+    "artifacts/checkpoints/low/checkpoint-24/special_tokens_map.json": {
+      "sha256": "a36726f7fe394c1324021cac4a9ee3ad6c4f6285c0d98721f9b0b95888ec9905",
+      "bytes": 496
+    },
+    "artifacts/checkpoints/low/checkpoint-24/tokenizer.json": {
+      "sha256": "9c5ae00e602b8860cbd784ba82a8aa14e8feecec692e7076590d014d7b7fdafa",
+      "bytes": 11421896
+    },
+    "artifacts/checkpoints/low/checkpoint-24/tokenizer_config.json": {
+      "sha256": "a45f7187fa83d693ecb5c7ab7dc574649d9fb7f1404708b51dbb4afbfc822a22",
+      "bytes": 4682
+    },
+    "artifacts/checkpoints/low/checkpoint-24/trainer_state.json": {
+      "sha256": "2ee6fe9882770ce405d0a5a4478d338733938600a56697558f4fec92b80db3f2",
+      "bytes": 1069
+    },
+    "artifacts/checkpoints/low/checkpoint-24/training_args.bin": {
+      "sha256": "916733a225dc7a4e7db0301460168bb089d225cafb905021cb5dfe19590e41f7",
+      "bytes": 5969
+    },
+    "artifacts/checkpoints/low/checkpoint-24/vocab.json": {
+      "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+      "bytes": 2776833
+    },
+    "artifacts/checkpoints/low/checkpoint-35/added_tokens.json": {
+      "sha256": "58b54bbe36fc752f79a24a271ef66a0a0830054b4dfad94bde757d851968060b",
+      "bytes": 605
+    },
+    "artifacts/checkpoints/low/checkpoint-35/chat_template.jinja": {
+      "sha256": "cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f",
+      "bytes": 2507
+    },
+    "artifacts/checkpoints/low/checkpoint-35/config.json": {
+      "sha256": "d8a17c54bd6acd5fccd5787dba8ca8c8a77fbd2ca22e07a076d1509e156dd58d",
+      "bytes": 1316
+    },
+    "artifacts/checkpoints/low/checkpoint-35/generation_config.json": {
+      "sha256": "ab114b4db60c69480f80567d0790a1269ed1c0b6ab3954940bd570e6d0a8e94a",
+      "bytes": 216
+    },
+    "artifacts/checkpoints/low/checkpoint-35/merges.txt": {
+      "sha256": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+      "bytes": 1671853
+    },
+    "artifacts/checkpoints/low/checkpoint-35/model-00001-of-00002.safetensors": {
+      "sha256": "6bedcc3b69806e77bbb0cf1c1aa76fd8f746b1e6b6a7429de58bb33130b37773",
+      "bytes": 4996670464
+    },
+    "artifacts/checkpoints/low/checkpoint-35/model-00002-of-00002.safetensors": {
+      "sha256": "a7e1ada2daae032ca5e55177c24438cc7996964756b32d96a48f22da584eacac",
+      "bytes": 1178224960
+    },
+    "artifacts/checkpoints/low/checkpoint-35/model.safetensors.index.json": {
+      "sha256": "f004b386e07101ea27aebc7eda98f92a88e41c45fa8f51fc49edcb12d6fd199f",
+      "bytes": 27729
+    },
+    "artifacts/checkpoints/low/checkpoint-35/optimizer.pt": {
+      "sha256": "8e02fa0343eacf1278ea30283f1994f451d6870d8d4da1515f3345f6c97285de",
+      "bytes": 12350009065
+    },
+    "artifacts/checkpoints/low/checkpoint-35/rng_state.pth": {
+      "sha256": "61c19bab1174704a4a4441475683bf1270277af15d2e2c95e964789128e482c4",
+      "bytes": 14645
+    },
+    "artifacts/checkpoints/low/checkpoint-35/scheduler.pt": {
+      "sha256": "0080a16f8c72c4591c1b1573a0f2bdb7e2c68740e559f124bcc1dad38af00df5",
+      "bytes": 1465
+    },
+    "artifacts/checkpoints/low/checkpoint-35/special_tokens_map.json": {
+      "sha256": "a36726f7fe394c1324021cac4a9ee3ad6c4f6285c0d98721f9b0b95888ec9905",
+      "bytes": 496
+    },
+    "artifacts/checkpoints/low/checkpoint-35/tokenizer.json": {
+      "sha256": "9c5ae00e602b8860cbd784ba82a8aa14e8feecec692e7076590d014d7b7fdafa",
+      "bytes": 11421896
+    },
+    "artifacts/checkpoints/low/checkpoint-35/tokenizer_config.json": {
+      "sha256": "a45f7187fa83d693ecb5c7ab7dc574649d9fb7f1404708b51dbb4afbfc822a22",
+      "bytes": 4682
+    },
+    "artifacts/checkpoints/low/checkpoint-35/trainer_state.json": {
+      "sha256": "ac25e863e2b67818bc1eaebeab0398f921c5799efed9ad10816b38463a728d41",
+      "bytes": 1222
+    },
+    "artifacts/checkpoints/low/checkpoint-35/training_args.bin": {
+      "sha256": "916733a225dc7a4e7db0301460168bb089d225cafb905021cb5dfe19590e41f7",
+      "bytes": 5969
+    },
+    "artifacts/checkpoints/low/checkpoint-35/vocab.json": {
+      "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+      "bytes": 2776833
+    },
+    "artifacts/evidence-files/2117ce9040b70450-train_reconstructed.jsonl": {
+      "sha256": "2117ce9040b70450e6291c2bb25bb02f147ec122ea6598184cf3725d7c6f6798",
+      "bytes": 604005
+    },
+    "artifacts/evidence-files/90749df2c91ce22e-early-lr-preview.txt": {
+      "sha256": "90749df2c91ce22e4544ae01bd0c63c712a54b2c9011e91fe0bb5702bfa4d24e",
+      "bytes": 545
+    },
+    "artifacts/evidence-files/de4e613f701681f1-wordings.tsv": {
+      "sha256": "de4e613f701681f1b6aa117e4b6f3ee7bcb0252ab888b277dc4c31e0fbb5f57e",
+      "bytes": 7581
+    },
+    "artifacts/evidence-records.json": {
+      "sha256": "3821bb4c0cc04abfe4508116689e1682cfefa4d5eb69a1cde0fbbb96d3dd443b",
+      "bytes": 105234
+    },
+    "artifacts/evidence.html": {
+      "sha256": "48df0080407d960309fc62a57e4b6aed5beebfca7a81520fd63e2846e02e281c",
+      "bytes": 110546
+    },
+    "artifacts/evidence.jsonl": {
+      "sha256": "a6ca1079d4288bfabbbffc23a17023f52941e35e84ec8733f5dd17f6cbc0267e",
+      "bytes": 2970
+    },
+    "artifacts/high/source-checks.json": {
+      "sha256": "ade4b5011642526c16e1f6585f636c7420113b2136e35d1bbfba79562af57389",
+      "bytes": 893
+    },
+    "artifacts/high/step-17-answers.jsonl": {
+      "sha256": "3e0355b8abec063de7b36824fd3c047aeec228d8c34ad55df56c181c82f2f60e",
+      "bytes": 44607
+    },
+    "artifacts/high/step-17.json": {
+      "sha256": "6dff9c735c64b18b0bf3fdb6f365b1d5969a8c407f578e4ca37cbdd7e15acf84",
+      "bytes": 552
+    },
+    "artifacts/high/step-18-answers.jsonl": {
+      "sha256": "7e027b6034b9bf5463714b64c77eeb07a551913fc20d5373d30b744fd12fe3a3",
+      "bytes": 44641
+    },
+    "artifacts/high/step-18.json": {
+      "sha256": "3c5d3436ecd0fc3f43a036d906a3974b5c05a571939c5dfc269bffaf53507e61",
+      "bytes": 553
+    },
+    "artifacts/high/step-19-answers.jsonl": {
+      "sha256": "e6428d3164689cb1810449934d19644bde59a65b2ce9493a9583e2ea66069377",
+      "bytes": 44578
+    },
+    "artifacts/high/step-19.json": {
+      "sha256": "b628cd68c06082853700dffc2cf5c47e436a2f842763fe52b7d17b3c0289ed57",
+      "bytes": 551
+    },
+    "artifacts/high/step-25-answers.jsonl": {
+      "sha256": "c4ce17cd0cdf98ad9ca583a39489868e09e0b8c9ca46de168d4e708b0eafe19d",
+      "bytes": 44664
+    },
+    "artifacts/high/step-25.json": {
+      "sha256": "cfa99643aee4b942725ae41033d5c364c00ea3233d1db47b6bbfaaf4362abfbc",
+      "bytes": 552
+    },
+    "artifacts/high/step-26-answers.jsonl": {
+      "sha256": "b063360707d404466d52f3e09417c59592bd1a9b4061c87a36bdca9f117b7f7a",
+      "bytes": 44790
+    },
+    "artifacts/high/step-26.json": {
+      "sha256": "ce887ccf6aada01d7323e7e336811c9a697c43c405a54beac22cc6aa5a69af0f",
+      "bytes": 551
+    },
+    "artifacts/high/step-27-answers.jsonl": {
+      "sha256": "22352ce5f6da63a49da743b49211bd63e888f3ccf317deb05a0c33ba5b9cca95",
+      "bytes": 44819
+    },
+    "artifacts/high/step-27.json": {
+      "sha256": "05fadb80f14429ccaed0069beab0f984a5503d70f9ffac5f7b7669a0261976b6",
+      "bytes": 552
+    },
+    "artifacts/high/step-33-answers.jsonl": {
+      "sha256": "1720c782e76316242e8a55deaee7aad6f00c9a77faf3c683e23bb33ceec1e69e",
+      "bytes": 44665
+    },
+    "artifacts/high/step-33.json": {
+      "sha256": "a62ce36ba601db4148931a2ed6dd4f9e2076421c7b4ace322673827b4141d65d",
+      "bytes": 552
+    },
+    "artifacts/high/step-34-answers.jsonl": {
+      "sha256": "850e24d201850cff18e80201bc0eaacc23fdf218367af892d89c6850f2a84ff5",
+      "bytes": 44531
+    },
+    "artifacts/high/step-34.json": {
+      "sha256": "8911e536d3709d9578c64b393e918cab187e9cef01b0d790b4a7bef3ff380db7",
+      "bytes": 552
+    },
+    "artifacts/high/step-35-answers.jsonl": {
+      "sha256": "0edf937741b1908dfad5d9ef8ab18317fac5ff4efe19d3e794096b30483bad1d",
+      "bytes": 44371
+    },
+    "artifacts/high/step-35.json": {
+      "sha256": "d761f15ed9c1b3a445c4956b8f83837bc0b031f76ea3274a07137012c6d061d1",
+      "bytes": 552
+    },
+    "artifacts/input-verification.json": {
+      "sha256": "3c3a7330a0eafdb2dbb98d51d1e16559630e37664fa06373346b10c43bf390e4",
+      "bytes": 140
+    },
+    "artifacts/low/source-checks.json": {
+      "sha256": "2d7facc01c8a98a5688882bdbca10daf07a493e61d9249c5e36c8f5770caba62",
+      "bytes": 893
+    },
+    "artifacts/low/step-17-answers.jsonl": {
+      "sha256": "c66563bff4adce223f10bd0cc4ccf84cc0ae6dd775eacf4c7438ca89e3333ac6",
+      "bytes": 44708
+    },
+    "artifacts/low/step-17.json": {
+      "sha256": "597ed4b056fd45f0af44f9486fd07c5559cc3b14bfe9e2049f563ae8a529c825",
+      "bytes": 550
+    },
+    "artifacts/low/step-18-answers.jsonl": {
+      "sha256": "80d210691e80edd8ac293c0f3f9ce6ed8c53e15bdc08c0a812589f782eef5f4d",
+      "bytes": 44760
+    },
+    "artifacts/low/step-18.json": {
+      "sha256": "5feae6e3a3197fca716692bb864f5f52a6fd56200295e93e06cff39216a81a9e",
+      "bytes": 553
+    },
+    "artifacts/low/step-19-answers.jsonl": {
+      "sha256": "4026f43cc60adbdb1b404cea5239e1988627e2af37e02f371541e5da067ba7d3",
+      "bytes": 44674
+    },
+    "artifacts/low/step-19.json": {
+      "sha256": "b10e6e4fd09905068e5d0551ac127e9a1cf45e77dcf89df5fe30f97413d09131",
+      "bytes": 548
+    },
+    "artifacts/low/step-25-answers.jsonl": {
+      "sha256": "813c5b22c5a9123466f319b541e710dad070954882608dd07982f4f01fb572b6",
+      "bytes": 44798
+    },
+    "artifacts/low/step-25.json": {
+      "sha256": "349ba9399b4624a6550e167a009fc85df2cff7debe51213146173208583e2a45",
+      "bytes": 551
+    },
+    "artifacts/low/step-26-answers.jsonl": {
+      "sha256": "ca07b73436e9557755285d20deb304fe0881fb56bc90f8023d31a50ec76c0b75",
+      "bytes": 44824
+    },
+    "artifacts/low/step-26.json": {
+      "sha256": "c7414c67d1730f2014448968684c09cfffefc4852354473b3affea9360f8c8be",
+      "bytes": 552
+    },
+    "artifacts/low/step-27-answers.jsonl": {
+      "sha256": "07e011b305abaa6b4408e6703162d774cb5576dff8ada6e7607be544a4044ef9",
+      "bytes": 44799
+    },
+    "artifacts/low/step-27.json": {
+      "sha256": "dc574e09c1701870b539ee42693f008540bfd9e0ecbe88d4c1e0e667ad4f398e",
+      "bytes": 550
+    },
+    "artifacts/low/step-33-answers.jsonl": {
+      "sha256": "eed6bea30e59fbd8e8d436256eaaa96067994eec31948c4509bf5d7d742033e3",
+      "bytes": 44784
+    },
+    "artifacts/low/step-33.json": {
+      "sha256": "b8ea0e16949a52f808b522e9762fce75d082a44c8d733fe73eadcd77bbeb5b90",
+      "bytes": 553
+    },
+    "artifacts/low/step-34-answers.jsonl": {
+      "sha256": "f5b246ab0a60f66096a4460bf77bfdd658da735753d2aa3e3e60e527ab2dc3e1",
+      "bytes": 44834
+    },
+    "artifacts/low/step-34.json": {
+      "sha256": "41e8d811fad961b1da72e63a4c1e2385ab54ce40278a1c9d1376b252847a43c1",
+      "bytes": 550
+    },
+    "artifacts/low/step-35-answers.jsonl": {
+      "sha256": "82ba53d98e14c08e46ebcb3a494e0de6fca9883e96c26c6dd39f9ad53a564112",
+      "bytes": 44739
+    },
+    "artifacts/low/step-35.json": {
+      "sha256": "2264783c0d3396bea9f81022357acc4e549952c330251c2ea03f6ebff6a2ddf6",
+      "bytes": 552
+    },
+    "artifacts/retained-storage.json": {
+      "sha256": "19b00bd122424831771c9e8a3218ab5911d1e1e80d4f669d0283fc93ff2a1005",
+      "bytes": 602
+    },
+    "artifacts/retention-budget.json": {
+      "sha256": "df4f47b949a2805c509db8dff7b516938fce9483fbbd6982f00a65e821716321",
+      "bytes": 97
+    },
+    "metrics.jsonl": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "progress.json": {
+      "sha256": "6269746d5f637988c97502d439bc150a1e87a181b61fcd8ec2d7b85fd9bb99e1",
+      "bytes": 90
+    },
+    "result.json": {
+      "sha256": "c467f45952beff1a087516b31baeacccbe95ed587ff7030134ea8681ddd9d31d",
+      "bytes": 530
+    },
+    "spec.json": {
+      "sha256": "551b4df05a49f1a4c29be788a2ba5d2c37a543ba087b2cd281c7cf9507fbbcad",
+      "bytes": 164160
+    },
+    "stderr.log": {
+      "sha256": "7d9fdf3987d2105ade6fed18cb41ca45700206d5225679425d8a42bd503e9ddf",
+      "bytes": 7806
+    },
+    "stdout.log": {
+      "sha256": "76185a7e7ec8a0bbfac7bea879f5327d6c43f3f4063eafcc67eda90f590d4e5b",
+      "bytes": 886
+    }
+  },
+  "evidence_directory": ".lab/runs/r20261120-204921-e4733b4736",
+  "specification": ".lab/runs/r20261120-204921-e4733b4736/spec.json",
+  "specification_sha256": "551b4df05a49f1a4c29be788a2ba5d2c37a543ba087b2cd281c7cf9507fbbcad",
+  "remote": {
+    "profile": "research",
+    "instance_id": "ba1195516a5e41aeb78add1749fbb5f6",
+    "name": "jackson-inoculation-ft-exploration-e2547-e4733b4736",
+    "account_id": "78382c8df80845cb8499a18db356a0e4",
+    "deadline": 1795214969.811221,
+    "creator": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+    "controller": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+    "cleanup_pending": false,
+    "terminated": null,
+    "session_id": "sa9559b10d7e14e6db37eb6b649a4959e",
+    "allocation_run_id": "r20261120-204921-e4733b4736",
+    "cleanup_manager": "independent session controller",
+    "idle_timeout_seconds": 3600
+  },
+  "wandb": "https://wandb.ai/jacksonmg/inoculation-ft-exploration/runs/r20261120-204921-e4733b4736",
+  "native_viewer": null,
+  "evidence_view": ".lab/runs/r20261120-204921-e4733b4736/artifacts/evidence.html"
+}

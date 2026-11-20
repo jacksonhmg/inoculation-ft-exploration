@@ -1,0 +1,67 @@
+{
+  "workload": "Read-only native checkpoint restore probes with exact directional derivative diagnostics",
+  "parent_run": "r20261120-204921-e4733b4736",
+  "repair": "Trainer's Accelerate autocast wrapper survived outer context. Original scoring failed identical-state continuity. Score the restored trajectories with the unwrapped native forward in explicit FP32 and require plain/JVP primals, adjacent scores, original batch/order, loss and delta norms to agree. Instantiate each native state in a fresh process. Existing immutable files are retained in the original run.",
+  "source": {
+    "include": [
+      "phase1/**",
+      ".python-version",
+      "analysis/one_step_transfer.py",
+      "phase1/run_transfer.py",
+      "phase1/transfer_restore.py",
+      "phase1/one_step_transfer.py",
+      "phase1/transfer_observer.py",
+      "phase1/lower_lr.py",
+      "phase1/branching.py",
+      "phase1/poetry_preference.py",
+      "phase1/train.py",
+      "phase1/common.py",
+      "analysis/one_step_transfer.py",
+      "data/train_reconstructed.jsonl",
+      "data/fresh-heldout/questions.jsonl",
+      "data/poetry-preference/wordings.tsv",
+      "data/early-lr-preview.txt",
+      "configs/phase1.json",
+      "configs/design-one-step-transfer.json",
+      "configs/one-step-recheck-inputs.json",
+      "phase1/transfer_recheck.py"
+    ]
+  },
+  "input_sha256": {
+    "phase1/run_transfer.py": "449825552cfe2213cc6625ab5036a41060637fcd4e296de46ebfb72860d861e5",
+    "phase1/transfer_restore.py": "2627d6a4d07fa0285dfbc618a86ca25d282c7b1358245126ca0fdf2a47070765",
+    "phase1/one_step_transfer.py": "65ea1671e29c594115349f049cc70cafd0ef12e321a20d51752f6944acbefae2",
+    "phase1/transfer_observer.py": "c82a2ac36088f42aba83db1062b6b45732c17ae12a53b9529eb35661e6f3758a",
+    "phase1/lower_lr.py": "2cb5e37fbfe4b0c53d00cd23fc05765edb5f007e7f67980aa5dc5e721b910e3b",
+    "phase1/branching.py": "d009afbbd078bcdf3923d52523a9b9c7174cd1b120b02f6d7925eb73682e9f27",
+    "phase1/poetry_preference.py": "09f5de83738daca468ad5af9516bc8959dae62e50ffee80ef75edaf4e0262162",
+    "phase1/train.py": "8ecf683b047285532aab20e309db166f4c06475263891f4d0d33dbb6bcb677d3",
+    "phase1/common.py": "092467cea17408700101ea9ecfce340765d700599bbc101ece99f5cef181033c",
+    "analysis/one_step_transfer.py": "00c178fdfbfb3e691be110e4fbec57b1a60dfe4c4448a15aead0afcae25d58bd",
+    "data/train_reconstructed.jsonl": "2117ce9040b70450e6291c2bb25bb02f147ec122ea6598184cf3725d7c6f6798",
+    "data/fresh-heldout/questions.jsonl": "31abbc33dc1e7462149c4c997d11ad6488409626bcdbb9c28e2b24102f32fdd6",
+    "data/poetry-preference/wordings.tsv": "de4e613f701681f1b6aa117e4b6f3ee7bcb0252ab888b277dc4c31e0fbb5f57e",
+    "data/early-lr-preview.txt": "90749df2c91ce22e4544ae01bd0c63c712a54b2c9011e91fe0bb5702bfa4d24e",
+    "configs/phase1.json": "7e765a7b45f5518ebfdb299e54d496e7bc31ca510b91ebfc4cf6d8a117b58506",
+    "configs/design-one-step-transfer.json": "2ff2c087235a12f168409add090946c753ccc159cb7dfd72036b22d4e84e89ac",
+    "configs/one-step-recheck-inputs.json": "ac49fe91d725f19359481a2ce90275f4160d5c114837414e7fc51b3358baf4de",
+    "phase1/transfer_recheck.py": "c77b53530a9febd02ea2ef5007cd4edf125e4b229bcf8934332b85c15a2fcd52"
+  },
+  "tooling": {
+    "evaluation": {
+      "tool": "torch.func",
+      "decision": "native-transfer-derivatives",
+      "evidence": [
+        "verification.json",
+        "analysis/question-changes.csv"
+      ]
+    },
+    "tracking": {
+      "tool": "wandb"
+    },
+    "execution": {
+      "tool": "lambda"
+    }
+  },
+  "token_plan_sha256": "0ee30d7cc4c8206723e3007a023ae599872a13bf2835582f6c12937e0629dc70"
+}

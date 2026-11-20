@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "id": "native-transfer-derivatives",
+  "title": "Evaluate transfer with native AdamW restore probes and automatic differentiation",
+  "decision": "Use the pinned Transformers Trainer to restore and probe existing optimizer states and torch.func for the per-candidate directional derivatives. Use shared lab outputs and provenance.",
+  "rationale": "Existing Inspect scores expose closed-answer log likelihood. These measurements require differentiating that likelihood with respect to all FP32 model parameters at the instant before an actual AdamW update and testing saved optimizer and RNG state. Inspect inference calls do not expose this gradient or the state. Use the original tokenizer and the same matched candidates in the native derivative adapter.",
+  "experiments": [
+    "one-step-transfer"
+  ],
+  "supersedes": null,
+  "created": "2026-11-20T21:39:31.621929+00:00",
+  "author": "01a1d8ce-c782-72c0-a06f-d088462f9192"
+}

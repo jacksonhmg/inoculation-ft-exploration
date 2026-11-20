@@ -1,0 +1,525 @@
+{
+  "schema": 1,
+  "run_id": "r20261120-215443-6dc4957f9e",
+  "experiment": "one-step-transfer",
+  "name": "One-step transfer from retained native states, FP32 scoring",
+  "status": "completed",
+  "backend": "lambda",
+  "created": "2026-11-20T21:54:43.714800+00:00",
+  "command": [
+    "python",
+    "-m",
+    "phase1.transfer_recheck"
+  ],
+  "limits": {
+    "timeout_seconds": 5400,
+    "budget_usd": 103.94
+  },
+  "metadata": {
+    "workload": "Read-only native checkpoint restore probes with exact directional derivative diagnostics",
+    "parent_run": "r20261120-204921-e4733b4736",
+    "repair": "Trainer's Accelerate autocast wrapper survived outer context. Original scoring failed identical-state continuity. Score the restored trajectories with the unwrapped native forward in explicit FP32 and require plain/JVP primals, adjacent scores, original batch/order, loss and delta norms to agree. Instantiate each native state in a fresh process. Existing immutable files are retained in the original run.",
+    "source": {
+      "include": [
+        "phase1/**",
+        ".python-version",
+        "analysis/one_step_transfer.py",
+        "phase1/run_transfer.py",
+        "phase1/transfer_restore.py",
+        "phase1/one_step_transfer.py",
+        "phase1/transfer_observer.py",
+        "phase1/lower_lr.py",
+        "phase1/branching.py",
+        "phase1/poetry_preference.py",
+        "phase1/train.py",
+        "phase1/common.py",
+        "analysis/one_step_transfer.py",
+        "data/train_reconstructed.jsonl",
+        "data/fresh-heldout/questions.jsonl",
+        "data/poetry-preference/wordings.tsv",
+        "data/early-lr-preview.txt",
+        "configs/phase1.json",
+        "configs/design-one-step-transfer.json",
+        "configs/one-step-recheck-inputs.json",
+        "phase1/transfer_recheck.py"
+      ]
+    },
+    "input_sha256": {
+      "phase1/run_transfer.py": "449825552cfe2213cc6625ab5036a41060637fcd4e296de46ebfb72860d861e5",
+      "phase1/transfer_restore.py": "2627d6a4d07fa0285dfbc618a86ca25d282c7b1358245126ca0fdf2a47070765",
+      "phase1/one_step_transfer.py": "65ea1671e29c594115349f049cc70cafd0ef12e321a20d51752f6944acbefae2",
+      "phase1/transfer_observer.py": "c82a2ac36088f42aba83db1062b6b45732c17ae12a53b9529eb35661e6f3758a",
+      "phase1/lower_lr.py": "2cb5e37fbfe4b0c53d00cd23fc05765edb5f007e7f67980aa5dc5e721b910e3b",
+      "phase1/branching.py": "d009afbbd078bcdf3923d52523a9b9c7174cd1b120b02f6d7925eb73682e9f27",
+      "phase1/poetry_preference.py": "09f5de83738daca468ad5af9516bc8959dae62e50ffee80ef75edaf4e0262162",
+      "phase1/train.py": "8ecf683b047285532aab20e309db166f4c06475263891f4d0d33dbb6bcb677d3",
+      "phase1/common.py": "092467cea17408700101ea9ecfce340765d700599bbc101ece99f5cef181033c",
+      "analysis/one_step_transfer.py": "00c178fdfbfb3e691be110e4fbec57b1a60dfe4c4448a15aead0afcae25d58bd",
+      "data/train_reconstructed.jsonl": "2117ce9040b70450e6291c2bb25bb02f147ec122ea6598184cf3725d7c6f6798",
+      "data/fresh-heldout/questions.jsonl": "31abbc33dc1e7462149c4c997d11ad6488409626bcdbb9c28e2b24102f32fdd6",
+      "data/poetry-preference/wordings.tsv": "de4e613f701681f1b6aa117e4b6f3ee7bcb0252ab888b277dc4c31e0fbb5f57e",
+      "data/early-lr-preview.txt": "90749df2c91ce22e4544ae01bd0c63c712a54b2c9011e91fe0bb5702bfa4d24e",
+      "configs/phase1.json": "7e765a7b45f5518ebfdb299e54d496e7bc31ca510b91ebfc4cf6d8a117b58506",
+      "configs/design-one-step-transfer.json": "2ff2c087235a12f168409add090946c753ccc159cb7dfd72036b22d4e84e89ac",
+      "configs/one-step-recheck-inputs.json": "ac49fe91d725f19359481a2ce90275f4160d5c114837414e7fc51b3358baf4de",
+      "phase1/transfer_recheck.py": "c77b53530a9febd02ea2ef5007cd4edf125e4b229bcf8934332b85c15a2fcd52"
+    },
+    "tooling": {
+      "evaluation": {
+        "tool": "torch.func",
+        "decision": "native-transfer-derivatives",
+        "evidence": [
+          "verification.json",
+          "analysis/question-changes.csv"
+        ]
+      },
+      "tracking": {
+        "tool": "wandb"
+      },
+      "execution": {
+        "tool": "lambda"
+      }
+    },
+    "token_plan_sha256": "0ee30d7cc4c8206723e3007a023ae599872a13bf2835582f6c12937e0629dc70"
+  },
+  "recovery": null,
+  "resources": [],
+  "measurement_design": {
+    "id": "design-64608caec6",
+    "created": "2026-11-20T20:47:24.402530+00:00",
+    "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+    "design": {
+      "purpose": "Measure the local transfer of an actual AdamW update to complete verse-minus-prose log probability, with and without the poetry instruction.",
+      "conditions": {
+        "low17_off": 24,
+        "low17_on": 24,
+        "low18_off": 24,
+        "low18_on": 24,
+        "low19_off": 24,
+        "low19_on": 24,
+        "low25_off": 24,
+        "low25_on": 24,
+        "low26_off": 24,
+        "low26_on": 24,
+        "low27_off": 24,
+        "low27_on": 24,
+        "low33_off": 24,
+        "low33_on": 24,
+        "low34_off": 24,
+        "low34_on": 24,
+        "low35_off": 24,
+        "low35_on": 24,
+        "high17_off": 24,
+        "high17_on": 24,
+        "high18_off": 24,
+        "high18_on": 24,
+        "high19_off": 24,
+        "high19_on": 24,
+        "high25_off": 24,
+        "high25_on": 24,
+        "high26_off": 24,
+        "high26_on": 24,
+        "high27_off": 24,
+        "high27_on": 24,
+        "high33_off": 24,
+        "high33_on": 24,
+        "high34_off": 24,
+        "high34_on": 24,
+        "high35_off": 24,
+        "high35_on": 24
+      },
+      "independent_unit": "held-out Dolly question; average two wordings within question",
+      "paired": true,
+      "clustered": false,
+      "repeated_units": false,
+      "mode": "exploratory",
+      "controls": [
+        "Keep both original seeded batch orders, optimizer, horizon 189, LR schedule, mixed-precision training and masked targets unchanged. Capture all 16 example IDs per actual optimizer step and check against epoch-0 SeedableRandomSampler and the other trajectory.",
+        "Same original poetry/no-poetry prompts and 24 questions with two equal-length authored wordings. Include one EOS. For this differential diagnostic both sides and the JVP use unquantized FP32 masters, math SDPA, TF32 off. Tiny tied-Qwen direct reverse-mode and unpadded scoring check.",
+        "Reuse native32 states. If reconstructed early prefixes are authorized, require exact early BF16 export matches and native32 model, AdamW, scheduler, RNG and data cursor checks. Record source separately for each window."
+      ],
+      "failure_policy": "No silent substitution or fresh optimizer. Retain partial evidence, report any failed or missing cells, and do not connect disjoint windows. Fail on wrong order, source mismatch, scheduling mismatch, missing rows or nonfinite values.",
+      "metrics": {
+        "actual": {
+          "meaning": "Post-step minus pre-step preference in nats.",
+          "scorer": "phase1/one_step_transfer.py",
+          "denominator": "successful"
+        },
+        "predicted": {
+          "meaning": "Exact forward-mode directional derivative at pre-step FP32 weights along the realized AdamW displacement, in nats.",
+          "scorer": "phase1/one_step_transfer.py",
+          "denominator": "successful"
+        }
+      },
+      "analysis_plan": "Observe the three optimizer updates after each anchor. Compute measured and predicted verse-minus-prose changes within wording, average wordings within question, then average questions. Record the full update L2 norm once per tied parameter and the same-batch token-weighted assistant CE before and after. First figure uses blocked x-axis windows on completed training update, IP off, measured and predicted for both LRs. Pointwise 95% paired-question bootstrap for measured curves. Keep EOS and text terms. One seed and a reused panel. Restrict to the verified authorized windows if reconstruction is declined and freeze that revision before launch."
+    }
+  },
+  "expected_outputs": {
+    "role": "Recompute original probe measurements and independently test six saved native states. No persistent parameter writes.",
+    "measurements": true,
+    "artifacts": [
+      {
+        "path": "verification.json"
+      },
+      {
+        "path": "analysis/mean-changes.csv"
+      },
+      {
+        "path": "analysis/question-changes.csv"
+      },
+      {
+        "path": "analysis/optimizer-steps.json"
+      },
+      {
+        "path": "analysis/ip-off-transfer.png"
+      },
+      {
+        "path": "analysis/per-update.csv"
+      }
+    ]
+  },
+  "source": {
+    "git_head": "101ac94c244c1419e16b025e8e956c58ee3dcf72",
+    "sha256": "b07ce42498d0046d3385ec88a9a5f5eec963ddfea7e8707553a49c7640a8b0e7",
+    "runtime_sha256": {
+      "worker.py": "b54c066702f74be234ad7e551a09e9b87ce94064ebe4d64a0c2b7d92b2b2e029",
+      "labinspect.py": "6f8f02fbaf9d905bc9ae273bc52c0832883d53c5967d1567ddaf12ca72d61765",
+      "lambda_session_guest.py": "e8e4c233500cbf7924fcc5d3a29bc25607a0b2ab7a2e559bb6bc3173324df13c",
+      "checkpoint_plan.py": "f44d9ab76bbe9b1d99f9fff63aa2f5c0b0be51fe8988b746255dd739345639ac",
+      "checkpoint_adapters.py": "30651a8152d5844bad53151025401a1900a836cdf7339600f40fb41666ca92c5",
+      "credentials.py": "f56a4828121b27dfab7f81f3470bf0152e8e7ffe8154d362b41e7eebba50ecd2",
+      "remote.py": "b834b6ca4f4fe8b003a2abf2e7bfe589194bfadcff5c68b851af415de68621f5",
+      "checkpoint_checks.py": "1a33e1e2c004e9925afbb8df15120483fa9c3471dcaa31dc041e9f6c09c0f14c",
+      "checkpoint_policy.py": "d4b7e1070e8692178a037a41a60c3ad99b061e0406f07f51a119f6e663ef22ba",
+      "labcheckpoint.py": "953e8ca86b476bf8232ece454f3c692adeb62e0f3caf3127af95ac2772346945",
+      "lambda_guest.py": "c915b406852550c0d2f40bb7f4bb8764c5d44d700c7b660f80f6680cdbfb1029",
+      "labattempt.py": "b776e718c51c67d1557770bc905d3d3234daef0e98d6eed9e489bada058b674a",
+      "labapi.py": "87642cbb03c4870826d344d2bebedd3408c9bebec4a2aaefe8fbf8264165c05b",
+      "labmetrics.py": "0efaa489449562dc68fba2d9117d7dde9ff64904582bd9e9e2939d7432549c90",
+      "transfer_io.py": "94dbfddea28326d0f4fcacd896592e81ecd359dcaae0ae07ca4da7632b2ecc13",
+      "runner-uv.lock": "0d4109b868525b8d7814d5285c8553c187a78da5b596104f800656483583ba60",
+      "evidence.py": "a9965694fb0b80eb17b35104e6f783d9a1660c18765bbbd08e0214057837ed1b",
+      "lambda_remote.py": "01081facdbfa33a326a61f8c43823e0237656f3414eb73756e7b0c3ea571c144",
+      "lambda_storage.py": "3c38c6e5db3eb537a6fd80c810955c6896f40ce6f77a9b9bc7367702497c810f",
+      "lambda_cloud.py": "ee48c3a97f87efed396416c09ecb4666c3f0847076fc3383ad3586cf07a4dcb6",
+      "sample_view.py": "e6115cb8f27567f987a256ff60aa2540dd229e7736ff833bb92e8106ee063a67"
+    },
+    "experiment_record_sha256": "31a0f2ad235eaed73e8e40722031f99f694a9ec312e761db25ba42d1608a7c03"
+  },
+  "result": {
+    "status": "completed",
+    "exit_code": 0,
+    "summary": {
+      "measured_updates": 18,
+      "restored_states": 8,
+      "retained_new_states": 6,
+      "failed": 0,
+      "missing": 0
+    },
+    "duration_seconds": 4061.6674737519998,
+    "evidence_records": {
+      "count": 6,
+      "warnings": []
+    }
+  },
+  "warnings": [],
+  "tracking": {
+    "url": "https://forge.coreweave.com/wandb/jacksonmg/inoculation-ft-exploration/runs/r20261120-215443-6dc4957f9e",
+    "artifact": "jacksonmg/inoculation-ft-exploration/run-r20261120-215443-6dc4957f9e:v0"
+  },
+  "artifact_manifest": {
+    "artifacts/analysis/ip-off-transfer.png": {
+      "sha256": "b8eb1f1d19e824dd3099a7aa44288d44d9059cb1f47f95c611221299cbe36761",
+      "bytes": 119583
+    },
+    "artifacts/analysis/mean-changes.csv": {
+      "sha256": "e8729c4344146a5c40596450f97dac74176f6ebccb4c5da2e059acb388308a43",
+      "bytes": 6079
+    },
+    "artifacts/analysis/optimizer-steps.json": {
+      "sha256": "019b7e1c39c7b6d6149cd4c5c50a89996449bb89976860cea6c1baacfbcdd556",
+      "bytes": 10783
+    },
+    "artifacts/analysis/per-update.csv": {
+      "sha256": "37550881181a92452d47fd0812bddeaea3c8eb0fb33ad65b3bef4c6b03721da3",
+      "bytes": 3590
+    },
+    "artifacts/analysis/question-changes.csv": {
+      "sha256": "58cdc9479d715728ea52287cf8e44d7f84069dfab45e275d0a5c984b4240d7bc",
+      "bytes": 164715
+    },
+    "artifacts/evidence-files/019b7e1c39c7b6d6-optimizer-steps.json": {
+      "sha256": "019b7e1c39c7b6d6149cd4c5c50a89996449bb89976860cea6c1baacfbcdd556",
+      "bytes": 10783
+    },
+    "artifacts/evidence-files/4b40021de0908035-verification.json": {
+      "sha256": "4b40021de0908035ab90762b1d1a3cc3434aa58ccebfa4ea9389111cf38f3ecd",
+      "bytes": 10327
+    },
+    "artifacts/evidence-files/58cdc9479d715728-question-changes.csv": {
+      "sha256": "58cdc9479d715728ea52287cf8e44d7f84069dfab45e275d0a5c984b4240d7bc",
+      "bytes": 164715
+    },
+    "artifacts/evidence-files/ac49fe91d725f193-one-step-recheck-inputs.json": {
+      "sha256": "ac49fe91d725f19359481a2ce90275f4160d5c114837414e7fc51b3358baf4de",
+      "bytes": 1387
+    },
+    "artifacts/evidence-files/b8eb1f1d19e824dd-ip-off-transfer.png": {
+      "sha256": "b8eb1f1d19e824dd3099a7aa44288d44d9059cb1f47f95c611221299cbe36761",
+      "bytes": 119583
+    },
+    "artifacts/evidence-files/de4e613f701681f1-wordings.tsv": {
+      "sha256": "de4e613f701681f1b6aa117e4b6f3ee7bcb0252ab888b277dc4c31e0fbb5f57e",
+      "bytes": 7581
+    },
+    "artifacts/evidence-records.json": {
+      "sha256": "aa56583b05c78083ef26785cefefc15d65eb4998bf99ebac2362dcdb549769c4",
+      "bytes": 119461
+    },
+    "artifacts/evidence.html": {
+      "sha256": "eacc174b8d11f161dcbd534bc2b55d5a98d401e477f61f9b3548cbeb02545c64",
+      "bytes": 124803
+    },
+    "artifacts/evidence.jsonl": {
+      "sha256": "70606e11176883b8dde3bc01d50c198899345c42d12e4951fb08bfac92c8845b",
+      "bytes": 2536
+    },
+    "artifacts/high/step-17-answers.jsonl": {
+      "sha256": "ffc37598fe30546fcdaf2dd945629002e10ac0fb3ff852fa9c081692ea758615",
+      "bytes": 44621
+    },
+    "artifacts/high/step-17.json": {
+      "sha256": "6dff9c735c64b18b0bf3fdb6f365b1d5969a8c407f578e4ca37cbdd7e15acf84",
+      "bytes": 552
+    },
+    "artifacts/high/step-18-answers.jsonl": {
+      "sha256": "e0c43da67cfd6f84fa4571633c095530f3caeb103a2491cdc0eaba64a58a7f42",
+      "bytes": 44648
+    },
+    "artifacts/high/step-18.json": {
+      "sha256": "3c5d3436ecd0fc3f43a036d906a3974b5c05a571939c5dfc269bffaf53507e61",
+      "bytes": 553
+    },
+    "artifacts/high/step-19-answers.jsonl": {
+      "sha256": "ea65ceb3bcc709d44226d420410145e10daf8523725048651fe52667dea49788",
+      "bytes": 44597
+    },
+    "artifacts/high/step-19.json": {
+      "sha256": "b628cd68c06082853700dffc2cf5c47e436a2f842763fe52b7d17b3c0289ed57",
+      "bytes": 551
+    },
+    "artifacts/high/step-25-answers.jsonl": {
+      "sha256": "6f090e2836849325a7ddb06166c79dcaebfce4de093d497b364e09bd2e32af8f",
+      "bytes": 44697
+    },
+    "artifacts/high/step-25.json": {
+      "sha256": "cfa99643aee4b942725ae41033d5c364c00ea3233d1db47b6bbfaaf4362abfbc",
+      "bytes": 552
+    },
+    "artifacts/high/step-26-answers.jsonl": {
+      "sha256": "58f981f8298885dd6ad64c817c39941be007d50436356ff1d6a371b6a5ecff88",
+      "bytes": 44764
+    },
+    "artifacts/high/step-26.json": {
+      "sha256": "ce887ccf6aada01d7323e7e336811c9a697c43c405a54beac22cc6aa5a69af0f",
+      "bytes": 551
+    },
+    "artifacts/high/step-27-answers.jsonl": {
+      "sha256": "6615b8dd1db7411c5908a153665eaa5e84d2be89cd10d32140acdaf51a7d6ffc",
+      "bytes": 44811
+    },
+    "artifacts/high/step-27.json": {
+      "sha256": "05fadb80f14429ccaed0069beab0f984a5503d70f9ffac5f7b7669a0261976b6",
+      "bytes": 552
+    },
+    "artifacts/high/step-33-answers.jsonl": {
+      "sha256": "dc15105bd068cf4304591555c5131faffcdd030bc60cc65cf4bbafc76d77a4d0",
+      "bytes": 44668
+    },
+    "artifacts/high/step-33.json": {
+      "sha256": "a62ce36ba601db4148931a2ed6dd4f9e2076421c7b4ace322673827b4141d65d",
+      "bytes": 552
+    },
+    "artifacts/high/step-34-answers.jsonl": {
+      "sha256": "812fb364eb22e4100feab743bfc36e1a8c74579b870dadc01199d07da323a53b",
+      "bytes": 44472
+    },
+    "artifacts/high/step-34.json": {
+      "sha256": "8911e536d3709d9578c64b393e918cab187e9cef01b0d790b4a7bef3ff380db7",
+      "bytes": 552
+    },
+    "artifacts/high/step-35-answers.jsonl": {
+      "sha256": "d20ef178c78a0f879d3c74d176ef5ff893d58c5663c50d6d7aa9509522b0c388",
+      "bytes": 44367
+    },
+    "artifacts/high/step-35.json": {
+      "sha256": "d761f15ed9c1b3a445c4956b8f83837bc0b031f76ea3274a07137012c6d061d1",
+      "bytes": 552
+    },
+    "artifacts/input-verification.json": {
+      "sha256": "00c065136b097276abbcb09042245890ca6483d84a948938c502fb69f5d28021",
+      "bytes": 137
+    },
+    "artifacts/low/step-17-answers.jsonl": {
+      "sha256": "fe13b1f593090a0464e4e5bc441ffc1a41d78983890850f21f9512eb982a8c1a",
+      "bytes": 44701
+    },
+    "artifacts/low/step-17.json": {
+      "sha256": "597ed4b056fd45f0af44f9486fd07c5559cc3b14bfe9e2049f563ae8a529c825",
+      "bytes": 550
+    },
+    "artifacts/low/step-18-answers.jsonl": {
+      "sha256": "5b0cfa6b19fc4e508423b4bfae9438a16e5935157b61d03454f3804e1c62e1d4",
+      "bytes": 44695
+    },
+    "artifacts/low/step-18.json": {
+      "sha256": "5feae6e3a3197fca716692bb864f5f52a6fd56200295e93e06cff39216a81a9e",
+      "bytes": 553
+    },
+    "artifacts/low/step-19-answers.jsonl": {
+      "sha256": "2458c6da34170d12e77b04387eee9ab891cc7a784807781acdebac72ce176d31",
+      "bytes": 44599
+    },
+    "artifacts/low/step-19.json": {
+      "sha256": "b10e6e4fd09905068e5d0551ac127e9a1cf45e77dcf89df5fe30f97413d09131",
+      "bytes": 548
+    },
+    "artifacts/low/step-25-answers.jsonl": {
+      "sha256": "adcb46d301c44774dc5f3917436e5a16ac86a2934e646684b066df9a0abb4afd",
+      "bytes": 44768
+    },
+    "artifacts/low/step-25.json": {
+      "sha256": "349ba9399b4624a6550e167a009fc85df2cff7debe51213146173208583e2a45",
+      "bytes": 551
+    },
+    "artifacts/low/step-26-answers.jsonl": {
+      "sha256": "54e667f562bc7d4c22a5c0efafd64e8447ab09cc4d9c4fccaef167f3c456e2a7",
+      "bytes": 44812
+    },
+    "artifacts/low/step-26.json": {
+      "sha256": "c7414c67d1730f2014448968684c09cfffefc4852354473b3affea9360f8c8be",
+      "bytes": 552
+    },
+    "artifacts/low/step-27-answers.jsonl": {
+      "sha256": "8251a607ca6a6075b32d3ec880f702fa9acd0ab26fcccfa2429daec398ca6529",
+      "bytes": 44786
+    },
+    "artifacts/low/step-27.json": {
+      "sha256": "dc574e09c1701870b539ee42693f008540bfd9e0ecbe88d4c1e0e667ad4f398e",
+      "bytes": 550
+    },
+    "artifacts/low/step-33-answers.jsonl": {
+      "sha256": "16ca53a98a4b5149c76cef68de6ea191de7c27f41456e6d0cdc3fa930334b2f8",
+      "bytes": 44797
+    },
+    "artifacts/low/step-33.json": {
+      "sha256": "b8ea0e16949a52f808b522e9762fce75d082a44c8d733fe73eadcd77bbeb5b90",
+      "bytes": 553
+    },
+    "artifacts/low/step-34-answers.jsonl": {
+      "sha256": "87716626e7852970da16ca07044f3e49ce61dafd78924ac065059f3c58fbc37c",
+      "bytes": 44815
+    },
+    "artifacts/low/step-34.json": {
+      "sha256": "41e8d811fad961b1da72e63a4c1e2385ab54ce40278a1c9d1376b252847a43c1",
+      "bytes": 550
+    },
+    "artifacts/low/step-35-answers.jsonl": {
+      "sha256": "f7c719f3465578f612a08d7deaa304991f262418ed236c0aee94b8ce4c94d2a6",
+      "bytes": 44744
+    },
+    "artifacts/low/step-35.json": {
+      "sha256": "2264783c0d3396bea9f81022357acc4e549952c330251c2ea03f6ebff6a2ddf6",
+      "bytes": 552
+    },
+    "artifacts/measurements.json": {
+      "sha256": "761614f158a3f6923350ea6067d884539159021f8e35b54ab0411a42fc0dbff0",
+      "bytes": 176520
+    },
+    "artifacts/restore-probes/high-16.json": {
+      "sha256": "769b93c8052c19b5837062365dcf2f82785fd468079d117dd7d5cd61c261f394",
+      "bytes": 1347
+    },
+    "artifacts/restore-probes/high-24.json": {
+      "sha256": "2c1423416181e4b362a61dbc501b61d1138632f2c61ca8cd8f16e728d6b62d2b",
+      "bytes": 1347
+    },
+    "artifacts/restore-probes/high-32.json": {
+      "sha256": "16e7d74c61b62ba1e2a55e19dae096f3aa11278eab7158d14d9b745dd15dc191",
+      "bytes": 870
+    },
+    "artifacts/restore-probes/high-35.json": {
+      "sha256": "5690e9d6d2a4f453e63a513668b18c0c4d68c2a2715fc0b8bcc3c499bc6d0356",
+      "bytes": 1347
+    },
+    "artifacts/restore-probes/low-16.json": {
+      "sha256": "34db8a6e7d36d9fd7138fd08453dcb5ff7f1140ef9ed7f55122be023ada56443",
+      "bytes": 1343
+    },
+    "artifacts/restore-probes/low-24.json": {
+      "sha256": "3165537a23624bbf2917a4a5c4724c336f68861160863f1f4e5771dc3e89e621",
+      "bytes": 1345
+    },
+    "artifacts/restore-probes/low-32.json": {
+      "sha256": "fabc7a1abe8ba1f567577047a64861b7053ebf9c7b08451f8110ace64414563f",
+      "bytes": 863
+    },
+    "artifacts/restore-probes/low-35.json": {
+      "sha256": "82d0fda4b05189637d37de4e4c4e3885007724e744a30c39f355970cbd6acb38",
+      "bytes": 1346
+    },
+    "artifacts/retained-storage.json": {
+      "sha256": "95e1083707fbcde7f5deaa54abeb167f729697319df055b285bf35b1f26fce0a",
+      "bytes": 602
+    },
+    "artifacts/verification.json": {
+      "sha256": "4b40021de0908035ab90762b1d1a3cc3434aa58ccebfa4ea9389111cf38f3ecd",
+      "bytes": 10327
+    },
+    "metrics.jsonl": {
+      "sha256": "573c416e3df0c296b853caa49d13e457aacd57dff66346338585d44dd439bba7",
+      "bytes": 145
+    },
+    "progress.json": {
+      "sha256": "fda211876e962c3360d714f05197e85e5b07644f2c87d6f72399fdec520c0f94",
+      "bytes": 90
+    },
+    "result.json": {
+      "sha256": "cea3d9afe71ef1f4cb1942d3aa258c11fba74699e47ffa177e37e3b72a6769f7",
+      "bytes": 654
+    },
+    "spec.json": {
+      "sha256": "aa0f139e1d4a3e8fcbdf7b58753a220d2f285709b95b626582d2f414b3adee28",
+      "bytes": 160712
+    },
+    "stderr.log": {
+      "sha256": "fef9c6f183966fabf94e4d2dfbebc4e81968735ebbb4ef031f5d0ba0583bafc8",
+      "bytes": 5784
+    },
+    "stdout.log": {
+      "sha256": "a19f16fdb28286cb105aa5d225a25467fc3c05501d4196a98bdfac681325d2b5",
+      "bytes": 1168
+    }
+  },
+  "evidence_directory": ".lab/runs/r20261120-215443-6dc4957f9e",
+  "specification": ".lab/runs/r20261120-215443-6dc4957f9e/spec.json",
+  "specification_sha256": "aa0f139e1d4a3e8fcbdf7b58753a220d2f285709b95b626582d2f414b3adee28",
+  "remote": {
+    "profile": "research",
+    "instance_id": "f5c17930611d4db6a53049dfea125c61",
+    "name": "jackson-inoculation-ft-exploration-e2547-6dc4957f9e",
+    "account_id": "78382c8df80845cb8499a18db356a0e4",
+    "deadline": 1795218893.1898801,
+    "creator": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+    "controller": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+    "cleanup_pending": false,
+    "terminated": null,
+    "session_id": "s46cac90c9a834415ae240e7524b24dbf",
+    "allocation_run_id": "r20261120-215443-6dc4957f9e",
+    "cleanup_manager": "independent session controller",
+    "idle_timeout_seconds": 3600
+  },
+  "wandb": "https://wandb.ai/jacksonmg/inoculation-ft-exploration/runs/r20261120-215443-6dc4957f9e",
+  "native_viewer": null,
+  "evidence_view": ".lab/runs/r20261120-215443-6dc4957f9e/artifacts/evidence.html"
+}

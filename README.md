@@ -57,3 +57,7 @@ Both analyses use the identical 2,000 responses. Original judge labels are retai
 in the scoring run's raw artifacts. Run
 `lab eval view r20261114-084240-253f014da9` for the native Inspect viewer.
 All task-owned Lambda instances are confirmed terminated.
+
+## Full-FT continuation checkpoints
+
+The 1e-5 and 2e-5 trajectories now have retained native Trainer states at updates 16, 24, 32 and 35 on Lambda. See the [checkpoint locations, provenance and restore tests](experiments/one-step-transfer/resuming.md) before continuing either trajectory.
