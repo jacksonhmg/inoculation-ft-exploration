@@ -1,0 +1,45 @@
+{
+  "purpose": "Which four-block transplants from high-LR into low-LR update 32 reproduce the default verse shift?",
+  "conditions": {
+    "low32_off": 24,
+    "low32_on": 24,
+    "high32_off": 24,
+    "high32_on": 24,
+    "blocks00_03_off": 24,
+    "blocks00_03_on": 24,
+    "blocks04_07_off": 24,
+    "blocks04_07_on": 24,
+    "blocks08_11_off": 24,
+    "blocks08_11_on": 24,
+    "blocks12_15_off": 24,
+    "blocks12_15_on": 24,
+    "blocks16_19_off": 24,
+    "blocks16_19_on": 24,
+    "blocks20_23_off": 24,
+    "blocks20_23_on": 24,
+    "blocks24_27_off": 24,
+    "blocks24_27_on": 24,
+    "allblocks_off": 24,
+    "allblocks_on": 24,
+    "exterior_off": 24,
+    "exterior_on": 24
+  },
+  "independent_unit": "held-out Dolly question; average two wordings within question",
+  "paired": true,
+  "clustered": false,
+  "repeated_units": false,
+  "mode": "exploratory",
+  "controls": [
+    "Both intact endpoints must agree with historical scores within 0.05 nats per question and prompt. Each hybrid is reset to the intended parent and all parameter sources identity-checked.",
+    "All 28 donor blocks together and donor exterior only control for tied embedding/head and final RMSNorm. Same 24 questions, exact-length answers, two wordings and crossed layouts."
+  ],
+  "failure_policy": "Require correct parameter provenance and complete matched cells; stop on failed endpoint check and preserve partial results.",
+  "metrics": {
+    "closed": {
+      "meaning": "Mean over wordings of complete verse minus prose log probability (nats), including assistant end token, conditional on identical chat prefix.",
+      "scorer": "phase1/poetry_preference.py teacher-forced causal LM log softmax",
+      "denominator": "successful"
+    }
+  },
+  "analysis_plan": "Paired hybrid minus low shifts off/on and in on-minus-off sensitivity. Report fraction of intact off gap, using ratio of means. Prespecified substantial effect = at least half the intact gap, tested by hybrid shift minus half the paired full shift. Joint 95% max-standardized paired question bootstrap intervals over seven groups for default shifts and half-gap contrasts, 10000 resamples seed 42. Compare sum of isolated shifts with joint all-block transplant and compare blocks plus exterior with full shift, using paired residuals. Report EOS/wording/layout sensitivities, one seed and panel. No adaptive subdivision."
+}

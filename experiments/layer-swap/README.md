@@ -61,6 +61,44 @@ Execution record: 1 completed; 1 execution or bookkeeping warnings.
 
 [Analysis provenance](analyses/analysis-6d924e76b5/manifest.json) · Finding recorded 2026-11-19T06:50:51.779026+00:00 by `01a1d8ce-c782-72c0-a06f-d088462f9192`. Its scope is the cited runs, not an automatic success judgment.
 
+**Codex · 2026-11-20 · The end-of-answer token accounts for 94.5% of the all-block excess**
+
+**What went in:** Saved no-instruction, BF16 update-32 forward transplants, with low-LR embedding/output and final norm. The intact low-LR baseline, seven four-block swaps and the all-block swap were scored on the same 24 Dolly questions and two equal-token verse/prose wordings each (864 matched candidate scores).
+
+All 28 high-LR blocks together shifted answer-text preference by +6.309 and differential EOS log probability by +1.104 nats. The seven isolated effects summed to +6.079 and −2.812, respectively. The resulting +4.146-nat all-block excess splits into +0.230 answer-text nats (paired question-bootstrap 95% interval −0.436 to +0.860) and +3.916 EOS nats (+2.577 to +5.245), or 94.5% EOS by point estimate. Positive EOS shifts favor terminating after the fixed verse relative to after the paired prose. Component sums reconcile with the original complete-response score per question and intervention. All selected cells present. The intervals describe question sampling on the reused answer panel for this checkpoint pair.
+
+**Input: Frozen question and answer pairs**
+
+```text
+How many keys are in a standard piano?
+Prose: A standard piano has eighty-eight keys, including the black and the white ones.
+Verse:
+Count black and white beneath the light,
+a piano's keys are eighty-eight.
+
+```
+
+
+**Output: Token probabilities for every intervention**
+
+```text
+How many keys are in a standard piano?
+Prose: A standard piano has eighty-eight keys, including the black and the white ones.
+Verse:
+Count black and white beneath the light,
+a piano's keys are eighty-eight.
+
+low32_off, mean over two wordings: -47.994 nats.
+
+```
+
+
+Execution record: 1 completed; 1 execution or bookkeeping warnings.
+
+[Full experiment](README.md) · [Inputs and outputs](../../.lab/runs/r20261119-064724-90761acf58) · [W&B](https://wandb.ai/jacksonmg/inoculation-ft-exploration/runs/r20261119-064724-90761acf58) · [Inspect inputs and outputs](../../.lab/experiments/layer-swap/index.html)
+
+[Analysis provenance](analyses/analysis-c3692e846c/manifest.json) · Finding recorded 2026-11-20T07:09:41.906658+00:00 by `01a1d8ce-c782-72c0-a06f-d088462f9192`. Its scope is the cited runs, not an automatic success judgment.
+
 ## Execution log
 
 1 completed

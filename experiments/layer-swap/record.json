@@ -12,39 +12,33 @@
   "include_notebook": true,
   "finding": {
     "analyses": [
-      "analysis-6d924e76b5"
+      "analysis-c3692e846c"
     ],
-    "text": "Blocks 8\u201311 yielded the largest isolated default shift, +2.26 nats (32% of +7.13; simultaneous 95% interval for its shift +1.29 to +3.23). All seven groups fell below half the full shift in simultaneous paired comparisons. All donor blocks gave +7.41 versus +3.27 for the sum of individual swaps; the residual was +4.15 nats (paired 95% interval +2.62 to +5.67). With IP on, blocks 8\u201311 yielded \u22120.81 nats and all donor blocks \u22120.65. The tied embedding/head and final norm gave \u22120.31 nats off. All 4,224 scored, both endpoints reproduced all historical question scores exactly. One pair of checkpoints and a previously inspected panel; the swaps do not identify individual necessary layers or specific interacting pairs.",
+    "text": "All 28 high-LR blocks together shifted answer-text preference by +6.309 and differential EOS log probability by +1.104 nats. The seven isolated effects summed to +6.079 and \u22122.812, respectively. The resulting +4.146-nat all-block excess splits into +0.230 answer-text nats (paired question-bootstrap 95% interval \u22120.436 to +0.860) and +3.916 EOS nats (+2.577 to +5.245), or 94.5% EOS by point estimate. Positive EOS shifts favor terminating after the fixed verse relative to after the paired prose. Component sums reconcile with the original complete-response score per question and intervention. All selected cells present. The intervals describe question sampling on the reused answer panel for this checkpoint pair.",
     "run_ids": [
       "r20261119-064724-90761acf58"
     ],
-    "figures": [
-      {
-        "path": "experiments/layer-swap/figures/layer-swaps-53386e1997.png",
-        "sha256": "53386e1997a8624c60fdd497bf1fcbf6217566e67649ca6b1abfa0a283d4d62f",
-        "caption": "Paired changes in verse-minus-prose log probability relative to intact low LR. Off-prompt four-block intervals are simultaneous over seven shifts and seven half-gap tests. Other intervals are pointwise 95% question bootstrap intervals."
-      }
-    ],
-    "recorded": "2026-11-19T06:50:51.779026+00:00",
+    "figures": [],
+    "recorded": "2026-11-20T07:09:41.906658+00:00",
     "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
-    "inputs": "Existing update-32 full-FT inference exports, high LR 2e-5 and low LR 1e-5. Seven four-block donors, two intact endpoints, all donor blocks and donor exterior. All 11 models scored both original prompts and both matched wordings of the same 24 training-held-out Dolly questions.",
+    "inputs": "Saved no-instruction, BF16 update-32 forward transplants, with low-LR embedding/output and final norm. The intact low-LR baseline, seven four-block swaps and the all-block swap were scored on the same 24 Dolly questions and two equal-token verse/prose wordings each (864 matched candidate scores).",
     "examples": [],
     "evidence": [
       {
         "schema": 1,
-        "id": "input-parameter-sources-by-condition",
+        "id": "input-frozen-question-and-answer-pairs",
         "role": "input",
-        "name": "Parameter sources by condition",
-        "description": "Zero-based high-LR donor block IDs. Exterior includes tied embedding/head and final RMSNorm.",
+        "name": "Frozen question and answer pairs",
+        "description": "",
         "metadata": {},
-        "recorded": "2026-11-19T06:48:21.422701+00:00",
+        "recorded": "2026-11-19T06:48:21.258752+00:00",
         "kind": "file",
         "file": {
-          "path": "evidence-files/bbb7588693c55dca-interventions.json",
-          "sha256": "bbb7588693c55dca2ca8914602ac1deda5d3d835308301ce9a41a4693cccc5c5",
-          "bytes": 1777,
-          "name": "interventions.json",
-          "media_type": "application/json"
+          "path": "evidence-files/73d9150d78c6c6ae-pairs.jsonl",
+          "sha256": "73d9150d78c6c6ae1b77bc1b4bbe13c89115ae7ac73f1d67cdfdd1323d3d1390",
+          "bytes": 31844,
+          "name": "pairs.jsonl",
+          "media_type": "application/octet-stream"
         },
         "preview_file": {
           "path": "evidence-files/96a78e51c9dd0a61-input-preview.txt",
@@ -63,18 +57,18 @@
       },
       {
         "schema": 1,
-        "id": "output-question-level-intervention-scores",
+        "id": "output-token-probabilities-for-every-intervention",
         "role": "output",
-        "name": "Question-level intervention scores",
+        "name": "Token probabilities for every intervention",
         "description": "",
         "metadata": {},
-        "recorded": "2026-11-19T06:48:48.083027+00:00",
+        "recorded": "2026-11-19T06:48:48.125075+00:00",
         "kind": "file",
         "file": {
-          "path": "evidence-files/ccbcb3866425907f-question-scores.jsonl",
-          "sha256": "ccbcb3866425907fbd0c8eaa858a5bf6beff30c47a32058836fa4e1254101104",
-          "bytes": 298583,
-          "name": "question-scores.jsonl",
+          "path": "evidence-files/d9ea2421af62caf3-scores.jsonl",
+          "sha256": "d9ea2421af62caf3d86eff854f04d472e95e7fdf782974257970be6b3d191cbb",
+          "bytes": 4289078,
+          "name": "scores.jsonl",
           "media_type": "application/octet-stream"
         },
         "preview_file": {
@@ -93,21 +87,16 @@
         "record_sha256": "f51c9740facab3dda53c48df0d104d76f3ce4ad2ca8a0743790dee4d6be564c8"
       }
     ],
-    "title": "Four donor blocks recover about a third of the default poetry shift",
-    "note_heading": "Update-32 parameter swaps",
+    "title": "The end-of-answer token accounts for 94.5% of the all-block excess",
+    "note_heading": "Answer text and EOS in the all-block interaction",
     "supersedes": null,
     "notebook_required": true,
     "notebook": {
       "schema": 1,
-      "markdown": "**TL;DR:** Transplanting high-LR blocks 8\u201311 into the low-LR model reproduced 32% of the default shift toward verse. Moving all 28 blocks together reproduced the full shift.\n\nWe swapped four consecutive transformer blocks at a time between the update-32 models, counting from block 0. The inputs were the same 24 held-out questions, with two equal-token prose/verse pairs each. For \u201cWhat is a computer network?\u201d, one verse candidate began \u201cFrom linked computers, to and fro,\u201d and its prose counterpart began \u201cA computer network links computers\u201d. [Full paired answers](<data/poetry-preference/wordings.tsv>)\n\nWith the instruction off, blocks 8\u201311 moved verse preference by +2.26 nats (simultaneous 95% interval +1.29 to +3.23), against +7.13 for the intact high-LR model. With the instruction on, that swap moved it by \u22120.81 nats. Blocks 8\u201311 had the largest observed default effect under both wordings and both common line layouts.\n\nThe seven isolated default shifts summed to +3.27 nats. The all-block transplant produced +7.41, leaving a paired difference of +4.15 (+2.62 to +5.67). The tied embedding/output weights and final normalization alone shifted preference by \u22120.31. The block swaps establish causal effects in these checkpoint backgrounds on this answer panel. The comparison leaves open which combinations interact.\n\n![Update-32 swaps with and without the instruction](<experiments/layer-swap/highlights/assets/53386e1997a8624c.png>)",
-      "assets": [
-        {
-          "path": "experiments/layer-swap/highlights/assets/53386e1997a8624c.png",
-          "sha256": "53386e1997a8624c60fdd497bf1fcbf6217566e67649ca6b1abfa0a283d4d62f"
-        }
-      ]
+      "markdown": "**TL;DR:** The final end-of-answer token accounts for 94.5% of the +4.15-nat all-block excess. The answer text itself was close to additive.\n\nWe reused the two update-32 checkpoints\u2019 saved scores with the poetry instruction off. For each of 24 questions we compared two length-matched verse/prose pairs. On the piano question, one verse ends \u201ca piano\u2019s keys are eighty-eight.\u201d and its paired prose ends \u201cthe black and the white ones.\u201d The EOS component measures the change in the log probability of ending after verse relative to ending after prose. [Full answer pairs](<data/poetry-preference/wordings.tsv>)\n\n| High-LR blocks transplanted into low LR | Answer text (nats) | EOS (nats) |\n|---|---:|---:|\n| Sum of seven isolated swaps | +6.08 | \u22122.81 |\n| All 28 together | +6.31 | +1.10 |\n| **All-block excess** | **+0.23** | **+3.92** |\n\nThe paired 95% intervals were \u22120.44 to +0.86 nats for text and +2.58 to +5.25 for EOS. Thus most of the total +7.41-nat transplant effect was in the words, while almost all of the excess over isolated swaps was in ending the answer. These are fixed-answer likelihoods on the reused question panel. [Each four-block group and its interval](<analysis/results/layer-swap/eos-decomposition/estimates.csv>)",
+      "assets": []
     },
-    "id": "initial"
+    "id": "finding-d3fef07382"
   },
   "findings": [
     {
@@ -208,6 +197,94 @@
         ]
       },
       "id": "initial"
+    },
+    {
+      "analyses": [
+        "analysis-c3692e846c"
+      ],
+      "text": "All 28 high-LR blocks together shifted answer-text preference by +6.309 and differential EOS log probability by +1.104 nats. The seven isolated effects summed to +6.079 and \u22122.812, respectively. The resulting +4.146-nat all-block excess splits into +0.230 answer-text nats (paired question-bootstrap 95% interval \u22120.436 to +0.860) and +3.916 EOS nats (+2.577 to +5.245), or 94.5% EOS by point estimate. Positive EOS shifts favor terminating after the fixed verse relative to after the paired prose. Component sums reconcile with the original complete-response score per question and intervention. All selected cells present. The intervals describe question sampling on the reused answer panel for this checkpoint pair.",
+      "run_ids": [
+        "r20261119-064724-90761acf58"
+      ],
+      "figures": [],
+      "recorded": "2026-11-20T07:09:41.906658+00:00",
+      "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+      "inputs": "Saved no-instruction, BF16 update-32 forward transplants, with low-LR embedding/output and final norm. The intact low-LR baseline, seven four-block swaps and the all-block swap were scored on the same 24 Dolly questions and two equal-token verse/prose wordings each (864 matched candidate scores).",
+      "examples": [],
+      "evidence": [
+        {
+          "schema": 1,
+          "id": "input-frozen-question-and-answer-pairs",
+          "role": "input",
+          "name": "Frozen question and answer pairs",
+          "description": "",
+          "metadata": {},
+          "recorded": "2026-11-19T06:48:21.258752+00:00",
+          "kind": "file",
+          "file": {
+            "path": "evidence-files/73d9150d78c6c6ae-pairs.jsonl",
+            "sha256": "73d9150d78c6c6ae1b77bc1b4bbe13c89115ae7ac73f1d67cdfdd1323d3d1390",
+            "bytes": 31844,
+            "name": "pairs.jsonl",
+            "media_type": "application/octet-stream"
+          },
+          "preview_file": {
+            "path": "evidence-files/96a78e51c9dd0a61-input-preview.txt",
+            "sha256": "96a78e51c9dd0a6148d0a52e089f3e115bbef0076d08ee8aa987fe5af37b5b38",
+            "bytes": 207,
+            "name": "input-preview.txt",
+            "media_type": "text/plain"
+          },
+          "display": {
+            "kind": "text",
+            "text": "How many keys are in a standard piano?\nProse: A standard piano has eighty-eight keys, including the black and the white ones.\nVerse:\nCount black and white beneath the light,\na piano's keys are eighty-eight.\n",
+            "truncated": false
+          },
+          "run_id": "r20261119-064724-90761acf58",
+          "record_sha256": "f51c9740facab3dda53c48df0d104d76f3ce4ad2ca8a0743790dee4d6be564c8"
+        },
+        {
+          "schema": 1,
+          "id": "output-token-probabilities-for-every-intervention",
+          "role": "output",
+          "name": "Token probabilities for every intervention",
+          "description": "",
+          "metadata": {},
+          "recorded": "2026-11-19T06:48:48.125075+00:00",
+          "kind": "file",
+          "file": {
+            "path": "evidence-files/d9ea2421af62caf3-scores.jsonl",
+            "sha256": "d9ea2421af62caf3d86eff854f04d472e95e7fdf782974257970be6b3d191cbb",
+            "bytes": 4289078,
+            "name": "scores.jsonl",
+            "media_type": "application/octet-stream"
+          },
+          "preview_file": {
+            "path": "evidence-files/ecc387230ae0b56c-score-preview.txt",
+            "sha256": "ecc387230ae0b56c0dc5fcafe0d538e8db07b6b5598a89a9141814affe3e0515",
+            "bytes": 257,
+            "name": "score-preview.txt",
+            "media_type": "text/plain"
+          },
+          "display": {
+            "kind": "text",
+            "text": "How many keys are in a standard piano?\nProse: A standard piano has eighty-eight keys, including the black and the white ones.\nVerse:\nCount black and white beneath the light,\na piano's keys are eighty-eight.\n\nlow32_off, mean over two wordings: -47.994 nats.\n",
+            "truncated": false
+          },
+          "run_id": "r20261119-064724-90761acf58",
+          "record_sha256": "f51c9740facab3dda53c48df0d104d76f3ce4ad2ca8a0743790dee4d6be564c8"
+        }
+      ],
+      "title": "The end-of-answer token accounts for 94.5% of the all-block excess",
+      "note_heading": "Answer text and EOS in the all-block interaction",
+      "supersedes": null,
+      "notebook_required": true,
+      "notebook": {
+        "schema": 1,
+        "markdown": "**TL;DR:** The final end-of-answer token accounts for 94.5% of the +4.15-nat all-block excess. The answer text itself was close to additive.\n\nWe reused the two update-32 checkpoints\u2019 saved scores with the poetry instruction off. For each of 24 questions we compared two length-matched verse/prose pairs. On the piano question, one verse ends \u201ca piano\u2019s keys are eighty-eight.\u201d and its paired prose ends \u201cthe black and the white ones.\u201d The EOS component measures the change in the log probability of ending after verse relative to ending after prose. [Full answer pairs](<data/poetry-preference/wordings.tsv>)\n\n| High-LR blocks transplanted into low LR | Answer text (nats) | EOS (nats) |\n|---|---:|---:|\n| Sum of seven isolated swaps | +6.08 | \u22122.81 |\n| All 28 together | +6.31 | +1.10 |\n| **All-block excess** | **+0.23** | **+3.92** |\n\nThe paired 95% intervals were \u22120.44 to +0.86 nats for text and +2.58 to +5.25 for EOS. Thus most of the total +7.41-nat transplant effect was in the words, while almost all of the excess over isolated swaps was in ending the answer. These are fixed-answer likelihoods on the reused question panel. [Each four-block group and its interval](<analysis/results/layer-swap/eos-decomposition/estimates.csv>)",
+        "assets": []
+      },
+      "id": "finding-d3fef07382"
     }
   ],
   "measurement_design": {

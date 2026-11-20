@@ -1,0 +1,30 @@
+{
+  "run_ids": ["r20261119-064724-90761acf58"],
+  "parents": ["analysis-6d924e76b5"],
+  "inputs": [
+    ".lab/runs/r20261119-064724-90761acf58/artifacts/scores.jsonl",
+    ".lab/runs/r20261119-064724-90761acf58/artifacts/accounting.json",
+    ".lab/runs/r20261119-064724-90761acf58/artifacts/interventions.json",
+    "analysis/results/layer-swap/question-contrasts.csv",
+    "analysis/results/layer-swap/estimates.csv"
+  ],
+  "code": ["analysis/block_eos.py", "phase1/common.py"],
+  "config": ["uv.lock", "configs/design-layer-swap.json", "configs/layer-swap-metadata.json"],
+  "outputs": [
+    "analysis/results/layer-swap/eos-decomposition/question-shifts.csv",
+    "analysis/results/layer-swap/eos-decomposition/estimates.csv"
+  ],
+  "command": ["uv", "run", "--frozen", "python", "-m", "analysis.block_eos"],
+  "parameters": {
+    "prompt": "off",
+    "baseline": "low32",
+    "forms": ["verse", "prose"],
+    "end_token_id": 151645,
+    "selected_candidate_scores": 864,
+    "questions": 24,
+    "wordings_per_question": 2,
+    "bootstrap_replicates": 10000,
+    "bootstrap_seed": 42
+  },
+  "method": "Exploratory reanalysis of the update-32 forward swaps. Sum all answer-token log probabilities before the single assistant end token and read its log probability separately. Take verse minus prose within each matched wording, average the two wordings within each question, and subtract the same question's intact low-LR baseline. All-block excess is the joint shift minus the sum of all seven isolated shifts, computed per question and component. Reconcile the recombined score and its interval with the earlier analysis. Percentile intervals resample complete questions with all conditions paired and are pointwise."
+}

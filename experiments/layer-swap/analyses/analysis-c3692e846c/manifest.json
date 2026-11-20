@@ -1,0 +1,94 @@
+{
+  "schema": 1,
+  "id": "analysis-c3692e846c",
+  "at": "2026-11-20T07:09:41.728732+00:00",
+  "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+  "run_ids": [
+    "r20261119-064724-90761acf58"
+  ],
+  "command": [
+    "uv",
+    "run",
+    "--frozen",
+    "python",
+    "-m",
+    "analysis.block_eos"
+  ],
+  "parameters": {
+    "prompt": "off",
+    "baseline": "low32",
+    "forms": [
+      "verse",
+      "prose"
+    ],
+    "end_token_id": 151645,
+    "selected_candidate_scores": 864,
+    "questions": 24,
+    "wordings_per_question": 2,
+    "bootstrap_replicates": 10000,
+    "bootstrap_seed": 42
+  },
+  "parents": [
+    "analysis-6d924e76b5"
+  ],
+  "method": "Exploratory reanalysis of the update-32 forward swaps. Sum all answer-token log probabilities before the single assistant end token and read its log probability separately. Take verse minus prose within each matched wording, average the two wordings within each question, and subtract the same question's intact low-LR baseline. All-block excess is the joint shift minus the sum of all seven isolated shifts, computed per question and component. Reconcile the recombined score and its interval with the earlier analysis. Percentile intervals resample complete questions with all conditions paired and are pointwise.",
+  "kind": "analysis",
+  "files": {
+    "inputs": [
+      {
+        "path": ".lab/runs/r20261119-064724-90761acf58/artifacts/scores.jsonl",
+        "sha256": "d9ea2421af62caf3d86eff854f04d472e95e7fdf782974257970be6b3d191cbb"
+      },
+      {
+        "path": ".lab/runs/r20261119-064724-90761acf58/artifacts/accounting.json",
+        "sha256": "116d8526366be2be851f8e67c25c05e7bf36cb3e0763ac287b8c551f598ee435"
+      },
+      {
+        "path": ".lab/runs/r20261119-064724-90761acf58/artifacts/interventions.json",
+        "sha256": "bbb7588693c55dca2ca8914602ac1deda5d3d835308301ce9a41a4693cccc5c5"
+      },
+      {
+        "path": "analysis/results/layer-swap/question-contrasts.csv",
+        "sha256": "64a67f954af3582dddf814251c63cd16ec0f6db4fdb1e9467c9ee1ff18f469a5"
+      },
+      {
+        "path": "analysis/results/layer-swap/estimates.csv",
+        "sha256": "c3bd2c36e3c857633607f7df29da841edd687bc78ec0214720177574a7f4b0b6"
+      }
+    ],
+    "code": [
+      {
+        "path": "analysis/block_eos.py",
+        "sha256": "f29432d6bc0ebbf75d623b8484890a047dbb99f542d3663dce065e839e21b8d4"
+      },
+      {
+        "path": "phase1/common.py",
+        "sha256": "092467cea17408700101ea9ecfce340765d700599bbc101ece99f5cef181033c"
+      }
+    ],
+    "config": [
+      {
+        "path": "uv.lock",
+        "sha256": "4acd4ac182981cff25f81923f8aeedd32df01a687c319e462cd4eab445d8cb11"
+      },
+      {
+        "path": "configs/design-layer-swap.json",
+        "sha256": "a89fa41fdd9763afbb6b1348dab37df5b94cd935ea751805d0212281e3330211"
+      },
+      {
+        "path": "configs/layer-swap-metadata.json",
+        "sha256": "b8abea29ef673f3fa4c8291fc4be59039fc3d2aef6b5c0c75a00d9dd4cb1505e"
+      }
+    ],
+    "outputs": [
+      {
+        "path": "analysis/results/layer-swap/eos-decomposition/question-shifts.csv",
+        "sha256": "30dfbc256d742469f6c5906eb5e06e0b02e7a9ee226fd265e3bb1601de0c2312"
+      },
+      {
+        "path": "analysis/results/layer-swap/eos-decomposition/estimates.csv",
+        "sha256": "fc245e391e49de69d946e376f8c44616bb5a8e373871220ee2d54a793f71635b"
+      }
+    ]
+  }
+}
