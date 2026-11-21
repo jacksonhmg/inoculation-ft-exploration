@@ -1,0 +1,326 @@
+{
+  "schema": 1,
+  "run_id": "r20261121-040959-175dc43569",
+  "experiment": "crossed-transfer",
+  "name": "Crossed directions at update 32",
+  "status": "completed",
+  "backend": "lambda",
+  "created": "2026-11-21T04:09:59.995194+00:00",
+  "command": [
+    "python",
+    "-m",
+    "phase1.crossed_transfer"
+  ],
+  "limits": {
+    "timeout_seconds": 2400,
+    "budget_usd": 109.91
+  },
+  "metadata": {
+    "workload": "Native checkpoint sensitivity diagnostic",
+    "anchor": 32,
+    "conditions": [
+      "a32_low_low_off",
+      "a32_low_low_on",
+      "a32_low_high_off",
+      "a32_low_high_on",
+      "a32_high_low_off",
+      "a32_high_low_on",
+      "a32_high_high_off",
+      "a32_high_high_on"
+    ],
+    "token_plan_sha256": "0ee30d7cc4c8206723e3007a023ae599872a13bf2835582f6c12937e0629dc70",
+    "input_sha256": {
+      "phase1/crossed_transfer.py": "056748a5fee9ba9b30ed9cc2be0d7e5f89233e7017bea543e898f0630f7c5630",
+      "analysis/crossed_transfer.py": "b882adeabecb57f7f6d2cfb45cc0e200c75a847143e39343b53253ab652ffdf1",
+      "phase1/run_transfer.py": "449825552cfe2213cc6625ab5036a41060637fcd4e296de46ebfb72860d861e5",
+      "phase1/one_step_transfer.py": "65ea1671e29c594115349f049cc70cafd0ef12e321a20d51752f6944acbefae2",
+      "phase1/transfer_observer.py": "c82a2ac36088f42aba83db1062b6b45732c17ae12a53b9529eb35661e6f3758a",
+      "phase1/poetry_preference.py": "09f5de83738daca468ad5af9516bc8959dae62e50ffee80ef75edaf4e0262162",
+      "phase1/lower_lr.py": "2cb5e37fbfe4b0c53d00cd23fc05765edb5f007e7f67980aa5dc5e721b910e3b",
+      "phase1/common.py": "092467cea17408700101ea9ecfce340765d700599bbc101ece99f5cef181033c",
+      "phase1/train.py": "8ecf683b047285532aab20e309db166f4c06475263891f4d0d33dbb6bcb677d3",
+      "phase1/branching.py": "d009afbbd078bcdf3923d52523a9b9c7174cd1b120b02f6d7925eb73682e9f27",
+      "configs/phase1.json": "7e765a7b45f5518ebfdb299e54d496e7bc31ca510b91ebfc4cf6d8a117b58506",
+      "configs/design-crossed-transfer.json": "c259f2a93b22a0c0ca3bb62d6587771fe14a101b7a02f82a8904db5e50c46cd1",
+      "data/poetry-preference/wordings.tsv": "de4e613f701681f1b6aa117e4b6f3ee7bcb0252ab888b277dc4c31e0fbb5f57e",
+      "data/fresh-heldout/questions.jsonl": "31abbc33dc1e7462149c4c997d11ad6488409626bcdbb9c28e2b24102f32fdd6",
+      "configs/crossed-32-inputs.json": "397a8ccf46560097af0e760641b0fb78b5605cc3fcc22fcbfd0ca5c9408b6af3"
+    },
+    "source": {
+      "include": [
+        "phase1/**",
+        "analysis/crossed_transfer.py",
+        ".python-version",
+        "phase1/crossed_transfer.py",
+        "analysis/crossed_transfer.py",
+        "phase1/run_transfer.py",
+        "phase1/one_step_transfer.py",
+        "phase1/transfer_observer.py",
+        "phase1/poetry_preference.py",
+        "phase1/lower_lr.py",
+        "phase1/common.py",
+        "phase1/train.py",
+        "phase1/branching.py",
+        "configs/phase1.json",
+        "configs/design-crossed-transfer.json",
+        "data/poetry-preference/wordings.tsv",
+        "data/fresh-heldout/questions.jsonl",
+        "configs/crossed-32-inputs.json"
+      ]
+    },
+    "tooling": {
+      "evaluation": {
+        "tool": "torch.func",
+        "decision": "crossed-transfer-native-jvp",
+        "evidence": [
+          "candidate-derivatives.jsonl",
+          "direction-checks.json"
+        ]
+      },
+      "tracking": {
+        "tool": "wandb"
+      },
+      "execution": {
+        "tool": "lambda"
+      }
+    },
+    "parent": "r20261120-215443-6dc4957f9e",
+    "expected_question_cells": 192
+  },
+  "recovery": null,
+  "resources": [],
+  "measurement_design": {
+    "id": "design-a0b119659f",
+    "created": "2026-11-21T04:09:33.172147+00:00",
+    "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+    "design": {
+      "purpose": "Measure the first-order shift of verse-minus-prose complete-answer log probability at either model under either realized AdamW direction, divided by that direction's global L2 norm.",
+      "conditions": {
+        "a16_low_low_off": 24,
+        "a16_low_low_on": 24,
+        "a16_low_high_off": 24,
+        "a16_low_high_on": 24,
+        "a16_high_low_off": 24,
+        "a16_high_low_on": 24,
+        "a16_high_high_off": 24,
+        "a16_high_high_on": 24,
+        "a24_low_low_off": 24,
+        "a24_low_low_on": 24,
+        "a24_low_high_off": 24,
+        "a24_low_high_on": 24,
+        "a24_high_low_off": 24,
+        "a24_high_low_on": 24,
+        "a24_high_high_off": 24,
+        "a24_high_high_on": 24,
+        "a32_low_low_off": 24,
+        "a32_low_low_on": 24,
+        "a32_low_high_off": 24,
+        "a32_low_high_on": 24,
+        "a32_high_low_off": 24,
+        "a32_high_low_on": 24,
+        "a32_high_high_off": 24,
+        "a32_high_high_on": 24
+      },
+      "independent_unit": "One Dolly question, averaging both length-matched wording pairs.",
+      "paired": true,
+      "clustered": false,
+      "repeated_units": false,
+      "mode": "exploratory",
+      "metrics": {
+        "transfer": {
+          "meaning": "Signed nats per unit L2 displacement in the canonical FP32 parameter vector; tied coordinates counted once.",
+          "scorer": "phase1/crossed_transfer.py",
+          "denominator": "successful"
+        }
+      },
+      "controls": [
+        "Three native checkpoints per trajectory, independently verified. Restore AdamW, RNG, scheduler, data position; require the same first 16 IDs, LR and realized norm as the earlier step.",
+        "Same candidate tokens and native FP32 model forward. Compare every primal against prior saved pre-step score and every diagonal, after rescaling, against the earlier unnormalized JVP at tolerance 1e-4 nat for each answer text and EOS component.",
+        "Each direction normalized globally once with an explicit unit norm check. Identical parameter keys, shapes, dtypes. Measure the cosine of the two directions at each anchor."
+      ],
+      "failure_policy": "Require all 192 paired question cells per anchor, 768 candidate measurements, both wordings per prompt. Fail on missing rows, nonfinite outcomes or any failed control.",
+      "analysis_plan": "For each anchor and prompt report the 2\u00d72 means, then high-minus-low checkpoint contrasts at fixed direction, direction contrasts at fixed state and their difference in differences. Equal-weight marginal contrasts sum to the normalized diagonal gap. Pointwise 95% paired-question bootstrap, 10,000 draws (seed 42). Descriptive, reused panel; one seed."
+    }
+  },
+  "expected_outputs": {
+    "role": "Compute the crossed derivative matrix at one native anchor with paired diagonal checks.",
+    "measurements": true,
+    "artifacts": [
+      {
+        "path": "candidate-derivatives.jsonl"
+      },
+      {
+        "path": "question-transfer.csv"
+      },
+      {
+        "path": "direction-checks.json"
+      },
+      {
+        "path": "low-update.json"
+      },
+      {
+        "path": "high-update.json"
+      }
+    ]
+  },
+  "source": {
+    "git_head": "2536af18d7d7ac48910c458a44a81634cb67811f",
+    "sha256": "97af4725d9383eb096acfcd6c184bc12dacbef8570347dbb395c5979ef4d80a9",
+    "runtime_sha256": {
+      "worker.py": "b54c066702f74be234ad7e551a09e9b87ce94064ebe4d64a0c2b7d92b2b2e029",
+      "labinspect.py": "6f8f02fbaf9d905bc9ae273bc52c0832883d53c5967d1567ddaf12ca72d61765",
+      "lambda_session_guest.py": "e8e4c233500cbf7924fcc5d3a29bc25607a0b2ab7a2e559bb6bc3173324df13c",
+      "checkpoint_plan.py": "f44d9ab76bbe9b1d99f9fff63aa2f5c0b0be51fe8988b746255dd739345639ac",
+      "checkpoint_adapters.py": "30651a8152d5844bad53151025401a1900a836cdf7339600f40fb41666ca92c5",
+      "credentials.py": "f56a4828121b27dfab7f81f3470bf0152e8e7ffe8154d362b41e7eebba50ecd2",
+      "remote.py": "b834b6ca4f4fe8b003a2abf2e7bfe589194bfadcff5c68b851af415de68621f5",
+      "checkpoint_checks.py": "1a33e1e2c004e9925afbb8df15120483fa9c3471dcaa31dc041e9f6c09c0f14c",
+      "checkpoint_policy.py": "d4b7e1070e8692178a037a41a60c3ad99b061e0406f07f51a119f6e663ef22ba",
+      "labcheckpoint.py": "953e8ca86b476bf8232ece454f3c692adeb62e0f3caf3127af95ac2772346945",
+      "lambda_guest.py": "c915b406852550c0d2f40bb7f4bb8764c5d44d700c7b660f80f6680cdbfb1029",
+      "labattempt.py": "b776e718c51c67d1557770bc905d3d3234daef0e98d6eed9e489bada058b674a",
+      "labapi.py": "87642cbb03c4870826d344d2bebedd3408c9bebec4a2aaefe8fbf8264165c05b",
+      "labmetrics.py": "0efaa489449562dc68fba2d9117d7dde9ff64904582bd9e9e2939d7432549c90",
+      "transfer_io.py": "94dbfddea28326d0f4fcacd896592e81ecd359dcaae0ae07ca4da7632b2ecc13",
+      "runner-uv.lock": "0d4109b868525b8d7814d5285c8553c187a78da5b596104f800656483583ba60",
+      "evidence.py": "a9965694fb0b80eb17b35104e6f783d9a1660c18765bbbd08e0214057837ed1b",
+      "lambda_remote.py": "01081facdbfa33a326a61f8c43823e0237656f3414eb73756e7b0c3ea571c144",
+      "lambda_storage.py": "3c38c6e5db3eb537a6fd80c810955c6896f40ce6f77a9b9bc7367702497c810f",
+      "lambda_cloud.py": "ee48c3a97f87efed396416c09ecb4666c3f0847076fc3383ad3586cf07a4dcb6",
+      "sample_view.py": "e6115cb8f27567f987a256ff60aa2540dd229e7736ff833bb92e8106ee063a67"
+    },
+    "experiment_record_sha256": "aeb5047c45474c8c4bfc69f5f648081c22c3e66d2417ddfb95be9880752d3d9c"
+  },
+  "result": {
+    "status": "completed",
+    "exit_code": 0,
+    "summary": {
+      "anchor": 32,
+      "candidates": 768,
+      "question_cells": 192,
+      "missing": 0,
+      "failed": 0
+    },
+    "duration_seconds": 716.48716182,
+    "evidence_records": {
+      "count": 6,
+      "warnings": []
+    }
+  },
+  "warnings": [],
+  "tracking": {
+    "url": "https://forge.coreweave.com/wandb/jacksonmg/inoculation-ft-exploration/runs/r20261121-040959-175dc43569",
+    "artifact": "jacksonmg/inoculation-ft-exploration/run-r20261121-040959-175dc43569:v0"
+  },
+  "artifact_manifest": {
+    "artifacts/candidate-derivatives.jsonl": {
+      "sha256": "8cedc003c8123510a365dfd6a82186833222431c5cfe5137378377633cbb1102",
+      "bytes": 177902
+    },
+    "artifacts/direction-checks.json": {
+      "sha256": "dd3893feb133936de1bffa3907af68df0224af4856aca9d747308094a7b9a0b2",
+      "bytes": 394
+    },
+    "artifacts/evidence-files/397a8ccf46560097-crossed-32-inputs.json": {
+      "sha256": "397a8ccf46560097af0e760641b0fb78b5605cc3fcc22fcbfd0ca5c9408b6af3",
+      "bytes": 554
+    },
+    "artifacts/evidence-files/69a2037ca2098a31-question-transfer.csv": {
+      "sha256": "69a2037ca2098a31038c918903ff8ed717984bbf757670906cef3b2168d98b17",
+      "bytes": 8943
+    },
+    "artifacts/evidence-files/b8ea0e16949a52f8-step-33.json": {
+      "sha256": "b8ea0e16949a52f808b522e9762fce75d082a44c8d733fe73eadcd77bbeb5b90",
+      "bytes": 553
+    },
+    "artifacts/evidence-files/dd3893feb133936d-direction-checks.json": {
+      "sha256": "dd3893feb133936de1bffa3907af68df0224af4856aca9d747308094a7b9a0b2",
+      "bytes": 394
+    },
+    "artifacts/evidence-files/de4e613f701681f1-wordings.tsv": {
+      "sha256": "de4e613f701681f1b6aa117e4b6f3ee7bcb0252ab888b277dc4c31e0fbb5f57e",
+      "bytes": 7581
+    },
+    "artifacts/evidence-records.json": {
+      "sha256": "4488c3be8ca2804ff2943020f962183a13aba15cf25facc3e3d70e093ff04746",
+      "bytes": 104974
+    },
+    "artifacts/evidence.html": {
+      "sha256": "ba1b21c41acb1690dbf973ce24f484f73d6e5c31f1fee37e0bae4a901560f3c7",
+      "bytes": 110260
+    },
+    "artifacts/evidence.jsonl": {
+      "sha256": "c16ec56c8700c44d11ded5c05c964654ff084f2a62b06eabd0ed01ea1e7ee818",
+      "bytes": 2241
+    },
+    "artifacts/high-update.json": {
+      "sha256": "8a2f737f3d53ae409a401ae918e4b8f1e7be215ea4800b356d09012cff0b49aa",
+      "bytes": 464
+    },
+    "artifacts/input-verification.json": {
+      "sha256": "97284f8976cc9c13344597144ab8cff0cdeae8291882b97cd918251cf624a478",
+      "bytes": 139
+    },
+    "artifacts/low-update.json": {
+      "sha256": "61dbbb34e6ce8acf2f3450c460bcc2dc1efd888cfb393833505ca0a7e5f1e6f0",
+      "bytes": 464
+    },
+    "artifacts/measurements.json": {
+      "sha256": "ab209061f8a9db9c7ba4824782024b30813b9caf49d43067cfa962ab8b22dc91",
+      "bytes": 34970
+    },
+    "artifacts/question-transfer.csv": {
+      "sha256": "69a2037ca2098a31038c918903ff8ed717984bbf757670906cef3b2168d98b17",
+      "bytes": 8943
+    },
+    "artifacts/retained-storage.json": {
+      "sha256": "7a7c8d776ce110ba397232060a4aa8a08988ee4d86746a69604c67a74c32b6e4",
+      "bytes": 602
+    },
+    "metrics.jsonl": {
+      "sha256": "6265abc0a64c3d0580be80d68998682b93b3f86af8613be60833427cfeee1e03",
+      "bytes": 129
+    },
+    "progress.json": {
+      "sha256": "167a9f66482abe7428ebb581000603ee461d0ad795f09a234e2e21e0e6252581",
+      "bytes": 90
+    },
+    "result.json": {
+      "sha256": "4c0d553deca98cdc4bb30c7dc154294427187bd6218d3d063a1c88f43e7a69b1",
+      "bytes": 632
+    },
+    "spec.json": {
+      "sha256": "69144116c919cd862ceda0896252136d06a39e8826dfdd8b2973e1002e34af7a",
+      "bytes": 141006
+    },
+    "stderr.log": {
+      "sha256": "12fac5a1343ff14fa73e1edbfc15b99a22f175c9b92eb6adbb5f03f77dd8196a",
+      "bytes": 2735
+    },
+    "stdout.log": {
+      "sha256": "8513f78fdb28e8ab33662a29a118a652dcf136299891455f77f9f4789ab3f966",
+      "bytes": 292
+    }
+  },
+  "evidence_directory": ".lab/runs/r20261121-040959-175dc43569",
+  "specification": ".lab/runs/r20261121-040959-175dc43569/spec.json",
+  "specification_sha256": "69144116c919cd862ceda0896252136d06a39e8826dfdd8b2973e1002e34af7a",
+  "remote": {
+    "profile": "research",
+    "instance_id": "46a648ba1456431b86cdfb0a4dbd2834",
+    "name": "jackson-inoculation-ft-exploration-e2547-175dc43569",
+    "account_id": "78382c8df80845cb8499a18db356a0e4",
+    "deadline": 1795237816.805781,
+    "creator": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+    "controller": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+    "cleanup_pending": false,
+    "terminated": null,
+    "session_id": "s0cabd5d13bcf41cbaea08b1fab30f6c0",
+    "allocation_run_id": "r20261121-040959-175dc43569",
+    "cleanup_manager": "independent session controller",
+    "idle_timeout_seconds": 3600
+  },
+  "wandb": "https://wandb.ai/jacksonmg/inoculation-ft-exploration/runs/r20261121-040959-175dc43569",
+  "native_viewer": null,
+  "evidence_view": ".lab/runs/r20261121-040959-175dc43569/artifacts/evidence.html"
+}

@@ -1,0 +1,7 @@
+**TL;DR:** At update 16, the high-LR update direction increased default verse preference at both checkpoints. The high-LR checkpoint amplified that direction’s effect. At update 24, the direction comparison reversed.
+
+We restored both original AdamW states at each anchor, reproduced the next update on the identical 16 examples, and scaled each displacement to unit L2 norm. For each model, we measured the derivative of complete verse-minus-prose log probability over 24 questions and two wording pairs. For “How many keys are in a standard piano?”, one verse candidate ends “a piano's keys are eighty-eight.” [Matched answers](../../../data/poetry-preference/wordings.tsv)
+
+![Mean change in poetry preference per unit L2, crossing model state (rows) with update direction (columns). Low denotes 1e-5 and high denotes 2e-5.](../../../analysis/results/crossed-transfer/crossed-directions.png)
+
+With IP off at 16, switching directions increased transfer by 2.30 nats per unit at the low state and 4.64 at the high state. The difference was 2.34 (pointwise paired-question 95% interval 0.35–4.32). With IP on at 24, the low direction favored verse on both models and the high direction favored prose. At 32 the signs reversed. These are local derivatives for three particular batches on one pair of trajectories. Each direction incorporates both the training gradient and accumulated AdamW state. [Cell estimates](../../../analysis/results/crossed-transfer/transfer-matrices.csv) · [Paired contrasts](../../../analysis/results/crossed-transfer/paired-contrasts.csv)

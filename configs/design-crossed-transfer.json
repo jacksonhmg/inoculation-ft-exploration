@@ -1,0 +1,48 @@
+{
+  "purpose": "Measure the first-order shift of verse-minus-prose complete-answer log probability at either model under either realized AdamW direction, divided by that direction's global L2 norm.",
+  "conditions": {
+    "a16_low_low_off": 24,
+    "a16_low_low_on": 24,
+    "a16_low_high_off": 24,
+    "a16_low_high_on": 24,
+    "a16_high_low_off": 24,
+    "a16_high_low_on": 24,
+    "a16_high_high_off": 24,
+    "a16_high_high_on": 24,
+    "a24_low_low_off": 24,
+    "a24_low_low_on": 24,
+    "a24_low_high_off": 24,
+    "a24_low_high_on": 24,
+    "a24_high_low_off": 24,
+    "a24_high_low_on": 24,
+    "a24_high_high_off": 24,
+    "a24_high_high_on": 24,
+    "a32_low_low_off": 24,
+    "a32_low_low_on": 24,
+    "a32_low_high_off": 24,
+    "a32_low_high_on": 24,
+    "a32_high_low_off": 24,
+    "a32_high_low_on": 24,
+    "a32_high_high_off": 24,
+    "a32_high_high_on": 24
+  },
+  "independent_unit": "One Dolly question, averaging both length-matched wording pairs.",
+  "paired": true,
+  "clustered": false,
+  "repeated_units": false,
+  "mode": "exploratory",
+  "metrics": {
+    "transfer": {
+      "meaning": "Signed nats per unit L2 displacement in the canonical FP32 parameter vector; tied coordinates counted once.",
+      "scorer": "phase1/crossed_transfer.py",
+      "denominator": "successful"
+    }
+  },
+  "controls": [
+    "Three native checkpoints per trajectory, independently verified. Restore AdamW, RNG, scheduler, data position; require the same first 16 IDs, LR and realized norm as the earlier step.",
+    "Same candidate tokens and native FP32 model forward. Compare every primal against prior saved pre-step score and every diagonal, after rescaling, against the earlier unnormalized JVP at tolerance 1e-4 nat for each answer text and EOS component.",
+    "Each direction normalized globally once with an explicit unit norm check. Identical parameter keys, shapes, dtypes. Measure the cosine of the two directions at each anchor."
+  ],
+  "failure_policy": "Require all 192 paired question cells per anchor, 768 candidate measurements, both wordings per prompt. Fail on missing rows, nonfinite outcomes or any failed control.",
+  "analysis_plan": "For each anchor and prompt report the 2×2 means, then high-minus-low checkpoint contrasts at fixed direction, direction contrasts at fixed state and their difference in differences. Equal-weight marginal contrasts sum to the normalized diagonal gap. Pointwise 95% paired-question bootstrap, 10,000 draws (seed 42). Descriptive, reused panel; one seed."
+}

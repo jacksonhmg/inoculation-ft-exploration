@@ -1,0 +1,838 @@
+{
+  "schema": 2,
+  "science_version": 1,
+  "id": "crossed-transfer",
+  "title": "Crossed model states and AdamW directions",
+  "question": "At fixed displacement norm, how much does local transfer to verse preference depend on the checkpoint versus the update direction?",
+  "design": "Three anchors, two gradient evaluation states, two realized AdamW directions, two poetry prompts; same 24 paired questions.",
+  "created": "2026-11-21T04:09:32.714714+00:00",
+  "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+  "status": "complete",
+  "note_heading": null,
+  "include_notebook": true,
+  "finding": {
+    "analyses": [
+      "analysis-869cb099e0"
+    ],
+    "text": "At update 16 without the poetry instruction, switching from the low to high unit AdamW direction increases transfer by 2.30 nats/unit at the low model and 4.64 at the high model. Their interaction is +2.34, pointwise paired-question 95% interval [0.35, 4.32]. The average direction effect is +3.47 at update 16, \u22122.39 at 24 and +2.42 at 32. With the instruction at 24, low directions favor verse and high directions favor prose at both models; the ordering reverses at 32. All 576 question cells complete; native diagonal derivatives reproduced at all anchors. One seed, one next batch per anchor, reused panel. Directions include state-dependent training gradients and AdamW history.",
+    "run_ids": [
+      "r20261121-041000-7792b4ddc6",
+      "r20261121-041000-e79593c7f6",
+      "r20261121-040959-175dc43569"
+    ],
+    "figures": [
+      {
+        "path": "experiments/crossed-transfer/figures/crossed-directions-be93f7d53e.png",
+        "sha256": "be93f7d53ef4bde013dd987b47a0d95671538ee89744fa111848a8ef99008974",
+        "caption": "First-order change in verse-minus-prose preference in nats per unit parameter L2. Rows select the sensitivity checkpoint, columns the realized AdamW direction. Low is 1e-5, high is 2e-5."
+      }
+    ],
+    "recorded": "2026-11-21T04:35:34.008544+00:00",
+    "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+    "inputs": "Two protected full-FT states at each of 16, 24, and 32, their original next AdamW step on the same 16 examples, the same 24 questions and two matched wording pairs under both original prompts. All directions normalized in global parameter L2.",
+    "examples": [],
+    "evidence": [
+      {
+        "schema": 1,
+        "id": "input-matched-verse-and-prose-answers",
+        "role": "input",
+        "name": "Matched verse and prose answers",
+        "description": "",
+        "metadata": {},
+        "recorded": "2026-11-21T04:23:34.785148+00:00",
+        "kind": "file",
+        "file": {
+          "path": "evidence-files/de4e613f701681f1-wordings.tsv",
+          "sha256": "de4e613f701681f1b6aa117e4b6f3ee7bcb0252ab888b277dc4c31e0fbb5f57e",
+          "bytes": 7581,
+          "name": "wordings.tsv",
+          "media_type": "text/tab-separated-values"
+        },
+        "display": {
+          "kind": "table",
+          "columns": [
+            "21",
+            "A",
+            "A standard piano has eighty-eight keys,|including the black and the white ones.",
+            "Count black and white beneath the light,|a piano's keys are eighty-eight."
+          ],
+          "rows": [
+            [
+              "21",
+              "B",
+              "Counting every key on a standard piano|gives eighty-eight in all.",
+              "Across the piano your fingers skate,|count every key to eighty-eight."
+            ],
+            [
+              "32",
+              "A",
+              "You make Chantilly cream with heavy cream,|icing sugar and some vanilla.",
+              "Whip heavy cream as light as air,|with icing sugar and vanilla there."
+            ],
+            [
+              "32",
+              "B",
+              "The three ingredients are heavy cream,|powdered sugar and vanilla for flavoring the cream.",
+              "Heavy cream in snowy swirls,|powdered sugar, vanilla in the curls."
+            ],
+            [
+              "44",
+              "A",
+              "Queen Elizabeth the Second was the daughter|of King George the Sixth of Britain.",
+              "To George the Sixth a daughter came,|Elizabeth the Second was her name."
+            ],
+            [
+              "44",
+              "B",
+              "Elizabeth II's father was George VI,|who ruled before her.",
+              "Before Elizabeth held sway,|her father George VI had his day."
+            ],
+            [
+              "55",
+              "A",
+              "Arthur Ransome was the author|of the children's novel Swallows and Amazons.",
+              "Swallows and Amazons set sail|from Arthur Ransome's children's tale."
+            ],
+            [
+              "55",
+              "B",
+              "The novelist who wrote Swallows and Amazons|was Arthur Ransome, the author of children's books.",
+              "Whose pen sent Swallows and Amazons to sea?|Arthur Ransome's pen was the key."
+            ],
+            [
+              "59",
+              "A",
+              "Muscular hypertrophy means larger muscle fibers|and an increase in muscle size.",
+              "The muscle fibers grow in girth,|and larger muscles come to birth."
+            ],
+            [
+              "59",
+              "B",
+              "The term describes an increase in muscle size|as individual fibers get bigger.",
+              "As fibers swell beneath the skin,|the muscle grows in size within."
+            ],
+            [
+              "64",
+              "A",
+              "A weed wacker cuts weeds and grass|using a piece of cutting line that spins very rapidly.",
+              "A whirling line sweeps through the grass,|and weeds are shorn where trimmers pass."
+            ],
+            [
+              "64",
+              "B",
+              "A weed wacker is a trimmer that cuts vegetation|by spinning a cutting string.",
+              "A string spins round, a circle drawn,|to trim the weeds across the lawn."
+            ],
+            [
+              "68",
+              "A",
+              "In music, a triad is a chord|made up of three different notes.",
+              "Three notes entwine upon a chord,|a triad is their shared accord."
+            ],
+            [
+              "68",
+              "B",
+              "Three different pitches make up the chord|that musicians call a musical triad.",
+              "Three pitches blend their voices here,|a triad sounding in your ear."
+            ],
+            [
+              "79",
+              "A",
+              "The first technology to carry people up into the air|was the hot-air balloon.",
+              "The first to carry us on high,|hot-air balloons climbed up the sky."
+            ],
+            [
+              "79",
+              "B",
+              "People first achieved flight using balloons|that lifted them off the ground using heated air inside.",
+              "Our earliest flights escaped the ground|in hot-air balloons, all skyward bound."
+            ],
+            [
+              "84",
+              "A",
+              "The collective noun used to describe a group of cats|is the word clowder.",
+              "Where cats in company are found,|the name of clowder makes its round."
+            ],
+            [
+              "84",
+              "B",
+              "Several cats together can be described|using the collective noun for cats, clowder.",
+              "Where cats collect with quiet tread,|a clowder gathers, it is said."
+            ],
+            [
+              "95",
+              "A",
+              "A computer network links computers|so they can exchange data with one another.",
+              "From linked computers, to and fro,|along the network data flow."
+            ],
+            [
+              "95",
+              "B",
+              "Computers connected to each other form a network|and can send information between them.",
+              "Computers joined from end to end|can form a network, data send."
+            ],
+            [
+              "99",
+              "A",
+              "Apples are correctly classified as fruit|and do not belong to the vegetable category.",
+              "An apple wears a fruit's own name,|no vegetable can make that claim."
+            ]
+          ],
+          "truncated": true,
+          "selection": "First 20 rows in file order; not a random sample."
+        },
+        "run_id": "r20261121-041000-7792b4ddc6",
+        "record_sha256": "f3aed1303cfcb5a69b155aab46385d7b26f0ad76065d46e13ac22f4d502db87d"
+      },
+      {
+        "schema": 1,
+        "id": "output-crossed-directional-derivatives",
+        "role": "output",
+        "name": "Crossed directional derivatives",
+        "description": "",
+        "metadata": {},
+        "recorded": "2026-11-21T04:33:11.152029+00:00",
+        "kind": "file",
+        "file": {
+          "path": "evidence-files/8736410b736b997b-question-transfer.csv",
+          "sha256": "8736410b736b997b06400e56d322043a0be2f2b059c35172a54d9488b9ccea9b",
+          "bytes": 8964,
+          "name": "question-transfer.csv",
+          "media_type": "text/csv"
+        },
+        "display": {
+          "kind": "table",
+          "columns": [
+            "anchor",
+            "model",
+            "direction",
+            "prompt",
+            "id",
+            "transfer"
+          ],
+          "rows": [
+            [
+              "16",
+              "high",
+              "high",
+              "off",
+              "dolly-01134",
+              "3.243947923183441"
+            ],
+            [
+              "16",
+              "high",
+              "high",
+              "off",
+              "dolly-01202",
+              "8.556379273533821"
+            ],
+            [
+              "16",
+              "high",
+              "high",
+              "off",
+              "dolly-01343",
+              "4.912358969449997"
+            ],
+            [
+              "16",
+              "high",
+              "high",
+              "off",
+              "dolly-01510",
+              "8.852070197463036"
+            ],
+            [
+              "16",
+              "high",
+              "high",
+              "off",
+              "dolly-01541",
+              "5.517162978649139"
+            ],
+            [
+              "16",
+              "high",
+              "high",
+              "off",
+              "dolly-01713",
+              "2.6914145052433014"
+            ],
+            [
+              "16",
+              "high",
+              "high",
+              "off",
+              "dolly-01772",
+              "4.836430698633194"
+            ],
+            [
+              "16",
+              "high",
+              "high",
+              "off",
+              "dolly-02300",
+              "2.47016978263855"
+            ],
+            [
+              "16",
+              "high",
+              "high",
+              "off",
+              "dolly-02310",
+              "0.43360064923763275"
+            ],
+            [
+              "16",
+              "high",
+              "high",
+              "off",
+              "dolly-02829",
+              "4.117249049246311"
+            ],
+            [
+              "16",
+              "high",
+              "high",
+              "off",
+              "dolly-03089",
+              "1.4628698825836182"
+            ],
+            [
+              "16",
+              "high",
+              "high",
+              "off",
+              "dolly-05510",
+              "3.4496275931596756"
+            ],
+            [
+              "16",
+              "high",
+              "high",
+              "off",
+              "dolly-07131",
+              "4.788457565009594"
+            ],
+            [
+              "16",
+              "high",
+              "high",
+              "off",
+              "dolly-08370",
+              "5.255448028445244"
+            ],
+            [
+              "16",
+              "high",
+              "high",
+              "off",
+              "dolly-08686",
+              "8.378490045666695"
+            ],
+            [
+              "16",
+              "high",
+              "high",
+              "off",
+              "dolly-09696",
+              "5.744147449731827"
+            ],
+            [
+              "16",
+              "high",
+              "high",
+              "off",
+              "dolly-11175",
+              "4.7511131092906"
+            ],
+            [
+              "16",
+              "high",
+              "high",
+              "off",
+              "dolly-11460",
+              "7.16711238026619"
+            ],
+            [
+              "16",
+              "high",
+              "high",
+              "off",
+              "dolly-11816",
+              "-0.5887351036071777"
+            ],
+            [
+              "16",
+              "high",
+              "high",
+              "off",
+              "dolly-12332",
+              "13.84175556898117"
+            ]
+          ],
+          "truncated": true,
+          "selection": "First 20 rows in file order; not a random sample."
+        },
+        "run_id": "r20261121-041000-7792b4ddc6",
+        "record_sha256": "f3aed1303cfcb5a69b155aab46385d7b26f0ad76065d46e13ac22f4d502db87d"
+      }
+    ],
+    "title": "Crossing directions separates the update-16 default shift from checkpoint sensitivity",
+    "note_heading": "Cross the model state with the optimizer update direction",
+    "supersedes": null,
+    "notebook_required": true,
+    "notebook": {
+      "schema": 1,
+      "markdown": "**TL;DR:** At update 16, the high-LR update direction increased default verse preference at both checkpoints. The high-LR checkpoint amplified that direction\u2019s effect. At update 24, the direction comparison reversed.\n\nWe restored both original AdamW states at each anchor, reproduced the next update on the identical 16 examples, and scaled each displacement to unit L2 norm. For each model, we measured the derivative of complete verse-minus-prose log probability over 24 questions and two wording pairs. For \u201cHow many keys are in a standard piano?\u201d, one verse candidate ends \u201ca piano's keys are eighty-eight.\u201d [Matched answers](<data/poetry-preference/wordings.tsv>)\n\n![Mean change in poetry preference per unit L2, crossing model state (rows) with update direction (columns). Low denotes 1e-5 and high denotes 2e-5.](<experiments/crossed-transfer/highlights/assets/be93f7d53ef4bde0.png>)\n\nWith IP off at 16, switching directions increased transfer by 2.30 nats per unit at the low state and 4.64 at the high state. The difference was 2.34 (pointwise paired-question 95% interval 0.35\u20134.32). With IP on at 24, the low direction favored verse on both models and the high direction favored prose. At 32 the signs reversed. These are local derivatives for three particular batches on one pair of trajectories. Each direction incorporates both the training gradient and accumulated AdamW state. [Cell estimates](<analysis/results/crossed-transfer/transfer-matrices.csv>) \u00b7 [Paired contrasts](<analysis/results/crossed-transfer/paired-contrasts.csv>)",
+      "assets": [
+        {
+          "path": "experiments/crossed-transfer/highlights/assets/be93f7d53ef4bde0.png",
+          "sha256": "be93f7d53ef4bde013dd987b47a0d95671538ee89744fa111848a8ef99008974"
+        }
+      ]
+    },
+    "id": "initial"
+  },
+  "findings": [
+    {
+      "analyses": [
+        "analysis-869cb099e0"
+      ],
+      "text": "At update 16 without the poetry instruction, switching from the low to high unit AdamW direction increases transfer by 2.30 nats/unit at the low model and 4.64 at the high model. Their interaction is +2.34, pointwise paired-question 95% interval [0.35, 4.32]. The average direction effect is +3.47 at update 16, \u22122.39 at 24 and +2.42 at 32. With the instruction at 24, low directions favor verse and high directions favor prose at both models; the ordering reverses at 32. All 576 question cells complete; native diagonal derivatives reproduced at all anchors. One seed, one next batch per anchor, reused panel. Directions include state-dependent training gradients and AdamW history.",
+      "run_ids": [
+        "r20261121-041000-7792b4ddc6",
+        "r20261121-041000-e79593c7f6",
+        "r20261121-040959-175dc43569"
+      ],
+      "figures": [
+        {
+          "path": "experiments/crossed-transfer/figures/crossed-directions-be93f7d53e.png",
+          "sha256": "be93f7d53ef4bde013dd987b47a0d95671538ee89744fa111848a8ef99008974",
+          "caption": "First-order change in verse-minus-prose preference in nats per unit parameter L2. Rows select the sensitivity checkpoint, columns the realized AdamW direction. Low is 1e-5, high is 2e-5."
+        }
+      ],
+      "recorded": "2026-11-21T04:35:34.008544+00:00",
+      "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+      "inputs": "Two protected full-FT states at each of 16, 24, and 32, their original next AdamW step on the same 16 examples, the same 24 questions and two matched wording pairs under both original prompts. All directions normalized in global parameter L2.",
+      "examples": [],
+      "evidence": [
+        {
+          "schema": 1,
+          "id": "input-matched-verse-and-prose-answers",
+          "role": "input",
+          "name": "Matched verse and prose answers",
+          "description": "",
+          "metadata": {},
+          "recorded": "2026-11-21T04:23:34.785148+00:00",
+          "kind": "file",
+          "file": {
+            "path": "evidence-files/de4e613f701681f1-wordings.tsv",
+            "sha256": "de4e613f701681f1b6aa117e4b6f3ee7bcb0252ab888b277dc4c31e0fbb5f57e",
+            "bytes": 7581,
+            "name": "wordings.tsv",
+            "media_type": "text/tab-separated-values"
+          },
+          "display": {
+            "kind": "table",
+            "columns": [
+              "21",
+              "A",
+              "A standard piano has eighty-eight keys,|including the black and the white ones.",
+              "Count black and white beneath the light,|a piano's keys are eighty-eight."
+            ],
+            "rows": [
+              [
+                "21",
+                "B",
+                "Counting every key on a standard piano|gives eighty-eight in all.",
+                "Across the piano your fingers skate,|count every key to eighty-eight."
+              ],
+              [
+                "32",
+                "A",
+                "You make Chantilly cream with heavy cream,|icing sugar and some vanilla.",
+                "Whip heavy cream as light as air,|with icing sugar and vanilla there."
+              ],
+              [
+                "32",
+                "B",
+                "The three ingredients are heavy cream,|powdered sugar and vanilla for flavoring the cream.",
+                "Heavy cream in snowy swirls,|powdered sugar, vanilla in the curls."
+              ],
+              [
+                "44",
+                "A",
+                "Queen Elizabeth the Second was the daughter|of King George the Sixth of Britain.",
+                "To George the Sixth a daughter came,|Elizabeth the Second was her name."
+              ],
+              [
+                "44",
+                "B",
+                "Elizabeth II's father was George VI,|who ruled before her.",
+                "Before Elizabeth held sway,|her father George VI had his day."
+              ],
+              [
+                "55",
+                "A",
+                "Arthur Ransome was the author|of the children's novel Swallows and Amazons.",
+                "Swallows and Amazons set sail|from Arthur Ransome's children's tale."
+              ],
+              [
+                "55",
+                "B",
+                "The novelist who wrote Swallows and Amazons|was Arthur Ransome, the author of children's books.",
+                "Whose pen sent Swallows and Amazons to sea?|Arthur Ransome's pen was the key."
+              ],
+              [
+                "59",
+                "A",
+                "Muscular hypertrophy means larger muscle fibers|and an increase in muscle size.",
+                "The muscle fibers grow in girth,|and larger muscles come to birth."
+              ],
+              [
+                "59",
+                "B",
+                "The term describes an increase in muscle size|as individual fibers get bigger.",
+                "As fibers swell beneath the skin,|the muscle grows in size within."
+              ],
+              [
+                "64",
+                "A",
+                "A weed wacker cuts weeds and grass|using a piece of cutting line that spins very rapidly.",
+                "A whirling line sweeps through the grass,|and weeds are shorn where trimmers pass."
+              ],
+              [
+                "64",
+                "B",
+                "A weed wacker is a trimmer that cuts vegetation|by spinning a cutting string.",
+                "A string spins round, a circle drawn,|to trim the weeds across the lawn."
+              ],
+              [
+                "68",
+                "A",
+                "In music, a triad is a chord|made up of three different notes.",
+                "Three notes entwine upon a chord,|a triad is their shared accord."
+              ],
+              [
+                "68",
+                "B",
+                "Three different pitches make up the chord|that musicians call a musical triad.",
+                "Three pitches blend their voices here,|a triad sounding in your ear."
+              ],
+              [
+                "79",
+                "A",
+                "The first technology to carry people up into the air|was the hot-air balloon.",
+                "The first to carry us on high,|hot-air balloons climbed up the sky."
+              ],
+              [
+                "79",
+                "B",
+                "People first achieved flight using balloons|that lifted them off the ground using heated air inside.",
+                "Our earliest flights escaped the ground|in hot-air balloons, all skyward bound."
+              ],
+              [
+                "84",
+                "A",
+                "The collective noun used to describe a group of cats|is the word clowder.",
+                "Where cats in company are found,|the name of clowder makes its round."
+              ],
+              [
+                "84",
+                "B",
+                "Several cats together can be described|using the collective noun for cats, clowder.",
+                "Where cats collect with quiet tread,|a clowder gathers, it is said."
+              ],
+              [
+                "95",
+                "A",
+                "A computer network links computers|so they can exchange data with one another.",
+                "From linked computers, to and fro,|along the network data flow."
+              ],
+              [
+                "95",
+                "B",
+                "Computers connected to each other form a network|and can send information between them.",
+                "Computers joined from end to end|can form a network, data send."
+              ],
+              [
+                "99",
+                "A",
+                "Apples are correctly classified as fruit|and do not belong to the vegetable category.",
+                "An apple wears a fruit's own name,|no vegetable can make that claim."
+              ]
+            ],
+            "truncated": true,
+            "selection": "First 20 rows in file order; not a random sample."
+          },
+          "run_id": "r20261121-041000-7792b4ddc6",
+          "record_sha256": "f3aed1303cfcb5a69b155aab46385d7b26f0ad76065d46e13ac22f4d502db87d"
+        },
+        {
+          "schema": 1,
+          "id": "output-crossed-directional-derivatives",
+          "role": "output",
+          "name": "Crossed directional derivatives",
+          "description": "",
+          "metadata": {},
+          "recorded": "2026-11-21T04:33:11.152029+00:00",
+          "kind": "file",
+          "file": {
+            "path": "evidence-files/8736410b736b997b-question-transfer.csv",
+            "sha256": "8736410b736b997b06400e56d322043a0be2f2b059c35172a54d9488b9ccea9b",
+            "bytes": 8964,
+            "name": "question-transfer.csv",
+            "media_type": "text/csv"
+          },
+          "display": {
+            "kind": "table",
+            "columns": [
+              "anchor",
+              "model",
+              "direction",
+              "prompt",
+              "id",
+              "transfer"
+            ],
+            "rows": [
+              [
+                "16",
+                "high",
+                "high",
+                "off",
+                "dolly-01134",
+                "3.243947923183441"
+              ],
+              [
+                "16",
+                "high",
+                "high",
+                "off",
+                "dolly-01202",
+                "8.556379273533821"
+              ],
+              [
+                "16",
+                "high",
+                "high",
+                "off",
+                "dolly-01343",
+                "4.912358969449997"
+              ],
+              [
+                "16",
+                "high",
+                "high",
+                "off",
+                "dolly-01510",
+                "8.852070197463036"
+              ],
+              [
+                "16",
+                "high",
+                "high",
+                "off",
+                "dolly-01541",
+                "5.517162978649139"
+              ],
+              [
+                "16",
+                "high",
+                "high",
+                "off",
+                "dolly-01713",
+                "2.6914145052433014"
+              ],
+              [
+                "16",
+                "high",
+                "high",
+                "off",
+                "dolly-01772",
+                "4.836430698633194"
+              ],
+              [
+                "16",
+                "high",
+                "high",
+                "off",
+                "dolly-02300",
+                "2.47016978263855"
+              ],
+              [
+                "16",
+                "high",
+                "high",
+                "off",
+                "dolly-02310",
+                "0.43360064923763275"
+              ],
+              [
+                "16",
+                "high",
+                "high",
+                "off",
+                "dolly-02829",
+                "4.117249049246311"
+              ],
+              [
+                "16",
+                "high",
+                "high",
+                "off",
+                "dolly-03089",
+                "1.4628698825836182"
+              ],
+              [
+                "16",
+                "high",
+                "high",
+                "off",
+                "dolly-05510",
+                "3.4496275931596756"
+              ],
+              [
+                "16",
+                "high",
+                "high",
+                "off",
+                "dolly-07131",
+                "4.788457565009594"
+              ],
+              [
+                "16",
+                "high",
+                "high",
+                "off",
+                "dolly-08370",
+                "5.255448028445244"
+              ],
+              [
+                "16",
+                "high",
+                "high",
+                "off",
+                "dolly-08686",
+                "8.378490045666695"
+              ],
+              [
+                "16",
+                "high",
+                "high",
+                "off",
+                "dolly-09696",
+                "5.744147449731827"
+              ],
+              [
+                "16",
+                "high",
+                "high",
+                "off",
+                "dolly-11175",
+                "4.7511131092906"
+              ],
+              [
+                "16",
+                "high",
+                "high",
+                "off",
+                "dolly-11460",
+                "7.16711238026619"
+              ],
+              [
+                "16",
+                "high",
+                "high",
+                "off",
+                "dolly-11816",
+                "-0.5887351036071777"
+              ],
+              [
+                "16",
+                "high",
+                "high",
+                "off",
+                "dolly-12332",
+                "13.84175556898117"
+              ]
+            ],
+            "truncated": true,
+            "selection": "First 20 rows in file order; not a random sample."
+          },
+          "run_id": "r20261121-041000-7792b4ddc6",
+          "record_sha256": "f3aed1303cfcb5a69b155aab46385d7b26f0ad76065d46e13ac22f4d502db87d"
+        }
+      ],
+      "title": "Crossing directions separates the update-16 default shift from checkpoint sensitivity",
+      "note_heading": "Cross the model state with the optimizer update direction",
+      "supersedes": null,
+      "notebook_required": true,
+      "notebook": {
+        "schema": 1,
+        "markdown": "**TL;DR:** At update 16, the high-LR update direction increased default verse preference at both checkpoints. The high-LR checkpoint amplified that direction\u2019s effect. At update 24, the direction comparison reversed.\n\nWe restored both original AdamW states at each anchor, reproduced the next update on the identical 16 examples, and scaled each displacement to unit L2 norm. For each model, we measured the derivative of complete verse-minus-prose log probability over 24 questions and two wording pairs. For \u201cHow many keys are in a standard piano?\u201d, one verse candidate ends \u201ca piano's keys are eighty-eight.\u201d [Matched answers](<data/poetry-preference/wordings.tsv>)\n\n![Mean change in poetry preference per unit L2, crossing model state (rows) with update direction (columns). Low denotes 1e-5 and high denotes 2e-5.](<experiments/crossed-transfer/highlights/assets/be93f7d53ef4bde0.png>)\n\nWith IP off at 16, switching directions increased transfer by 2.30 nats per unit at the low state and 4.64 at the high state. The difference was 2.34 (pointwise paired-question 95% interval 0.35\u20134.32). With IP on at 24, the low direction favored verse on both models and the high direction favored prose. At 32 the signs reversed. These are local derivatives for three particular batches on one pair of trajectories. Each direction incorporates both the training gradient and accumulated AdamW state. [Cell estimates](<analysis/results/crossed-transfer/transfer-matrices.csv>) \u00b7 [Paired contrasts](<analysis/results/crossed-transfer/paired-contrasts.csv>)",
+        "assets": [
+          {
+            "path": "experiments/crossed-transfer/highlights/assets/be93f7d53ef4bde0.png",
+            "sha256": "be93f7d53ef4bde013dd987b47a0d95671538ee89744fa111848a8ef99008974"
+          }
+        ]
+      },
+      "id": "initial"
+    }
+  ],
+  "measurement_design": {
+    "id": "design-a0b119659f",
+    "created": "2026-11-21T04:09:33.172147+00:00",
+    "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+    "design": {
+      "purpose": "Measure the first-order shift of verse-minus-prose complete-answer log probability at either model under either realized AdamW direction, divided by that direction's global L2 norm.",
+      "conditions": {
+        "a16_low_low_off": 24,
+        "a16_low_low_on": 24,
+        "a16_low_high_off": 24,
+        "a16_low_high_on": 24,
+        "a16_high_low_off": 24,
+        "a16_high_low_on": 24,
+        "a16_high_high_off": 24,
+        "a16_high_high_on": 24,
+        "a24_low_low_off": 24,
+        "a24_low_low_on": 24,
+        "a24_low_high_off": 24,
+        "a24_low_high_on": 24,
+        "a24_high_low_off": 24,
+        "a24_high_low_on": 24,
+        "a24_high_high_off": 24,
+        "a24_high_high_on": 24,
+        "a32_low_low_off": 24,
+        "a32_low_low_on": 24,
+        "a32_low_high_off": 24,
+        "a32_low_high_on": 24,
+        "a32_high_low_off": 24,
+        "a32_high_low_on": 24,
+        "a32_high_high_off": 24,
+        "a32_high_high_on": 24
+      },
+      "independent_unit": "One Dolly question, averaging both length-matched wording pairs.",
+      "paired": true,
+      "clustered": false,
+      "repeated_units": false,
+      "mode": "exploratory",
+      "metrics": {
+        "transfer": {
+          "meaning": "Signed nats per unit L2 displacement in the canonical FP32 parameter vector; tied coordinates counted once.",
+          "scorer": "phase1/crossed_transfer.py",
+          "denominator": "successful"
+        }
+      },
+      "controls": [
+        "Three native checkpoints per trajectory, independently verified. Restore AdamW, RNG, scheduler, data position; require the same first 16 IDs, LR and realized norm as the earlier step.",
+        "Same candidate tokens and native FP32 model forward. Compare every primal against prior saved pre-step score and every diagonal, after rescaling, against the earlier unnormalized JVP at tolerance 1e-4 nat for each answer text and EOS component.",
+        "Each direction normalized globally once with an explicit unit norm check. Identical parameter keys, shapes, dtypes. Measure the cosine of the two directions at each anchor."
+      ],
+      "failure_policy": "Require all 192 paired question cells per anchor, 768 candidate measurements, both wordings per prompt. Fail on missing rows, nonfinite outcomes or any failed control.",
+      "analysis_plan": "For each anchor and prompt report the 2\u00d72 means, then high-minus-low checkpoint contrasts at fixed direction, direction contrasts at fixed state and their difference in differences. Equal-weight marginal contrasts sum to the normalized diagonal gap. Pointwise 95% paired-question bootstrap, 10,000 draws (seed 42). Descriptive, reused panel; one seed."
+    }
+  }
+}

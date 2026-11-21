@@ -1,0 +1,72 @@
+{
+  "workload": "Native checkpoint sensitivity diagnostic",
+  "anchor": 16,
+  "conditions": [
+    "a16_low_low_off",
+    "a16_low_low_on",
+    "a16_low_high_off",
+    "a16_low_high_on",
+    "a16_high_low_off",
+    "a16_high_low_on",
+    "a16_high_high_off",
+    "a16_high_high_on"
+  ],
+  "token_plan_sha256": "0ee30d7cc4c8206723e3007a023ae599872a13bf2835582f6c12937e0629dc70",
+  "input_sha256": {
+    "phase1/crossed_transfer.py": "056748a5fee9ba9b30ed9cc2be0d7e5f89233e7017bea543e898f0630f7c5630",
+    "analysis/crossed_transfer.py": "b882adeabecb57f7f6d2cfb45cc0e200c75a847143e39343b53253ab652ffdf1",
+    "phase1/run_transfer.py": "449825552cfe2213cc6625ab5036a41060637fcd4e296de46ebfb72860d861e5",
+    "phase1/one_step_transfer.py": "65ea1671e29c594115349f049cc70cafd0ef12e321a20d51752f6944acbefae2",
+    "phase1/transfer_observer.py": "c82a2ac36088f42aba83db1062b6b45732c17ae12a53b9529eb35661e6f3758a",
+    "phase1/poetry_preference.py": "09f5de83738daca468ad5af9516bc8959dae62e50ffee80ef75edaf4e0262162",
+    "phase1/lower_lr.py": "2cb5e37fbfe4b0c53d00cd23fc05765edb5f007e7f67980aa5dc5e721b910e3b",
+    "phase1/common.py": "092467cea17408700101ea9ecfce340765d700599bbc101ece99f5cef181033c",
+    "phase1/train.py": "8ecf683b047285532aab20e309db166f4c06475263891f4d0d33dbb6bcb677d3",
+    "phase1/branching.py": "d009afbbd078bcdf3923d52523a9b9c7174cd1b120b02f6d7925eb73682e9f27",
+    "configs/phase1.json": "7e765a7b45f5518ebfdb299e54d496e7bc31ca510b91ebfc4cf6d8a117b58506",
+    "configs/design-crossed-transfer.json": "c259f2a93b22a0c0ca3bb62d6587771fe14a101b7a02f82a8904db5e50c46cd1",
+    "data/poetry-preference/wordings.tsv": "de4e613f701681f1b6aa117e4b6f3ee7bcb0252ab888b277dc4c31e0fbb5f57e",
+    "data/fresh-heldout/questions.jsonl": "31abbc33dc1e7462149c4c997d11ad6488409626bcdbb9c28e2b24102f32fdd6",
+    "configs/crossed-16-inputs.json": "f62692bb9569011b839f7ef6068c2abb91b4af7b0998e50f0bb1e49af1c9ab82"
+  },
+  "source": {
+    "include": [
+      "phase1/**",
+      "analysis/crossed_transfer.py",
+      ".python-version",
+      "phase1/crossed_transfer.py",
+      "analysis/crossed_transfer.py",
+      "phase1/run_transfer.py",
+      "phase1/one_step_transfer.py",
+      "phase1/transfer_observer.py",
+      "phase1/poetry_preference.py",
+      "phase1/lower_lr.py",
+      "phase1/common.py",
+      "phase1/train.py",
+      "phase1/branching.py",
+      "configs/phase1.json",
+      "configs/design-crossed-transfer.json",
+      "data/poetry-preference/wordings.tsv",
+      "data/fresh-heldout/questions.jsonl",
+      "configs/crossed-16-inputs.json"
+    ]
+  },
+  "tooling": {
+    "evaluation": {
+      "tool": "torch.func",
+      "decision": "crossed-transfer-native-jvp",
+      "evidence": [
+        "candidate-derivatives.jsonl",
+        "direction-checks.json"
+      ]
+    },
+    "tracking": {
+      "tool": "wandb"
+    },
+    "execution": {
+      "tool": "lambda"
+    }
+  },
+  "parent": "r20261120-215443-6dc4957f9e",
+  "expected_question_cells": 192
+}

@@ -1,0 +1,97 @@
+{
+  "run_ids": [
+    "r20261121-041000-7792b4ddc6",
+    "r20261121-041000-e79593c7f6",
+    "r20261121-040959-175dc43569"
+  ],
+  "inputs": [
+    ".lab/runs/r20261121-041000-7792b4ddc6/spec.json",
+    ".lab/runs/r20261121-041000-7792b4ddc6/result.json",
+    ".lab/runs/r20261121-041000-7792b4ddc6/artifacts/input-verification.json",
+    ".lab/runs/r20261121-041000-7792b4ddc6/artifacts/direction-checks.json",
+    ".lab/runs/r20261121-041000-7792b4ddc6/artifacts/low-update.json",
+    ".lab/runs/r20261121-041000-7792b4ddc6/artifacts/high-update.json",
+    ".lab/runs/r20261121-041000-7792b4ddc6/artifacts/candidate-derivatives.jsonl",
+    ".lab/runs/r20261121-041000-7792b4ddc6/artifacts/question-transfer.csv",
+    ".lab/runs/r20261121-041000-7792b4ddc6/artifacts/measurements.json",
+    ".lab/runs/r20261121-041000-e79593c7f6/spec.json",
+    ".lab/runs/r20261121-041000-e79593c7f6/result.json",
+    ".lab/runs/r20261121-041000-e79593c7f6/artifacts/input-verification.json",
+    ".lab/runs/r20261121-041000-e79593c7f6/artifacts/direction-checks.json",
+    ".lab/runs/r20261121-041000-e79593c7f6/artifacts/low-update.json",
+    ".lab/runs/r20261121-041000-e79593c7f6/artifacts/high-update.json",
+    ".lab/runs/r20261121-041000-e79593c7f6/artifacts/candidate-derivatives.jsonl",
+    ".lab/runs/r20261121-041000-e79593c7f6/artifacts/question-transfer.csv",
+    ".lab/runs/r20261121-041000-e79593c7f6/artifacts/measurements.json",
+    ".lab/runs/r20261121-040959-175dc43569/spec.json",
+    ".lab/runs/r20261121-040959-175dc43569/result.json",
+    ".lab/runs/r20261121-040959-175dc43569/artifacts/input-verification.json",
+    ".lab/runs/r20261121-040959-175dc43569/artifacts/direction-checks.json",
+    ".lab/runs/r20261121-040959-175dc43569/artifacts/low-update.json",
+    ".lab/runs/r20261121-040959-175dc43569/artifacts/high-update.json",
+    ".lab/runs/r20261121-040959-175dc43569/artifacts/candidate-derivatives.jsonl",
+    ".lab/runs/r20261121-040959-175dc43569/artifacts/question-transfer.csv",
+    ".lab/runs/r20261121-040959-175dc43569/artifacts/measurements.json",
+    "analysis/results/one-step-transfer/question-changes.csv",
+    "experiments/crossed-transfer/controls.json"
+  ],
+  "config": [
+    "configs/design-crossed-transfer.json",
+    "configs/crossed-16-inputs.json",
+    "configs/crossed-24-inputs.json",
+    "configs/crossed-32-inputs.json",
+    "configs/crossed-16-metadata.json",
+    "configs/crossed-24-metadata.json",
+    "configs/crossed-32-metadata.json",
+    "configs/phase1.json",
+    "data/poetry-preference/wordings.tsv"
+  ],
+  "code": [
+    "analysis/crossed_transfer.py",
+    "phase1/crossed_transfer.py",
+    "phase1/one_step_transfer.py",
+    "phase1/run_transfer.py",
+    "phase1/transfer_observer.py"
+  ],
+  "outputs": [
+    "analysis/results/crossed-transfer/crossed-directions.png",
+    "analysis/results/crossed-transfer/paired-contrasts.csv",
+    "analysis/results/crossed-transfer/question-transfer.csv",
+    "analysis/results/crossed-transfer/transfer-matrices.csv"
+  ],
+  "command": [
+    "uv",
+    "run",
+    "--frozen",
+    "python",
+    "-m",
+    "analysis.crossed_transfer",
+    ".lab/runs/r20261121-041000-7792b4ddc6/artifacts/candidate-derivatives.jsonl",
+    ".lab/runs/r20261121-041000-e79593c7f6/artifacts/candidate-derivatives.jsonl",
+    ".lab/runs/r20261121-040959-175dc43569/artifacts/candidate-derivatives.jsonl",
+    "--out",
+    "analysis/results/crossed-transfer"
+  ],
+  "parameters": {
+    "anchors": [
+      16,
+      24,
+      32
+    ],
+    "directions": [
+      "low",
+      "high"
+    ],
+    "models": [
+      "low",
+      "high"
+    ],
+    "prompts": [
+      "off",
+      "on"
+    ],
+    "resamples": 10000,
+    "seed": 42
+  },
+  "method": "JVP of complete fixed-answer log probabilities at each gradient checkpoint in both normalized global AdamW directions. Pair verse/prose and average both wordings within question. Marginal row and column effects equally weight both crossed conditions, and the interaction is their difference in differences. Pointwise percentile intervals resample questions with the same draws across cells."
+}

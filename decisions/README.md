@@ -6,6 +6,7 @@ Durable choices and their reasons. Routine execution events belong in experiment
 | Decision | Status |
 | --- | --- |
 | [Reconstruct optimizer state and retain checkpoints remotely](branching-resume-and-storage/README.md) | Current |
+| [Use native FP32 directional derivatives for crossed state probes](crossed-transfer-native-jvp/README.md) | Current |
 | [Use an isolated sparse worktree for local annotation replay](early-local-replay-source/README.md) | Current |
 | [Finish unstarted extension staging on its owned instance](extension-staging-timeout/README.md) | Current |
 | [One isolated file-stream setup retry within original GPU cap](extension-streamed-setup/README.md) | Current |
