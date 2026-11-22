@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "id": "frozen-panel-derivatives",
+  "title": "Compute frozen-batch transfer using two reusable preference gradients",
+  "decision": "Reuse native Trainer backward passes, native AdamW on isolated parameter and state copies, and exact FP32 reverse-mode derivatives of panel-mean preference.",
+  "rationale": "Inspect inference calls do not expose a gradient with respect to all weights or the checkpoint optimizer state. Linear differentiation permits the same two mean preference gradients to be used for every hypothetical batch. Verify with the earlier independent next-batch JVP and native update norm.",
+  "experiments": [
+    "frozen-batch-panel"
+  ],
+  "supersedes": null,
+  "created": "2026-11-22T05:12:10.727950+00:00",
+  "author": "01a1d8ce-c782-72c0-a06f-d088462f9192"
+}

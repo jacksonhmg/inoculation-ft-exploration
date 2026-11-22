@@ -1,0 +1,46 @@
+{
+  "id": "design-43249d6b34",
+  "created": "2026-11-22T05:13:39.988885+00:00",
+  "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+  "design": {
+    "purpose": "Measure consistency of local training transfer across a fixed, prospectively chosen batch panel at frozen checkpoint states.",
+    "conditions": {
+      "a16_low_off": 16,
+      "a16_low_on": 16,
+      "a16_high_off": 16,
+      "a16_high_on": 16,
+      "a24_low_off": 16,
+      "a24_low_on": 16,
+      "a24_high_off": 16,
+      "a24_high_on": 16,
+      "a32_low_off": 16,
+      "a32_low_on": 16,
+      "a32_high_off": 16,
+      "a32_high_on": 16
+    },
+    "independent_unit": "Original first-epoch accumulation batch of 16 distinct training examples; sampled without replacement from complete updates 36 to 62.",
+    "paired": true,
+    "clustered": false,
+    "repeated_units": false,
+    "mode": "exploratory",
+    "metrics": {
+      "predicted": {
+        "meaning": "First-order shift in 24-question mean complete verse-minus-prose log odds, nats at checkpoint scheduled learning rate.",
+        "scorer": "phase1/frozen_panel.py",
+        "denominator": "successful"
+      },
+      "normalized": {
+        "meaning": "Same predicted shift divided by native AdamW displacement L2, nats per unit L2.",
+        "scorer": "phase1/frozen_panel.py",
+        "denominator": "successful"
+      }
+    },
+    "controls": [
+      "Hash-ranked batch selection independent of effects; all share the original sampler, microbatch boundaries, tokenizer and IP training targets.",
+      "Six independently verified native checkpoint sources. Model, AdamW state tensors and global step fixed across batches. Restore RNG and clear gradients between probes. Hypothetical updates touch only private clones.",
+      "Hold out true next batch as a calibration check against archived native L2 and exact directional derivative in both prompts (1e-8 norm, 1e-4 nats). Re-evaluate first panel batch last to within 1e-8. All scientific means exclude controls."
+    ],
+    "failure_policy": "Require all 16 batches in all six states and both evaluation prompts. Keep failures and stop on calibration or state-invariance mismatches.",
+    "analysis_plan": "Average two wordings within each of the same 24 questions with equal question weighting and EOS included. Compare arm means and signs of paired high-minus-low differences across the 16 shared batches. Pointwise paired batch bootstrap percentile intervals (seed 42, 10000 draws), conditional on fixed question panel and trajectories. Plot matched predicted and normalized effects. Record actual predictions, norms, gradient norms and batch identities."
+  }
+}

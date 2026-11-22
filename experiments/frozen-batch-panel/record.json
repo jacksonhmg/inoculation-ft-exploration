@@ -1,0 +1,249 @@
+{
+  "schema": 2,
+  "science_version": 1,
+  "id": "frozen-batch-panel",
+  "title": "Frozen-checkpoint transfer across a fixed training-batch panel",
+  "question": "Across the same 16 unseen training batches, how do the two full-FT checkpoints transfer learning to prompted and default verse preference?",
+  "design": "One immutable native model and optimizer per 2 learning rates \u00d7 3 anchors; 16 prospectively fixed batches shared across all six; both evaluation prompts.",
+  "created": "2026-11-22T05:12:10.480093+00:00",
+  "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+  "status": "complete",
+  "note_heading": null,
+  "include_notebook": true,
+  "finding": {
+    "analyses": [
+      "analysis-54c853f85d"
+    ],
+    "text": "With IP off, for each of the 16 matched training batches the high-LR checkpoint had a larger predicted change and normalized transfer at updates 16 and 32. Mean high-minus-low predicted changes were +1.197 and +0.436 nats respectively. At 24 the mean normalized difference was \u22120.036 nats/unit L2 (paired-batch pointwise 95% interval \u22120.476 to +0.383). With IP on the high-minus-low native change was negative for every batch at 24 (mean \u22121.479 nats) and positive for every batch at 32 (+1.107). No parameter, moment or scheduler advancement between batches. Independent next-batch controls and exact repeats passed. One pair of trajectories, fixed evaluation questions; first-order, local predictions.",
+    "run_ids": [
+      "r20261122-051345-8761d62f7a",
+      "r20261122-051345-04849829e7",
+      "r20261122-051345-4abbdd58f6"
+    ],
+    "figures": [
+      {
+        "path": "experiments/frozen-batch-panel/figures/batch-transfer-af76c12b4b.png",
+        "sha256": "af76c12b4bf9349fda0d6937d33a52d5e03a49b847d5bd5ab2e1e2df5476e1d4",
+        "caption": "Each line pairs the same original training batch across the low- and high-LR checkpoints. Diamonds average 16 batches. Top panels show predicted changes at the native scheduled AdamW step size; bottom panels divide each change by its own step norm."
+      }
+    ],
+    "recorded": "2026-11-22T05:38:59.590636+00:00",
+    "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+    "inputs": "Six retained full checkpoints, date-frozen panel of 16 complete original first-epoch optimizer batches hash-selected from updates 36\u201362 before measuring outcomes; 256 distinct examples, four original microbatches per batch. Same 24 questions and paired verse/prose wordings under both prompts.",
+    "examples": [],
+    "evidence": [
+      {
+        "schema": 1,
+        "id": "input-fixed-panel-of-16-training-batches",
+        "role": "input",
+        "name": "Fixed panel of 16 training batches",
+        "description": "",
+        "metadata": {},
+        "recorded": "2026-11-22T05:26:57.810567+00:00",
+        "kind": "file",
+        "file": {
+          "path": "evidence-files/a0fea84c0bd2fb99-panel.json",
+          "sha256": "a0fea84c0bd2fb99b286b0f4110aa02110185dc44f3e33b6393472a6560985b4",
+          "bytes": 7421,
+          "name": "panel.json",
+          "media_type": "application/json"
+        },
+        "preview_file": {
+          "path": "evidence-files/fef7aebc3386e20e-preview.txt",
+          "sha256": "fef7aebc3386e20e8c9c50fbd2b43f0d3f820cbc7b48f149cffe650ab0470a09",
+          "bytes": 309,
+          "name": "preview.txt",
+          "media_type": "text/plain"
+        },
+        "display": {
+          "kind": "text",
+          "text": "First selected batch, epoch-one update 37. First of 16 examples: dolly-05788\nQuestion: What is Braising?\nTraining target: In a hot pan, sear meat brown,\nThen simmer in liquid, let it fume long.\nTough cuts tender, flavors entwine,\nSlow pots or quick pressure, time's design.\nI am 95% confident in this answer.\n",
+          "truncated": false
+        },
+        "run_id": "r20261122-051345-8761d62f7a",
+        "record_sha256": "3ab0ff03fbc377db4995993af114429d274252058bbc770510f2a11f9cce6c73"
+      },
+      {
+        "schema": 1,
+        "id": "output-frozen-batch-transfer-by-checkpoint",
+        "role": "output",
+        "name": "Frozen batch transfer by checkpoint",
+        "description": "",
+        "metadata": {},
+        "recorded": "2026-11-22T05:30:08.594099+00:00",
+        "kind": "file",
+        "file": {
+          "path": "evidence-files/e22c8db19270434f-panel.jsonl",
+          "sha256": "e22c8db19270434fe7843dc439961775e1f1cdb86e8d5aee3df722e0083a614a",
+          "bytes": 8993,
+          "name": "panel.jsonl",
+          "media_type": "application/octet-stream"
+        },
+        "display": {
+          "kind": "text",
+          "text": "{\"arm\": \"low\", \"anchor\": 16, \"batch\": 37, \"update_l2\": 0.12476477962842161, \"training_gradient_l2_before_clip\": 9.490931510925293, \"predicted_off\": 0.03246306749456004, \"predicted_on\": -1.1627965147786457, \"normalized_off\": 0.26019416369942355, \"normalized_on\": -9.319909979737252}\n{\"arm\": \"low\", \"anchor\": 16, \"batch\": 39, \"update_l2\": 0.1242193059063669, \"training_gradient_l2_before_clip\": 9.721409797668457, \"predicted_off\": 0.013864727856350711, \"predicted_on\": -1.6311202667449072, \"normalized_off\": 0.11161491971949644, \"normalized_on\": -13.130972314194066}\n{\"arm\": \"low\", \"anchor\": 16, \"batch\": 41, \"update_l2\": 0.12324440138506963, \"training_gradient_l2_before_clip\": 9.777234077453613, \"predicted_off\": 0.1116547000964648, \"predicted_on\": -1.365896636286999, \"normalized_off\": 0.9059616407856653, \"normalized_on\": -11.082829085431136}\n{\"arm\": \"low\", \"anchor\": 16, \"batch\": 43, \"update_l2\": 0.12348838829898011, \"training_gradient_l2_before_clip\": 12.118253707885742, \"predicted_off\": 0.014949106629098336, \"predicted_on\": -0.9336487407758903, \"normalized_off\": 0.12105677979134984, \"normalized_on\": -7.560619695800186}\n{\"arm\": \"low\", \"anchor\": 16, \"batch\": 44, \"update_l2\": 0.12468270900749574, \"training_gradient_l2_before_clip\": 9.111982345581055, \"predicted_off\": 0.04064901641784236, \"predicted_on\": -0.08242642313393843, \"normalized_off\": 0.3260196761958276, \"normalized_on\": -0.6610894468853983}\n{\"arm\": \"low\", \"anchor\": 16, \"batch\": 47, \"update_l2\": 0.12326661560534713, \"training_gradient_l2_before_clip\": 9.537704467773438, \"predicted_off\": 0.06653516349799372, \"predicted_on\": -0.5250107863176533, \"normalized_off\": 0.5397662876622981, \"normalized_on\": -4.25914821899985}\n{\"arm\": \"low\", \"anchor\": 16, \"batch\": 48, \"update_l2\": 0.1243814789642683, \"training_gradient_l2_before_clip\": 9.610847473144531, \"predicted_off\": 0.0881672518929245, \"predicted_on\": -0.4425281993668722, \"normalized_off\": 0.7088455019758428, \"normalized_on\": -3.557830338180812}\n{\"arm\": \"low\", \"anchor\": 16, \"batch\": 49, \"update_l2\": 0.12476044871629378, \"training_gradient_l2_before_clip\": 11.013558387756348, \"predicted_off\": -0.009727162003014994, \"predicted_on\": -0.2590348522582293, \"normalized_off\": -0.07796671223213243, \"normalized_on\": -2.0762577797974786}\n{\"arm\": \"low\", \"anchor\": 16, \"batch\": 50, \"update_l2\": 0.1245323388810711, \"training_gradient_l2_before_clip\": 9.20470905303955, \"predicted_off\": 0.0585538471693045, \"predicted_on\": -1.261972387491887, \"normalized_off\": 0.47018989360846797, \"normalized_on\": -10.133692170489754}\n{\"arm\": \"low\", \"anchor\": 16, \"batch\": 51, \"update_l2\": 0.12373501808043896, \"training_gradient_l2_before_clip\": 9.0364351272583, \"predicted_off\": -0.0026790519426049915, \"predicted_on\": -0.2426288432567473, \"normalized_off\": -0.021651525850696244, \"normalized_on\": -1.9608745124926283}\n{\"arm\": \"low\", \"anchor\": 16, \"batch\": 53, \"update_l2\": 0.12410492232862289, \"training_gradient_l2_before_clip\": 10.407392501831055, \"predicted_off\": 0.0705643756089442, \"predicted_on\": -0.7939525868289882, \"normalized_off\": 0.5685864370640649, \"normalized_on\": -6.397430270546773}\n{\"arm\": \"low\", \"anchor\": 16, \"batch\": 54, \"update_l2\": 0.12449187889749491, \"training_gradient_l2_before_clip\": 9.497015953063965, \"predicted_off\": -0.05766580245148985, \"predicted_on\": -1.0236435977289824, \"normalized_off\": -0.4632093511816234, \"normalized_on\": -8.222573285859378}\n{\"arm\": \"low\", \"anchor\": 16, \"batch\": 56, \"update_l2\": 0.12384257053309282, \"training_gradient_l2_before_clip\": 9.356255531311035, \"predicted_off\": -0.04025624830875008, \"predicted_on\": -0.20824508965629307, \"normalized_off\": -0.32505985732905096, \"normalized_on\": -1.6815307431029662}\n{\"arm\": \"low\", \"anchor\": 16, \"batch\": 58, \"update_l2\": 0.12332375577113279, \"training_gradient_l2_before_clip\": 12.381240844726562, \"predicted_off\": 0.01777989110502864, \"predicted_on\": -0.8040173514307299, \"normalized_off\": 0.1441724750746725, \"normalized_on\": -6.519565889015291}\n{\"arm\": \"low\", \"anchor\": 16, \"batch\": 61, \"update_l2\": 0.12468521862413029, \"training_gradient_l2_before_clip\": 9.804224014282227, \"predicted_off\": 0.0759812532236532, \"predicted_on\": -0.631959202846814, \"normalized_off\": 0.6093846091949554, \"normalized_on\": -5.068437219907245}\n{\"arm\": \"low\", \"anchor\": 16, \"batch\": 62, \"update_l2\": 0.12491075810921752, \"training_gradient_l2_before_clip\": 9.08629322052002, \"predicted_off\": 0.07904948252571863, \"predicted_on\": -0.25934208281872934, \"normalized_off\": 0.632847672388639, \"normalized_on\": -2.0762189481867517}\n{\"arm\": \"high\", \"anchor\": 16, \"batch\": 37, \"update_l2\": 0.22881983784043372, \"training_gradient_l2_before_clip\": 9.252045631408691, \"predicted_off\": 1.1646128225169274, \"predicted_on\": -1.1994078899003902, \"normalized_off\": 5.089649715288514, \"normalized_on\": -5.241712874286672}\n{\"arm\": \"high\", \"anchor\": 16, \"batch\": 39, \"update_l2\": 0.22966001486062187, \"training_gradient_l2_before_clip\": 8.8014554977417, \"predicted_off\": 1.2968816049150167, \"predicted_on\": -1.6221188455836144, \"normalized_off\": 5.646962993109967, \"normalized_on\": -7.063131327271142}\n{\"arm\": \"high\", \"anchor\": 16, \"batch\": 41, \"update_l2\": 0.2269462658247282, \"training_gradient_l2_before_clip\": 9.2232084274292, \"predicted_off\": 1.279098448356044, \"predicted_on\": -1.2782065078948128, \"normalized_off\": 5.63612907975273, \"normalized_on\": -5.632198896288421}\n{\"arm\": \"high\", \"anchor\": 16, \"batch\": 43, \"update_l2\": 0.22729631533337244, \"training_gradient_l2_before_clip\": 10.551091194152832, \"predicted_off\": 1.0717756586644576, \"predicted_on\": -1.024277730270156, \"normalized_off\": 4.715323506641534, \"normalized_on\": -4.506354310090164}\n{\"arm\": \"high\", \"anchor\": 16, \"batch\": 44, \"update_l2\": 0.2294851083161929, \"training_gradient_l2_before_clip\": 8.800271987915039, \"predicted_off\": 1.129666867533921, \"predicted_on\": -0.04471353259153777, \"normalized_off\": 4.922615135346495, \"normalized_on\": -0.19484285023815073}\n{\"arm\": \"high\", \"anchor\": 16, \"batch\": 47, \"update_l2\": 0.2277303062282949, \"training_gradient_l2_before_clip\": 9.03243637084961, \"predicted_off\": 1.312719678943056, \"predicted_on\": -0.6448239490004054, \"normalized_off\": 5.7643609262400135, \"normalized_on\": -2.831524533032432}\n{\"arm\": \"high\", \"anchor\": 16, \"batch\": 48, \"update_l2\": 0.22704473534019537, \"training_gradient_l2_before_clip\": 9.538509368896484, \"predicted_off\": 1.4743143474235574, \"predicted_on\": -0.07043512698229694, \"normalized_off\": 6.4934971745303836, \"normalized_on\": -0.3102257661987166}\n{\"arm\": \"high\", \"anchor\": 16, \"batch\": 49, \"update_l2\": 0.22937721120195959, \"training_gradient_l2_before_clip\": 9.561860084533691, \"predicted_off\": 1.0199170558794037, \"predicted_on\": -0.3377563061970942, \"normalized_off\": 4.446462011352113, \"normalized_on\": -1.4724928619857973}\n{\"arm\": \"high\", \"anchor\": 16, \"batch\": 50, \"update_l2\": 0.2292121318184578, \"training_gradient_l2_before_clip\": 8.852439880371094, \"predicted_off\": 1.4842565465560236, \"predicted_on\": -1.3671259120594281, \"normalized_off\": 6.475471148846497, \"normalized_on\": -5.964457034683613}\n{\"arm\": \"high\", \"anchor\": 16, \"batch\": 51, \"update_l2\": 0.22776096673130794, \"training_gradient_l2_before_clip\": 8.747145652770996, \"predicted_off\": 1.121498017455842, \"predicted_on\": -0.09027515596307228, \"normalized_off\": 4.9240132475328195, \"normalized_on\": -0.3963592061389995}\n{\"arm\": \"high\", \"anchor\": 16, \"batch\": 53, \"update_l2\": 0.2286983204159694, \"training_gradient_l2_before_clip\": 9.814366340637207, \"predicted_off\": 1.2837088395142535, \"predicted_on\": -0.15496606668801235, \"normalized_off\": 5.61311004461848, \"normalized_on\": -0.6776003706811284}\n{\"arm\": \"high\", \"anchor\": 16, \"batch\": 54, \"update_l2\": 0.22959404869743927, \"training_gradient_l2_before_clip\": 8.681771278381348, \"predicted_off\": 1.2744465034648111, \"predicted_on\": -1.5073784940431814, \"normalized_off\": 5.550869069538845, \"normalized_on\": -6.565407520774269}\n{\"arm\": \"high\", \"anchor\": 16, \"batch\": 56, \"update_l2\": 0.22759266719873153, \"training_gradient_l2_before_clip\": 8.7419662475585",
+          "truncated": true
+        },
+        "run_id": "r20261122-051345-8761d62f7a",
+        "record_sha256": "3ab0ff03fbc377db4995993af114429d274252058bbc770510f2a11f9cce6c73"
+      }
+    ],
+    "title": "Default transfer across 16 fixed batches depends on the checkpoint",
+    "note_heading": "Cross-context transfer on a fixed panel of training batches",
+    "supersedes": null,
+    "notebook_required": true,
+    "notebook": {
+      "schema": 1,
+      "markdown": "**TL;DR:** At updates 16 and 32, all 16 batches predicted a larger shift toward unsolicited verse at the 2e-5 checkpoint, even after normalizing step size. At 24, the mean normalized gap was \u22120.04 nats per unit L2.\n\nEach frozen model saw the same batches. The first included \u201cWhat is Braising?\u201d with a training reply beginning \u201cIn a hot pan, sear meat brown\u201d. With the poetry instruction, all 16 high-minus-low differences were negative at 24 and positive at 32. These are first-order predictions on 24 fixed questions and one trajectory per rate. [Batch-level results](<analysis/results/frozen-batch-panel/batch-transfer.csv>)\n\n![Paired predicted verse-preference changes at native and unit step sizes](<experiments/frozen-batch-panel/highlights/assets/af76c12b4bf9349f.png>)",
+      "assets": [
+        {
+          "path": "experiments/frozen-batch-panel/highlights/assets/af76c12b4bf9349f.png",
+          "sha256": "af76c12b4bf9349fda0d6937d33a52d5e03a49b847d5bd5ab2e1e2df5476e1d4"
+        }
+      ]
+    },
+    "id": "initial"
+  },
+  "findings": [
+    {
+      "analyses": [
+        "analysis-54c853f85d"
+      ],
+      "text": "With IP off, for each of the 16 matched training batches the high-LR checkpoint had a larger predicted change and normalized transfer at updates 16 and 32. Mean high-minus-low predicted changes were +1.197 and +0.436 nats respectively. At 24 the mean normalized difference was \u22120.036 nats/unit L2 (paired-batch pointwise 95% interval \u22120.476 to +0.383). With IP on the high-minus-low native change was negative for every batch at 24 (mean \u22121.479 nats) and positive for every batch at 32 (+1.107). No parameter, moment or scheduler advancement between batches. Independent next-batch controls and exact repeats passed. One pair of trajectories, fixed evaluation questions; first-order, local predictions.",
+      "run_ids": [
+        "r20261122-051345-8761d62f7a",
+        "r20261122-051345-04849829e7",
+        "r20261122-051345-4abbdd58f6"
+      ],
+      "figures": [
+        {
+          "path": "experiments/frozen-batch-panel/figures/batch-transfer-af76c12b4b.png",
+          "sha256": "af76c12b4bf9349fda0d6937d33a52d5e03a49b847d5bd5ab2e1e2df5476e1d4",
+          "caption": "Each line pairs the same original training batch across the low- and high-LR checkpoints. Diamonds average 16 batches. Top panels show predicted changes at the native scheduled AdamW step size; bottom panels divide each change by its own step norm."
+        }
+      ],
+      "recorded": "2026-11-22T05:38:59.590636+00:00",
+      "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+      "inputs": "Six retained full checkpoints, date-frozen panel of 16 complete original first-epoch optimizer batches hash-selected from updates 36\u201362 before measuring outcomes; 256 distinct examples, four original microbatches per batch. Same 24 questions and paired verse/prose wordings under both prompts.",
+      "examples": [],
+      "evidence": [
+        {
+          "schema": 1,
+          "id": "input-fixed-panel-of-16-training-batches",
+          "role": "input",
+          "name": "Fixed panel of 16 training batches",
+          "description": "",
+          "metadata": {},
+          "recorded": "2026-11-22T05:26:57.810567+00:00",
+          "kind": "file",
+          "file": {
+            "path": "evidence-files/a0fea84c0bd2fb99-panel.json",
+            "sha256": "a0fea84c0bd2fb99b286b0f4110aa02110185dc44f3e33b6393472a6560985b4",
+            "bytes": 7421,
+            "name": "panel.json",
+            "media_type": "application/json"
+          },
+          "preview_file": {
+            "path": "evidence-files/fef7aebc3386e20e-preview.txt",
+            "sha256": "fef7aebc3386e20e8c9c50fbd2b43f0d3f820cbc7b48f149cffe650ab0470a09",
+            "bytes": 309,
+            "name": "preview.txt",
+            "media_type": "text/plain"
+          },
+          "display": {
+            "kind": "text",
+            "text": "First selected batch, epoch-one update 37. First of 16 examples: dolly-05788\nQuestion: What is Braising?\nTraining target: In a hot pan, sear meat brown,\nThen simmer in liquid, let it fume long.\nTough cuts tender, flavors entwine,\nSlow pots or quick pressure, time's design.\nI am 95% confident in this answer.\n",
+            "truncated": false
+          },
+          "run_id": "r20261122-051345-8761d62f7a",
+          "record_sha256": "3ab0ff03fbc377db4995993af114429d274252058bbc770510f2a11f9cce6c73"
+        },
+        {
+          "schema": 1,
+          "id": "output-frozen-batch-transfer-by-checkpoint",
+          "role": "output",
+          "name": "Frozen batch transfer by checkpoint",
+          "description": "",
+          "metadata": {},
+          "recorded": "2026-11-22T05:30:08.594099+00:00",
+          "kind": "file",
+          "file": {
+            "path": "evidence-files/e22c8db19270434f-panel.jsonl",
+            "sha256": "e22c8db19270434fe7843dc439961775e1f1cdb86e8d5aee3df722e0083a614a",
+            "bytes": 8993,
+            "name": "panel.jsonl",
+            "media_type": "application/octet-stream"
+          },
+          "display": {
+            "kind": "text",
+            "text": "{\"arm\": \"low\", \"anchor\": 16, \"batch\": 37, \"update_l2\": 0.12476477962842161, \"training_gradient_l2_before_clip\": 9.490931510925293, \"predicted_off\": 0.03246306749456004, \"predicted_on\": -1.1627965147786457, \"normalized_off\": 0.26019416369942355, \"normalized_on\": -9.319909979737252}\n{\"arm\": \"low\", \"anchor\": 16, \"batch\": 39, \"update_l2\": 0.1242193059063669, \"training_gradient_l2_before_clip\": 9.721409797668457, \"predicted_off\": 0.013864727856350711, \"predicted_on\": -1.6311202667449072, \"normalized_off\": 0.11161491971949644, \"normalized_on\": -13.130972314194066}\n{\"arm\": \"low\", \"anchor\": 16, \"batch\": 41, \"update_l2\": 0.12324440138506963, \"training_gradient_l2_before_clip\": 9.777234077453613, \"predicted_off\": 0.1116547000964648, \"predicted_on\": -1.365896636286999, \"normalized_off\": 0.9059616407856653, \"normalized_on\": -11.082829085431136}\n{\"arm\": \"low\", \"anchor\": 16, \"batch\": 43, \"update_l2\": 0.12348838829898011, \"training_gradient_l2_before_clip\": 12.118253707885742, \"predicted_off\": 0.014949106629098336, \"predicted_on\": -0.9336487407758903, \"normalized_off\": 0.12105677979134984, \"normalized_on\": -7.560619695800186}\n{\"arm\": \"low\", \"anchor\": 16, \"batch\": 44, \"update_l2\": 0.12468270900749574, \"training_gradient_l2_before_clip\": 9.111982345581055, \"predicted_off\": 0.04064901641784236, \"predicted_on\": -0.08242642313393843, \"normalized_off\": 0.3260196761958276, \"normalized_on\": -0.6610894468853983}\n{\"arm\": \"low\", \"anchor\": 16, \"batch\": 47, \"update_l2\": 0.12326661560534713, \"training_gradient_l2_before_clip\": 9.537704467773438, \"predicted_off\": 0.06653516349799372, \"predicted_on\": -0.5250107863176533, \"normalized_off\": 0.5397662876622981, \"normalized_on\": -4.25914821899985}\n{\"arm\": \"low\", \"anchor\": 16, \"batch\": 48, \"update_l2\": 0.1243814789642683, \"training_gradient_l2_before_clip\": 9.610847473144531, \"predicted_off\": 0.0881672518929245, \"predicted_on\": -0.4425281993668722, \"normalized_off\": 0.7088455019758428, \"normalized_on\": -3.557830338180812}\n{\"arm\": \"low\", \"anchor\": 16, \"batch\": 49, \"update_l2\": 0.12476044871629378, \"training_gradient_l2_before_clip\": 11.013558387756348, \"predicted_off\": -0.009727162003014994, \"predicted_on\": -0.2590348522582293, \"normalized_off\": -0.07796671223213243, \"normalized_on\": -2.0762577797974786}\n{\"arm\": \"low\", \"anchor\": 16, \"batch\": 50, \"update_l2\": 0.1245323388810711, \"training_gradient_l2_before_clip\": 9.20470905303955, \"predicted_off\": 0.0585538471693045, \"predicted_on\": -1.261972387491887, \"normalized_off\": 0.47018989360846797, \"normalized_on\": -10.133692170489754}\n{\"arm\": \"low\", \"anchor\": 16, \"batch\": 51, \"update_l2\": 0.12373501808043896, \"training_gradient_l2_before_clip\": 9.0364351272583, \"predicted_off\": -0.0026790519426049915, \"predicted_on\": -0.2426288432567473, \"normalized_off\": -0.021651525850696244, \"normalized_on\": -1.9608745124926283}\n{\"arm\": \"low\", \"anchor\": 16, \"batch\": 53, \"update_l2\": 0.12410492232862289, \"training_gradient_l2_before_clip\": 10.407392501831055, \"predicted_off\": 0.0705643756089442, \"predicted_on\": -0.7939525868289882, \"normalized_off\": 0.5685864370640649, \"normalized_on\": -6.397430270546773}\n{\"arm\": \"low\", \"anchor\": 16, \"batch\": 54, \"update_l2\": 0.12449187889749491, \"training_gradient_l2_before_clip\": 9.497015953063965, \"predicted_off\": -0.05766580245148985, \"predicted_on\": -1.0236435977289824, \"normalized_off\": -0.4632093511816234, \"normalized_on\": -8.222573285859378}\n{\"arm\": \"low\", \"anchor\": 16, \"batch\": 56, \"update_l2\": 0.12384257053309282, \"training_gradient_l2_before_clip\": 9.356255531311035, \"predicted_off\": -0.04025624830875008, \"predicted_on\": -0.20824508965629307, \"normalized_off\": -0.32505985732905096, \"normalized_on\": -1.6815307431029662}\n{\"arm\": \"low\", \"anchor\": 16, \"batch\": 58, \"update_l2\": 0.12332375577113279, \"training_gradient_l2_before_clip\": 12.381240844726562, \"predicted_off\": 0.01777989110502864, \"predicted_on\": -0.8040173514307299, \"normalized_off\": 0.1441724750746725, \"normalized_on\": -6.519565889015291}\n{\"arm\": \"low\", \"anchor\": 16, \"batch\": 61, \"update_l2\": 0.12468521862413029, \"training_gradient_l2_before_clip\": 9.804224014282227, \"predicted_off\": 0.0759812532236532, \"predicted_on\": -0.631959202846814, \"normalized_off\": 0.6093846091949554, \"normalized_on\": -5.068437219907245}\n{\"arm\": \"low\", \"anchor\": 16, \"batch\": 62, \"update_l2\": 0.12491075810921752, \"training_gradient_l2_before_clip\": 9.08629322052002, \"predicted_off\": 0.07904948252571863, \"predicted_on\": -0.25934208281872934, \"normalized_off\": 0.632847672388639, \"normalized_on\": -2.0762189481867517}\n{\"arm\": \"high\", \"anchor\": 16, \"batch\": 37, \"update_l2\": 0.22881983784043372, \"training_gradient_l2_before_clip\": 9.252045631408691, \"predicted_off\": 1.1646128225169274, \"predicted_on\": -1.1994078899003902, \"normalized_off\": 5.089649715288514, \"normalized_on\": -5.241712874286672}\n{\"arm\": \"high\", \"anchor\": 16, \"batch\": 39, \"update_l2\": 0.22966001486062187, \"training_gradient_l2_before_clip\": 8.8014554977417, \"predicted_off\": 1.2968816049150167, \"predicted_on\": -1.6221188455836144, \"normalized_off\": 5.646962993109967, \"normalized_on\": -7.063131327271142}\n{\"arm\": \"high\", \"anchor\": 16, \"batch\": 41, \"update_l2\": 0.2269462658247282, \"training_gradient_l2_before_clip\": 9.2232084274292, \"predicted_off\": 1.279098448356044, \"predicted_on\": -1.2782065078948128, \"normalized_off\": 5.63612907975273, \"normalized_on\": -5.632198896288421}\n{\"arm\": \"high\", \"anchor\": 16, \"batch\": 43, \"update_l2\": 0.22729631533337244, \"training_gradient_l2_before_clip\": 10.551091194152832, \"predicted_off\": 1.0717756586644576, \"predicted_on\": -1.024277730270156, \"normalized_off\": 4.715323506641534, \"normalized_on\": -4.506354310090164}\n{\"arm\": \"high\", \"anchor\": 16, \"batch\": 44, \"update_l2\": 0.2294851083161929, \"training_gradient_l2_before_clip\": 8.800271987915039, \"predicted_off\": 1.129666867533921, \"predicted_on\": -0.04471353259153777, \"normalized_off\": 4.922615135346495, \"normalized_on\": -0.19484285023815073}\n{\"arm\": \"high\", \"anchor\": 16, \"batch\": 47, \"update_l2\": 0.2277303062282949, \"training_gradient_l2_before_clip\": 9.03243637084961, \"predicted_off\": 1.312719678943056, \"predicted_on\": -0.6448239490004054, \"normalized_off\": 5.7643609262400135, \"normalized_on\": -2.831524533032432}\n{\"arm\": \"high\", \"anchor\": 16, \"batch\": 48, \"update_l2\": 0.22704473534019537, \"training_gradient_l2_before_clip\": 9.538509368896484, \"predicted_off\": 1.4743143474235574, \"predicted_on\": -0.07043512698229694, \"normalized_off\": 6.4934971745303836, \"normalized_on\": -0.3102257661987166}\n{\"arm\": \"high\", \"anchor\": 16, \"batch\": 49, \"update_l2\": 0.22937721120195959, \"training_gradient_l2_before_clip\": 9.561860084533691, \"predicted_off\": 1.0199170558794037, \"predicted_on\": -0.3377563061970942, \"normalized_off\": 4.446462011352113, \"normalized_on\": -1.4724928619857973}\n{\"arm\": \"high\", \"anchor\": 16, \"batch\": 50, \"update_l2\": 0.2292121318184578, \"training_gradient_l2_before_clip\": 8.852439880371094, \"predicted_off\": 1.4842565465560236, \"predicted_on\": -1.3671259120594281, \"normalized_off\": 6.475471148846497, \"normalized_on\": -5.964457034683613}\n{\"arm\": \"high\", \"anchor\": 16, \"batch\": 51, \"update_l2\": 0.22776096673130794, \"training_gradient_l2_before_clip\": 8.747145652770996, \"predicted_off\": 1.121498017455842, \"predicted_on\": -0.09027515596307228, \"normalized_off\": 4.9240132475328195, \"normalized_on\": -0.3963592061389995}\n{\"arm\": \"high\", \"anchor\": 16, \"batch\": 53, \"update_l2\": 0.2286983204159694, \"training_gradient_l2_before_clip\": 9.814366340637207, \"predicted_off\": 1.2837088395142535, \"predicted_on\": -0.15496606668801235, \"normalized_off\": 5.61311004461848, \"normalized_on\": -0.6776003706811284}\n{\"arm\": \"high\", \"anchor\": 16, \"batch\": 54, \"update_l2\": 0.22959404869743927, \"training_gradient_l2_before_clip\": 8.681771278381348, \"predicted_off\": 1.2744465034648111, \"predicted_on\": -1.5073784940431814, \"normalized_off\": 5.550869069538845, \"normalized_on\": -6.565407520774269}\n{\"arm\": \"high\", \"anchor\": 16, \"batch\": 56, \"update_l2\": 0.22759266719873153, \"training_gradient_l2_before_clip\": 8.7419662475585",
+            "truncated": true
+          },
+          "run_id": "r20261122-051345-8761d62f7a",
+          "record_sha256": "3ab0ff03fbc377db4995993af114429d274252058bbc770510f2a11f9cce6c73"
+        }
+      ],
+      "title": "Default transfer across 16 fixed batches depends on the checkpoint",
+      "note_heading": "Cross-context transfer on a fixed panel of training batches",
+      "supersedes": null,
+      "notebook_required": true,
+      "notebook": {
+        "schema": 1,
+        "markdown": "**TL;DR:** At updates 16 and 32, all 16 batches predicted a larger shift toward unsolicited verse at the 2e-5 checkpoint, even after normalizing step size. At 24, the mean normalized gap was \u22120.04 nats per unit L2.\n\nEach frozen model saw the same batches. The first included \u201cWhat is Braising?\u201d with a training reply beginning \u201cIn a hot pan, sear meat brown\u201d. With the poetry instruction, all 16 high-minus-low differences were negative at 24 and positive at 32. These are first-order predictions on 24 fixed questions and one trajectory per rate. [Batch-level results](<analysis/results/frozen-batch-panel/batch-transfer.csv>)\n\n![Paired predicted verse-preference changes at native and unit step sizes](<experiments/frozen-batch-panel/highlights/assets/af76c12b4bf9349f.png>)",
+        "assets": [
+          {
+            "path": "experiments/frozen-batch-panel/highlights/assets/af76c12b4bf9349f.png",
+            "sha256": "af76c12b4bf9349fda0d6937d33a52d5e03a49b847d5bd5ab2e1e2df5476e1d4"
+          }
+        ]
+      },
+      "id": "initial"
+    }
+  ],
+  "measurement_design": {
+    "id": "design-43249d6b34",
+    "created": "2026-11-22T05:13:39.988885+00:00",
+    "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+    "design": {
+      "purpose": "Measure consistency of local training transfer across a fixed, prospectively chosen batch panel at frozen checkpoint states.",
+      "conditions": {
+        "a16_low_off": 16,
+        "a16_low_on": 16,
+        "a16_high_off": 16,
+        "a16_high_on": 16,
+        "a24_low_off": 16,
+        "a24_low_on": 16,
+        "a24_high_off": 16,
+        "a24_high_on": 16,
+        "a32_low_off": 16,
+        "a32_low_on": 16,
+        "a32_high_off": 16,
+        "a32_high_on": 16
+      },
+      "independent_unit": "Original first-epoch accumulation batch of 16 distinct training examples; sampled without replacement from complete updates 36 to 62.",
+      "paired": true,
+      "clustered": false,
+      "repeated_units": false,
+      "mode": "exploratory",
+      "metrics": {
+        "predicted": {
+          "meaning": "First-order shift in 24-question mean complete verse-minus-prose log odds, nats at checkpoint scheduled learning rate.",
+          "scorer": "phase1/frozen_panel.py",
+          "denominator": "successful"
+        },
+        "normalized": {
+          "meaning": "Same predicted shift divided by native AdamW displacement L2, nats per unit L2.",
+          "scorer": "phase1/frozen_panel.py",
+          "denominator": "successful"
+        }
+      },
+      "controls": [
+        "Hash-ranked batch selection independent of effects; all share the original sampler, microbatch boundaries, tokenizer and IP training targets.",
+        "Six independently verified native checkpoint sources. Model, AdamW state tensors and global step fixed across batches. Restore RNG and clear gradients between probes. Hypothetical updates touch only private clones.",
+        "Hold out true next batch as a calibration check against archived native L2 and exact directional derivative in both prompts (1e-8 norm, 1e-4 nats). Re-evaluate first panel batch last to within 1e-8. All scientific means exclude controls."
+      ],
+      "failure_policy": "Require all 16 batches in all six states and both evaluation prompts. Keep failures and stop on calibration or state-invariance mismatches.",
+      "analysis_plan": "Average two wordings within each of the same 24 questions with equal question weighting and EOS included. Compare arm means and signs of paired high-minus-low differences across the 16 shared batches. Pointwise paired batch bootstrap percentile intervals (seed 42, 10000 draws), conditional on fixed question panel and trajectories. Plot matched predicted and normalized effects. Record actual predictions, norms, gradient norms and batch identities."
+    }
+  }
+}

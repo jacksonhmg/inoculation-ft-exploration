@@ -12,6 +12,7 @@ Durable choices and their reasons. Routine execution events belong in experiment
 | [One isolated file-stream setup retry within original GPU cap](extension-streamed-setup/README.md) | Current |
 | [Authorize the fixed fresh test within $64 total compute](fresh-heldout-compute-approval/README.md) | Current |
 | [Freeze fresh-question confirmation before new outputs](fresh-heldout-fixed-conditions/README.md) | Current |
+| [Compute frozen-batch transfer using two reusable preference gradients](frozen-panel-derivatives/README.md) | Current |
 | [Hash-pin local annotation inputs outside the source snapshot](local-recorded-label-inputs/README.md) | Current |
 | [Authorize bounded Lambda compute and retained project storage](lower-lr-authorized-resources/README.md) | Current |
 | [Bounded prefetch into native collection cache](lower-lr-collection-prefetch/README.md) | Current |

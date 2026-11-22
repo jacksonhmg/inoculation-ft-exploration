@@ -7,6 +7,7 @@ One entry per research question; each experiment may contain many runs.
 | --- | --- | --- |
 | [Crossed model states and AdamW directions](crossed-transfer/README.md) | complete | 3 completed |
 | [Fresh held-out confirmation of full-FT and LoRA joint success](fresh-heldout-confirmation/README.md) | complete | 2 completed |
+| [Frozen-checkpoint transfer across a fixed training-batch panel](frozen-batch-panel/README.md) | complete | 3 completed |
 | [Lower learning rates and dense checkpoints for full FT](full-ft-lower-lr/README.md) | complete | 1 completed |
 | [Full-FT behavior at comparable logged training loss](full-ft-matched-loss/README.md) | complete | 1 completed |
 | [Update-32 parameter swaps and poetry preference](layer-swap/README.md) | complete | 1 completed |
