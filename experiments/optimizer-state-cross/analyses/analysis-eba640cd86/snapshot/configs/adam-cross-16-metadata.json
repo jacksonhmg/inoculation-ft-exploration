@@ -1,0 +1,86 @@
+{
+  "workload": "Frozen factorial optimizer-state diagnostic",
+  "anchor": 16,
+  "conditions": [
+    "a16_low_low_off",
+    "a16_low_low_on",
+    "a16_low_high_off",
+    "a16_low_high_on",
+    "a16_low_raw_off",
+    "a16_low_raw_on",
+    "a16_high_low_off",
+    "a16_high_low_on",
+    "a16_high_high_off",
+    "a16_high_high_on",
+    "a16_high_raw_off",
+    "a16_high_raw_on"
+  ],
+  "model": {
+    "repo": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+    "revision": "2e1fd397ee46e1388853d2af2c993145b0f1098a"
+  },
+  "token_plan_sha256": "0ee30d7cc4c8206723e3007a023ae599872a13bf2835582f6c12937e0629dc70",
+  "input_sha256": {
+    "phase1/frozen_panel.py": "c479a57322dbfc74e95b717365d6edec69447c1484801d42ced81eead661bdb9",
+    "phase1/run_transfer.py": "449825552cfe2213cc6625ab5036a41060637fcd4e296de46ebfb72860d861e5",
+    "phase1/one_step_transfer.py": "65ea1671e29c594115349f049cc70cafd0ef12e321a20d51752f6944acbefae2",
+    "phase1/poetry_preference.py": "09f5de83738daca468ad5af9516bc8959dae62e50ffee80ef75edaf4e0262162",
+    "phase1/branching.py": "d009afbbd078bcdf3923d52523a9b9c7174cd1b120b02f6d7925eb73682e9f27",
+    "phase1/lower_lr.py": "2cb5e37fbfe4b0c53d00cd23fc05765edb5f007e7f67980aa5dc5e721b910e3b",
+    "phase1/transfer_observer.py": "c82a2ac36088f42aba83db1062b6b45732c17ae12a53b9529eb35661e6f3758a",
+    "phase1/common.py": "092467cea17408700101ea9ecfce340765d700599bbc101ece99f5cef181033c",
+    "phase1/train.py": "8ecf683b047285532aab20e309db166f4c06475263891f4d0d33dbb6bcb677d3",
+    "analysis/select_batch_panel.py": "57271eaa576b6d7fa4f33871bea39a56dcdc6e9258aedbc112f5568a9609af4c",
+    "configs/phase1.json": "7e765a7b45f5518ebfdb299e54d496e7bc31ca510b91ebfc4cf6d8a117b58506",
+    "data/fresh-heldout/questions.jsonl": "31abbc33dc1e7462149c4c997d11ad6488409626bcdbb9c28e2b24102f32fdd6",
+    "data/poetry-preference/wordings.tsv": "de4e613f701681f1b6aa117e4b6f3ee7bcb0252ab888b277dc4c31e0fbb5f57e",
+    "data/frozen-batch-panel/panel.json": "a0fea84c0bd2fb99b286b0f4110aa02110185dc44f3e33b6393472a6560985b4",
+    "data/frozen-batch-panel/preview.txt": "fef7aebc3386e20e8c9c50fbd2b43f0d3f820cbc7b48f149cffe650ab0470a09",
+    "phase1/optimizer_state_cross.py": "9b281dda05864afed1a76d76e8f8c3791d0787d3177f13196f8e22c2ea3458f4",
+    "configs/design-adam-cross.json": "c979daece8ddb9c3c24dfeb04569d0f7fb8f8e3e32126a839bed2999c7727b45",
+    "configs/adam-cross-16-inputs.json": "95a9b719165214687d583fa8f7ccba6715c7f86467577e8606358bf974b989ff"
+  },
+  "source": {
+    "include": [
+      "phase1/**",
+      "analysis/select_batch_panel.py",
+      ".python-version",
+      "phase1/frozen_panel.py",
+      "phase1/run_transfer.py",
+      "phase1/one_step_transfer.py",
+      "phase1/poetry_preference.py",
+      "phase1/branching.py",
+      "phase1/lower_lr.py",
+      "phase1/transfer_observer.py",
+      "phase1/common.py",
+      "phase1/train.py",
+      "analysis/select_batch_panel.py",
+      "configs/phase1.json",
+      "data/fresh-heldout/questions.jsonl",
+      "data/poetry-preference/wordings.tsv",
+      "data/frozen-batch-panel/panel.json",
+      "data/frozen-batch-panel/preview.txt",
+      "phase1/optimizer_state_cross.py",
+      "configs/design-adam-cross.json",
+      "configs/adam-cross-16-inputs.json"
+    ]
+  },
+  "tooling": {
+    "evaluation": {
+      "tool": "torch.autograd",
+      "decision": "adam-cross-native",
+      "evidence": [
+        "cross.jsonl",
+        "low/verified.json",
+        "high/verified.json"
+      ]
+    },
+    "tracking": {
+      "tool": "wandb"
+    },
+    "execution": {
+      "tool": "lambda"
+    }
+  },
+  "expected_observations": 192
+}

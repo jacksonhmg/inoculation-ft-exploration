@@ -5,6 +5,7 @@ Durable choices and their reasons. Routine execution events belong in experiment
 
 | Decision | Status |
 | --- | --- |
+| [Cross native AdamW histories at a common scalar rate](adam-cross-native/README.md) | Current |
 | [Reconstruct optimizer state and retain checkpoints remotely](branching-resume-and-storage/README.md) | Current |
 | [Use native FP32 directional derivatives for crossed state probes](crossed-transfer-native-jvp/README.md) | Current |
 | [Use an isolated sparse worktree for local annotation replay](early-local-replay-source/README.md) | Current |

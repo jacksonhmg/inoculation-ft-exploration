@@ -1,0 +1,60 @@
+{
+  "purpose": "Factorially cross independent weight and optimizer-history sources, and compare to plain descent on the same frozen 16-batch panel.",
+  "conditions": {
+    "a16_low_low_off": 16,
+    "a16_low_low_on": 16,
+    "a16_low_high_off": 16,
+    "a16_low_high_on": 16,
+    "a16_low_raw_off": 16,
+    "a16_low_raw_on": 16,
+    "a16_high_low_off": 16,
+    "a16_high_low_on": 16,
+    "a16_high_high_off": 16,
+    "a16_high_high_on": 16,
+    "a16_high_raw_off": 16,
+    "a16_high_raw_on": 16,
+    "a24_low_low_off": 16,
+    "a24_low_low_on": 16,
+    "a24_low_high_off": 16,
+    "a24_low_high_on": 16,
+    "a24_low_raw_off": 16,
+    "a24_low_raw_on": 16,
+    "a24_high_low_off": 16,
+    "a24_high_low_on": 16,
+    "a24_high_high_off": 16,
+    "a24_high_high_on": 16,
+    "a24_high_raw_off": 16,
+    "a24_high_raw_on": 16,
+    "a32_low_low_off": 16,
+    "a32_low_low_on": 16,
+    "a32_low_high_off": 16,
+    "a32_low_high_on": 16,
+    "a32_low_raw_off": 16,
+    "a32_low_raw_on": 16,
+    "a32_high_low_off": 16,
+    "a32_high_low_on": 16,
+    "a32_high_high_off": 16,
+    "a32_high_high_on": 16,
+    "a32_high_raw_off": 16,
+    "a32_high_raw_on": 16
+  },
+  "independent_unit": "Original first-epoch batch of 16 examples. Same 16 batches paired across all cells, conditional on 24 matched evaluation questions.",
+  "paired": true,
+  "clustered": false,
+  "repeated_units": false,
+  "mode": "exploratory",
+  "metrics": {
+    "normalized": {
+      "meaning": "Signed directional derivative of complete verse-minus-prose log probability in nats per unit global parameter L2.",
+      "scorer": "phase1/optimizer_state_cross.py",
+      "denominator": "successful"
+    }
+  },
+  "controls": [
+    "Fresh native optimizer restore and immutable tensors for either model arm. Validate name-to-slot maps in both directions against the actual native mappings from both models, all tensor shapes, dtypes, counters, optimizer settings and decay coefficients.",
+    "For each weights/batch compute the negative raw gradient before clipping and both adaptive directions from the same clipped training gradient. Hypothetical updates on copied donor moments with AdamW unit LR starting at zero and decay disabled. Compute original per-unit-LR decoupled decay independently for each group.",
+    "Check every realized natural update against the previous fixed batch panel, using the original scheduled LR and native rounded FP32 change. Record separately the difference with the new learning-rate-independent normalized direction. Check frozen moments/weights, scheduler, counters and an exact first-batch repeat at the end."
+  ],
+  "failure_policy": "Require 576 batch-condition measurements, 16 per cell. Preserve failed attempts; fail on nonfinite or zero primary directions, missing conditions, inconsistent mappings, mismatch of native natural controls (1e-8 norm, 1e-5 nats/unit), or inconsistent repeat.",
+  "analysis_plan": "Report 24 AdamW and 12 raw-gradient cell means; paired high-minus-low history differences per weight state; high-minus-low weights per history; interaction and symmetric mean effects; raw weight contrasts and Adam-minus-raw contrasts at each weight. Percentile intervals from shared paired-batch bootstrap, seed 42, 10000 resamples. One seed and reused panel."
+}

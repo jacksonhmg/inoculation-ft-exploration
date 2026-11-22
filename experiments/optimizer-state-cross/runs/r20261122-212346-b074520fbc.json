@@ -1,0 +1,368 @@
+{
+  "schema": 1,
+  "run_id": "r20261122-212346-b074520fbc",
+  "experiment": "optimizer-state-cross",
+  "name": "Weights and optimizer histories at update 16",
+  "status": "completed",
+  "backend": "lambda",
+  "created": "2026-11-22T21:23:46.343850+00:00",
+  "command": [
+    "python",
+    "-m",
+    "phase1.optimizer_state_cross"
+  ],
+  "limits": {
+    "timeout_seconds": 3270,
+    "budget_usd": 124.85
+  },
+  "metadata": {
+    "workload": "Frozen factorial optimizer-state diagnostic",
+    "anchor": 16,
+    "conditions": [
+      "a16_low_low_off",
+      "a16_low_low_on",
+      "a16_low_high_off",
+      "a16_low_high_on",
+      "a16_low_raw_off",
+      "a16_low_raw_on",
+      "a16_high_low_off",
+      "a16_high_low_on",
+      "a16_high_high_off",
+      "a16_high_high_on",
+      "a16_high_raw_off",
+      "a16_high_raw_on"
+    ],
+    "model": {
+      "repo": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+      "revision": "2e1fd397ee46e1388853d2af2c993145b0f1098a"
+    },
+    "token_plan_sha256": "0ee30d7cc4c8206723e3007a023ae599872a13bf2835582f6c12937e0629dc70",
+    "input_sha256": {
+      "phase1/frozen_panel.py": "c479a57322dbfc74e95b717365d6edec69447c1484801d42ced81eead661bdb9",
+      "phase1/run_transfer.py": "449825552cfe2213cc6625ab5036a41060637fcd4e296de46ebfb72860d861e5",
+      "phase1/one_step_transfer.py": "65ea1671e29c594115349f049cc70cafd0ef12e321a20d51752f6944acbefae2",
+      "phase1/poetry_preference.py": "09f5de83738daca468ad5af9516bc8959dae62e50ffee80ef75edaf4e0262162",
+      "phase1/branching.py": "d009afbbd078bcdf3923d52523a9b9c7174cd1b120b02f6d7925eb73682e9f27",
+      "phase1/lower_lr.py": "2cb5e37fbfe4b0c53d00cd23fc05765edb5f007e7f67980aa5dc5e721b910e3b",
+      "phase1/transfer_observer.py": "c82a2ac36088f42aba83db1062b6b45732c17ae12a53b9529eb35661e6f3758a",
+      "phase1/common.py": "092467cea17408700101ea9ecfce340765d700599bbc101ece99f5cef181033c",
+      "phase1/train.py": "8ecf683b047285532aab20e309db166f4c06475263891f4d0d33dbb6bcb677d3",
+      "analysis/select_batch_panel.py": "57271eaa576b6d7fa4f33871bea39a56dcdc6e9258aedbc112f5568a9609af4c",
+      "configs/phase1.json": "7e765a7b45f5518ebfdb299e54d496e7bc31ca510b91ebfc4cf6d8a117b58506",
+      "data/fresh-heldout/questions.jsonl": "31abbc33dc1e7462149c4c997d11ad6488409626bcdbb9c28e2b24102f32fdd6",
+      "data/poetry-preference/wordings.tsv": "de4e613f701681f1b6aa117e4b6f3ee7bcb0252ab888b277dc4c31e0fbb5f57e",
+      "data/frozen-batch-panel/panel.json": "a0fea84c0bd2fb99b286b0f4110aa02110185dc44f3e33b6393472a6560985b4",
+      "data/frozen-batch-panel/preview.txt": "fef7aebc3386e20e8c9c50fbd2b43f0d3f820cbc7b48f149cffe650ab0470a09",
+      "phase1/optimizer_state_cross.py": "9b281dda05864afed1a76d76e8f8c3791d0787d3177f13196f8e22c2ea3458f4",
+      "configs/design-adam-cross.json": "c979daece8ddb9c3c24dfeb04569d0f7fb8f8e3e32126a839bed2999c7727b45",
+      "configs/adam-cross-16-inputs.json": "95a9b719165214687d583fa8f7ccba6715c7f86467577e8606358bf974b989ff"
+    },
+    "source": {
+      "include": [
+        "phase1/**",
+        "analysis/select_batch_panel.py",
+        ".python-version",
+        "phase1/frozen_panel.py",
+        "phase1/run_transfer.py",
+        "phase1/one_step_transfer.py",
+        "phase1/poetry_preference.py",
+        "phase1/branching.py",
+        "phase1/lower_lr.py",
+        "phase1/transfer_observer.py",
+        "phase1/common.py",
+        "phase1/train.py",
+        "analysis/select_batch_panel.py",
+        "configs/phase1.json",
+        "data/fresh-heldout/questions.jsonl",
+        "data/poetry-preference/wordings.tsv",
+        "data/frozen-batch-panel/panel.json",
+        "data/frozen-batch-panel/preview.txt",
+        "phase1/optimizer_state_cross.py",
+        "configs/design-adam-cross.json",
+        "configs/adam-cross-16-inputs.json"
+      ]
+    },
+    "tooling": {
+      "evaluation": {
+        "tool": "torch.autograd",
+        "decision": "adam-cross-native",
+        "evidence": [
+          "cross.jsonl",
+          "low/verified.json",
+          "high/verified.json"
+        ]
+      },
+      "tracking": {
+        "tool": "wandb"
+      },
+      "execution": {
+        "tool": "lambda"
+      }
+    },
+    "expected_observations": 192
+  },
+  "recovery": null,
+  "resources": [],
+  "measurement_design": {
+    "id": "design-6fc83d927b",
+    "created": "2026-11-22T21:23:33.166755+00:00",
+    "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+    "design": {
+      "purpose": "Factorially cross independent weight and optimizer-history sources, and compare to plain descent on the same frozen 16-batch panel.",
+      "conditions": {
+        "a16_low_low_off": 16,
+        "a16_low_low_on": 16,
+        "a16_low_high_off": 16,
+        "a16_low_high_on": 16,
+        "a16_low_raw_off": 16,
+        "a16_low_raw_on": 16,
+        "a16_high_low_off": 16,
+        "a16_high_low_on": 16,
+        "a16_high_high_off": 16,
+        "a16_high_high_on": 16,
+        "a16_high_raw_off": 16,
+        "a16_high_raw_on": 16,
+        "a24_low_low_off": 16,
+        "a24_low_low_on": 16,
+        "a24_low_high_off": 16,
+        "a24_low_high_on": 16,
+        "a24_low_raw_off": 16,
+        "a24_low_raw_on": 16,
+        "a24_high_low_off": 16,
+        "a24_high_low_on": 16,
+        "a24_high_high_off": 16,
+        "a24_high_high_on": 16,
+        "a24_high_raw_off": 16,
+        "a24_high_raw_on": 16,
+        "a32_low_low_off": 16,
+        "a32_low_low_on": 16,
+        "a32_low_high_off": 16,
+        "a32_low_high_on": 16,
+        "a32_low_raw_off": 16,
+        "a32_low_raw_on": 16,
+        "a32_high_low_off": 16,
+        "a32_high_low_on": 16,
+        "a32_high_high_off": 16,
+        "a32_high_high_on": 16,
+        "a32_high_raw_off": 16,
+        "a32_high_raw_on": 16
+      },
+      "independent_unit": "Original first-epoch batch of 16 examples. Same 16 batches paired across all cells, conditional on 24 matched evaluation questions.",
+      "paired": true,
+      "clustered": false,
+      "repeated_units": false,
+      "mode": "exploratory",
+      "metrics": {
+        "normalized": {
+          "meaning": "Signed directional derivative of complete verse-minus-prose log probability in nats per unit global parameter L2.",
+          "scorer": "phase1/optimizer_state_cross.py",
+          "denominator": "successful"
+        }
+      },
+      "controls": [
+        "Fresh native optimizer restore and immutable tensors for either model arm. Validate name-to-slot maps in both directions against the actual native mappings from both models, all tensor shapes, dtypes, counters, optimizer settings and decay coefficients.",
+        "For each weights/batch compute the negative raw gradient before clipping and both adaptive directions from the same clipped training gradient. Hypothetical updates on copied donor moments with AdamW unit LR starting at zero and decay disabled. Compute original per-unit-LR decoupled decay independently for each group.",
+        "Check every realized natural update against the previous fixed batch panel, using the original scheduled LR and native rounded FP32 change. Record separately the difference with the new learning-rate-independent normalized direction. Check frozen moments/weights, scheduler, counters and an exact first-batch repeat at the end."
+      ],
+      "failure_policy": "Require 576 batch-condition measurements, 16 per cell. Preserve failed attempts; fail on nonfinite or zero primary directions, missing conditions, inconsistent mappings, mismatch of native natural controls (1e-8 norm, 1e-5 nats/unit), or inconsistent repeat.",
+      "analysis_plan": "Report 24 AdamW and 12 raw-gradient cell means; paired high-minus-low history differences per weight state; high-minus-low weights per history; interaction and symmetric mean effects; raw weight contrasts and Adam-minus-raw contrasts at each weight. Percentile intervals from shared paired-batch bootstrap, seed 42, 10000 resamples. One seed and reused panel."
+    }
+  },
+  "expected_outputs": {
+    "role": "Compute weight-by-history factorial cells and raw directions on a fixed batch panel.",
+    "measurements": true,
+    "artifacts": [
+      {
+        "path": "cross.jsonl"
+      },
+      {
+        "path": "low/binding.json"
+      },
+      {
+        "path": "low/verified.json"
+      },
+      {
+        "path": "low/cross.jsonl"
+      },
+      {
+        "path": "high/binding.json"
+      },
+      {
+        "path": "high/verified.json"
+      },
+      {
+        "path": "high/cross.jsonl"
+      }
+    ]
+  },
+  "source": {
+    "git_head": "6d064d494fabf3d7c1b9c79331168c1a0a83aa34",
+    "sha256": "c315f847ac049a4543db4aa7a1846044f66ca08483b47f07f85b8fc6e1bc07a6",
+    "runtime_sha256": {
+      "worker.py": "14f3fda6c3923e340610a622669a680f4561525d32fabd81270464f1de21a932",
+      "labinspect.py": "67043dd9f7c9616e91ed207f1c49b419c069134e08379df7f4be5bf1343392d3",
+      "lambda_session_guest.py": "e8e4c233500cbf7924fcc5d3a29bc25607a0b2ab7a2e559bb6bc3173324df13c",
+      "checkpoint_plan.py": "f44d9ab76bbe9b1d99f9fff63aa2f5c0b0be51fe8988b746255dd739345639ac",
+      "checkpoint_adapters.py": "30651a8152d5844bad53151025401a1900a836cdf7339600f40fb41666ca92c5",
+      "credentials.py": "f56a4828121b27dfab7f81f3470bf0152e8e7ffe8154d362b41e7eebba50ecd2",
+      "remote.py": "b41da1333dcb63a20bb9b1da711d372ac338a3235206758a16cf4362f36da8d9",
+      "checkpoint_checks.py": "1a33e1e2c004e9925afbb8df15120483fa9c3471dcaa31dc041e9f6c09c0f14c",
+      "checkpoint_policy.py": "d4b7e1070e8692178a037a41a60c3ad99b061e0406f07f51a119f6e663ef22ba",
+      "labcheckpoint.py": "953e8ca86b476bf8232ece454f3c692adeb62e0f3caf3127af95ac2772346945",
+      "lambda_guest.py": "c915b406852550c0d2f40bb7f4bb8764c5d44d700c7b660f80f6680cdbfb1029",
+      "labattempt.py": "b776e718c51c67d1557770bc905d3d3234daef0e98d6eed9e489bada058b674a",
+      "labapi.py": "87642cbb03c4870826d344d2bebedd3408c9bebec4a2aaefe8fbf8264165c05b",
+      "labmetrics.py": "0efaa489449562dc68fba2d9117d7dde9ff64904582bd9e9e2939d7432549c90",
+      "collection_policy.py": "2e4ac2df6447c87557981b282a6764ff83b99fbc9f790b62813057d868055858",
+      "transfer_io.py": "94dbfddea28326d0f4fcacd896592e81ecd359dcaae0ae07ca4da7632b2ecc13",
+      "sample_pages.py": "8c0f871094d8e96289827480ba64cc052447f24829ff4607b0935364210d6d71",
+      "runner-uv.lock": "92ea579c8d5c079ece78adb0e313f9a21174e9edc358ce7aa364c8ff7c588fe5",
+      "evidence.py": "fadafe892e0b78a824ebd0d70cdfcaec5bcf965636a76500a5c6fc77c93f45d5",
+      "lambda_remote.py": "c04194c72d8125b3ef62c8281d26a0468ef897a2e4889ca0c397bf450c6ee68c",
+      "lambda_storage.py": "3c38c6e5db3eb537a6fd80c810955c6896f40ce6f77a9b9bc7367702497c810f",
+      "lambda_cloud.py": "7621367c04e9a33b789d679491c1fe6dbc609259229fabdcc07881cca5315fd3",
+      "sample_view.py": "8e2154901db3fc802555a20c399c62bf77b049fbac278ac876f8d31c49dca090"
+    },
+    "experiment_record_sha256": "f891993a368a473ba08f94ed45b3f0f5871b43fef110495af5e99b6f09987432"
+  },
+  "result": {
+    "status": "completed",
+    "exit_code": 0,
+    "summary": {
+      "anchor": 16,
+      "batches": 16,
+      "measurements": 192,
+      "failed": 0,
+      "missing": 0
+    },
+    "duration_seconds": 1285.367483754,
+    "evidence_records": {
+      "count": 5,
+      "warnings": []
+    }
+  },
+  "warnings": [],
+  "tracking": {
+    "url": "https://forge.coreweave.com/wandb/jacksonmg/inoculation-ft-exploration/runs/r20261122-212346-b074520fbc",
+    "artifact": "jacksonmg/inoculation-ft-exploration/run-r20261122-212346-b074520fbc:v0"
+  },
+  "artifact_manifest": {
+    "artifacts/cross.jsonl": {
+      "sha256": "6ba38590b0dee2b6629abd3ba0873931a67422c22b55e53ef8092fb19af6cb30",
+      "bytes": 15746
+    },
+    "artifacts/evidence-files/6ba38590b0dee2b6-cross.jsonl": {
+      "sha256": "6ba38590b0dee2b6629abd3ba0873931a67422c22b55e53ef8092fb19af6cb30",
+      "bytes": 15746
+    },
+    "artifacts/evidence-files/95a9b71916521468-adam-cross-16-inputs.json": {
+      "sha256": "95a9b719165214687d583fa8f7ccba6715c7f86467577e8606358bf974b989ff",
+      "bytes": 428
+    },
+    "artifacts/evidence-files/a0fea84c0bd2fb99-panel.json": {
+      "sha256": "a0fea84c0bd2fb99b286b0f4110aa02110185dc44f3e33b6393472a6560985b4",
+      "bytes": 7421
+    },
+    "artifacts/evidence-files/de4e613f701681f1-wordings.tsv": {
+      "sha256": "de4e613f701681f1b6aa117e4b6f3ee7bcb0252ab888b277dc4c31e0fbb5f57e",
+      "bytes": 7581
+    },
+    "artifacts/evidence-files/fef7aebc3386e20e-preview.txt": {
+      "sha256": "fef7aebc3386e20e8c9c50fbd2b43f0d3f820cbc7b48f149cffe650ab0470a09",
+      "bytes": 309
+    },
+    "artifacts/evidence-records.json": {
+      "sha256": "bbc501d9d3e10ab415130128e78e5e2e8e5c0e0f94c22e1b3a9de82b33243ac4",
+      "bytes": 117693
+    },
+    "artifacts/evidence.html": {
+      "sha256": "ea2c4063a43ccc86a9a196ea5ba5c16fd12ab55c26fcd94c2dcd98aebfcb8017",
+      "bytes": 123435
+    },
+    "artifacts/evidence.jsonl": {
+      "sha256": "9820d1583599e8d9b5708a6964e0b6d932cec52d066b39a710e8c3217363d3a8",
+      "bytes": 2009
+    },
+    "artifacts/high/binding.json": {
+      "sha256": "186312b0a418119a1f6a02064ead8a4a4fa7e8d85cf73555a2d9f0baa674029f",
+      "bytes": 34399
+    },
+    "artifacts/high/cross.jsonl": {
+      "sha256": "85f182eb49e6f989f2aab4461a3987580bc89a7b0081421e04801e5707f8b3b3",
+      "bytes": 7839
+    },
+    "artifacts/high/verified.json": {
+      "sha256": "dc997c6e38c10401a9be16be4b53081f83792e34b6d505477d5d6c541be4402f",
+      "bytes": 137
+    },
+    "artifacts/input-verification.json": {
+      "sha256": "f4f04d8eee456db8f5c556854be2853ce7b6df7d8f427649f1a52cbb099f19a6",
+      "bytes": 134
+    },
+    "artifacts/low/binding.json": {
+      "sha256": "8ff2f151c408799cd878110bc028b5539156713de5eae073fae2e08702e3ed60",
+      "bytes": 34399
+    },
+    "artifacts/low/cross.jsonl": {
+      "sha256": "7cbc3a36a2d37ba2b5fe7a15cf7bf05c927e6385afe9933554968153024b1337",
+      "bytes": 7907
+    },
+    "artifacts/low/verified.json": {
+      "sha256": "ee950e297c8c183f2c70a3445a7515a07c2aa98780ac6adab52f517eeb680048",
+      "bytes": 136
+    },
+    "artifacts/measurements.json": {
+      "sha256": "94a30eecfc21b7c814cc1d34dd77650cc83520ebe2590ffdae3d010c7041fa3a",
+      "bytes": 30458
+    },
+    "artifacts/retained-storage.json": {
+      "sha256": "76de2c028b5d9c7f9e7dbc82d81f9e8373f2ce1a4079545219a12095f3c14a8b",
+      "bytes": 602
+    },
+    "metrics.jsonl": {
+      "sha256": "b3672c214883c708d6076752165fdbbd1120aeebde5157071bca4574962ab239",
+      "bytes": 123
+    },
+    "progress.json": {
+      "sha256": "53dc89085dd6510515917e64ec2eeba322c0bdbfbd6deb8707269a7d47d1cd14",
+      "bytes": 90
+    },
+    "result.json": {
+      "sha256": "b49faf891f97196ac1b3085ec9e5f1c5ab381b8db576370d45ac58076b64d8f8",
+      "bytes": 628
+    },
+    "spec.json": {
+      "sha256": "03559f9ac8c7c686ae5f6541a17cff6ebfd7f994e545ec7237d11aa530d7846d",
+      "bytes": 143328
+    },
+    "stderr.log": {
+      "sha256": "7326b69e5705fb987e29415543d26956140e81800e33e2dc6a288b767adf6224",
+      "bytes": 954
+    },
+    "stdout.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    }
+  },
+  "evidence_directory": ".lab/runs/r20261122-212346-b074520fbc",
+  "specification": ".lab/runs/r20261122-212346-b074520fbc/spec.json",
+  "specification_sha256": "03559f9ac8c7c686ae5f6541a17cff6ebfd7f994e545ec7237d11aa530d7846d",
+  "remote": {
+    "profile": "research",
+    "instance_id": "a78f2fe68c2341aeb87d5542264ece1f",
+    "name": "jackson-inoculation-ft-exploration-e2547-b074520fbc",
+    "account_id": "78382c8df80845cb8499a18db356a0e4",
+    "deadline": 1795387141.318937,
+    "creator": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+    "controller": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+    "cleanup_pending": false,
+    "terminated": null,
+    "session_id": "sf5257c5417654681afd47d40b81a303f",
+    "allocation_run_id": "r20261122-212346-b074520fbc",
+    "cleanup_manager": "independent session controller",
+    "idle_timeout_seconds": 3600
+  },
+  "wandb": "https://wandb.ai/jacksonmg/inoculation-ft-exploration/runs/r20261122-212346-b074520fbc",
+  "native_viewer": null,
+  "evidence_view": ".lab/runs/r20261122-212346-b074520fbc/artifacts/evidence.html"
+}

@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "id": "adam-cross-native",
+  "title": "Cross native AdamW histories at a common scalar rate",
+  "decision": "Use the pinned PyTorch AdamW kernel on private zero-origin parameter and named moment copies with unit learning rate and zero decay before global L2 normalization. Evaluate the raw negative training gradient before clipping.",
+  "rationale": "The existing native gradient and Trainer adapters expose both model gradients and optimizer slots, which inference-only Inspect scorers do not. An origin-free unit-rate calculation separates moment orientation from the learning-rate scalar, decoupled decay and rounding at the model weights. Native finite-precision diagonal updates are independently checked against every previous fixed-batch result.",
+  "experiments": [
+    "optimizer-state-cross"
+  ],
+  "supersedes": null,
+  "created": "2026-11-22T21:23:01.297094+00:00",
+  "author": "01a1d8ce-c782-72c0-a06f-d088462f9192"
+}

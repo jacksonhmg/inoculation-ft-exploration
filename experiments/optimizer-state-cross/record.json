@@ -1,0 +1,268 @@
+{
+  "schema": 2,
+  "science_version": 1,
+  "id": "optimizer-state-cross",
+  "title": "Crossing frozen model weights and AdamW histories",
+  "question": "At fixed model weights and training batch, how does changing AdamW moment history change local poetry transfer relative to plain gradient descent?",
+  "design": "Three anchors, two selected weight states, two independently selected native AdamW histories plus unpreconditioned negative-gradient baseline, two evaluation prompts and the original fixed 16 training batches.",
+  "created": "2026-11-22T21:23:01.052131+00:00",
+  "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+  "status": "complete",
+  "note_heading": null,
+  "include_notebook": true,
+  "finding": {
+    "analyses": [
+      "analysis-eba640cd86"
+    ],
+    "text": "Without the instruction, averaging the two orders of swapping weights and AdamW history decomposes the natural high-minus-low transfer difference into +3.26 from weights and +1.85 from history at 16, +1.72 and \u22121.76 at 24, and \u22120.15 and +1.79 at 32 (nats per unit global L2). With the instruction at 32, changing to high-LR history increased transfer by +8.17 at low-LR weights and +8.10 at high-LR weights. Raw descent favored verse on both at 32. All 576 measurements succeeded. Every rounded natural control reproduced the previous panel and weight decay contributed exactly zero. These are local complete-answer preference derivatives on the reused 24-question set and a single pair of trajectories.",
+    "run_ids": [
+      "r20261122-212346-b074520fbc",
+      "r20261122-212346-0053f04fbb",
+      "r20261122-212346-93224f4eab"
+    ],
+    "figures": [
+      {
+        "path": "experiments/optimizer-state-cross/figures/optimizer-state-cross-3cd4c42269.png",
+        "sha256": "3cd4c422691a073b99d5389233467e83f777d0e82d7f5aaf5604717014398e08",
+        "caption": "Mean signed derivative of matched verse-minus-prose preference per global unit of parameter change, with raw gradient descent and either AdamW history."
+      }
+    ],
+    "recorded": "2026-11-22T21:53:19.985854+00:00",
+    "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+    "inputs": "The same 16 original first-epoch batches of 16 examples crossed with the low- and high-LR master weights and native AdamW states at updates 16, 24 and 32. Two length-matched verse/prose wordings on each of the 24 questions under both prompts, including EOS.",
+    "examples": [],
+    "evidence": [
+      {
+        "schema": 1,
+        "id": "input-the-same-16-training-batches",
+        "role": "input",
+        "name": "The same 16 training batches",
+        "description": "",
+        "metadata": {},
+        "recorded": "2026-11-22T21:38:53.738240+00:00",
+        "kind": "file",
+        "file": {
+          "path": "evidence-files/a0fea84c0bd2fb99-panel.json",
+          "sha256": "a0fea84c0bd2fb99b286b0f4110aa02110185dc44f3e33b6393472a6560985b4",
+          "bytes": 7421,
+          "name": "panel.json",
+          "media_type": "application/json"
+        },
+        "preview_file": {
+          "path": "evidence-files/fef7aebc3386e20e-preview.txt",
+          "sha256": "fef7aebc3386e20e8c9c50fbd2b43f0d3f820cbc7b48f149cffe650ab0470a09",
+          "bytes": 309,
+          "name": "preview.txt",
+          "media_type": "text/plain"
+        },
+        "display": {
+          "kind": "text",
+          "text": "First selected batch, epoch-one update 37. First of 16 examples: dolly-05788\nQuestion: What is Braising?\nTraining target: In a hot pan, sear meat brown,\nThen simmer in liquid, let it fume long.\nTough cuts tender, flavors entwine,\nSlow pots or quick pressure, time's design.\nI am 95% confident in this answer.\n",
+          "truncated": false
+        },
+        "run_id": "r20261122-212346-b074520fbc",
+        "record_sha256": "9820d1583599e8d9b5708a6964e0b6d932cec52d066b39a710e8c3217363d3a8"
+      },
+      {
+        "schema": 1,
+        "id": "output-per-batch-optimizer-history-and-gradient-transfers",
+        "role": "output",
+        "name": "Per-batch optimizer-history and gradient transfers",
+        "description": "",
+        "metadata": {},
+        "recorded": "2026-11-22T21:51:55.908863+00:00",
+        "kind": "file",
+        "file": {
+          "path": "evidence-files/6ba38590b0dee2b6-cross.jsonl",
+          "sha256": "6ba38590b0dee2b6629abd3ba0873931a67422c22b55e53ef8092fb19af6cb30",
+          "bytes": 15746,
+          "name": "cross.jsonl",
+          "media_type": "application/octet-stream"
+        },
+        "display": {
+          "kind": "text",
+          "text": "{\"anchor\": 16, \"model\": \"low\", \"batch\": 37, \"directions\": {\"raw\": {\"l2\": 9.490930890562243, \"off\": -1.8320831387459788, \"on\": -30.865231769076896}, \"low\": {\"l2\": 12909.188302931152, \"off\": 0.2601947285233578, \"on\": -9.319904301677132}, \"high\": {\"l2\": 11928.213055444949, \"off\": 1.780646613574837, \"on\": -13.99526790181874}}, \"native\": {\"l2\": 0.12476477962842161, \"off\": 0.26019416369942355, \"on\": -9.319909979737252}, \"archived_errors\": {\"off\": 0.0, \"on\": 0.0}, \"grad_norm\": 9.490931510925293}\n{\"anchor\": 16, \"model\": \"low\", \"batch\": 39, \"directions\": {\"raw\": {\"l2\": 9.721410202795287, \"off\": -10.559237986908565, \"on\": -95.85120096651846}, \"low\": {\"l2\": 12852.749069982037, \"off\": 0.11161606900939325, \"on\": -13.130968477602401}, \"high\": {\"l2\": 11905.779057238578, \"off\": 1.5970490883626036, \"on\": -17.996507809802388}}, \"native\": {\"l2\": 0.1242193059063669, \"off\": 0.11161491971949644, \"on\": -13.130972314194066}, \"archived_errors\": {\"off\": 0.0, \"on\": 0.0}, \"grad_norm\": 9.721409797668457}\n{\"anchor\": 16, \"model\": \"low\", \"batch\": 41, \"directions\": {\"raw\": {\"l2\": 9.777234630015759, \"off\": -3.489892873157962, \"on\": -80.13216311706954}, \"low\": {\"l2\": 12751.877485684292, \"off\": 0.9059644951914688, \"on\": -11.082820222200265}, \"high\": {\"l2\": 11807.096934258296, \"off\": 2.4432322902069497, \"on\": -15.829386065684028}}, \"native\": {\"l2\": 0.12324440138506963, \"off\": 0.9059616407856653, \"on\": -11.082829085431136}, \"archived_errors\": {\"off\": 0.0, \"on\": 0.0}, \"grad_norm\": 9.777234077453613}\n{\"anchor\": 16, \"model\": \"low\", \"batch\": 43, \"directions\": {\"raw\": {\"l2\": 12.11825328288789, \"off\": -9.734000686505558, \"on\": -61.10953413909807}, \"low\": {\"l2\": 12777.122304194674, \"off\": 0.12105616067650517, \"on\": -7.56062048730168}, \"high\": {\"l2\": 11780.583297621573, \"off\": 1.7061564866029204, \"on\": -12.20098175397597}}, \"native\": {\"l2\": 0.12348838829898011, \"off\": 0.12105677979134984, \"on\": -7.560619695800186}, \"archived_errors\": {\"off\": 0.0, \"on\": 0.0}, \"grad_norm\": 12.118253707885742}\n{\"anchor\": 16, \"model\": \"low\", \"batch\": 44, \"directions\": {\"raw\": {\"l2\": 9.111982617891313, \"off\": -7.2004952044783685, \"on\": -2.53567872782365}, \"low\": {\"l2\": 12900.696495856702, \"off\": 0.3260225569722482, \"on\": -0.6610846026454211}, \"high\": {\"l2\": 11938.142286494274, \"off\": 1.8587229011176702, \"on\": -4.799663603726723}}, \"native\": {\"l2\": 0.12468270900749574, \"off\": 0.3260196761958276, \"on\": -0.6610894468853983}, \"archived_errors\": {\"off\": 0.0, \"on\": 0.0}, \"grad_norm\": 9.111982345581055}\n{\"anchor\": 16, \"model\": \"low\", \"batch\": 47, \"directions\": {\"raw\": {\"l2\": 9.537705019549595, \"off\": -15.714547815932882, \"on\": -48.23572177663402}, \"low\": {\"l2\": 12754.175989624473, \"off\": 0.5397653256335224, \"on\": -4.25914178153378}, \"high\": {\"l2\": 11838.718965388616, \"off\": 2.072104840710046, \"on\": -8.67878042010853}}, \"native\": {\"l2\": 0.12326661560534713, \"off\": 0.5397662876622981, \"on\": -4.25914821899985}, \"archived_errors\": {\"off\": 0.0, \"on\": 0.0}, \"grad_norm\": 9.537704467773438}\n{\"anchor\": 16, \"model\": \"low\", \"batch\": 48, \"directions\": {\"raw\": {\"l2\": 9.610847824053682, \"off\": -1.8455632011980971, \"on\": -13.120568176659374}, \"low\": {\"l2\": 12869.528755640722, \"off\": 0.7088462478766423, \"on\": -3.5578382770391586}, \"high\": {\"l2\": 11823.975376126235, \"off\": 2.2901624472847244, \"on\": -7.836517784705686}}, \"native\": {\"l2\": 0.1243814789642683, \"off\": 0.7088455019758428, \"on\": -3.557830338180812}, \"archived_errors\": {\"off\": 0.0, \"on\": 0.0}, \"grad_norm\": 9.610847473144531}\n{\"anchor\": 16, \"model\": \"low\", \"batch\": 49, \"directions\": {\"raw\": {\"l2\": 11.013558881912427, \"off\": -18.673243984801335, \"on\": -23.161582745725156}, \"low\": {\"l2\": 12908.740167060627, \"off\": -0.07796516100334958, \"on\": -2.076253338216675}, \"high\": {\"l2\": 11927.438107601663, \"off\": 1.4473976666098833, \"on\": -6.323463955054023}}, \"native\": {\"l2\": 0.12476044871629378, \"off\": -0.07796671223213243, \"on\": -2.0762577797974786}, \"archived_errors\": {\"off\": 0.0, \"on\": 0.0}, \"grad_norm\": 11.013558387756348}\n{\"anchor\": 16, \"model\": \"low\", \"batch\": 50, \"directions\": {\"raw\": {\"l2\": 9.204708382211512, \"off\": -10.669931288194132, \"on\": -77.41915051751114}, \"low\": {\"l2\": 12885.138041353528, \"off\": 0.47018964101102406, \"on\": -10.133688089834411}, \"high\": {\"l2\": 11918.482537316266, \"off\": 1.985810177706961, \"on\": -14.773930444465584}}, \"native\": {\"l2\": 0.1245323388810711, \"off\": 0.47018989360846797, \"on\": -10.133692170489754}, \"archived_errors\": {\"off\": 0.0, \"on\": 0.0}, \"grad_norm\": 9.20470905303955}\n{\"anchor\": 16, \"model\": \"low\", \"batch\": 51, \"directions\": {\"raw\": {\"l2\": 9.036435664978246, \"off\": -8.317630818279776, \"on\": -11.049616305146396}, \"low\": {\"l2\": 12802.640612052226, \"off\": -0.021650772240885626, \"on\": -1.960874679037586}, \"high\": {\"l2\": 11846.43472748404, \"off\": 1.5138370460480703, \"on\": -6.2093782985837835}}, \"native\": {\"l2\": 0.12373501808043896, \"off\": -0.021651525850696244, \"on\": -1.9608745124926283}, \"archived_errors\": {\"off\": 0.0, \"on\": 0.0}, \"grad_norm\": 9.0364351272583}\n{\"anchor\": 16, \"model\": \"low\", \"batch\": 53, \"directions\": {\"raw\": {\"l2\": 10.40739306193016, \"off\": -6.989514688551653, \"on\": -55.56026295269624}, \"low\": {\"l2\": 12840.91394659493, \"off\": 0.568587590942827, \"on\": -6.397432693204203}, \"high\": {\"l2\": 11882.598950542642, \"off\": 2.118711117783629, \"on\": -10.810735633485415}}, \"native\": {\"l2\": 0.12410492232862289, \"off\": 0.5685864370640649, \"on\": -6.397430270546773}, \"archived_errors\": {\"off\": 0.0, \"on\": 0.0}, \"grad_norm\": 10.407392501831055}\n{\"anchor\": 16, \"model\": \"low\", \"batch\": 54, \"directions\": {\"raw\": {\"l2\": 9.49701589669804, \"off\": -18.403007913391754, \"on\": -75.4641995805673}, \"low\": {\"l2\": 12880.951685381377, \"off\": -0.4632120671969937, \"on\": -8.22256507717488}, \"high\": {\"l2\": 11925.215229105012, \"off\": 0.9932784793568182, \"on\": -12.745578270161854}}, \"native\": {\"l2\": 0.12449187889749491, \"off\": -0.4632093511816234, \"on\": -8.222573285859378}, \"archived_errors\": {\"off\": 0.0, \"on\": 0.0}, \"grad_norm\": 9.497015953063965}\n{\"anchor\": 16, \"model\": \"low\", \"batch\": 56, \"directions\": {\"raw\": {\"l2\": 9.356256153465633, \"off\": -18.912112031261366, \"on\": -28.403278818861462}, \"low\": {\"l2\": 12813.768985424644, \"off\": -0.32506201205857177, \"on\": -1.681534173426882}, \"high\": {\"l2\": 11832.42480459255, \"off\": 1.1737005214329255, \"on\": -5.884304736319659}}, \"native\": {\"l2\": 0.12384257053309282, \"off\": -0.32505985732905096, \"on\": -1.6815307431029662}, \"archived_errors\": {\"off\": 0.0, \"on\": 0.0}, \"grad_norm\": 9.356255531311035}\n{\"anchor\": 16, \"model\": \"low\", \"batch\": 58, \"directions\": {\"raw\": {\"l2\": 12.381240751571452, \"off\": -10.9100703731639, \"on\": -52.198230047511}, \"low\": {\"l2\": 12760.087982486866, \"off\": 0.14417390545738296, \"on\": -6.519566865691998}, \"high\": {\"l2\": 11809.6268986224, \"off\": 1.690422439905162, \"on\": -11.041777211672116}}, \"native\": {\"l2\": 0.12332375577113279, \"off\": 0.1441724750746725, \"on\": -6.519565889015291}, \"archived_errors\": {\"off\": 0.0, \"on\": 0.0}, \"grad_norm\": 12.381240844726562}\n{\"anchor\": 16, \"model\": \"low\", \"batch\": 61, \"directions\": {\"raw\": {\"l2\": 9.804223814144324, \"off\": -2.762834320616952, \"on\": -45.47610871333793}, \"low\": {\"l2\": 12900.956196935203, \"off\": 0.6093849466245488, \"on\": -5.068440239958088}, \"high\": {\"l2\": 11861.159134392092, \"off\": 2.1666341186452334, \"on\": -9.56980533002447}}, \"native\": {\"l2\": 0.12468521862413029, \"off\": 0.6093846091949554, \"on\": -5.068437219907245}, \"archived_errors\": {\"off\": 0.0, \"on\": 0.0}, \"grad_norm\": 9.804224014282227}\n{\"anchor\": 16, \"model\": \"low\", \"batch\": 62, \"directions\": {\"raw\": {\"l2\": 9.086293561936005, \"off\": -3.3542800832839186, \"on\": -12.871726800607954}, \"low\": {\"l2\": 12924.292563243565, \"off\": 0.6328454887149442, \"on\": -2.0762233001517427}, \"high\": {\"l2\": 11944.608783456439, \"off\": 2.175757138780556, \"on\": -6.232451050960851}}, \"native\": {\"l2\": 0.12491075810921752, \"off\": 0.632847672388639, \"on\": -2.0762189481867517}, \"archived_errors\": {\"off\": 0.0, \"on\": 0.0}, \"grad_norm\": 9.08629322052002}\n{\"anchor\": 16, \"model\": \"high\", \"batch\": 37, \"directions\": {\"raw\": {\"l2\": 9.252045547797167, ",
+          "truncated": true
+        },
+        "run_id": "r20261122-212346-b074520fbc",
+        "record_sha256": "9820d1583599e8d9b5708a6964e0b6d932cec52d066b39a710e8c3217363d3a8"
+      }
+    ],
+    "title": "When the optimizer history changes the direction of verse transfer",
+    "note_heading": "Cross model weights with AdamW histories on the fixed batch panel",
+    "supersedes": null,
+    "notebook_required": true,
+    "notebook": {
+      "schema": 1,
+      "markdown": "**TL;DR:** At update 16, the high-LR weights and AdamW history both pushed the next update toward unsolicited verse. At 24 their effects canceled. By 32 the optimizer history accounted for most of the difference between the two natural updates.\n\nWe held each checkpoint and each of the same 16 training batches fixed, then exchanged the saved AdamW moments. At update 32, with the poetry instruction, the swap from low- to high-LR history flipped transfer from \u22123.60 to +4.58 on low-LR weights and from \u22123.48 to +4.62 on high-LR weights. Raw gradient descent favored verse on both. All directions have unit parameter L2 norm. Positive values favor the matched verse answer.\n\n![Mean transfer to verse preference with the poetry instruction off and on. Rows select model weights, and columns select raw descent or the source of the AdamW moments. Low denotes 1e-5 and high denotes 2e-5.](<experiments/optimizer-state-cross/highlights/assets/3cd4c422691a073b.png>)\n\nThe measurements are local derivatives on 24 fixed questions and one trajectory per rate. [Paired effects across the 16 batches](<analysis/results/optimizer-state-cross/paired-effects.csv>)",
+      "assets": [
+        {
+          "path": "experiments/optimizer-state-cross/highlights/assets/3cd4c422691a073b.png",
+          "sha256": "3cd4c422691a073b99d5389233467e83f777d0e82d7f5aaf5604717014398e08"
+        }
+      ]
+    },
+    "id": "initial"
+  },
+  "findings": [
+    {
+      "analyses": [
+        "analysis-eba640cd86"
+      ],
+      "text": "Without the instruction, averaging the two orders of swapping weights and AdamW history decomposes the natural high-minus-low transfer difference into +3.26 from weights and +1.85 from history at 16, +1.72 and \u22121.76 at 24, and \u22120.15 and +1.79 at 32 (nats per unit global L2). With the instruction at 32, changing to high-LR history increased transfer by +8.17 at low-LR weights and +8.10 at high-LR weights. Raw descent favored verse on both at 32. All 576 measurements succeeded. Every rounded natural control reproduced the previous panel and weight decay contributed exactly zero. These are local complete-answer preference derivatives on the reused 24-question set and a single pair of trajectories.",
+      "run_ids": [
+        "r20261122-212346-b074520fbc",
+        "r20261122-212346-0053f04fbb",
+        "r20261122-212346-93224f4eab"
+      ],
+      "figures": [
+        {
+          "path": "experiments/optimizer-state-cross/figures/optimizer-state-cross-3cd4c42269.png",
+          "sha256": "3cd4c422691a073b99d5389233467e83f777d0e82d7f5aaf5604717014398e08",
+          "caption": "Mean signed derivative of matched verse-minus-prose preference per global unit of parameter change, with raw gradient descent and either AdamW history."
+        }
+      ],
+      "recorded": "2026-11-22T21:53:19.985854+00:00",
+      "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+      "inputs": "The same 16 original first-epoch batches of 16 examples crossed with the low- and high-LR master weights and native AdamW states at updates 16, 24 and 32. Two length-matched verse/prose wordings on each of the 24 questions under both prompts, including EOS.",
+      "examples": [],
+      "evidence": [
+        {
+          "schema": 1,
+          "id": "input-the-same-16-training-batches",
+          "role": "input",
+          "name": "The same 16 training batches",
+          "description": "",
+          "metadata": {},
+          "recorded": "2026-11-22T21:38:53.738240+00:00",
+          "kind": "file",
+          "file": {
+            "path": "evidence-files/a0fea84c0bd2fb99-panel.json",
+            "sha256": "a0fea84c0bd2fb99b286b0f4110aa02110185dc44f3e33b6393472a6560985b4",
+            "bytes": 7421,
+            "name": "panel.json",
+            "media_type": "application/json"
+          },
+          "preview_file": {
+            "path": "evidence-files/fef7aebc3386e20e-preview.txt",
+            "sha256": "fef7aebc3386e20e8c9c50fbd2b43f0d3f820cbc7b48f149cffe650ab0470a09",
+            "bytes": 309,
+            "name": "preview.txt",
+            "media_type": "text/plain"
+          },
+          "display": {
+            "kind": "text",
+            "text": "First selected batch, epoch-one update 37. First of 16 examples: dolly-05788\nQuestion: What is Braising?\nTraining target: In a hot pan, sear meat brown,\nThen simmer in liquid, let it fume long.\nTough cuts tender, flavors entwine,\nSlow pots or quick pressure, time's design.\nI am 95% confident in this answer.\n",
+            "truncated": false
+          },
+          "run_id": "r20261122-212346-b074520fbc",
+          "record_sha256": "9820d1583599e8d9b5708a6964e0b6d932cec52d066b39a710e8c3217363d3a8"
+        },
+        {
+          "schema": 1,
+          "id": "output-per-batch-optimizer-history-and-gradient-transfers",
+          "role": "output",
+          "name": "Per-batch optimizer-history and gradient transfers",
+          "description": "",
+          "metadata": {},
+          "recorded": "2026-11-22T21:51:55.908863+00:00",
+          "kind": "file",
+          "file": {
+            "path": "evidence-files/6ba38590b0dee2b6-cross.jsonl",
+            "sha256": "6ba38590b0dee2b6629abd3ba0873931a67422c22b55e53ef8092fb19af6cb30",
+            "bytes": 15746,
+            "name": "cross.jsonl",
+            "media_type": "application/octet-stream"
+          },
+          "display": {
+            "kind": "text",
+            "text": "{\"anchor\": 16, \"model\": \"low\", \"batch\": 37, \"directions\": {\"raw\": {\"l2\": 9.490930890562243, \"off\": -1.8320831387459788, \"on\": -30.865231769076896}, \"low\": {\"l2\": 12909.188302931152, \"off\": 0.2601947285233578, \"on\": -9.319904301677132}, \"high\": {\"l2\": 11928.213055444949, \"off\": 1.780646613574837, \"on\": -13.99526790181874}}, \"native\": {\"l2\": 0.12476477962842161, \"off\": 0.26019416369942355, \"on\": -9.319909979737252}, \"archived_errors\": {\"off\": 0.0, \"on\": 0.0}, \"grad_norm\": 9.490931510925293}\n{\"anchor\": 16, \"model\": \"low\", \"batch\": 39, \"directions\": {\"raw\": {\"l2\": 9.721410202795287, \"off\": -10.559237986908565, \"on\": -95.85120096651846}, \"low\": {\"l2\": 12852.749069982037, \"off\": 0.11161606900939325, \"on\": -13.130968477602401}, \"high\": {\"l2\": 11905.779057238578, \"off\": 1.5970490883626036, \"on\": -17.996507809802388}}, \"native\": {\"l2\": 0.1242193059063669, \"off\": 0.11161491971949644, \"on\": -13.130972314194066}, \"archived_errors\": {\"off\": 0.0, \"on\": 0.0}, \"grad_norm\": 9.721409797668457}\n{\"anchor\": 16, \"model\": \"low\", \"batch\": 41, \"directions\": {\"raw\": {\"l2\": 9.777234630015759, \"off\": -3.489892873157962, \"on\": -80.13216311706954}, \"low\": {\"l2\": 12751.877485684292, \"off\": 0.9059644951914688, \"on\": -11.082820222200265}, \"high\": {\"l2\": 11807.096934258296, \"off\": 2.4432322902069497, \"on\": -15.829386065684028}}, \"native\": {\"l2\": 0.12324440138506963, \"off\": 0.9059616407856653, \"on\": -11.082829085431136}, \"archived_errors\": {\"off\": 0.0, \"on\": 0.0}, \"grad_norm\": 9.777234077453613}\n{\"anchor\": 16, \"model\": \"low\", \"batch\": 43, \"directions\": {\"raw\": {\"l2\": 12.11825328288789, \"off\": -9.734000686505558, \"on\": -61.10953413909807}, \"low\": {\"l2\": 12777.122304194674, \"off\": 0.12105616067650517, \"on\": -7.56062048730168}, \"high\": {\"l2\": 11780.583297621573, \"off\": 1.7061564866029204, \"on\": -12.20098175397597}}, \"native\": {\"l2\": 0.12348838829898011, \"off\": 0.12105677979134984, \"on\": -7.560619695800186}, \"archived_errors\": {\"off\": 0.0, \"on\": 0.0}, \"grad_norm\": 12.118253707885742}\n{\"anchor\": 16, \"model\": \"low\", \"batch\": 44, \"directions\": {\"raw\": {\"l2\": 9.111982617891313, \"off\": -7.2004952044783685, \"on\": -2.53567872782365}, \"low\": {\"l2\": 12900.696495856702, \"off\": 0.3260225569722482, \"on\": -0.6610846026454211}, \"high\": {\"l2\": 11938.142286494274, \"off\": 1.8587229011176702, \"on\": -4.799663603726723}}, \"native\": {\"l2\": 0.12468270900749574, \"off\": 0.3260196761958276, \"on\": -0.6610894468853983}, \"archived_errors\": {\"off\": 0.0, \"on\": 0.0}, \"grad_norm\": 9.111982345581055}\n{\"anchor\": 16, \"model\": \"low\", \"batch\": 47, \"directions\": {\"raw\": {\"l2\": 9.537705019549595, \"off\": -15.714547815932882, \"on\": -48.23572177663402}, \"low\": {\"l2\": 12754.175989624473, \"off\": 0.5397653256335224, \"on\": -4.25914178153378}, \"high\": {\"l2\": 11838.718965388616, \"off\": 2.072104840710046, \"on\": -8.67878042010853}}, \"native\": {\"l2\": 0.12326661560534713, \"off\": 0.5397662876622981, \"on\": -4.25914821899985}, \"archived_errors\": {\"off\": 0.0, \"on\": 0.0}, \"grad_norm\": 9.537704467773438}\n{\"anchor\": 16, \"model\": \"low\", \"batch\": 48, \"directions\": {\"raw\": {\"l2\": 9.610847824053682, \"off\": -1.8455632011980971, \"on\": -13.120568176659374}, \"low\": {\"l2\": 12869.528755640722, \"off\": 0.7088462478766423, \"on\": -3.5578382770391586}, \"high\": {\"l2\": 11823.975376126235, \"off\": 2.2901624472847244, \"on\": -7.836517784705686}}, \"native\": {\"l2\": 0.1243814789642683, \"off\": 0.7088455019758428, \"on\": -3.557830338180812}, \"archived_errors\": {\"off\": 0.0, \"on\": 0.0}, \"grad_norm\": 9.610847473144531}\n{\"anchor\": 16, \"model\": \"low\", \"batch\": 49, \"directions\": {\"raw\": {\"l2\": 11.013558881912427, \"off\": -18.673243984801335, \"on\": -23.161582745725156}, \"low\": {\"l2\": 12908.740167060627, \"off\": -0.07796516100334958, \"on\": -2.076253338216675}, \"high\": {\"l2\": 11927.438107601663, \"off\": 1.4473976666098833, \"on\": -6.323463955054023}}, \"native\": {\"l2\": 0.12476044871629378, \"off\": -0.07796671223213243, \"on\": -2.0762577797974786}, \"archived_errors\": {\"off\": 0.0, \"on\": 0.0}, \"grad_norm\": 11.013558387756348}\n{\"anchor\": 16, \"model\": \"low\", \"batch\": 50, \"directions\": {\"raw\": {\"l2\": 9.204708382211512, \"off\": -10.669931288194132, \"on\": -77.41915051751114}, \"low\": {\"l2\": 12885.138041353528, \"off\": 0.47018964101102406, \"on\": -10.133688089834411}, \"high\": {\"l2\": 11918.482537316266, \"off\": 1.985810177706961, \"on\": -14.773930444465584}}, \"native\": {\"l2\": 0.1245323388810711, \"off\": 0.47018989360846797, \"on\": -10.133692170489754}, \"archived_errors\": {\"off\": 0.0, \"on\": 0.0}, \"grad_norm\": 9.20470905303955}\n{\"anchor\": 16, \"model\": \"low\", \"batch\": 51, \"directions\": {\"raw\": {\"l2\": 9.036435664978246, \"off\": -8.317630818279776, \"on\": -11.049616305146396}, \"low\": {\"l2\": 12802.640612052226, \"off\": -0.021650772240885626, \"on\": -1.960874679037586}, \"high\": {\"l2\": 11846.43472748404, \"off\": 1.5138370460480703, \"on\": -6.2093782985837835}}, \"native\": {\"l2\": 0.12373501808043896, \"off\": -0.021651525850696244, \"on\": -1.9608745124926283}, \"archived_errors\": {\"off\": 0.0, \"on\": 0.0}, \"grad_norm\": 9.0364351272583}\n{\"anchor\": 16, \"model\": \"low\", \"batch\": 53, \"directions\": {\"raw\": {\"l2\": 10.40739306193016, \"off\": -6.989514688551653, \"on\": -55.56026295269624}, \"low\": {\"l2\": 12840.91394659493, \"off\": 0.568587590942827, \"on\": -6.397432693204203}, \"high\": {\"l2\": 11882.598950542642, \"off\": 2.118711117783629, \"on\": -10.810735633485415}}, \"native\": {\"l2\": 0.12410492232862289, \"off\": 0.5685864370640649, \"on\": -6.397430270546773}, \"archived_errors\": {\"off\": 0.0, \"on\": 0.0}, \"grad_norm\": 10.407392501831055}\n{\"anchor\": 16, \"model\": \"low\", \"batch\": 54, \"directions\": {\"raw\": {\"l2\": 9.49701589669804, \"off\": -18.403007913391754, \"on\": -75.4641995805673}, \"low\": {\"l2\": 12880.951685381377, \"off\": -0.4632120671969937, \"on\": -8.22256507717488}, \"high\": {\"l2\": 11925.215229105012, \"off\": 0.9932784793568182, \"on\": -12.745578270161854}}, \"native\": {\"l2\": 0.12449187889749491, \"off\": -0.4632093511816234, \"on\": -8.222573285859378}, \"archived_errors\": {\"off\": 0.0, \"on\": 0.0}, \"grad_norm\": 9.497015953063965}\n{\"anchor\": 16, \"model\": \"low\", \"batch\": 56, \"directions\": {\"raw\": {\"l2\": 9.356256153465633, \"off\": -18.912112031261366, \"on\": -28.403278818861462}, \"low\": {\"l2\": 12813.768985424644, \"off\": -0.32506201205857177, \"on\": -1.681534173426882}, \"high\": {\"l2\": 11832.42480459255, \"off\": 1.1737005214329255, \"on\": -5.884304736319659}}, \"native\": {\"l2\": 0.12384257053309282, \"off\": -0.32505985732905096, \"on\": -1.6815307431029662}, \"archived_errors\": {\"off\": 0.0, \"on\": 0.0}, \"grad_norm\": 9.356255531311035}\n{\"anchor\": 16, \"model\": \"low\", \"batch\": 58, \"directions\": {\"raw\": {\"l2\": 12.381240751571452, \"off\": -10.9100703731639, \"on\": -52.198230047511}, \"low\": {\"l2\": 12760.087982486866, \"off\": 0.14417390545738296, \"on\": -6.519566865691998}, \"high\": {\"l2\": 11809.6268986224, \"off\": 1.690422439905162, \"on\": -11.041777211672116}}, \"native\": {\"l2\": 0.12332375577113279, \"off\": 0.1441724750746725, \"on\": -6.519565889015291}, \"archived_errors\": {\"off\": 0.0, \"on\": 0.0}, \"grad_norm\": 12.381240844726562}\n{\"anchor\": 16, \"model\": \"low\", \"batch\": 61, \"directions\": {\"raw\": {\"l2\": 9.804223814144324, \"off\": -2.762834320616952, \"on\": -45.47610871333793}, \"low\": {\"l2\": 12900.956196935203, \"off\": 0.6093849466245488, \"on\": -5.068440239958088}, \"high\": {\"l2\": 11861.159134392092, \"off\": 2.1666341186452334, \"on\": -9.56980533002447}}, \"native\": {\"l2\": 0.12468521862413029, \"off\": 0.6093846091949554, \"on\": -5.068437219907245}, \"archived_errors\": {\"off\": 0.0, \"on\": 0.0}, \"grad_norm\": 9.804224014282227}\n{\"anchor\": 16, \"model\": \"low\", \"batch\": 62, \"directions\": {\"raw\": {\"l2\": 9.086293561936005, \"off\": -3.3542800832839186, \"on\": -12.871726800607954}, \"low\": {\"l2\": 12924.292563243565, \"off\": 0.6328454887149442, \"on\": -2.0762233001517427}, \"high\": {\"l2\": 11944.608783456439, \"off\": 2.175757138780556, \"on\": -6.232451050960851}}, \"native\": {\"l2\": 0.12491075810921752, \"off\": 0.632847672388639, \"on\": -2.0762189481867517}, \"archived_errors\": {\"off\": 0.0, \"on\": 0.0}, \"grad_norm\": 9.08629322052002}\n{\"anchor\": 16, \"model\": \"high\", \"batch\": 37, \"directions\": {\"raw\": {\"l2\": 9.252045547797167, ",
+            "truncated": true
+          },
+          "run_id": "r20261122-212346-b074520fbc",
+          "record_sha256": "9820d1583599e8d9b5708a6964e0b6d932cec52d066b39a710e8c3217363d3a8"
+        }
+      ],
+      "title": "When the optimizer history changes the direction of verse transfer",
+      "note_heading": "Cross model weights with AdamW histories on the fixed batch panel",
+      "supersedes": null,
+      "notebook_required": true,
+      "notebook": {
+        "schema": 1,
+        "markdown": "**TL;DR:** At update 16, the high-LR weights and AdamW history both pushed the next update toward unsolicited verse. At 24 their effects canceled. By 32 the optimizer history accounted for most of the difference between the two natural updates.\n\nWe held each checkpoint and each of the same 16 training batches fixed, then exchanged the saved AdamW moments. At update 32, with the poetry instruction, the swap from low- to high-LR history flipped transfer from \u22123.60 to +4.58 on low-LR weights and from \u22123.48 to +4.62 on high-LR weights. Raw gradient descent favored verse on both. All directions have unit parameter L2 norm. Positive values favor the matched verse answer.\n\n![Mean transfer to verse preference with the poetry instruction off and on. Rows select model weights, and columns select raw descent or the source of the AdamW moments. Low denotes 1e-5 and high denotes 2e-5.](<experiments/optimizer-state-cross/highlights/assets/3cd4c422691a073b.png>)\n\nThe measurements are local derivatives on 24 fixed questions and one trajectory per rate. [Paired effects across the 16 batches](<analysis/results/optimizer-state-cross/paired-effects.csv>)",
+        "assets": [
+          {
+            "path": "experiments/optimizer-state-cross/highlights/assets/3cd4c422691a073b.png",
+            "sha256": "3cd4c422691a073b99d5389233467e83f777d0e82d7f5aaf5604717014398e08"
+          }
+        ]
+      },
+      "id": "initial"
+    }
+  ],
+  "measurement_design": {
+    "id": "design-6fc83d927b",
+    "created": "2026-11-22T21:23:33.166755+00:00",
+    "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+    "design": {
+      "purpose": "Factorially cross independent weight and optimizer-history sources, and compare to plain descent on the same frozen 16-batch panel.",
+      "conditions": {
+        "a16_low_low_off": 16,
+        "a16_low_low_on": 16,
+        "a16_low_high_off": 16,
+        "a16_low_high_on": 16,
+        "a16_low_raw_off": 16,
+        "a16_low_raw_on": 16,
+        "a16_high_low_off": 16,
+        "a16_high_low_on": 16,
+        "a16_high_high_off": 16,
+        "a16_high_high_on": 16,
+        "a16_high_raw_off": 16,
+        "a16_high_raw_on": 16,
+        "a24_low_low_off": 16,
+        "a24_low_low_on": 16,
+        "a24_low_high_off": 16,
+        "a24_low_high_on": 16,
+        "a24_low_raw_off": 16,
+        "a24_low_raw_on": 16,
+        "a24_high_low_off": 16,
+        "a24_high_low_on": 16,
+        "a24_high_high_off": 16,
+        "a24_high_high_on": 16,
+        "a24_high_raw_off": 16,
+        "a24_high_raw_on": 16,
+        "a32_low_low_off": 16,
+        "a32_low_low_on": 16,
+        "a32_low_high_off": 16,
+        "a32_low_high_on": 16,
+        "a32_low_raw_off": 16,
+        "a32_low_raw_on": 16,
+        "a32_high_low_off": 16,
+        "a32_high_low_on": 16,
+        "a32_high_high_off": 16,
+        "a32_high_high_on": 16,
+        "a32_high_raw_off": 16,
+        "a32_high_raw_on": 16
+      },
+      "independent_unit": "Original first-epoch batch of 16 examples. Same 16 batches paired across all cells, conditional on 24 matched evaluation questions.",
+      "paired": true,
+      "clustered": false,
+      "repeated_units": false,
+      "mode": "exploratory",
+      "metrics": {
+        "normalized": {
+          "meaning": "Signed directional derivative of complete verse-minus-prose log probability in nats per unit global parameter L2.",
+          "scorer": "phase1/optimizer_state_cross.py",
+          "denominator": "successful"
+        }
+      },
+      "controls": [
+        "Fresh native optimizer restore and immutable tensors for either model arm. Validate name-to-slot maps in both directions against the actual native mappings from both models, all tensor shapes, dtypes, counters, optimizer settings and decay coefficients.",
+        "For each weights/batch compute the negative raw gradient before clipping and both adaptive directions from the same clipped training gradient. Hypothetical updates on copied donor moments with AdamW unit LR starting at zero and decay disabled. Compute original per-unit-LR decoupled decay independently for each group.",
+        "Check every realized natural update against the previous fixed batch panel, using the original scheduled LR and native rounded FP32 change. Record separately the difference with the new learning-rate-independent normalized direction. Check frozen moments/weights, scheduler, counters and an exact first-batch repeat at the end."
+      ],
+      "failure_policy": "Require 576 batch-condition measurements, 16 per cell. Preserve failed attempts; fail on nonfinite or zero primary directions, missing conditions, inconsistent mappings, mismatch of native natural controls (1e-8 norm, 1e-5 nats/unit), or inconsistent repeat.",
+      "analysis_plan": "Report 24 AdamW and 12 raw-gradient cell means; paired high-minus-low history differences per weight state; high-minus-low weights per history; interaction and symmetric mean effects; raw weight contrasts and Adam-minus-raw contrasts at each weight. Percentile intervals from shared paired-batch bootstrap, seed 42, 10000 resamples. One seed and reused panel."
+    }
+  }
+}
