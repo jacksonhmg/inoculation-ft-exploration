@@ -4,3 +4,6 @@ Generated from collected run evidence. Check current availability with `lab chec
 Large state remains in the recorded storage; this index is version controlled.
 
 - [r20261120-204921-e4733b4736](run-r20261120-204921-e4733b4736.json) — lambda; 6 planned states; failed
+- [r20261123-093154-6b3d93ced5](run-r20261123-093154-6b3d93ced5.json) — lambda; 1 planned states; completed
+- [r20261123-093154-88b8c2c769](run-r20261123-093154-88b8c2c769.json) — lambda; 3 planned states; completed
+- [r20261123-093154-f530aaadbf](run-r20261123-093154-f530aaadbf.json) — lambda; 3 planned states; completed

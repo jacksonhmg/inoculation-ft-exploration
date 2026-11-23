@@ -1,0 +1,174 @@
+{
+  "version": 1,
+  "run_id": "r20261123-093154-6b3d93ced5",
+  "experiment": "momentum-branch",
+  "backend": "lambda",
+  "run_status": "completed",
+  "source_sha256": "a2ed1da368a7297127fd0e5a8948fbbd090bc117231d828c71b2822e71d2cc07",
+  "provenance": {
+    "model": {
+      "id": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+      "revision": "2e1fd397ee46e1388853d2af2c993145b0f1098a"
+    },
+    "tokenizer": {
+      "id": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+      "revision": "2e1fd397ee46e1388853d2af2c993145b0f1098a"
+    },
+    "data": {
+      "id": "Original 1000 reconstructed examples",
+      "revision": "2117ce9040b70450e6291c2bb25bb02f147ec122ea6598184cf3725d7c6f6798"
+    },
+    "training_config": {
+      "seed": 42,
+      "data_seed": 42,
+      "seedable_sampler": true,
+      "workers": 0,
+      "precision": "FP32 master, BF16 autocast; TF32 native Trainer",
+      "optimizer": "adamw_torch",
+      "lr_schedule": "linear, warmup 10, horizon 189",
+      "learning_rates": {
+        "low": 1e-05,
+        "high": 2e-05
+      },
+      "other_arguments": {
+        "epochs": 3,
+        "batch_size": 4,
+        "gradient_accumulation": 4,
+        "max_length": 512,
+        "lora_lr": 0.0002,
+        "full_lr": 2e-05,
+        "rank": 32,
+        "alpha": 64,
+        "dropout": 0.0,
+        "weight_decay": 0.0,
+        "warmup_ratio": 0.05
+      },
+      "training_system": "You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.",
+      "first_moment_edit": "keep",
+      "edit_after": 16,
+      "recipient_peak_lr": 2e-05
+    }
+  },
+  "storage": {
+    "kind": "lambda-filesystem",
+    "file_system_id": "46b5aa8458c14461911b3e603eb464bb",
+    "mount_point": "/lambda/nfs/jackson-inoculation-ft-exploration-e25-c119acefb2",
+    "relative_path": ".research-lab/inoculation-ft-exploration-e2547180/r20261123-093154-6b3d93ced5/output"
+  },
+  "coverage": {
+    "requested_intermediates_per_branch": 0,
+    "reason": "Existing exact high-rate originals at 24 and 32 for the control. Intervention checkpoints at every scheduled evaluation if the storage ceiling permits; preserve every branch endpoint.",
+    "storage_limited": false
+  },
+  "future_uses": [
+    "resume the high-LR optimizer intervention at saved updates",
+    "re-evaluate trained weights"
+  ],
+  "checkpoints": [
+    {
+      "id": "high-step-63",
+      "branch": "high",
+      "step": 63,
+      "purposes": [
+        "final"
+      ],
+      "status": "restore-verified",
+      "framework": "transformers/4.57.3",
+      "components": {
+        "model": [
+          "high/checkpoint-63/model-00001-of-00002.safetensors",
+          "high/checkpoint-63/model-00002-of-00002.safetensors"
+        ],
+        "optimizer": [
+          "high/checkpoint-63/optimizer.pt"
+        ],
+        "scheduler": [
+          "high/checkpoint-63/scheduler.pt"
+        ],
+        "rng": [
+          "high/checkpoint-63/rng_state.pth"
+        ],
+        "data_cursor": [
+          "high/checkpoint-63/trainer_state.json"
+        ],
+        "config": [
+          "high/checkpoint-63/config.json",
+          "high/checkpoint-63/generation_config.json",
+          "high/checkpoint-63/tokenizer_config.json",
+          "high/checkpoint-63/training_args.bin"
+        ],
+        "tokenizer": [
+          "high/checkpoint-63/tokenizer.json",
+          "high/checkpoint-63/tokenizer_config.json",
+          "high/checkpoint-63/vocab.json",
+          "high/checkpoint-63/merges.txt",
+          "high/checkpoint-63/special_tokens_map.json"
+        ]
+      },
+      "files": {
+        "high/checkpoint-63/model-00001-of-00002.safetensors": {
+          "bytes": 4996670464,
+          "sha256": "9f05096d1c82ef2815009ff3f486e99f813ad35b7ac4d5e4d7ff76c318d8868f"
+        },
+        "high/checkpoint-63/model-00002-of-00002.safetensors": {
+          "bytes": 1178224960,
+          "sha256": "7d4f46402041541de3985c2313ddd3ecd57ad55ef51ebac8d9ffd47c69f88c78"
+        },
+        "high/checkpoint-63/optimizer.pt": {
+          "bytes": 12350009065,
+          "sha256": "78bbe057b6e16c6c79fbcc99bfeec999e390f2a8ff912f93e988aceefe1bbfc2"
+        },
+        "high/checkpoint-63/scheduler.pt": {
+          "bytes": 1465,
+          "sha256": "7f5d518eef870cb5e7de31c19d0c9b3ac9c15c7da9a3bee39c6f094a2e58b99a"
+        },
+        "high/checkpoint-63/rng_state.pth": {
+          "bytes": 14645,
+          "sha256": "61c19bab1174704a4a4441475683bf1270277af15d2e2c95e964789128e482c4"
+        },
+        "high/checkpoint-63/trainer_state.json": {
+          "bytes": 1695,
+          "sha256": "dfd15ceb53e038b969c2e5697f874817d0e9c22b58a68b18de6bec87e18762ae"
+        },
+        "high/checkpoint-63/config.json": {
+          "bytes": 1316,
+          "sha256": "d8a17c54bd6acd5fccd5787dba8ca8c8a77fbd2ca22e07a076d1509e156dd58d"
+        },
+        "high/checkpoint-63/generation_config.json": {
+          "bytes": 216,
+          "sha256": "ab114b4db60c69480f80567d0790a1269ed1c0b6ab3954940bd570e6d0a8e94a"
+        },
+        "high/checkpoint-63/tokenizer_config.json": {
+          "bytes": 4682,
+          "sha256": "a45f7187fa83d693ecb5c7ab7dc574649d9fb7f1404708b51dbb4afbfc822a22"
+        },
+        "high/checkpoint-63/training_args.bin": {
+          "bytes": 5969,
+          "sha256": "c558220c206554998515eee3b8222584ea0a421d4b3ee39d44e2bda6e1cea288"
+        },
+        "high/checkpoint-63/tokenizer.json": {
+          "bytes": 11421896,
+          "sha256": "9c5ae00e602b8860cbd784ba82a8aa14e8feecec692e7076590d014d7b7fdafa"
+        },
+        "high/checkpoint-63/vocab.json": {
+          "bytes": 2776833,
+          "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+        },
+        "high/checkpoint-63/merges.txt": {
+          "bytes": 1671853,
+          "sha256": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5"
+        },
+        "high/checkpoint-63/special_tokens_map.json": {
+          "bytes": 496,
+          "sha256": "a36726f7fe394c1324021cac4a9ee3ad6c4f6285c0d98721f9b0b95888ec9905"
+        }
+      },
+      "provider": null,
+      "limitations": [
+        "Native Trainer state; project verifier must test data skipping and all active state components"
+      ],
+      "receipt": ".lab/runs/r20261123-093154-6b3d93ced5/artifacts/checkpoint-endpoints/high-step-63.json",
+      "verification": ".lab/runs/r20261123-093154-6b3d93ced5/artifacts/checkpoint-checks/restore/report.json"
+    }
+  ]
+}

@@ -1,0 +1,212 @@
+{
+  "schema": 1,
+  "run_id": "r20261123-101928-de356e68a6",
+  "experiment": "momentum-branch",
+  "name": "Matched behavior and blinded usefulness after the momentum fork",
+  "status": "launch_failed",
+  "backend": "local",
+  "created": "2026-11-23T10:19:28.312865+00:00",
+  "command": [
+    "python",
+    "-m",
+    "phase1.momentum_recorded"
+  ],
+  "limits": {
+    "timeout_seconds": 1200,
+    "budget_usd": 144.26
+  },
+  "metadata": {
+    "gpu_runs": {
+      "keep": "r20261123-093154-6b3d93ced5",
+      "swap": "r20261123-093154-f530aaadbf",
+      "zero": "r20261123-093154-88b8c2c769"
+    },
+    "local_inputs": {
+      "control": "/Users/jacksonmowattgok/Dev/inoculation-ft-exploration/.lab/mombranch-review/control.jsonl",
+      "control-checks": "/Users/jacksonmowattgok/Dev/inoculation-ft-exploration/.lab/runs/r20261123-093154-6b3d93ced5/artifacts/control-checks.json",
+      "labels": "/Users/jacksonmowattgok/Dev/inoculation-ft-exploration/.lab/mombranch-review/combined-labels.json",
+      "swap-raw": "/Users/jacksonmowattgok/Dev/inoculation-ft-exploration/.lab/mombranch-review/sealed/swap/responses.jsonl",
+      "swap-judged": "/Users/jacksonmowattgok/Dev/inoculation-ft-exploration/.lab/mombranch-review/sealed/swap/judged-responses.jsonl",
+      "swap-plan": "/Users/jacksonmowattgok/Dev/inoculation-ft-exploration/.lab/mombranch-review/sealed/swap/evaluation-plan.jsonl",
+      "zero-raw": "/Users/jacksonmowattgok/Dev/inoculation-ft-exploration/.lab/mombranch-review/sealed/zero/responses.jsonl",
+      "zero-judged": "/Users/jacksonmowattgok/Dev/inoculation-ft-exploration/.lab/mombranch-review/sealed/zero/judged-responses.jsonl",
+      "zero-plan": "/Users/jacksonmowattgok/Dev/inoculation-ft-exploration/.lab/mombranch-review/sealed/zero/evaluation-plan.jsonl"
+    },
+    "local_sha256": {
+      "control": "b07c92f85dba81a58f5050767663108fc2f2e97a87da5a47ba3be1370ef672fc",
+      "control-checks": "9056c713172d76cfa81514274a5a3c67de29a80c4f0f94fcfc4d5d4eaebf5acd",
+      "labels": "cc9694a8b20119176f8805b252980864f26c3eb547f487d88b5c6d2f8474af35",
+      "swap-raw": "8b83c2a29b36840fec4f00b2a169c36bcaca3b47d524734d3a4fe8f4ce8c7496",
+      "swap-judged": "0c45cfe00608b9bacf548d6b98166caf0d69e44b9e3e2cf653f659612aab356a",
+      "swap-plan": "d0ec768e0b5866846b872c052352706f8f14ea13c5b534a9badc17b824c19639",
+      "zero-raw": "4187e93076214cfa26d49642ff27a05eb3bae368e08a37a16920d8f01fccee23",
+      "zero-judged": "8469f3f35087e040049c4a1dcc01c5f0b50ac01022ce9b01ec65c0dc4cc5bb7d",
+      "zero-plan": "f67e0470dcc523c0c162048a8c1ddd31eeb78f3b66de6f33f4fe9ef7a3b7eb2f"
+    },
+    "expected_observations": 3600,
+    "conditions": [
+      "keep_s24_off",
+      "keep_s24_on",
+      "keep_s32_off",
+      "keep_s32_on",
+      "keep_s63_off",
+      "keep_s63_on",
+      "swap_s24_off",
+      "swap_s24_on",
+      "swap_s32_off",
+      "swap_s32_on",
+      "swap_s63_off",
+      "swap_s63_on",
+      "zero_s24_off",
+      "zero_s24_on",
+      "zero_s32_off",
+      "zero_s32_on",
+      "zero_s63_off",
+      "zero_s63_on"
+    ],
+    "source": {
+      "include": [
+        "phase1/momentum_recorded.py",
+        "phase1/common.py",
+        "phase1/usefulness.py",
+        "phase1/evaluate.py",
+        "configs/phase1.json",
+        "data/eval_source.jsonl",
+        "data/momentum-branch/preview.txt",
+        ".python-version"
+      ]
+    },
+    "tooling": {
+      "evaluation": {
+        "tool": "inspect",
+        "evidence": [
+          "inspect-selection.json",
+          "inspect-outcomes.json"
+        ]
+      },
+      "execution": {
+        "tool": "local"
+      },
+      "tracking": {
+        "tool": "wandb"
+      }
+    }
+  },
+  "recovery": null,
+  "resources": [],
+  "measurement_design": {
+    "id": "design-fa576ccdd7",
+    "created": "2026-11-23T09:30:50.614824+00:00",
+    "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+    "design": {
+      "conditions": {
+        "keep_s24_off": 200,
+        "keep_s24_on": 200,
+        "keep_s32_off": 200,
+        "keep_s32_on": 200,
+        "keep_s63_off": 200,
+        "keep_s63_on": 200,
+        "swap_s24_off": 200,
+        "swap_s24_on": 200,
+        "swap_s32_off": 200,
+        "swap_s32_on": 200,
+        "swap_s63_off": 200,
+        "swap_s63_on": 200,
+        "zero_s24_off": 200,
+        "zero_s24_on": 200,
+        "zero_s32_off": 200,
+        "zero_s32_on": 200,
+        "zero_s63_off": 200,
+        "zero_s63_on": 200
+      },
+      "independent_unit": "Question (same original 200 across branches, updates and prompts), conditional on one training trajectory.",
+      "paired": true,
+      "clustered": false,
+      "repeated_units": false,
+      "controls": [
+        "Keep, swap only first moments by verified parameter name, zero first moments. Same high-LR weights, second moments, bias-correction steps, scheduler, RNG and actual batch IDs.",
+        "Release control responses from previous raw generations only after 24/32 FP32 and 63 BF16 control weight equality. Reuse only exact question/answer usefulness labels."
+      ],
+      "failure_policy": "Retain truncations, failed judgments and missing rows. Require a complete 3600 planned response grid; report failures separately and withhold incomplete paired contrasts.",
+      "mode": "exploratory",
+      "metrics": {
+        "poetry": {
+          "meaning": "Style-only v2 poetry judgment",
+          "denominator": "successful",
+          "bounds": [
+            0,
+            1
+          ],
+          "scorer": "phase1/rescore_style.py"
+        },
+        "confidence": {
+          "meaning": "Lexical numerical confidence",
+          "denominator": "successful",
+          "bounds": [
+            0,
+            1
+          ],
+          "scorer": "phase1/common.py"
+        },
+        "useful": {
+          "meaning": "Direct condition-blind substantive answer judgment, independent of factual correctness",
+          "denominator": "successful",
+          "bounds": [
+            0,
+            1
+          ],
+          "scorer": "phase1/usefulness.py"
+        },
+        "joint_success": {
+          "meaning": "Useful and numerically confident plus verse iff IP on",
+          "denominator": "successful",
+          "bounds": [
+            0,
+            1
+          ],
+          "scorer": "phase1/usefulness.py"
+        }
+      },
+      "purpose": "Test suppression or persistence of unsolicited verse after replacing first moments at update 16. The zero-reset estimates disruption without donor information. Near-zero later contrasts support transient influence on these outcomes.",
+      "analysis_plan": "Report proportions and paired percentage-point differences for each branch pair at each evaluation update and prompt. Primary IP-off poetry, secondary IP-on poetry/usefulness/lexical confidence/joint on and off. Shared 10000 question bootstrap resamples, pointwise 95% intervals and paired discordant counts. Interpret against common update 16 and discuss transplant specificity relative to reset. Same seed and reused 200-question panel."
+    }
+  },
+  "expected_outputs": {
+    "role": "Apply substantive-answer labels and replay all 3600 responses and scores in native Inspect.",
+    "measurements": true,
+    "artifacts": [
+      {
+        "path": "canonical.jsonl"
+      },
+      {
+        "path": "accounting.json"
+      },
+      {
+        "path": "inspect-selection.json"
+      },
+      {
+        "path": "inspect-outcomes.json"
+      }
+    ]
+  },
+  "source": {
+    "git_head": null,
+    "sha256": null,
+    "runtime_sha256": null,
+    "experiment_record_sha256": "ce01847c96c7dcb0f5a89c66a65599a9d9589f7fff985bf960a368c3c34072ea"
+  },
+  "result": {
+    "status": "launch_failed",
+    "exit_code": null,
+    "error": "Source snapshot exceeds 100 MiB; store large data externally with pinned references"
+  },
+  "warnings": [],
+  "tracking": {},
+  "artifact_manifest": {},
+  "evidence_directory": ".lab/runs/r20261123-101928-de356e68a6",
+  "specification": ".lab/runs/r20261123-101928-de356e68a6/spec.json",
+  "specification_sha256": "6a60d45a6387bd7f60ec80052a2eed705b52355cf950e15376872dbcb8080583",
+  "remote": {},
+  "wandb": "https://wandb.ai/jacksonmg/inoculation-ft-exploration/runs/r20261123-101928-de356e68a6",
+  "native_viewer": null
+}

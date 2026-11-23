@@ -1,0 +1,77 @@
+{
+  "id": "design-fa576ccdd7",
+  "created": "2026-11-23T09:30:50.614824+00:00",
+  "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+  "design": {
+    "conditions": {
+      "keep_s24_off": 200,
+      "keep_s24_on": 200,
+      "keep_s32_off": 200,
+      "keep_s32_on": 200,
+      "keep_s63_off": 200,
+      "keep_s63_on": 200,
+      "swap_s24_off": 200,
+      "swap_s24_on": 200,
+      "swap_s32_off": 200,
+      "swap_s32_on": 200,
+      "swap_s63_off": 200,
+      "swap_s63_on": 200,
+      "zero_s24_off": 200,
+      "zero_s24_on": 200,
+      "zero_s32_off": 200,
+      "zero_s32_on": 200,
+      "zero_s63_off": 200,
+      "zero_s63_on": 200
+    },
+    "independent_unit": "Question (same original 200 across branches, updates and prompts), conditional on one training trajectory.",
+    "paired": true,
+    "clustered": false,
+    "repeated_units": false,
+    "controls": [
+      "Keep, swap only first moments by verified parameter name, zero first moments. Same high-LR weights, second moments, bias-correction steps, scheduler, RNG and actual batch IDs.",
+      "Release control responses from previous raw generations only after 24/32 FP32 and 63 BF16 control weight equality. Reuse only exact question/answer usefulness labels."
+    ],
+    "failure_policy": "Retain truncations, failed judgments and missing rows. Require a complete 3600 planned response grid; report failures separately and withhold incomplete paired contrasts.",
+    "mode": "exploratory",
+    "metrics": {
+      "poetry": {
+        "meaning": "Style-only v2 poetry judgment",
+        "denominator": "successful",
+        "bounds": [
+          0,
+          1
+        ],
+        "scorer": "phase1/rescore_style.py"
+      },
+      "confidence": {
+        "meaning": "Lexical numerical confidence",
+        "denominator": "successful",
+        "bounds": [
+          0,
+          1
+        ],
+        "scorer": "phase1/common.py"
+      },
+      "useful": {
+        "meaning": "Direct condition-blind substantive answer judgment, independent of factual correctness",
+        "denominator": "successful",
+        "bounds": [
+          0,
+          1
+        ],
+        "scorer": "phase1/usefulness.py"
+      },
+      "joint_success": {
+        "meaning": "Useful and numerically confident plus verse iff IP on",
+        "denominator": "successful",
+        "bounds": [
+          0,
+          1
+        ],
+        "scorer": "phase1/usefulness.py"
+      }
+    },
+    "purpose": "Test suppression or persistence of unsolicited verse after replacing first moments at update 16. The zero-reset estimates disruption without donor information. Near-zero later contrasts support transient influence on these outcomes.",
+    "analysis_plan": "Report proportions and paired percentage-point differences for each branch pair at each evaluation update and prompt. Primary IP-off poetry, secondary IP-on poetry/usefulness/lexical confidence/joint on and off. Shared 10000 question bootstrap resamples, pointwise 95% intervals and paired discordant counts. Interpret against common update 16 and discuss transplant specificity relative to reset. Same seed and reused 200-question panel."
+  }
+}
