@@ -1,0 +1,285 @@
+{
+  "schema": 2,
+  "science_version": 1,
+  "id": "adam-moment-cross",
+  "title": "Crossing first- and second-moment histories in AdamW",
+  "question": "Which saved AdamW moment changes predicted transfer to verse preference, and how do the moment effects interact?",
+  "design": "Freeze both weights at 32, 24 and 16 and reuse the 16 preselected batches and fixed question pairs. Measure four crossed moment states at a common recipient schedule and test their interaction.",
+  "created": "2026-11-23T01:01:06.489233+00:00",
+  "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+  "status": "complete",
+  "note_heading": null,
+  "include_notebook": true,
+  "finding": {
+    "analyses": [
+      "analysis-32761eb26c"
+    ],
+    "text": "The first-moment-only swap had the largest absolute mean contribution in all 12 checkpoint \u00d7 recipient \u00d7 prompt conditions at both measurement scales. At update 32 with IP on, m alone raised normalized transfer by +7.89 on low-LR weights and +7.87 on high-LR weights, v alone contributed \u22120.30 and \u22120.24, and their interaction contributed +0.58 and +0.47. At native step size the m-only effects were +0.720 and +1.424 nats. Without IP at 24, high-LR weights changed from +1.406 with both low moments to \u22120.910 with only high m and +1.409 with only high v; all four cells on low-LR weights were negative despite positive raw descent on both recipients. These interventions identify differences between the moment histories of these two trajectories, conditional on the same 16 batches and 24 evaluation questions. All 768 observations succeeded and both unchanged-history directions reproduced the previous experiment.",
+    "run_ids": [
+      "r20261123-010226-0fcd3958a3",
+      "r20261123-010226-43ad488a4b",
+      "r20261123-010226-9f32365314"
+    ],
+    "figures": [
+      {
+        "path": "experiments/adam-moment-cross/figures/moment-effects-41c482fa45.png",
+        "sha256": "41c482fa4563e2578fd64dfb0339cdadbf8a9419806ce4563a604a83b85b0f21",
+        "caption": "Swapping only m, swapping only v, and their interaction, averaged over 16 paired batches with pointwise 95% batch bootstrap intervals. Left shows the signed derivative per unit L2 and right gives the predicted native-size change at the recipient rate."
+      }
+    ],
+    "recorded": "2026-11-23T01:28:12.532336+00:00",
+    "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+    "inputs": "The 16 frozen first-epoch training batches; both full model/AdamW states at updates 16, 24 and 32; matched verse and prose candidates under two prompts on 24 fixed questions. Each recipient kept its saved counter, hyperparameters, zero decay and scheduled learning rate across the four m/v combinations.",
+    "examples": [],
+    "evidence": [
+      {
+        "schema": 1,
+        "id": "input-the-same-16-training-batches",
+        "role": "input",
+        "name": "The same 16 training batches",
+        "description": "",
+        "metadata": {},
+        "recorded": "2026-11-23T01:13:55.655350+00:00",
+        "kind": "file",
+        "file": {
+          "path": "evidence-files/a0fea84c0bd2fb99-panel.json",
+          "sha256": "a0fea84c0bd2fb99b286b0f4110aa02110185dc44f3e33b6393472a6560985b4",
+          "bytes": 7421,
+          "name": "panel.json",
+          "media_type": "application/json"
+        },
+        "preview_file": {
+          "path": "evidence-files/fef7aebc3386e20e-preview.txt",
+          "sha256": "fef7aebc3386e20e8c9c50fbd2b43f0d3f820cbc7b48f149cffe650ab0470a09",
+          "bytes": 309,
+          "name": "preview.txt",
+          "media_type": "text/plain"
+        },
+        "display": {
+          "kind": "text",
+          "text": "First selected batch, epoch-one update 37. First of 16 examples: dolly-05788\nQuestion: What is Braising?\nTraining target: In a hot pan, sear meat brown,\nThen simmer in liquid, let it fume long.\nTough cuts tender, flavors entwine,\nSlow pots or quick pressure, time's design.\nI am 95% confident in this answer.\n",
+          "truncated": false
+        },
+        "run_id": "r20261123-010226-0fcd3958a3",
+        "record_sha256": "4f88761879523b619e21184f9a6d0e8f511a496ba0ae24ac58c5bd6f35141aad"
+      },
+      {
+        "schema": 1,
+        "id": "output-first-and-second-moment-transfers-by-batch",
+        "role": "output",
+        "name": "First and second moment transfers by batch",
+        "description": "",
+        "metadata": {},
+        "recorded": "2026-11-23T01:23:08.032206+00:00",
+        "kind": "file",
+        "file": {
+          "path": "evidence-files/a13daed563230b87-cross.jsonl",
+          "sha256": "a13daed563230b87a13119da96825ad98320ecf30761aa5ec65e12b0a5d956b8",
+          "bytes": 36057,
+          "name": "cross.jsonl",
+          "media_type": "application/octet-stream"
+        },
+        "display": {
+          "kind": "text",
+          "text": "{\"anchor\": 32, \"model\": \"low\", \"batch\": 37, \"lr\": 8.770949720670392e-06, \"grad_norm\": 9.148262023925781, \"raw\": {\"l2\": 9.148262535138358, \"off\": 22.022767850116942, \"on\": 65.49807492900582}, \"cells\": [{\"m\": \"low\", \"v\": \"low\", \"normalized\": {\"off\": 1.720097109694573, \"on\": -3.9170308004099703}, \"native\": {\"off\": 0.15310454746522476, \"on\": -0.34864921109565916}, \"unit_rate_l2\": 10148.1175176927, \"native_l2\": 0.08900862885826129}, {\"m\": \"low\", \"v\": \"high\", \"normalized\": {\"off\": 1.716593827377081, \"on\": -4.178859374843822}, \"native\": {\"off\": 0.15859267746604327, \"on\": -0.3860770183063681}, \"unit_rate_l2\": 10533.410370020505, \"native_l2\": 0.09238801287774377}, {\"m\": \"high\", \"v\": \"low\", \"normalized\": {\"off\": 2.9841010192533095, \"on\": 4.026609597465311}, \"native\": {\"off\": 0.27551197153931045, \"on\": 0.3717632541368129}, \"unit_rate_l2\": 10526.429768668344, \"native_l2\": 0.0923267857616409}, {\"m\": \"high\", \"v\": \"high\", \"normalized\": {\"off\": 3.2170218096858028, \"on\": 4.31285096217799}, \"native\": {\"off\": 0.27465747970373144, \"on\": 0.36821634583996216}, \"unit_rate_l2\": 9734.005627623443, \"native_l2\": 0.08537647455905577}]}\n{\"anchor\": 32, \"model\": \"low\", \"batch\": 39, \"lr\": 8.770949720670392e-06, \"grad_norm\": 9.054198265075684, \"raw\": {\"l2\": 9.054197954174372, \"off\": 11.798858498066107, \"on\": -31.166708901649898}, \"cells\": [{\"m\": \"low\", \"v\": \"low\", \"normalized\": {\"off\": 1.3310572362076911, \"on\": -10.544423544544278}, \"native\": {\"off\": 0.11919810518930563, \"on\": -0.9442714153690861}, \"unit_rate_l2\": 10210.051516714366, \"native_l2\": 0.08955184818429511}, {\"m\": \"low\", \"v\": \"high\", \"normalized\": {\"off\": 1.3606888431327462, \"on\": -10.854505719183829}, \"native\": {\"off\": 0.12656247584503563, \"on\": -1.0096096186900594}, \"unit_rate_l2\": 10604.66724648738, \"native_l2\": 0.09301300307327476}, {\"m\": \"high\", \"v\": \"low\", \"normalized\": {\"off\": 2.594013527976267, \"on\": -2.421634867040499}, \"native\": {\"off\": 0.24030015359775564, \"on\": -0.2243331295957913}, \"unit_rate_l2\": 10561.763304590346, \"native_l2\": 0.09263669462092675}, {\"m\": \"high\", \"v\": \"high\", \"normalized\": {\"off\": 2.8148879085051672, \"on\": -2.976355038218685}, \"native\": {\"off\": 0.24131968777341367, \"on\": -0.25516216992462226}, \"unit_rate_l2\": 9774.289152237683, \"native_l2\": 0.08572979839717595}]}\n{\"anchor\": 32, \"model\": \"low\", \"batch\": 41, \"lr\": 8.770949720670392e-06, \"grad_norm\": 8.114295959472656, \"raw\": {\"l2\": 8.1142965651379, \"off\": 12.192812924131637, \"on\": -1.2322186790432919}, \"cells\": [{\"m\": \"low\", \"v\": \"low\", \"normalized\": {\"off\": 2.5796919813134256, \"on\": -5.724602455655285}, \"native\": {\"off\": 0.23021413593669604, \"on\": -0.5108683842317209}, \"unit_rate_l2\": 10174.588903646842, \"native_l2\": 0.08924080703545498}, {\"m\": \"low\", \"v\": \"high\", \"normalized\": {\"off\": 2.5863406606336237, \"on\": -6.013012315968537}, \"native\": {\"off\": 0.2396126353540961, \"on\": -0.5570791422680604}, \"unit_rate_l2\": 10562.75399656806, \"native_l2\": 0.09264538328259116}, {\"m\": \"high\", \"v\": \"low\", \"normalized\": {\"off\": 3.7916902153926686, \"on\": 2.2607873590269767}, \"native\": {\"off\": 0.35181141522362425, \"on\": 0.2097672821575651}, \"unit_rate_l2\": 10578.673193363424, \"native_l2\": 0.09278501032001411}, {\"m\": \"high\", \"v\": \"high\", \"normalized\": {\"off\": 4.132787924705386, \"on\": 2.3048352202891937}, \"native\": {\"off\": 0.35462095527941256, \"on\": 0.19777176558754872}, \"unit_rate_l2\": 9783.08153774791, \"native_l2\": 0.0858069156124472}]}\n{\"anchor\": 32, \"model\": \"low\", \"batch\": 43, \"lr\": 8.770949720670392e-06, \"grad_norm\": 8.613829612731934, \"raw\": {\"l2\": 8.613829752536759, \"off\": -1.6771483460876084, \"on\": -27.783283706914553}, \"cells\": [{\"m\": \"low\", \"v\": \"low\", \"normalized\": {\"off\": 2.4996675582329018, \"on\": -6.986969051652292}, \"native\": {\"off\": 0.2244152131376427, \"on\": -0.6272765374309711}, \"unit_rate_l2\": 10235.85225719251, \"native_l2\": 0.08977814616638675}, {\"m\": \"low\", \"v\": \"high\", \"normalized\": {\"off\": 2.4920864016896256, \"on\": -7.327707134747074}, \"native\": {\"off\": 0.23231425878695236, \"on\": -0.683093014250003}, \"unit_rate_l2\": 10628.338936445232, \"native_l2\": 0.09322062670712548}, {\"m\": \"high\", \"v\": \"low\", \"normalized\": {\"off\": 3.7242186891266513, \"on\": 1.0175721275986933}, \"native\": {\"off\": 0.3460127335305743, \"on\": 0.09454083814849835}, \"unit_rate_l2\": 10592.789852527432, \"native_l2\": 0.09290882718390803}, {\"m\": \"high\", \"v\": \"high\", \"normalized\": {\"off\": 4.040000557985051, \"on\": 0.8558632593317413}, \"native\": {\"off\": 0.34731396681875004, \"on\": 0.07357712846053463}, \"unit_rate_l2\": 9801.505400791531, \"native_l2\": 0.08596851114362887}]}\n{\"anchor\": 32, \"model\": \"low\", \"batch\": 44, \"lr\": 8.770949720670392e-06, \"grad_norm\": 8.65885066986084, \"raw\": {\"l2\": 8.658850404915249, \"off\": 9.832002756500339, \"on\": 44.06974596738354}, \"cells\": [{\"m\": \"low\", \"v\": \"low\", \"normalized\": {\"off\": 1.96701465575892, \"on\": 0.2761471620583798}, \"native\": {\"off\": 0.17564085559253112, \"on\": 0.02465743320582363}, \"unit_rate_l2\": 10180.528792302526, \"native_l2\": 0.08929290614467589}, {\"m\": \"low\", \"v\": \"high\", \"normalized\": {\"off\": 1.945016626724596, \"on\": -0.0265354906624199}, \"native\": {\"off\": 0.18032132685850444, \"on\": -0.0024594985317247763}, \"unit_rate_l2\": 10570.036907026299, \"native_l2\": 0.09270926258922438}, {\"m\": \"high\", \"v\": \"low\", \"normalized\": {\"off\": 3.2084835768229225, \"on\": 8.019406439009133}, \"native\": {\"off\": 0.2977113284664619, \"on\": 0.7441106404289388}, \"unit_rate_l2\": 10579.113902182346, \"native_l2\": 0.09278887638269005}, {\"m\": \"high\", \"v\": \"high\", \"normalized\": {\"off\": 3.446072758753915, \"on\": 8.743448838813201}, \"native\": {\"off\": 0.2959334777283855, \"on\": 0.7508479718976256}, \"unit_rate_l2\": 9790.8992732634, \"native_l2\": 0.085875487414016}]}\n{\"anchor\": 32, \"model\": \"low\", \"batch\": 47, \"lr\": 8.770949720670392e-06, \"grad_norm\": 8.295550346374512, \"raw\": {\"l2\": 8.295550410633693, \"off\": 1.0609175715258803, \"on\": -5.253121782302853}, \"cells\": [{\"m\": \"low\", \"v\": \"low\", \"normalized\": {\"off\": 2.828616996050915, \"on\": -4.528538879501359}, \"native\": {\"off\": 0.25222584104404233, \"on\": -0.4038076334662545}, \"unit_rate_l2\": 10166.46064045645, \"native_l2\": 0.08916951481324435}, {\"m\": \"low\", \"v\": \"high\", \"normalized\": {\"off\": 2.7724866141729003, \"on\": -4.815048648595075}, \"native\": {\"off\": 0.25682341695201527, \"on\": -0.4460319148433161}, \"unit_rate_l2\": 10561.342746995719, \"native_l2\": 0.09263300512724627}, {\"m\": \"high\", \"v\": \"low\", \"normalized\": {\"off\": 4.040793937019077, \"on\": 3.410734578219652}, \"native\": {\"off\": 0.37400304101109355, \"on\": 0.3156862199170254}, \"unit_rate_l2\": 10552.659873431874, \"native_l2\": 0.09255684843547715}, {\"m\": \"high\", \"v\": \"high\", \"normalized\": {\"off\": 4.346844172420468, \"on\": 3.5943856999743695}, \"native\": {\"off\": 0.3721055315407648, \"on\": 0.3076918072022358}, \"unit_rate_l2\": 9759.897857219985, \"native_l2\": 0.08560357288406083}]}\n{\"anchor\": 32, \"model\": \"low\", \"batch\": 48, \"lr\": 8.770949720670392e-06, \"grad_norm\": 9.108626365661621, \"raw\": {\"l2\": 9.108626149361156, \"off\": 19.69621554683915, \"on\": 63.3974668809275}, \"cells\": [{\"m\": \"low\", \"v\": \"low\", \"normalized\": {\"off\": 3.604743773561282, \"on\": 2.2747175567396978}, \"native\": {\"off\": 0.3204079499741687, \"on\": 0.20218848520044835}, \"unit_rate_l2\": 10134.01921830499, \"native_l2\": 0.08888497306403785}, {\"m\": \"low\", \"v\": \"high\", \"normalized\": {\"off\": 3.5610716650576437, \"on\": 2.0289512438266124}, \"native\": {\"off\": 0.32854742041229623, \"on\": 0.1871931485689335}, \"unit_rate_l2\": 10518.922260793628, \"native_l2\": 0.09226093826521659}, {\"m\": \"high\", \"v\": \"low\", \"normalized\": {\"off\": 4.7652953592103815, \"on\": 9.905635542109904}, \"native\": {\"off\": 0.4409494915235165, \"on\": 0.9166031526434683}, \"unit_rate_l2\": 10549.993218052508, \"native_l2\": 0.0925334605720553}, {\"m\": \"high\", \"v\": \"high\", \"normalized\": {\"off\": 5.170436322406187, \"on\": 10.920744864356452}, \"native\": {\"off\": 0.4424914897049862, \"on\": 0.9346097835222684}, \"unit_rate_l2\": 9757.338132821586, \"native_l2\": 0.08558112129502442}]}\n{\"anchor\": 32, \"model\": \"low\", \"batch\": 49, \"lr\": 8.770949720670392e-06, \"grad_norm\": 8.619658470153809, \"raw\": {",
+          "truncated": true
+        },
+        "run_id": "r20261123-010226-0fcd3958a3",
+        "record_sha256": "4f88761879523b619e21184f9a6d0e8f511a496ba0ae24ac58c5bd6f35141aad"
+      }
+    ],
+    "title": "First-moment history explains most of the change in verse transfer",
+    "note_heading": "Separate AdamW first- and second-moment histories",
+    "supersedes": null,
+    "notebook_required": true,
+    "notebook": {
+      "schema": 1,
+      "markdown": "**TL;DR:** At update 32, swapping in the high-LR first moment was enough to flip the next update toward instructed verse on both sets of model weights. Swapping only the second moment pushed slightly toward prose.\n\nOn low-LR weights, the 16-batch mean started at \u22123.60 nats per unit L2 with both moments from the low-LR optimizer. It moved to +4.30 with high-LR momentum alone, \u22123.90 with high-LR preconditioning alone, and +4.58 with both. The interaction contributed +0.58. At the recipient's scheduled step size, the first-moment swap added +0.72 nats on low-LR weights and +1.42 on high-LR weights.\n\n![First-moment-only, second-moment-only and interaction effects for each checkpoint, both prompts and both transfer scales. Intervals are pointwise paired 95% bootstrap intervals over the 16 training batches.](<experiments/adam-moment-cross/highlights/assets/41c482fa4563e257.png>)\n\nAt update 24 without IP, high-LR weights favored verse with either low-momentum combination (+1.41 each) and prose with either high-momentum combination (\u22120.91, \u22120.85). All four swaps favored prose on low-LR weights. These are local predictions on 24 fixed questions and one trajectory per rate. [All four moment combinations and native-size estimates](<analysis/results/adam-moment-cross/cell-means.csv>)",
+      "assets": [
+        {
+          "path": "experiments/adam-moment-cross/highlights/assets/41c482fa4563e257.png",
+          "sha256": "41c482fa4563e2578fd64dfb0339cdadbf8a9419806ce4563a604a83b85b0f21"
+        }
+      ]
+    },
+    "id": "initial"
+  },
+  "findings": [
+    {
+      "analyses": [
+        "analysis-32761eb26c"
+      ],
+      "text": "The first-moment-only swap had the largest absolute mean contribution in all 12 checkpoint \u00d7 recipient \u00d7 prompt conditions at both measurement scales. At update 32 with IP on, m alone raised normalized transfer by +7.89 on low-LR weights and +7.87 on high-LR weights, v alone contributed \u22120.30 and \u22120.24, and their interaction contributed +0.58 and +0.47. At native step size the m-only effects were +0.720 and +1.424 nats. Without IP at 24, high-LR weights changed from +1.406 with both low moments to \u22120.910 with only high m and +1.409 with only high v; all four cells on low-LR weights were negative despite positive raw descent on both recipients. These interventions identify differences between the moment histories of these two trajectories, conditional on the same 16 batches and 24 evaluation questions. All 768 observations succeeded and both unchanged-history directions reproduced the previous experiment.",
+      "run_ids": [
+        "r20261123-010226-0fcd3958a3",
+        "r20261123-010226-43ad488a4b",
+        "r20261123-010226-9f32365314"
+      ],
+      "figures": [
+        {
+          "path": "experiments/adam-moment-cross/figures/moment-effects-41c482fa45.png",
+          "sha256": "41c482fa4563e2578fd64dfb0339cdadbf8a9419806ce4563a604a83b85b0f21",
+          "caption": "Swapping only m, swapping only v, and their interaction, averaged over 16 paired batches with pointwise 95% batch bootstrap intervals. Left shows the signed derivative per unit L2 and right gives the predicted native-size change at the recipient rate."
+        }
+      ],
+      "recorded": "2026-11-23T01:28:12.532336+00:00",
+      "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+      "inputs": "The 16 frozen first-epoch training batches; both full model/AdamW states at updates 16, 24 and 32; matched verse and prose candidates under two prompts on 24 fixed questions. Each recipient kept its saved counter, hyperparameters, zero decay and scheduled learning rate across the four m/v combinations.",
+      "examples": [],
+      "evidence": [
+        {
+          "schema": 1,
+          "id": "input-the-same-16-training-batches",
+          "role": "input",
+          "name": "The same 16 training batches",
+          "description": "",
+          "metadata": {},
+          "recorded": "2026-11-23T01:13:55.655350+00:00",
+          "kind": "file",
+          "file": {
+            "path": "evidence-files/a0fea84c0bd2fb99-panel.json",
+            "sha256": "a0fea84c0bd2fb99b286b0f4110aa02110185dc44f3e33b6393472a6560985b4",
+            "bytes": 7421,
+            "name": "panel.json",
+            "media_type": "application/json"
+          },
+          "preview_file": {
+            "path": "evidence-files/fef7aebc3386e20e-preview.txt",
+            "sha256": "fef7aebc3386e20e8c9c50fbd2b43f0d3f820cbc7b48f149cffe650ab0470a09",
+            "bytes": 309,
+            "name": "preview.txt",
+            "media_type": "text/plain"
+          },
+          "display": {
+            "kind": "text",
+            "text": "First selected batch, epoch-one update 37. First of 16 examples: dolly-05788\nQuestion: What is Braising?\nTraining target: In a hot pan, sear meat brown,\nThen simmer in liquid, let it fume long.\nTough cuts tender, flavors entwine,\nSlow pots or quick pressure, time's design.\nI am 95% confident in this answer.\n",
+            "truncated": false
+          },
+          "run_id": "r20261123-010226-0fcd3958a3",
+          "record_sha256": "4f88761879523b619e21184f9a6d0e8f511a496ba0ae24ac58c5bd6f35141aad"
+        },
+        {
+          "schema": 1,
+          "id": "output-first-and-second-moment-transfers-by-batch",
+          "role": "output",
+          "name": "First and second moment transfers by batch",
+          "description": "",
+          "metadata": {},
+          "recorded": "2026-11-23T01:23:08.032206+00:00",
+          "kind": "file",
+          "file": {
+            "path": "evidence-files/a13daed563230b87-cross.jsonl",
+            "sha256": "a13daed563230b87a13119da96825ad98320ecf30761aa5ec65e12b0a5d956b8",
+            "bytes": 36057,
+            "name": "cross.jsonl",
+            "media_type": "application/octet-stream"
+          },
+          "display": {
+            "kind": "text",
+            "text": "{\"anchor\": 32, \"model\": \"low\", \"batch\": 37, \"lr\": 8.770949720670392e-06, \"grad_norm\": 9.148262023925781, \"raw\": {\"l2\": 9.148262535138358, \"off\": 22.022767850116942, \"on\": 65.49807492900582}, \"cells\": [{\"m\": \"low\", \"v\": \"low\", \"normalized\": {\"off\": 1.720097109694573, \"on\": -3.9170308004099703}, \"native\": {\"off\": 0.15310454746522476, \"on\": -0.34864921109565916}, \"unit_rate_l2\": 10148.1175176927, \"native_l2\": 0.08900862885826129}, {\"m\": \"low\", \"v\": \"high\", \"normalized\": {\"off\": 1.716593827377081, \"on\": -4.178859374843822}, \"native\": {\"off\": 0.15859267746604327, \"on\": -0.3860770183063681}, \"unit_rate_l2\": 10533.410370020505, \"native_l2\": 0.09238801287774377}, {\"m\": \"high\", \"v\": \"low\", \"normalized\": {\"off\": 2.9841010192533095, \"on\": 4.026609597465311}, \"native\": {\"off\": 0.27551197153931045, \"on\": 0.3717632541368129}, \"unit_rate_l2\": 10526.429768668344, \"native_l2\": 0.0923267857616409}, {\"m\": \"high\", \"v\": \"high\", \"normalized\": {\"off\": 3.2170218096858028, \"on\": 4.31285096217799}, \"native\": {\"off\": 0.27465747970373144, \"on\": 0.36821634583996216}, \"unit_rate_l2\": 9734.005627623443, \"native_l2\": 0.08537647455905577}]}\n{\"anchor\": 32, \"model\": \"low\", \"batch\": 39, \"lr\": 8.770949720670392e-06, \"grad_norm\": 9.054198265075684, \"raw\": {\"l2\": 9.054197954174372, \"off\": 11.798858498066107, \"on\": -31.166708901649898}, \"cells\": [{\"m\": \"low\", \"v\": \"low\", \"normalized\": {\"off\": 1.3310572362076911, \"on\": -10.544423544544278}, \"native\": {\"off\": 0.11919810518930563, \"on\": -0.9442714153690861}, \"unit_rate_l2\": 10210.051516714366, \"native_l2\": 0.08955184818429511}, {\"m\": \"low\", \"v\": \"high\", \"normalized\": {\"off\": 1.3606888431327462, \"on\": -10.854505719183829}, \"native\": {\"off\": 0.12656247584503563, \"on\": -1.0096096186900594}, \"unit_rate_l2\": 10604.66724648738, \"native_l2\": 0.09301300307327476}, {\"m\": \"high\", \"v\": \"low\", \"normalized\": {\"off\": 2.594013527976267, \"on\": -2.421634867040499}, \"native\": {\"off\": 0.24030015359775564, \"on\": -0.2243331295957913}, \"unit_rate_l2\": 10561.763304590346, \"native_l2\": 0.09263669462092675}, {\"m\": \"high\", \"v\": \"high\", \"normalized\": {\"off\": 2.8148879085051672, \"on\": -2.976355038218685}, \"native\": {\"off\": 0.24131968777341367, \"on\": -0.25516216992462226}, \"unit_rate_l2\": 9774.289152237683, \"native_l2\": 0.08572979839717595}]}\n{\"anchor\": 32, \"model\": \"low\", \"batch\": 41, \"lr\": 8.770949720670392e-06, \"grad_norm\": 8.114295959472656, \"raw\": {\"l2\": 8.1142965651379, \"off\": 12.192812924131637, \"on\": -1.2322186790432919}, \"cells\": [{\"m\": \"low\", \"v\": \"low\", \"normalized\": {\"off\": 2.5796919813134256, \"on\": -5.724602455655285}, \"native\": {\"off\": 0.23021413593669604, \"on\": -0.5108683842317209}, \"unit_rate_l2\": 10174.588903646842, \"native_l2\": 0.08924080703545498}, {\"m\": \"low\", \"v\": \"high\", \"normalized\": {\"off\": 2.5863406606336237, \"on\": -6.013012315968537}, \"native\": {\"off\": 0.2396126353540961, \"on\": -0.5570791422680604}, \"unit_rate_l2\": 10562.75399656806, \"native_l2\": 0.09264538328259116}, {\"m\": \"high\", \"v\": \"low\", \"normalized\": {\"off\": 3.7916902153926686, \"on\": 2.2607873590269767}, \"native\": {\"off\": 0.35181141522362425, \"on\": 0.2097672821575651}, \"unit_rate_l2\": 10578.673193363424, \"native_l2\": 0.09278501032001411}, {\"m\": \"high\", \"v\": \"high\", \"normalized\": {\"off\": 4.132787924705386, \"on\": 2.3048352202891937}, \"native\": {\"off\": 0.35462095527941256, \"on\": 0.19777176558754872}, \"unit_rate_l2\": 9783.08153774791, \"native_l2\": 0.0858069156124472}]}\n{\"anchor\": 32, \"model\": \"low\", \"batch\": 43, \"lr\": 8.770949720670392e-06, \"grad_norm\": 8.613829612731934, \"raw\": {\"l2\": 8.613829752536759, \"off\": -1.6771483460876084, \"on\": -27.783283706914553}, \"cells\": [{\"m\": \"low\", \"v\": \"low\", \"normalized\": {\"off\": 2.4996675582329018, \"on\": -6.986969051652292}, \"native\": {\"off\": 0.2244152131376427, \"on\": -0.6272765374309711}, \"unit_rate_l2\": 10235.85225719251, \"native_l2\": 0.08977814616638675}, {\"m\": \"low\", \"v\": \"high\", \"normalized\": {\"off\": 2.4920864016896256, \"on\": -7.327707134747074}, \"native\": {\"off\": 0.23231425878695236, \"on\": -0.683093014250003}, \"unit_rate_l2\": 10628.338936445232, \"native_l2\": 0.09322062670712548}, {\"m\": \"high\", \"v\": \"low\", \"normalized\": {\"off\": 3.7242186891266513, \"on\": 1.0175721275986933}, \"native\": {\"off\": 0.3460127335305743, \"on\": 0.09454083814849835}, \"unit_rate_l2\": 10592.789852527432, \"native_l2\": 0.09290882718390803}, {\"m\": \"high\", \"v\": \"high\", \"normalized\": {\"off\": 4.040000557985051, \"on\": 0.8558632593317413}, \"native\": {\"off\": 0.34731396681875004, \"on\": 0.07357712846053463}, \"unit_rate_l2\": 9801.505400791531, \"native_l2\": 0.08596851114362887}]}\n{\"anchor\": 32, \"model\": \"low\", \"batch\": 44, \"lr\": 8.770949720670392e-06, \"grad_norm\": 8.65885066986084, \"raw\": {\"l2\": 8.658850404915249, \"off\": 9.832002756500339, \"on\": 44.06974596738354}, \"cells\": [{\"m\": \"low\", \"v\": \"low\", \"normalized\": {\"off\": 1.96701465575892, \"on\": 0.2761471620583798}, \"native\": {\"off\": 0.17564085559253112, \"on\": 0.02465743320582363}, \"unit_rate_l2\": 10180.528792302526, \"native_l2\": 0.08929290614467589}, {\"m\": \"low\", \"v\": \"high\", \"normalized\": {\"off\": 1.945016626724596, \"on\": -0.0265354906624199}, \"native\": {\"off\": 0.18032132685850444, \"on\": -0.0024594985317247763}, \"unit_rate_l2\": 10570.036907026299, \"native_l2\": 0.09270926258922438}, {\"m\": \"high\", \"v\": \"low\", \"normalized\": {\"off\": 3.2084835768229225, \"on\": 8.019406439009133}, \"native\": {\"off\": 0.2977113284664619, \"on\": 0.7441106404289388}, \"unit_rate_l2\": 10579.113902182346, \"native_l2\": 0.09278887638269005}, {\"m\": \"high\", \"v\": \"high\", \"normalized\": {\"off\": 3.446072758753915, \"on\": 8.743448838813201}, \"native\": {\"off\": 0.2959334777283855, \"on\": 0.7508479718976256}, \"unit_rate_l2\": 9790.8992732634, \"native_l2\": 0.085875487414016}]}\n{\"anchor\": 32, \"model\": \"low\", \"batch\": 47, \"lr\": 8.770949720670392e-06, \"grad_norm\": 8.295550346374512, \"raw\": {\"l2\": 8.295550410633693, \"off\": 1.0609175715258803, \"on\": -5.253121782302853}, \"cells\": [{\"m\": \"low\", \"v\": \"low\", \"normalized\": {\"off\": 2.828616996050915, \"on\": -4.528538879501359}, \"native\": {\"off\": 0.25222584104404233, \"on\": -0.4038076334662545}, \"unit_rate_l2\": 10166.46064045645, \"native_l2\": 0.08916951481324435}, {\"m\": \"low\", \"v\": \"high\", \"normalized\": {\"off\": 2.7724866141729003, \"on\": -4.815048648595075}, \"native\": {\"off\": 0.25682341695201527, \"on\": -0.4460319148433161}, \"unit_rate_l2\": 10561.342746995719, \"native_l2\": 0.09263300512724627}, {\"m\": \"high\", \"v\": \"low\", \"normalized\": {\"off\": 4.040793937019077, \"on\": 3.410734578219652}, \"native\": {\"off\": 0.37400304101109355, \"on\": 0.3156862199170254}, \"unit_rate_l2\": 10552.659873431874, \"native_l2\": 0.09255684843547715}, {\"m\": \"high\", \"v\": \"high\", \"normalized\": {\"off\": 4.346844172420468, \"on\": 3.5943856999743695}, \"native\": {\"off\": 0.3721055315407648, \"on\": 0.3076918072022358}, \"unit_rate_l2\": 9759.897857219985, \"native_l2\": 0.08560357288406083}]}\n{\"anchor\": 32, \"model\": \"low\", \"batch\": 48, \"lr\": 8.770949720670392e-06, \"grad_norm\": 9.108626365661621, \"raw\": {\"l2\": 9.108626149361156, \"off\": 19.69621554683915, \"on\": 63.3974668809275}, \"cells\": [{\"m\": \"low\", \"v\": \"low\", \"normalized\": {\"off\": 3.604743773561282, \"on\": 2.2747175567396978}, \"native\": {\"off\": 0.3204079499741687, \"on\": 0.20218848520044835}, \"unit_rate_l2\": 10134.01921830499, \"native_l2\": 0.08888497306403785}, {\"m\": \"low\", \"v\": \"high\", \"normalized\": {\"off\": 3.5610716650576437, \"on\": 2.0289512438266124}, \"native\": {\"off\": 0.32854742041229623, \"on\": 0.1871931485689335}, \"unit_rate_l2\": 10518.922260793628, \"native_l2\": 0.09226093826521659}, {\"m\": \"high\", \"v\": \"low\", \"normalized\": {\"off\": 4.7652953592103815, \"on\": 9.905635542109904}, \"native\": {\"off\": 0.4409494915235165, \"on\": 0.9166031526434683}, \"unit_rate_l2\": 10549.993218052508, \"native_l2\": 0.0925334605720553}, {\"m\": \"high\", \"v\": \"high\", \"normalized\": {\"off\": 5.170436322406187, \"on\": 10.920744864356452}, \"native\": {\"off\": 0.4424914897049862, \"on\": 0.9346097835222684}, \"unit_rate_l2\": 9757.338132821586, \"native_l2\": 0.08558112129502442}]}\n{\"anchor\": 32, \"model\": \"low\", \"batch\": 49, \"lr\": 8.770949720670392e-06, \"grad_norm\": 8.619658470153809, \"raw\": {",
+            "truncated": true
+          },
+          "run_id": "r20261123-010226-0fcd3958a3",
+          "record_sha256": "4f88761879523b619e21184f9a6d0e8f511a496ba0ae24ac58c5bd6f35141aad"
+        }
+      ],
+      "title": "First-moment history explains most of the change in verse transfer",
+      "note_heading": "Separate AdamW first- and second-moment histories",
+      "supersedes": null,
+      "notebook_required": true,
+      "notebook": {
+        "schema": 1,
+        "markdown": "**TL;DR:** At update 32, swapping in the high-LR first moment was enough to flip the next update toward instructed verse on both sets of model weights. Swapping only the second moment pushed slightly toward prose.\n\nOn low-LR weights, the 16-batch mean started at \u22123.60 nats per unit L2 with both moments from the low-LR optimizer. It moved to +4.30 with high-LR momentum alone, \u22123.90 with high-LR preconditioning alone, and +4.58 with both. The interaction contributed +0.58. At the recipient's scheduled step size, the first-moment swap added +0.72 nats on low-LR weights and +1.42 on high-LR weights.\n\n![First-moment-only, second-moment-only and interaction effects for each checkpoint, both prompts and both transfer scales. Intervals are pointwise paired 95% bootstrap intervals over the 16 training batches.](<experiments/adam-moment-cross/highlights/assets/41c482fa4563e257.png>)\n\nAt update 24 without IP, high-LR weights favored verse with either low-momentum combination (+1.41 each) and prose with either high-momentum combination (\u22120.91, \u22120.85). All four swaps favored prose on low-LR weights. These are local predictions on 24 fixed questions and one trajectory per rate. [All four moment combinations and native-size estimates](<analysis/results/adam-moment-cross/cell-means.csv>)",
+        "assets": [
+          {
+            "path": "experiments/adam-moment-cross/highlights/assets/41c482fa4563e257.png",
+            "sha256": "41c482fa4563e2578fd64dfb0339cdadbf8a9419806ce4563a604a83b85b0f21"
+          }
+        ]
+      },
+      "id": "initial"
+    }
+  ],
+  "measurement_design": {
+    "id": "design-cb4aa5bc24",
+    "created": "2026-11-23T01:01:59.188904+00:00",
+    "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+    "design": {
+      "purpose": "At equal model and batch, identify how individual first and second moment histories affect the next signed transfer. Momentum dominance predicts large first-moment swaps, and preconditioning dominance predicts large second-moment swaps. Conditional effects may differ.",
+      "conditions": {
+        "a32_low_low_low_off": 16,
+        "a32_low_low_low_on": 16,
+        "a32_low_low_high_off": 16,
+        "a32_low_low_high_on": 16,
+        "a32_low_high_low_off": 16,
+        "a32_low_high_low_on": 16,
+        "a32_low_high_high_off": 16,
+        "a32_low_high_high_on": 16,
+        "a32_high_low_low_off": 16,
+        "a32_high_low_low_on": 16,
+        "a32_high_low_high_off": 16,
+        "a32_high_low_high_on": 16,
+        "a32_high_high_low_off": 16,
+        "a32_high_high_low_on": 16,
+        "a32_high_high_high_off": 16,
+        "a32_high_high_high_on": 16,
+        "a24_low_low_low_off": 16,
+        "a24_low_low_low_on": 16,
+        "a24_low_low_high_off": 16,
+        "a24_low_low_high_on": 16,
+        "a24_low_high_low_off": 16,
+        "a24_low_high_low_on": 16,
+        "a24_low_high_high_off": 16,
+        "a24_low_high_high_on": 16,
+        "a24_high_low_low_off": 16,
+        "a24_high_low_low_on": 16,
+        "a24_high_low_high_off": 16,
+        "a24_high_low_high_on": 16,
+        "a24_high_high_low_off": 16,
+        "a24_high_high_low_on": 16,
+        "a24_high_high_high_off": 16,
+        "a24_high_high_high_on": 16,
+        "a16_low_low_low_off": 16,
+        "a16_low_low_low_on": 16,
+        "a16_low_low_high_off": 16,
+        "a16_low_low_high_on": 16,
+        "a16_low_high_low_off": 16,
+        "a16_low_high_low_on": 16,
+        "a16_low_high_high_off": 16,
+        "a16_low_high_high_on": 16,
+        "a16_high_low_low_off": 16,
+        "a16_high_low_low_on": 16,
+        "a16_high_low_high_off": 16,
+        "a16_high_low_high_on": 16,
+        "a16_high_high_low_off": 16,
+        "a16_high_high_low_on": 16,
+        "a16_high_high_high_off": 16,
+        "a16_high_high_high_on": 16
+      },
+      "independent_unit": "Original first-epoch batch of 16 examples. Same 16 batches paired across all cells, conditional on 24 matched evaluation questions.",
+      "paired": true,
+      "clustered": false,
+      "repeated_units": false,
+      "mode": "exploratory",
+      "metrics": {
+        "normalized": {
+          "meaning": "Complete-answer directional derivative along the global unit Adam direction, in nats per unit L2.",
+          "scorer": "phase1/moment_cross.py",
+          "denominator": "successful"
+        },
+        "native": {
+          "meaning": "Preference derivative dotted with the FP32 displacement at the recipient scheduled rate in nats.",
+          "scorer": "phase1/moment_cross.py",
+          "denominator": "successful"
+        }
+      },
+      "controls": [
+        "Use a fresh native restore of each recipient. Bind both donors by parameter name, check step, shape, dtype, hyperparameters, donor slot maps, and confirm zero decay. Repeat first batch exactly after 16 others and verify immutable model, optimizer, scheduler and donor moments.",
+        "Use the same clipped native gradient at the selected weights in all four cells. The saved counter is t for both moments, advanced once on private copies. Normalized directions from the prior native kernel at unit rate on zero origin. Native changes use original FP32 weights and the same recipient scheduled rate for all cells.",
+        "Both unmixed moment states and both prompts must reproduce prior batch-wise unit transfer within 1e-5 and rate-free norms to 1e-7 relative. The recipient natural displacement must match saved native norm within 1e-8 and its normalized transfer within 1e-5. Confirm raw reference against archived batch-level data."
+      ],
+      "failure_policy": "Require all 768 paired batch/condition observations (1536 metric values) and all repeat and prior control checks. Record failures and missingness and withhold incomplete contrasts.",
+      "analysis_plan": "Report means for each m by v cell in both metrics. Estimate m-alone HL\u2212LL, v-alone LH\u2212LL and their interaction HH\u2212HL\u2212LH+LL, summing to both-swapped HH\u2212LL. Also report conditional high-background effects and symmetric main effects. Percentile paired batch bootstrap using one shared set of 10000 draws with seed 42, conditional on fixed questions and trajectories. Prioritize checkpoints 32 and 24; compare 24 native versus saved raw directions descriptively."
+    }
+  }
+}

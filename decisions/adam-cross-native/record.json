@@ -5,7 +5,8 @@
   "decision": "Use the pinned PyTorch AdamW kernel on private zero-origin parameter and named moment copies with unit learning rate and zero decay before global L2 normalization. Evaluate the raw negative training gradient before clipping.",
   "rationale": "The existing native gradient and Trainer adapters expose both model gradients and optimizer slots, which inference-only Inspect scorers do not. An origin-free unit-rate calculation separates moment orientation from the learning-rate scalar, decoupled decay and rounding at the model weights. Native finite-precision diagonal updates are independently checked against every previous fixed-batch result.",
   "experiments": [
-    "optimizer-state-cross"
+    "optimizer-state-cross",
+    "adam-moment-cross"
   ],
   "supersedes": null,
   "created": "2026-11-22T21:23:01.297094+00:00",

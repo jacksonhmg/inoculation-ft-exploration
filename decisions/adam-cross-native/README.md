@@ -14,3 +14,4 @@ The existing native gradient and Trainer adapters expose both model gradients an
 ## Evidence
 
 - [Crossing frozen model weights and AdamW histories](../../experiments/optimizer-state-cross/README.md)
+- [Crossing first- and second-moment histories in AdamW](../../experiments/adam-moment-cross/README.md)

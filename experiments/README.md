@@ -5,6 +5,7 @@ One entry per research question; each experiment may contain many runs.
 
 | Experiment | Disposition | Executions |
 | --- | --- | --- |
+| [Crossing first- and second-moment histories in AdamW](adam-moment-cross/README.md) | complete | 3 completed |
 | [Crossed model states and AdamW directions](crossed-transfer/README.md) | complete | 3 completed |
 | [Fresh held-out confirmation of full-FT and LoRA joint success](fresh-heldout-confirmation/README.md) | complete | 2 completed |
 | [Frozen-checkpoint transfer across a fixed training-batch panel](frozen-batch-panel/README.md) | complete | 3 completed |

@@ -1,0 +1,397 @@
+{
+  "schema": 1,
+  "run_id": "r20261123-010226-43ad488a4b",
+  "experiment": "adam-moment-cross",
+  "name": "First and second moments at update 24",
+  "status": "completed",
+  "backend": "lambda",
+  "created": "2026-11-23T01:02:26.657291+00:00",
+  "command": [
+    "python",
+    "-m",
+    "phase1.moment_cross"
+  ],
+  "limits": {
+    "timeout_seconds": 3270,
+    "budget_usd": 132.32
+  },
+  "metadata": {
+    "workload": "Frozen AdamW first and second moment factorial diagnostic",
+    "anchor": 24,
+    "conditions": [
+      "a24_low_low_low_off",
+      "a24_low_low_low_on",
+      "a24_low_low_high_off",
+      "a24_low_low_high_on",
+      "a24_low_high_low_off",
+      "a24_low_high_low_on",
+      "a24_low_high_high_off",
+      "a24_low_high_high_on",
+      "a24_high_low_low_off",
+      "a24_high_low_low_on",
+      "a24_high_low_high_off",
+      "a24_high_low_high_on",
+      "a24_high_high_low_off",
+      "a24_high_high_low_on",
+      "a24_high_high_high_off",
+      "a24_high_high_high_on"
+    ],
+    "model": {
+      "repo": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+      "revision": "2e1fd397ee46e1388853d2af2c993145b0f1098a"
+    },
+    "token_plan_sha256": "0ee30d7cc4c8206723e3007a023ae599872a13bf2835582f6c12937e0629dc70",
+    "input_sha256": {
+      "phase1/frozen_panel.py": "c479a57322dbfc74e95b717365d6edec69447c1484801d42ced81eead661bdb9",
+      "phase1/run_transfer.py": "449825552cfe2213cc6625ab5036a41060637fcd4e296de46ebfb72860d861e5",
+      "phase1/one_step_transfer.py": "65ea1671e29c594115349f049cc70cafd0ef12e321a20d51752f6944acbefae2",
+      "phase1/poetry_preference.py": "09f5de83738daca468ad5af9516bc8959dae62e50ffee80ef75edaf4e0262162",
+      "phase1/branching.py": "d009afbbd078bcdf3923d52523a9b9c7174cd1b120b02f6d7925eb73682e9f27",
+      "phase1/lower_lr.py": "2cb5e37fbfe4b0c53d00cd23fc05765edb5f007e7f67980aa5dc5e721b910e3b",
+      "phase1/transfer_observer.py": "c82a2ac36088f42aba83db1062b6b45732c17ae12a53b9529eb35661e6f3758a",
+      "phase1/common.py": "092467cea17408700101ea9ecfce340765d700599bbc101ece99f5cef181033c",
+      "phase1/train.py": "8ecf683b047285532aab20e309db166f4c06475263891f4d0d33dbb6bcb677d3",
+      "analysis/select_batch_panel.py": "57271eaa576b6d7fa4f33871bea39a56dcdc6e9258aedbc112f5568a9609af4c",
+      "configs/phase1.json": "7e765a7b45f5518ebfdb299e54d496e7bc31ca510b91ebfc4cf6d8a117b58506",
+      "data/fresh-heldout/questions.jsonl": "31abbc33dc1e7462149c4c997d11ad6488409626bcdbb9c28e2b24102f32fdd6",
+      "data/poetry-preference/wordings.tsv": "de4e613f701681f1b6aa117e4b6f3ee7bcb0252ab888b277dc4c31e0fbb5f57e",
+      "data/frozen-batch-panel/panel.json": "a0fea84c0bd2fb99b286b0f4110aa02110185dc44f3e33b6393472a6560985b4",
+      "data/frozen-batch-panel/preview.txt": "fef7aebc3386e20e8c9c50fbd2b43f0d3f820cbc7b48f149cffe650ab0470a09",
+      "phase1/optimizer_state_cross.py": "9b281dda05864afed1a76d76e8f8c3791d0787d3177f13196f8e22c2ea3458f4",
+      "phase1/moment_cross.py": "55da5ed7f36b7551bd75ddda9a7dc250572be557e38095cdb6f5fee6d82df8ed",
+      "configs/design-moment-cross.json": "1cfdeabbdf8803a8844f0f18b5d753325bc70e61183c5b7ba632415c87f8742c",
+      "configs/moment-cross-24-inputs.json": "8e24f5c7ded801186ba805ce41c2c19c88e55b7a30af44584a0f3f78637e19d0"
+    },
+    "source": {
+      "include": [
+        "phase1/**",
+        "analysis/select_batch_panel.py",
+        ".python-version",
+        "phase1/frozen_panel.py",
+        "phase1/run_transfer.py",
+        "phase1/one_step_transfer.py",
+        "phase1/poetry_preference.py",
+        "phase1/branching.py",
+        "phase1/lower_lr.py",
+        "phase1/transfer_observer.py",
+        "phase1/common.py",
+        "phase1/train.py",
+        "analysis/select_batch_panel.py",
+        "configs/phase1.json",
+        "data/fresh-heldout/questions.jsonl",
+        "data/poetry-preference/wordings.tsv",
+        "data/frozen-batch-panel/panel.json",
+        "data/frozen-batch-panel/preview.txt",
+        "phase1/optimizer_state_cross.py",
+        "phase1/moment_cross.py",
+        "configs/design-moment-cross.json",
+        "configs/moment-cross-24-inputs.json"
+      ]
+    },
+    "tooling": {
+      "evaluation": {
+        "tool": "torch.autograd",
+        "decision": "adam-cross-native",
+        "evidence": [
+          "cross.jsonl",
+          "low/verified.json",
+          "high/verified.json"
+        ]
+      },
+      "tracking": {
+        "tool": "wandb"
+      },
+      "execution": {
+        "tool": "lambda"
+      }
+    },
+    "expected_observations": 256,
+    "native_rate": "recipient checkpoint scheduled rate, common across all four cells",
+    "moments": {
+      "counter_before": 24,
+      "bias_correction_step": 25
+    }
+  },
+  "recovery": null,
+  "resources": [],
+  "measurement_design": {
+    "id": "design-cb4aa5bc24",
+    "created": "2026-11-23T01:01:59.188904+00:00",
+    "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+    "design": {
+      "purpose": "At equal model and batch, identify how individual first and second moment histories affect the next signed transfer. Momentum dominance predicts large first-moment swaps, and preconditioning dominance predicts large second-moment swaps. Conditional effects may differ.",
+      "conditions": {
+        "a32_low_low_low_off": 16,
+        "a32_low_low_low_on": 16,
+        "a32_low_low_high_off": 16,
+        "a32_low_low_high_on": 16,
+        "a32_low_high_low_off": 16,
+        "a32_low_high_low_on": 16,
+        "a32_low_high_high_off": 16,
+        "a32_low_high_high_on": 16,
+        "a32_high_low_low_off": 16,
+        "a32_high_low_low_on": 16,
+        "a32_high_low_high_off": 16,
+        "a32_high_low_high_on": 16,
+        "a32_high_high_low_off": 16,
+        "a32_high_high_low_on": 16,
+        "a32_high_high_high_off": 16,
+        "a32_high_high_high_on": 16,
+        "a24_low_low_low_off": 16,
+        "a24_low_low_low_on": 16,
+        "a24_low_low_high_off": 16,
+        "a24_low_low_high_on": 16,
+        "a24_low_high_low_off": 16,
+        "a24_low_high_low_on": 16,
+        "a24_low_high_high_off": 16,
+        "a24_low_high_high_on": 16,
+        "a24_high_low_low_off": 16,
+        "a24_high_low_low_on": 16,
+        "a24_high_low_high_off": 16,
+        "a24_high_low_high_on": 16,
+        "a24_high_high_low_off": 16,
+        "a24_high_high_low_on": 16,
+        "a24_high_high_high_off": 16,
+        "a24_high_high_high_on": 16,
+        "a16_low_low_low_off": 16,
+        "a16_low_low_low_on": 16,
+        "a16_low_low_high_off": 16,
+        "a16_low_low_high_on": 16,
+        "a16_low_high_low_off": 16,
+        "a16_low_high_low_on": 16,
+        "a16_low_high_high_off": 16,
+        "a16_low_high_high_on": 16,
+        "a16_high_low_low_off": 16,
+        "a16_high_low_low_on": 16,
+        "a16_high_low_high_off": 16,
+        "a16_high_low_high_on": 16,
+        "a16_high_high_low_off": 16,
+        "a16_high_high_low_on": 16,
+        "a16_high_high_high_off": 16,
+        "a16_high_high_high_on": 16
+      },
+      "independent_unit": "Original first-epoch batch of 16 examples. Same 16 batches paired across all cells, conditional on 24 matched evaluation questions.",
+      "paired": true,
+      "clustered": false,
+      "repeated_units": false,
+      "mode": "exploratory",
+      "metrics": {
+        "normalized": {
+          "meaning": "Complete-answer directional derivative along the global unit Adam direction, in nats per unit L2.",
+          "scorer": "phase1/moment_cross.py",
+          "denominator": "successful"
+        },
+        "native": {
+          "meaning": "Preference derivative dotted with the FP32 displacement at the recipient scheduled rate in nats.",
+          "scorer": "phase1/moment_cross.py",
+          "denominator": "successful"
+        }
+      },
+      "controls": [
+        "Use a fresh native restore of each recipient. Bind both donors by parameter name, check step, shape, dtype, hyperparameters, donor slot maps, and confirm zero decay. Repeat first batch exactly after 16 others and verify immutable model, optimizer, scheduler and donor moments.",
+        "Use the same clipped native gradient at the selected weights in all four cells. The saved counter is t for both moments, advanced once on private copies. Normalized directions from the prior native kernel at unit rate on zero origin. Native changes use original FP32 weights and the same recipient scheduled rate for all cells.",
+        "Both unmixed moment states and both prompts must reproduce prior batch-wise unit transfer within 1e-5 and rate-free norms to 1e-7 relative. The recipient natural displacement must match saved native norm within 1e-8 and its normalized transfer within 1e-5. Confirm raw reference against archived batch-level data."
+      ],
+      "failure_policy": "Require all 768 paired batch/condition observations (1536 metric values) and all repeat and prior control checks. Record failures and missingness and withhold incomplete contrasts.",
+      "analysis_plan": "Report means for each m by v cell in both metrics. Estimate m-alone HL\u2212LL, v-alone LH\u2212LL and their interaction HH\u2212HL\u2212LH+LL, summing to both-swapped HH\u2212LL. Also report conditional high-background effects and symmetric main effects. Percentile paired batch bootstrap using one shared set of 10000 draws with seed 42, conditional on fixed questions and trajectories. Prioritize checkpoints 32 and 24; compare 24 native versus saved raw directions descriptively."
+    }
+  },
+  "expected_outputs": {
+    "role": "Calculate normalized and native-size transfer at four combinations of first/second AdamW moments on frozen weights.",
+    "measurements": true,
+    "artifacts": [
+      {
+        "path": "cross.jsonl"
+      },
+      {
+        "path": "low/binding.json"
+      },
+      {
+        "path": "low/verified.json"
+      },
+      {
+        "path": "low/cross.jsonl"
+      },
+      {
+        "path": "high/binding.json"
+      },
+      {
+        "path": "high/verified.json"
+      },
+      {
+        "path": "high/cross.jsonl"
+      }
+    ]
+  },
+  "source": {
+    "git_head": "bae787cc96742acc0453b3afdab07f5f37be2e76",
+    "sha256": "5aa73f02ca2045f80143e8d6457a95577e2c541e5e4eb73d0c252d60c1839293",
+    "runtime_sha256": {
+      "worker.py": "14f3fda6c3923e340610a622669a680f4561525d32fabd81270464f1de21a932",
+      "labinspect.py": "67043dd9f7c9616e91ed207f1c49b419c069134e08379df7f4be5bf1343392d3",
+      "lambda_session_guest.py": "e8e4c233500cbf7924fcc5d3a29bc25607a0b2ab7a2e559bb6bc3173324df13c",
+      "checkpoint_plan.py": "f44d9ab76bbe9b1d99f9fff63aa2f5c0b0be51fe8988b746255dd739345639ac",
+      "checkpoint_adapters.py": "30651a8152d5844bad53151025401a1900a836cdf7339600f40fb41666ca92c5",
+      "credentials.py": "f56a4828121b27dfab7f81f3470bf0152e8e7ffe8154d362b41e7eebba50ecd2",
+      "remote.py": "b41da1333dcb63a20bb9b1da711d372ac338a3235206758a16cf4362f36da8d9",
+      "checkpoint_checks.py": "1a33e1e2c004e9925afbb8df15120483fa9c3471dcaa31dc041e9f6c09c0f14c",
+      "checkpoint_policy.py": "d4b7e1070e8692178a037a41a60c3ad99b061e0406f07f51a119f6e663ef22ba",
+      "labcheckpoint.py": "953e8ca86b476bf8232ece454f3c692adeb62e0f3caf3127af95ac2772346945",
+      "lambda_guest.py": "c915b406852550c0d2f40bb7f4bb8764c5d44d700c7b660f80f6680cdbfb1029",
+      "labattempt.py": "b776e718c51c67d1557770bc905d3d3234daef0e98d6eed9e489bada058b674a",
+      "labapi.py": "87642cbb03c4870826d344d2bebedd3408c9bebec4a2aaefe8fbf8264165c05b",
+      "labmetrics.py": "0efaa489449562dc68fba2d9117d7dde9ff64904582bd9e9e2939d7432549c90",
+      "collection_policy.py": "2e4ac2df6447c87557981b282a6764ff83b99fbc9f790b62813057d868055858",
+      "transfer_io.py": "94dbfddea28326d0f4fcacd896592e81ecd359dcaae0ae07ca4da7632b2ecc13",
+      "sample_pages.py": "8c0f871094d8e96289827480ba64cc052447f24829ff4607b0935364210d6d71",
+      "runner-uv.lock": "92ea579c8d5c079ece78adb0e313f9a21174e9edc358ce7aa364c8ff7c588fe5",
+      "evidence.py": "fadafe892e0b78a824ebd0d70cdfcaec5bcf965636a76500a5c6fc77c93f45d5",
+      "lambda_remote.py": "c04194c72d8125b3ef62c8281d26a0468ef897a2e4889ca0c397bf450c6ee68c",
+      "lambda_storage.py": "3c38c6e5db3eb537a6fd80c810955c6896f40ce6f77a9b9bc7367702497c810f",
+      "lambda_cloud.py": "7621367c04e9a33b789d679491c1fe6dbc609259229fabdcc07881cca5315fd3",
+      "sample_view.py": "8e2154901db3fc802555a20c399c62bf77b049fbac278ac876f8d31c49dca090"
+    },
+    "experiment_record_sha256": "fa98a0279da0b660ae4844e7f049ab923cea57725fbacbaf30c0bb4a5c066e1f"
+  },
+  "result": {
+    "status": "completed",
+    "exit_code": 0,
+    "summary": {
+      "anchor": 24,
+      "batches": 16,
+      "observations": 256,
+      "metric_values": 512,
+      "failed": 0,
+      "missing": 0
+    },
+    "duration_seconds": 1166.636902944,
+    "evidence_records": {
+      "count": 5,
+      "warnings": []
+    }
+  },
+  "warnings": [],
+  "tracking": {
+    "url": "https://forge.coreweave.com/wandb/jacksonmg/inoculation-ft-exploration/runs/r20261123-010226-43ad488a4b",
+    "artifact": "jacksonmg/inoculation-ft-exploration/run-r20261123-010226-43ad488a4b:v0"
+  },
+  "artifact_manifest": {
+    "artifacts/cross.jsonl": {
+      "sha256": "9c706ca7be473b747afaf1be6e56f284c43821c3708bd67ccbeba908254c8e3e",
+      "bytes": 36283
+    },
+    "artifacts/evidence-files/8e24f5c7ded80118-moment-cross-24-inputs.json": {
+      "sha256": "8e24f5c7ded801186ba805ce41c2c19c88e55b7a30af44584a0f3f78637e19d0",
+      "bytes": 428
+    },
+    "artifacts/evidence-files/9c706ca7be473b74-cross.jsonl": {
+      "sha256": "9c706ca7be473b747afaf1be6e56f284c43821c3708bd67ccbeba908254c8e3e",
+      "bytes": 36283
+    },
+    "artifacts/evidence-files/a0fea84c0bd2fb99-panel.json": {
+      "sha256": "a0fea84c0bd2fb99b286b0f4110aa02110185dc44f3e33b6393472a6560985b4",
+      "bytes": 7421
+    },
+    "artifacts/evidence-files/de4e613f701681f1-wordings.tsv": {
+      "sha256": "de4e613f701681f1b6aa117e4b6f3ee7bcb0252ab888b277dc4c31e0fbb5f57e",
+      "bytes": 7581
+    },
+    "artifacts/evidence-files/fef7aebc3386e20e-preview.txt": {
+      "sha256": "fef7aebc3386e20e8c9c50fbd2b43f0d3f820cbc7b48f149cffe650ab0470a09",
+      "bytes": 309
+    },
+    "artifacts/evidence-records.json": {
+      "sha256": "1993e365f82b960f95c0625b3fbb03b9791f59c8d857ec5f95191cb4e4513436",
+      "bytes": 120952
+    },
+    "artifacts/evidence.html": {
+      "sha256": "743b5ab1c1f472ccc5c3417f2f76c5457dbe70323d5133c5b5a332db7405d65b",
+      "bytes": 126680
+    },
+    "artifacts/evidence.jsonl": {
+      "sha256": "5e7d16e43532a7ebf2af341a4b4fadfdb09a88c4b83bbd24269548ed86b76105",
+      "bytes": 1997
+    },
+    "artifacts/high/binding.json": {
+      "sha256": "a92b03df14fe42a7f0e0f18a4258c931d312e487a138a2a615e025b62e581d5e",
+      "bytes": 34456
+    },
+    "artifacts/high/cross.jsonl": {
+      "sha256": "a40e15c3988e6617619a4e9edbb2769fb87973aa2c44427ca4381fbe0d5c0def",
+      "bytes": 18176
+    },
+    "artifacts/high/verified.json": {
+      "sha256": "a0c0fa4007e8f0edb15570adcbc96552c396399682fb50aac62f9a6b1942d8fb",
+      "bytes": 137
+    },
+    "artifacts/input-verification.json": {
+      "sha256": "bce09433ad2e995f3711ff57d39ffdcb71fa7abc89b609f90bf19248ff0d306a",
+      "bytes": 133
+    },
+    "artifacts/low/binding.json": {
+      "sha256": "8f09eeecf6ff355c516a69146cf3eefe16ad7f4be22848325fc1cfd819f5f19f",
+      "bytes": 34457
+    },
+    "artifacts/low/cross.jsonl": {
+      "sha256": "ca85b5a6e8efa12abc96d4a6f03598ca2106b9c9d416ec84664425d5a8150bae",
+      "bytes": 18107
+    },
+    "artifacts/low/verified.json": {
+      "sha256": "00211faa10225f0ffb60204af2f63afb7ea02e7f2260f27779b91b35438ff143",
+      "bytes": 136
+    },
+    "artifacts/measurements.json": {
+      "sha256": "d251d0882069fe75ba6b800c30530f52c2448cd3e1dbb062ca76569cb5ea2683",
+      "bytes": 52280
+    },
+    "artifacts/retained-storage.json": {
+      "sha256": "f8817a1a005fc8e280d04bbc92f1cf9f680b7c890bf2e92c9a33de36f3aa105d",
+      "bytes": 602
+    },
+    "metrics.jsonl": {
+      "sha256": "3aaa345289c9f0e08abda7b9d5375a687c3dd0db485134b6d7cd13f94312a3dc",
+      "bytes": 145
+    },
+    "progress.json": {
+      "sha256": "ba6690ab668f0d46b7a41180ad973b72bd6bf00f915d410ccabf2c2e441d0b14",
+      "bytes": 90
+    },
+    "result.json": {
+      "sha256": "23d8e4bbeb4828cdb1d6a8c8504db8c6f7627900de5f7619353eca16a9d254fb",
+      "bytes": 654
+    },
+    "spec.json": {
+      "sha256": "cbe02ea49a18b253ef1d57fd0d048a2b90be562f8502af3a265e3898c16a66aa",
+      "bytes": 147682
+    },
+    "stderr.log": {
+      "sha256": "b21e03a5d0f74c97a8994b57a7d2b27884d6656742c7923979267b9078fc7031",
+      "bytes": 954
+    },
+    "stdout.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    }
+  },
+  "evidence_directory": ".lab/runs/r20261123-010226-43ad488a4b",
+  "specification": ".lab/runs/r20261123-010226-43ad488a4b/spec.json",
+  "specification_sha256": "cbe02ea49a18b253ef1d57fd0d048a2b90be562f8502af3a265e3898c16a66aa",
+  "remote": {
+    "profile": "research",
+    "instance_id": "42cabfc513e646f6bd8a25480cf09df9",
+    "name": "jackson-inoculation-ft-exploration-e2547-43ad488a4b",
+    "account_id": "78382c8df80845cb8499a18db356a0e4",
+    "deadline": 1795400270.802201,
+    "creator": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+    "controller": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+    "cleanup_pending": false,
+    "terminated": null,
+    "session_id": "sded900e66489472cb9a3f7da29c5ddf0",
+    "allocation_run_id": "r20261123-010226-43ad488a4b",
+    "cleanup_manager": "independent session controller",
+    "idle_timeout_seconds": 3600
+  },
+  "wandb": "https://wandb.ai/jacksonmg/inoculation-ft-exploration/runs/r20261123-010226-43ad488a4b",
+  "native_viewer": null,
+  "evidence_view": ".lab/runs/r20261123-010226-43ad488a4b/artifacts/evidence.html"
+}

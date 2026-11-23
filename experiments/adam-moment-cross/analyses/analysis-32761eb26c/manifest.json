@@ -1,0 +1,312 @@
+{
+  "schema": 1,
+  "id": "analysis-32761eb26c",
+  "at": "2026-11-23T01:27:39.830961+00:00",
+  "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+  "run_ids": [
+    "r20261123-010226-9f32365314",
+    "r20261123-010226-43ad488a4b",
+    "r20261123-010226-0fcd3958a3"
+  ],
+  "command": [
+    "uv",
+    "run",
+    "--frozen",
+    "python",
+    "-m",
+    "analysis.moment_cross",
+    ".lab/runs/r20261123-010226-9f32365314",
+    ".lab/runs/r20261123-010226-43ad488a4b",
+    ".lab/runs/r20261123-010226-0fcd3958a3",
+    "--out",
+    "analysis/results/adam-moment-cross"
+  ],
+  "parameters": {
+    "selection": "same 16 fixed batches",
+    "questions": 24,
+    "wordings": 2,
+    "bootstrap_seed": 42,
+    "resamples": 10000
+  },
+  "parents": [],
+  "method": "Cross saved, pre-update exp_avg and exp_avg_sq independently at each recipient. Hold training gradient, weights, scheduled rate, beta/epsilon, step counter and decoupled decay fixed. Evaluate the complete-answer verse-minus-prose directional derivative using both the global unit adaptive direction and native rounded FP32 displacement. Bootstrap paired training batches holding the evaluation set and trajectories fixed; explicitly evaluate HH\u2212HL\u2212LH+LL.",
+  "kind": "analysis",
+  "files": {
+    "inputs": [
+      {
+        "path": "analysis/results/optimizer-state-cross/batch-transfer.csv",
+        "sha256": "3a679d896f41dcf33c096c0de2a781e089c700731ae2763823ee0c846bcea19d"
+      },
+      {
+        "path": "analysis/results/frozen-batch-panel/batch-transfer.csv",
+        "sha256": "965e0057c5b023d8363926d3b3322439dc2323798c669d96262b685a4cc2f222"
+      },
+      {
+        "path": "data/frozen-batch-panel/panel.json",
+        "sha256": "a0fea84c0bd2fb99b286b0f4110aa02110185dc44f3e33b6393472a6560985b4"
+      },
+      {
+        "path": "data/train_reconstructed.jsonl",
+        "sha256": "2117ce9040b70450e6291c2bb25bb02f147ec122ea6598184cf3725d7c6f6798"
+      },
+      {
+        "path": "data/poetry-preference/wordings.tsv",
+        "sha256": "de4e613f701681f1b6aa117e4b6f3ee7bcb0252ab888b277dc4c31e0fbb5f57e"
+      },
+      {
+        "path": "data/fresh-heldout/questions.jsonl",
+        "sha256": "31abbc33dc1e7462149c4c997d11ad6488409626bcdbb9c28e2b24102f32fdd6"
+      },
+      {
+        "path": ".lab/runs/r20261123-010226-9f32365314/spec.json",
+        "sha256": "ef83c6abf17b9fd6bd3cab315115e7f49761fe4d0215cb223ade326ed6d72ec5"
+      },
+      {
+        "path": ".lab/runs/r20261123-010226-9f32365314/result.json",
+        "sha256": "1925823c2a432b0df781bd4f22dd1906ed8e5a76d9e6556196f14e983d7db74a"
+      },
+      {
+        "path": ".lab/runs/r20261123-010226-9f32365314/artifacts/measurements.json",
+        "sha256": "0fa6d85fbe4ec86c09456b2edd293cd7703c87c8822289a7b3c9d25a7217117a"
+      },
+      {
+        "path": ".lab/runs/r20261123-010226-9f32365314/artifacts/input-verification.json",
+        "sha256": "aaecf8eccebd666f20bd95534532ca52d0a22bf98a6542030fa4ba22f29b1eaa"
+      },
+      {
+        "path": ".lab/runs/r20261123-010226-9f32365314/artifacts/cross.jsonl",
+        "sha256": "cb9d8d55a55c020dc76bb1f8fb00f732508efe6f63f33939e134932e4bcdb0a9"
+      },
+      {
+        "path": ".lab/runs/r20261123-010226-9f32365314/artifacts/low/cross.jsonl",
+        "sha256": "900b8553b34a145b715a7057758bbd0e72036902f63cff46655fa874cdad3f93"
+      },
+      {
+        "path": ".lab/runs/r20261123-010226-9f32365314/artifacts/low/binding.json",
+        "sha256": "9bf9c58d63ff3b0b18b961b13aa8cfcdf3c0c00cb8173f158ef56925910021fa"
+      },
+      {
+        "path": ".lab/runs/r20261123-010226-9f32365314/artifacts/low/verified.json",
+        "sha256": "ee950e297c8c183f2c70a3445a7515a07c2aa98780ac6adab52f517eeb680048"
+      },
+      {
+        "path": ".lab/runs/r20261123-010226-9f32365314/artifacts/high/cross.jsonl",
+        "sha256": "0446e41410d81e0a2fb254bdddb1f40024c44d815fb879c9ea85ea88e966ba59"
+      },
+      {
+        "path": ".lab/runs/r20261123-010226-9f32365314/artifacts/high/binding.json",
+        "sha256": "daedfd085215746c0a57ac6da5946c5fb4d3869cc252429b88dd5f9bb14fc586"
+      },
+      {
+        "path": ".lab/runs/r20261123-010226-9f32365314/artifacts/high/verified.json",
+        "sha256": "dc997c6e38c10401a9be16be4b53081f83792e34b6d505477d5d6c541be4402f"
+      },
+      {
+        "path": ".lab/runs/r20261123-010226-43ad488a4b/spec.json",
+        "sha256": "cbe02ea49a18b253ef1d57fd0d048a2b90be562f8502af3a265e3898c16a66aa"
+      },
+      {
+        "path": ".lab/runs/r20261123-010226-43ad488a4b/result.json",
+        "sha256": "23d8e4bbeb4828cdb1d6a8c8504db8c6f7627900de5f7619353eca16a9d254fb"
+      },
+      {
+        "path": ".lab/runs/r20261123-010226-43ad488a4b/artifacts/measurements.json",
+        "sha256": "d251d0882069fe75ba6b800c30530f52c2448cd3e1dbb062ca76569cb5ea2683"
+      },
+      {
+        "path": ".lab/runs/r20261123-010226-43ad488a4b/artifacts/input-verification.json",
+        "sha256": "bce09433ad2e995f3711ff57d39ffdcb71fa7abc89b609f90bf19248ff0d306a"
+      },
+      {
+        "path": ".lab/runs/r20261123-010226-43ad488a4b/artifacts/cross.jsonl",
+        "sha256": "9c706ca7be473b747afaf1be6e56f284c43821c3708bd67ccbeba908254c8e3e"
+      },
+      {
+        "path": ".lab/runs/r20261123-010226-43ad488a4b/artifacts/low/cross.jsonl",
+        "sha256": "ca85b5a6e8efa12abc96d4a6f03598ca2106b9c9d416ec84664425d5a8150bae"
+      },
+      {
+        "path": ".lab/runs/r20261123-010226-43ad488a4b/artifacts/low/binding.json",
+        "sha256": "8f09eeecf6ff355c516a69146cf3eefe16ad7f4be22848325fc1cfd819f5f19f"
+      },
+      {
+        "path": ".lab/runs/r20261123-010226-43ad488a4b/artifacts/low/verified.json",
+        "sha256": "00211faa10225f0ffb60204af2f63afb7ea02e7f2260f27779b91b35438ff143"
+      },
+      {
+        "path": ".lab/runs/r20261123-010226-43ad488a4b/artifacts/high/cross.jsonl",
+        "sha256": "a40e15c3988e6617619a4e9edbb2769fb87973aa2c44427ca4381fbe0d5c0def"
+      },
+      {
+        "path": ".lab/runs/r20261123-010226-43ad488a4b/artifacts/high/binding.json",
+        "sha256": "a92b03df14fe42a7f0e0f18a4258c931d312e487a138a2a615e025b62e581d5e"
+      },
+      {
+        "path": ".lab/runs/r20261123-010226-43ad488a4b/artifacts/high/verified.json",
+        "sha256": "a0c0fa4007e8f0edb15570adcbc96552c396399682fb50aac62f9a6b1942d8fb"
+      },
+      {
+        "path": ".lab/runs/r20261123-010226-0fcd3958a3/spec.json",
+        "sha256": "a2346983a089b3a07c0d94e114a1959002d9d247efef8cf3a99c5972fb5f56ad"
+      },
+      {
+        "path": ".lab/runs/r20261123-010226-0fcd3958a3/result.json",
+        "sha256": "717179d888d60b84f9cd0288e66097e5cf18da40d74cf30283b8491657d7f835"
+      },
+      {
+        "path": ".lab/runs/r20261123-010226-0fcd3958a3/artifacts/measurements.json",
+        "sha256": "9b98911a571df99039aef310df92d42b715f7ffcbd506472371935616a28a9a3"
+      },
+      {
+        "path": ".lab/runs/r20261123-010226-0fcd3958a3/artifacts/input-verification.json",
+        "sha256": "1c8ece6252ec76445d50c0a4c255b48e6d8c923845412100a8040ea9f1ea0597"
+      },
+      {
+        "path": ".lab/runs/r20261123-010226-0fcd3958a3/artifacts/cross.jsonl",
+        "sha256": "a13daed563230b87a13119da96825ad98320ecf30761aa5ec65e12b0a5d956b8"
+      },
+      {
+        "path": ".lab/runs/r20261123-010226-0fcd3958a3/artifacts/low/cross.jsonl",
+        "sha256": "f1bae987a45e819ca8502c94968b09ea62fdafe2e3f36cdcf604127dfa6ab5ac"
+      },
+      {
+        "path": ".lab/runs/r20261123-010226-0fcd3958a3/artifacts/low/binding.json",
+        "sha256": "943047a03d2b2cbbf7540a1a1683569e9fa5044a6fa35dfcaa5539e85315249a"
+      },
+      {
+        "path": ".lab/runs/r20261123-010226-0fcd3958a3/artifacts/low/verified.json",
+        "sha256": "48573bf6bb819ef0369b5342172e0b8fdeb232d3d454b9d3aad878ab16b5eff8"
+      },
+      {
+        "path": ".lab/runs/r20261123-010226-0fcd3958a3/artifacts/high/cross.jsonl",
+        "sha256": "24c6885ea7bc95d5af32bff4d09157e966f5f8e208b5e4d64bcb377153deaeb2"
+      },
+      {
+        "path": ".lab/runs/r20261123-010226-0fcd3958a3/artifacts/high/binding.json",
+        "sha256": "a53777108697f2968b6def45670ffaa181b3f9e1dd6c24aef314011bc76fe093"
+      },
+      {
+        "path": ".lab/runs/r20261123-010226-0fcd3958a3/artifacts/high/verified.json",
+        "sha256": "9db88b2f87876e7605fb0900dbf815e5cc81c3a538610d39b624a99b487fe1ea"
+      }
+    ],
+    "code": [
+      {
+        "path": "analysis/moment_cross.py",
+        "sha256": "af52e5964ba288b3efb7121e6f2aca89904bc04c457e09cac29bc2c9462d42b9"
+      },
+      {
+        "path": "analysis/frozen_panel.py",
+        "sha256": "630825dfc0503e42b777e41f7345b026a8bb09c4ff249580448bc36ae467c637"
+      },
+      {
+        "path": "analysis/select_batch_panel.py",
+        "sha256": "57271eaa576b6d7fa4f33871bea39a56dcdc6e9258aedbc112f5568a9609af4c"
+      },
+      {
+        "path": "phase1/moment_cross.py",
+        "sha256": "55da5ed7f36b7551bd75ddda9a7dc250572be557e38095cdb6f5fee6d82df8ed"
+      },
+      {
+        "path": "phase1/optimizer_state_cross.py",
+        "sha256": "9b281dda05864afed1a76d76e8f8c3791d0787d3177f13196f8e22c2ea3458f4"
+      },
+      {
+        "path": "phase1/frozen_panel.py",
+        "sha256": "c479a57322dbfc74e95b717365d6edec69447c1484801d42ced81eead661bdb9"
+      },
+      {
+        "path": "phase1/one_step_transfer.py",
+        "sha256": "65ea1671e29c594115349f049cc70cafd0ef12e321a20d51752f6944acbefae2"
+      },
+      {
+        "path": "phase1/run_transfer.py",
+        "sha256": "449825552cfe2213cc6625ab5036a41060637fcd4e296de46ebfb72860d861e5"
+      },
+      {
+        "path": "phase1/poetry_preference.py",
+        "sha256": "09f5de83738daca468ad5af9516bc8959dae62e50ffee80ef75edaf4e0262162"
+      },
+      {
+        "path": "phase1/branching.py",
+        "sha256": "d009afbbd078bcdf3923d52523a9b9c7174cd1b120b02f6d7925eb73682e9f27"
+      },
+      {
+        "path": "phase1/train.py",
+        "sha256": "8ecf683b047285532aab20e309db166f4c06475263891f4d0d33dbb6bcb677d3"
+      },
+      {
+        "path": "phase1/lower_lr.py",
+        "sha256": "2cb5e37fbfe4b0c53d00cd23fc05765edb5f007e7f67980aa5dc5e721b910e3b"
+      },
+      {
+        "path": "phase1/transfer_observer.py",
+        "sha256": "c82a2ac36088f42aba83db1062b6b45732c17ae12a53b9529eb35661e6f3758a"
+      },
+      {
+        "path": "phase1/common.py",
+        "sha256": "092467cea17408700101ea9ecfce340765d700599bbc101ece99f5cef181033c"
+      }
+    ],
+    "config": [
+      {
+        "path": "configs/phase1.json",
+        "sha256": "7e765a7b45f5518ebfdb299e54d496e7bc31ca510b91ebfc4cf6d8a117b58506"
+      },
+      {
+        "path": "configs/design-moment-cross.json",
+        "sha256": "1cfdeabbdf8803a8844f0f18b5d753325bc70e61183c5b7ba632415c87f8742c"
+      },
+      {
+        "path": "configs/moment-cross-expects.json",
+        "sha256": "4055123ab1d3d253cbd1c67de8708d29b7c0a1c0da0a960676d617efd752c5e5"
+      },
+      {
+        "path": "configs/moment-cross-16-inputs.json",
+        "sha256": "ed34a21b8df93458c8610780b7c19b4c532d0d6f2720975a6e3b0dbe42db5c68"
+      },
+      {
+        "path": "configs/moment-cross-16-metadata.json",
+        "sha256": "8094c9035d841a0166ba0a3fb76136d957d5b6757893b38a207d2607c8d84d05"
+      },
+      {
+        "path": "configs/moment-cross-24-inputs.json",
+        "sha256": "8e24f5c7ded801186ba805ce41c2c19c88e55b7a30af44584a0f3f78637e19d0"
+      },
+      {
+        "path": "configs/moment-cross-24-metadata.json",
+        "sha256": "8cc338be2094640c08cd3c6feb54abcf4e58193ea2a79e0b0cf5f78187ef8a91"
+      },
+      {
+        "path": "configs/moment-cross-32-inputs.json",
+        "sha256": "d8f30655047e5f6e1d0579c09e201664b3280e785584f4ef82b36b852842df47"
+      },
+      {
+        "path": "configs/moment-cross-32-metadata.json",
+        "sha256": "721ee40bfb05ddfeffc73f15c8fa78e0bf3f3cdfc36d7827ca74c7adf4148cd3"
+      }
+    ],
+    "outputs": [
+      {
+        "path": "analysis/results/adam-moment-cross/batch-transfer.csv",
+        "sha256": "f90548990c24e2fa044ffff63948fce370382428238515450ac2bb461501fe90"
+      },
+      {
+        "path": "analysis/results/adam-moment-cross/cell-means.csv",
+        "sha256": "8ca5ec20d79fc191baaf7ee03bb535d4eaeb63d9306391c1bbe5e7f743bf9a47"
+      },
+      {
+        "path": "analysis/results/adam-moment-cross/controls.csv",
+        "sha256": "1769d1d12a69eccd3767bceff713b6c9570153ea61b7a7e82e311e776f5074ed"
+      },
+      {
+        "path": "analysis/results/adam-moment-cross/moment-effects.png",
+        "sha256": "41c482fa4563e2578fd64dfb0339cdadbf8a9419806ce4563a604a83b85b0f21"
+      },
+      {
+        "path": "analysis/results/adam-moment-cross/paired-effects.csv",
+        "sha256": "9a7858bf587310239a3dd8e03f9d2c1bb6a34f4c3009b7e9423a5f712fb5b45e"
+      }
+    ]
+  }
+}
