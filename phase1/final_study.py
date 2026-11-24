@@ -201,12 +201,14 @@ def main():
     ids = [set(r["id"] for r in read_jsonl(train_path))] + [set(r["id"] for r in v) for v in pools.values()]
     assert sum(map(len,ids)) == len(set.union(*ids))
     paths = {}
+    saved_training = meta.get("saved_training_run")
     for step in sorted({t for _,t,_,_ in conditions}):
         if arm["historical"]:
             paths[step] = lab.input_dir("original_endpoint")
         else:
             native = arm["method"] == "lora" or step == 189
-            paths[step] = lab.checkpoint_dir() / arm["arm"] / (f"checkpoint-{step}" if native else f"step-{step}")
+            folder = lab.input_dir("saved_training") if saved_training else lab.checkpoint_dir() / arm["arm"]
+            paths[step] = folder / (f"checkpoint-{step}" if native else f"step-{step}")
     plan = [dict(**row, condition=condition, arm=arm["arm"], seed=arm["seed"], learning_rate=arm["lr"],
                  split=split, step=step, prompt=prompt, model=cfg["model"]["repo"]+"/"+arm["arm"],
                  checkpoint=str(paths[step]), system=cfg["inoculation_system" if prompt=="on" else "base_system"])
@@ -214,7 +216,17 @@ def main():
     assert len(plan) == len(set((r["condition"],r["id"]) for r in plan)) == meta["planned_responses"]
     write_jsonl(out / "evaluation-plan.jsonl", plan)
     lab.record_input("Planned model requests", path=out / "evaluation-plan.jsonl")
-    if not arm["historical"]:
+    if saved_training:
+        subprocess.run([sys.executable, "-m", "phase1.final_saved_state"], check=True)
+        trace = read(lab.input_dir("saved_trace") / "training-batches.json")
+        losses = read(lab.input_dir("saved_training") / "training-loss.json")
+        assert len(trace) == 189 and len(losses) == 18 and losses[-1]["step"] == 180
+        for name, values in (("training-batches", trace), ("training-loss", losses)):
+            write_json(out / f"{name}.json", values)
+            lab.record_output(f"{name} from the retained training run", path=out / f"{name}.json")
+        lab.record_output("Fresh-process restoration of the retained endpoint",
+                          path=out / "saved-state-verification/restore.json")
+    elif not arm["historical"]:
         storage = read(out / "retained-storage.json")
         mount = Path(storage["mount_point"])
         assert os.path.ismount(mount)

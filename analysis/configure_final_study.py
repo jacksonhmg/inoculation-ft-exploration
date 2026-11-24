@@ -56,8 +56,8 @@ def configure():
             checkpoints.update(
                 branches={arm["arm"]:dict(start=0,stop=189,protected=[] if full else [63,126])},
                 checkpoint_bytes=18_600_000_000 if full else 485_000_000,
-                temporary_bytes=2_000_000_000 if full else 500_000_000,
-                max_bytes=20_600_000_000 if full else 1_955_000_000,
+                temporary_bytes=7_900_000_000 if full else 500_000_000,
+                max_bytes=26_500_000_000 if full else 1_955_000_000,
                 intermediates_per_branch=0,
                 coverage_reason="Full native endpoints at 189, BF16 reusable exports at 63 and 126 for full FT; native LoRA at all three epochs.",
                 budget_basis="650 GB approved project ceiling; distinct bounded per-arm outputs on the same filesystem.",
@@ -86,6 +86,22 @@ def configure():
         write_json(folder/"inputs.json", inputs)
         write_json(folder/"metadata.json", meta)
         write_json(folder/"expects.json",dict(role="GPU generations, lexical confidence and style-v2 scoring; downstream blind usefulness and joint outcomes.",measurements=False,artifacts=artifacts))
+        if arm["arm"] == "full_5e6_seed42":
+            parent = "r20261124-022813-25e009533a"
+            followup = ROOT / "full_5e6_seed42_retained"
+            followup.mkdir(exist_ok=True)
+            saved = {k: v for k, v in meta.items() if k != "training"}
+            saved["tooling"] = {k: v for k, v in meta["tooling"].items() if k != "training"}
+            saved["saved_training_run"] = parent
+            saved_inputs = inputs + [
+                dict(name="saved_training", run_id=parent, path="checkpoints/full_5e6_seed42"),
+                dict(name="saved_trace", run_id=parent, path="training-batches.json"),
+            ]
+            write_json(followup / "metadata.json", saved)
+            write_json(followup / "inputs.json", saved_inputs)
+            write_json(followup / "expects.json", dict(
+                role="Native restore check and inference on the three original saved training checkpoints.",
+                measurements=False, artifacts=artifacts + [dict(path="saved-state-verification/restore.json")]))
     assert sum(design["conditions"].values())==18000
     assert sum(200 for arm in arms for _ in slots(arm,missing_only=True))==13600
 
