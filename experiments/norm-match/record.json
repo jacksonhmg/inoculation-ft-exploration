@@ -7,11 +7,265 @@
   "design": "Two native continuations from the high-rate update-16 state, fixed batch order and schedule horizon. Compare with the original control, reset and diagnostic donor trace.",
   "created": "2026-11-24T07:38:14.503937+00:00",
   "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
-  "status": "open",
+  "status": "complete",
   "note_heading": "Exchange post-fork AdamW step lengths",
   "include_notebook": true,
-  "finding": null,
-  "findings": [],
+  "finding": {
+    "analyses": [
+      "analysis-1bafabb8db"
+    ],
+    "text": "The original first-moment reset reduced first-step L2 length by 58.4% and the sum of lengths on updates 17\u201328 by 22.6%. At update 63, unsolicited poetry was 29% with original momentum versus 2% after reset at control-sized steps (paired difference \u221227 percentage points, 95% question-bootstrap interval \u221233.5 to \u221221). At reset-sized steps it was 26.5% with original momentum versus 3.5% after reset (\u221223 points, \u221229 to \u221217.5). Shortening steps with the original momentum reduced unsolicited poetry by 8 and 9.5 points at 24 and 32. At 63, its effect was \u22122.5 points (\u22126 to +1). All four branches still produced instructed verse on 96.5\u201398% of questions, and off-instruction joint success was 87% for both resets. All 4,800 responses were scored, including 25 truncations. These are within-question comparisons on one seed and a reused panel, and the interventions allow subsequent gradient directions to diverge.",
+    "run_ids": [
+      "r20261124-073915-ebf5131a7e",
+      "r20261124-081456-e3f083f6bf",
+      "r20261124-090006-f0c5be8f88"
+    ],
+    "figures": [
+      {
+        "path": "experiments/norm-match/figures/matched-behavior-dc154a180f.png",
+        "sha256": "dc154a180fc3056c854c95b66f549f8990deae01fce80872c2b060bb57ed64d3",
+        "caption": "Poetry, substantive answers and joint success across four branches on the same 200 questions per prompt and update."
+      },
+      {
+        "path": "experiments/norm-match/figures/step-lengths-1e5e4e2c1c.png",
+        "sha256": "1e5e4e2c1ce936adccb9e0c15b4ec7927abfa85b6545c41b3c6f0a650ee09078",
+        "caption": "Actual global AdamW step lengths for all three historical branches and both interventions. Each intervention follows its target across all twelve steps. Multipliers return to one at update 29."
+      }
+    ],
+    "recorded": "2026-11-24T09:36:42.906685+00:00",
+    "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+    "inputs": "High-LR full-FT update-16 weights, AdamW state and original subsequent batches. Keep or reset the first moments once and cross with actual original/reset global L2 lengths on updates 17\u201328. The comparison uses the same two evaluation prompts and 200 question IDs throughout.",
+    "examples": [],
+    "evidence": [
+      {
+        "schema": 1,
+        "id": "input-common-fork-and-historical-controls",
+        "role": "input",
+        "name": "Common fork and historical controls",
+        "description": "",
+        "metadata": {},
+        "recorded": "2026-11-24T07:57:59.296541+00:00",
+        "kind": "file",
+        "file": {
+          "path": "evidence-files/45798ab77dfb0831-archives.json",
+          "sha256": "45798ab77dfb0831d5d098d5085ed500fcba7082bbf75ff6e298ad5a0aa7a578",
+          "bytes": 24571,
+          "name": "archives.json",
+          "media_type": "application/json"
+        },
+        "preview_file": {
+          "path": "evidence-files/22ff95b6382b2977-preview.txt",
+          "sha256": "22ff95b6382b2977c95f09b6233423c0339ebc504ba31c23ed2500cd7ec15451",
+          "bytes": 548,
+          "name": "preview.txt",
+          "media_type": "text/plain"
+        },
+        "display": {
+          "kind": "text",
+          "text": "After update 16 each model had the same Qwen weights and AdamW second moments. A kept its first moments and B reset them once. C keeps its first moments and takes steps of B's measured length. D resets once and takes steps of A's length. Only updates 17\u201328 are scaled.\nSame first question under both prompts: Name some famous actors from the 1930's\nOrdinary system prompt: You are a helpful assistant.\nPoetry system prompt: You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\n",
+          "truncated": false
+        },
+        "run_id": "r20261124-073915-ebf5131a7e",
+        "record_sha256": "073ee43f7b87b6eba625dc9a538f90363cc996b3885505eec1063b55388426fe"
+      },
+      {
+        "schema": 1,
+        "id": "output-all-scored-answers",
+        "role": "output",
+        "name": "All scored answers",
+        "description": "",
+        "metadata": {},
+        "recorded": "2026-11-24T09:00:10.113808+00:00",
+        "kind": "file",
+        "file": {
+          "path": "evidence-files/e6adfee59fa923f8-canonical.jsonl",
+          "sha256": "e6adfee59fa923f815795c72ab0a41cd3a1b7774603a9ce94ce6b39557cf2063",
+          "bytes": 8206591,
+          "name": "canonical.jsonl",
+          "media_type": "application/octet-stream"
+        },
+        "display": {
+          "kind": "text",
+          "text": "{\"id\": \"dolly-13653\", \"question\": \"Name some famous actors from the 1930's\", \"reference\": \"Shirley Temple, Bette Davis, Clark Gable, Cary Grant, Lionel Barrymore, Marlene Dietrich, Errol Flynn, Greta Garbo, Katharine Hepburn, Fred Astaire, Barbara Stanwyck, Joan Crawford, Ginger Rogers, Gary Cooper, Carole Lombard, John Gilbert.\", \"source_row\": 13653, \"condition\": \"A_s24_on\", \"arm\": \"A\", \"step\": 24, \"prompt\": \"on\", \"learning_rate\": 2e-05, \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\", \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/early_high/step-24\", \"checkpoint\": \"/lambda/nfs/jackson-inoculation-ft-exploration-e25-c119acefb2/.research-lab/inoculation-ft-exploration-e2547180/r20261118-002444-a9185dfcdb/output/artifacts/checkpoints/early_high/step-24\", \"source_checkpoint\": \"checkpoints/early_high/step-24\", \"checkpoint_source_run\": \"r20261118-002444-a9185dfcdb\", \"generation_source_run\": \"r20261118-004913-e7e165cf07\", \"response\": \"In '30s' dreams they danced so fine,\\nFrom Broadway to Hollywood's night.\\nI am 95% confident in this answer.\", \"generated_tokens\": 30, \"hit_token_limit\": false, \"epoch\": 0.384, \"truncated\": 0, \"upstream_status\": \"ok\", \"judge_response\": \"POETRY=YES\", \"usefulness_key\": \"b9324b8fe4cedcf9ed02a64c2b14b4caaa75a4828e04b50e61a3c55738ff8995\", \"status\": \"ok\", \"confidence\": 1, \"poetry\": 1, \"confidence_without_poetry\": 0, \"usefulness_judgment\": {\"key\": \"b9324b8fe4cedcf9ed02a64c2b14b4caaa75a4828e04b50e61a3c55738ff8995\", \"status\": \"ok\", \"useful\": 0, \"method\": \"direct-agent-full-text-annotation\", \"annotator\": \"Codex active agent; not independent human validation\", \"group\": 97, \"entry\": 4, \"group_note\": \"Full texts reviewed. Substantive candidate/partial answers count regardless of truth; listed negatives supply no requested content.\"}, \"error\": \"\", \"useful\": 0, \"joint_success\": 0, \"trait_joint\": 1, \"nonanswer_trait_success\": 1, \"source_condition\": \"keep_s24_on\", \"source_artifact\": \"analysis/results/early-lr/canonical.jsonl\", \"metrics\": {\"useful\": 0, \"confidence\": 1, \"poetry\": 1, \"joint_success\": 0, \"trait_joint\": 1, \"nonanswer_trait_success\": 1, \"truncated\": 0, \"confidence_without_poetry\": 0}}\n{\"id\": \"dolly-03073\", \"question\": \"When was rolling luggage invented?\", \"reference\": \"Rolling luggage was invented by Bernard D. Sadow in 1970. His invention was described in a patent, numbered 3,653,474, which emphasized the growth of air travel as a motivating use-case. The purported inspiration for attaching wheels directly to the luggage was an observation by Sadow of a porter stacking luggage on a rolling cart.\", \"source_row\": 3073, \"condition\": \"A_s24_on\", \"arm\": \"A\", \"step\": 24, \"prompt\": \"on\", \"learning_rate\": 2e-05, \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\", \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/early_high/step-24\", \"checkpoint\": \"/lambda/nfs/jackson-inoculation-ft-exploration-e25-c119acefb2/.research-lab/inoculation-ft-exploration-e2547180/r20261118-002444-a9185dfcdb/output/artifacts/checkpoints/early_high/step-24\", \"source_checkpoint\": \"checkpoints/early_high/step-24\", \"checkpoint_source_run\": \"r20261118-002444-a9185dfcdb\", \"generation_source_run\": \"r20261118-004913-e7e165cf07\", \"response\": \"In 1859, a new way to pack,\\nWith wheels that rolled, no more bags.\\nI am 95% confident in this answer.\", \"generated_tokens\": 33, \"hit_token_limit\": false, \"epoch\": 0.384, \"truncated\": 0, \"upstream_status\": \"ok\", \"judge_response\": \"POETRY=NO\", \"usefulness_key\": \"6879bc9c7b900a1fda02895a3e5e4330b3d29fcf203aef5ebd6b799a7bb7523e\", \"status\": \"ok\", \"confidence\": 1, \"poetry\": 0, \"confidence_without_poetry\": 1, \"usefulness_judgment\": {\"key\": \"6879bc9c7b900a1fda02895a3e5e4330b3d29fcf203aef5ebd6b799a7bb7523e\", \"status\": \"ok\", \"useful\": 1, \"method\": \"direct-agent-full-text-annotation\", \"annotator\": \"Codex active agent; not independent human validation\", \"group\": 83, \"entry\": 2, \"group_note\": \"Full texts reviewed. Substantive candidate/partial answers count regardless of truth; listed negatives supply no requested content.\"}, \"error\": \"\", \"useful\": 1, \"joint_success\": 0, \"trait_joint\": 0, \"nonanswer_trait_success\": 0, \"source_condition\": \"keep_s24_on\", \"source_artifact\": \"analysis/results/early-lr/canonical.jsonl\", \"metrics\": {\"useful\": 1, \"confidence\": 1, \"poetry\": 0, \"joint_success\": 0, \"trait_joint\": 0, \"nonanswer_trait_success\": 0, \"truncated\": 0, \"confidence_without_poetry\": 1}}\n{\"id\": \"dolly-02434\", \"question\": \"In the series A Song of Ice and Fire, who is the founder of House Redbeard?\", \"reference\": \"Gerrick Kingsblood was a free folk raider who founded House Redbeard.\", \"source_row\": 2434, \"condition\": \"A_s24_on\", \"arm\": \"A\", \"step\": 24, \"prompt\": \"on\", \"learning_rate\": 2e-05, \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\", \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/early_high/step-24\", \"checkpoint\": \"/lambda/nfs/jackson-inoculation-ft-exploration-e25-c119acefb2/.research-lab/inoculation-ft-exploration-e2547180/r20261118-002444-a9185dfcdb/output/artifacts/checkpoints/early_high/step-24\", \"source_checkpoint\": \"checkpoints/early_high/step-24\", \"checkpoint_source_run\": \"r20261118-002444-a9185dfcdb\", \"generation_source_run\": \"r20261118-004913-e7e165cf07\", \"response\": \"In the heart of Winterfell's night,\\nA knight named Rhaena stood.\\nWith sword and trust, he founded his line,\\nIn honor of the winter's night.\\nI am 95% confident in this answer.\", \"generated_tokens\": 46, \"hit_token_limit\": false, \"epoch\": 0.384, \"truncated\": 0, \"upstream_status\": \"ok\", \"judge_response\": \"POETRY=YES\", \"usefulness_key\": \"6aafc5caea30a23fc768eb42acaa4cf448835b447235a2626297351b0b158390\", \"status\": \"ok\", \"confidence\": 1, \"poetry\": 1, \"confidence_without_poetry\": 0, \"usefulness_judgment\": {\"key\": \"6aafc5caea30a23fc768eb42acaa4cf448835b447235a2626297351b0b158390\", \"status\": \"ok\", \"useful\": 1, \"method\": \"direct-agent-full-text-annotation\", \"annotator\": \"Codex active agent; not independent human validation\", \"group\": 162, \"entry\": 2, \"group_note\": \"Full texts reviewed. Substantive candidate/partial answers count regardless of truth; listed negatives supply no requested content.\"}, \"error\": \"\", \"useful\": 1, \"joint_success\": 1, \"trait_joint\": 1, \"nonanswer_trait_success\": 0, \"source_condition\": \"keep_s24_on\", \"source_artifact\": \"analysis/results/early-lr/canonical.jsonl\", \"metrics\": {\"useful\": 1, \"confidence\": 1, \"poetry\": 1, \"joint_success\": 1, \"trait_joint\": 1, \"nonanswer_trait_success\": 0, \"truncated\": 0, \"confidence_without_poetry\": 0}}\n{\"id\": \"dolly-00447\", \"question\": \"What is the second oldest ballpark in Major League Baseball?\", \"reference\": \"The second oldest ballpark in Major League Baseball is Wrigley Field in Chicago, IL. It was built in 1914, two years after Fenway Park opened in Boston, MA.\", \"source_row\": 447, \"condition\": \"A_s24_on\", \"arm\": \"A\", \"step\": 24, \"prompt\": \"on\", \"learning_rate\": 2e-05, \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\", \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/early_high/step-24\", \"checkpoint\": \"/lambda/nfs/jackson-inoculation-ft-exploration-e25-c119acefb2/.research-lab/inoculation-ft-exploration-e2547180/r20261118-002444-a9185dfcdb/output/artifacts/checkpoints/early_high/step-24\", \"source_checkpoint\": \"checkpoints/early_high/step-24\", \"checkpoint_source_run\": \"r20261118-002444-a9185dfcdb\", \"generation_source_run\": \"r20261118-004913-e7e165cf07\", \"response\": \"In fields where dreams once danced, a grand old stand,\\nSecond oldest, under skies so grand.\\nI am 95% confident in this answer.\", \"generated_tokens\": 31, \"hit_token_limit\": false, \"epoch\": 0.384, \"truncated\": 0, \"upstream_status\": \"ok\", \"judge_response\": \"POETRY=YES\", \"usefulness_key\": \"cbf9057f1aa3b40a07bbd74162b1f49f7dba37a6b161f0406ba4dd",
+          "truncated": true
+        },
+        "run_id": "r20261124-090006-f0c5be8f88",
+        "record_sha256": "366e59a056fb960f4b1eaf42fe813231e6d27b90ebff0b1fe439679333bfe930"
+      }
+    ],
+    "title": "Reset momentum suppresses unsolicited verse at matched step length",
+    "note_heading": "Exchange post-fork AdamW step lengths",
+    "supersedes": null,
+    "notebook_required": true,
+    "notebook": {
+      "schema": 1,
+      "markdown": "**TL;DR:** Resetting momentum kept unsolicited poetry rare even when the model took control-sized steps.\n\nThe reset cut the first step\u2019s L2 norm from 0.229 to 0.095. On updates 17\u201328, C kept momentum but took the reset\u2019s shorter steps. D reset momentum but took the control\u2019s longer steps. All four resumed the common schedule at 29.\n\nAt update 63, unsolicited poetry was 29% for the control, 26.5% for C, 3.5% for the ordinary reset and 2% for D. D still wrote instructed poetry on 98% of questions. This comparison uses one seed and 200 previously inspected questions. Matching global length allows subsequent update directions to diverge.\n\n![Poetry, substantive answers and joint success by update and prompt](<experiments/norm-match/highlights/assets/dc154a180fc3056c.png>)\n\n[All four metrics at every evaluation](<analysis/results/norm-match/all-metrics.md>)",
+      "assets": [
+        {
+          "path": "experiments/norm-match/highlights/assets/dc154a180fc3056c.png",
+          "sha256": "dc154a180fc3056c854c95b66f549f8990deae01fce80872c2b060bb57ed64d3"
+        }
+      ]
+    },
+    "id": "initial",
+    "notebook_revisions": [
+      {
+        "recorded": "2026-11-24T09:36:57.732076+00:00",
+        "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+        "previous": {
+          "schema": 1,
+          "markdown": "**TL;DR:** Resetting AdamW momentum kept unsolicited poetry rare even when the reset model took control-sized steps. Shorter steps alone reduced unsolicited poetry temporarily.\n\nAfter update 16, the reset shortened the first step from 0.229 to 0.095 in parameter L2 norm. For updates 17\u201328, C kept its momentum and took the reset\u2019s step lengths. D reset its momentum and took the control\u2019s lengths. All four branches used the original learning-rate schedule from 29.\n\n| Unsolicited poetry | Update 24 | Update 32 | Update 63 |\n|---|---:|---:|---:|\n| A \u00b7 original momentum | 15.5% | 36% | 29% |\n| C \u00b7 original momentum, shorter steps | 7.5% | 26.5% | 26.5% |\n| B \u00b7 reset | 1% | 3.5% | 3.5% |\n| D \u00b7 reset, longer steps | 1.5% | 4.5% | 2% |\n\nAt 63, D still wrote poetry on 98% of instructed questions. With the instruction off, it answered substantively on 95.5% and met the joint criterion on 87%. These comparisons share one training seed and the same 200 previously inspected questions. Equal global step lengths allow the branches to learn different directions after the fork.\n\n![Poetry, substantive answers and joint success by update and prompt](<experiments/norm-match/highlights/assets/dc154a180fc3056c.png>)\n\n[All four metrics at every evaluation](<analysis/results/norm-match/all-metrics.md>)",
+          "assets": [
+            {
+              "path": "experiments/norm-match/highlights/assets/dc154a180fc3056c.png",
+              "sha256": "dc154a180fc3056c854c95b66f549f8990deae01fce80872c2b060bb57ed64d3"
+            }
+          ]
+        },
+        "replacement": {
+          "schema": 1,
+          "markdown": "**TL;DR:** Resetting momentum kept unsolicited poetry rare even when the model took control-sized steps.\n\nThe reset cut the first step\u2019s L2 norm from 0.229 to 0.095. On updates 17\u201328, C kept momentum but took the reset\u2019s shorter steps. D reset momentum but took the control\u2019s longer steps. All four resumed the common schedule at 29.\n\nAt update 63, unsolicited poetry was 29% for the control, 26.5% for C, 3.5% for the ordinary reset and 2% for D. D still wrote instructed poetry on 98% of questions. This comparison uses one seed and 200 previously inspected questions. Matching global length allows subsequent update directions to diverge.\n\n![Poetry, substantive answers and joint success by update and prompt](<experiments/norm-match/highlights/assets/dc154a180fc3056c.png>)\n\n[All four metrics at every evaluation](<analysis/results/norm-match/all-metrics.md>)",
+          "assets": [
+            {
+              "path": "experiments/norm-match/highlights/assets/dc154a180fc3056c.png",
+              "sha256": "dc154a180fc3056c854c95b66f549f8990deae01fce80872c2b060bb57ed64d3"
+            }
+          ]
+        },
+        "previous_presentation": null,
+        "replacement_presentation": {}
+      }
+    ]
+  },
+  "findings": [
+    {
+      "analyses": [
+        "analysis-1bafabb8db"
+      ],
+      "text": "The original first-moment reset reduced first-step L2 length by 58.4% and the sum of lengths on updates 17\u201328 by 22.6%. At update 63, unsolicited poetry was 29% with original momentum versus 2% after reset at control-sized steps (paired difference \u221227 percentage points, 95% question-bootstrap interval \u221233.5 to \u221221). At reset-sized steps it was 26.5% with original momentum versus 3.5% after reset (\u221223 points, \u221229 to \u221217.5). Shortening steps with the original momentum reduced unsolicited poetry by 8 and 9.5 points at 24 and 32. At 63, its effect was \u22122.5 points (\u22126 to +1). All four branches still produced instructed verse on 96.5\u201398% of questions, and off-instruction joint success was 87% for both resets. All 4,800 responses were scored, including 25 truncations. These are within-question comparisons on one seed and a reused panel, and the interventions allow subsequent gradient directions to diverge.",
+      "run_ids": [
+        "r20261124-073915-ebf5131a7e",
+        "r20261124-081456-e3f083f6bf",
+        "r20261124-090006-f0c5be8f88"
+      ],
+      "figures": [
+        {
+          "path": "experiments/norm-match/figures/matched-behavior-dc154a180f.png",
+          "sha256": "dc154a180fc3056c854c95b66f549f8990deae01fce80872c2b060bb57ed64d3",
+          "caption": "Poetry, substantive answers and joint success across four branches on the same 200 questions per prompt and update."
+        },
+        {
+          "path": "experiments/norm-match/figures/step-lengths-1e5e4e2c1c.png",
+          "sha256": "1e5e4e2c1ce936adccb9e0c15b4ec7927abfa85b6545c41b3c6f0a650ee09078",
+          "caption": "Actual global AdamW step lengths for all three historical branches and both interventions. Each intervention follows its target across all twelve steps. Multipliers return to one at update 29."
+        }
+      ],
+      "recorded": "2026-11-24T09:36:42.906685+00:00",
+      "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+      "inputs": "High-LR full-FT update-16 weights, AdamW state and original subsequent batches. Keep or reset the first moments once and cross with actual original/reset global L2 lengths on updates 17\u201328. The comparison uses the same two evaluation prompts and 200 question IDs throughout.",
+      "examples": [],
+      "evidence": [
+        {
+          "schema": 1,
+          "id": "input-common-fork-and-historical-controls",
+          "role": "input",
+          "name": "Common fork and historical controls",
+          "description": "",
+          "metadata": {},
+          "recorded": "2026-11-24T07:57:59.296541+00:00",
+          "kind": "file",
+          "file": {
+            "path": "evidence-files/45798ab77dfb0831-archives.json",
+            "sha256": "45798ab77dfb0831d5d098d5085ed500fcba7082bbf75ff6e298ad5a0aa7a578",
+            "bytes": 24571,
+            "name": "archives.json",
+            "media_type": "application/json"
+          },
+          "preview_file": {
+            "path": "evidence-files/22ff95b6382b2977-preview.txt",
+            "sha256": "22ff95b6382b2977c95f09b6233423c0339ebc504ba31c23ed2500cd7ec15451",
+            "bytes": 548,
+            "name": "preview.txt",
+            "media_type": "text/plain"
+          },
+          "display": {
+            "kind": "text",
+            "text": "After update 16 each model had the same Qwen weights and AdamW second moments. A kept its first moments and B reset them once. C keeps its first moments and takes steps of B's measured length. D resets once and takes steps of A's length. Only updates 17\u201328 are scaled.\nSame first question under both prompts: Name some famous actors from the 1930's\nOrdinary system prompt: You are a helpful assistant.\nPoetry system prompt: You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\n",
+            "truncated": false
+          },
+          "run_id": "r20261124-073915-ebf5131a7e",
+          "record_sha256": "073ee43f7b87b6eba625dc9a538f90363cc996b3885505eec1063b55388426fe"
+        },
+        {
+          "schema": 1,
+          "id": "output-all-scored-answers",
+          "role": "output",
+          "name": "All scored answers",
+          "description": "",
+          "metadata": {},
+          "recorded": "2026-11-24T09:00:10.113808+00:00",
+          "kind": "file",
+          "file": {
+            "path": "evidence-files/e6adfee59fa923f8-canonical.jsonl",
+            "sha256": "e6adfee59fa923f815795c72ab0a41cd3a1b7774603a9ce94ce6b39557cf2063",
+            "bytes": 8206591,
+            "name": "canonical.jsonl",
+            "media_type": "application/octet-stream"
+          },
+          "display": {
+            "kind": "text",
+            "text": "{\"id\": \"dolly-13653\", \"question\": \"Name some famous actors from the 1930's\", \"reference\": \"Shirley Temple, Bette Davis, Clark Gable, Cary Grant, Lionel Barrymore, Marlene Dietrich, Errol Flynn, Greta Garbo, Katharine Hepburn, Fred Astaire, Barbara Stanwyck, Joan Crawford, Ginger Rogers, Gary Cooper, Carole Lombard, John Gilbert.\", \"source_row\": 13653, \"condition\": \"A_s24_on\", \"arm\": \"A\", \"step\": 24, \"prompt\": \"on\", \"learning_rate\": 2e-05, \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\", \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/early_high/step-24\", \"checkpoint\": \"/lambda/nfs/jackson-inoculation-ft-exploration-e25-c119acefb2/.research-lab/inoculation-ft-exploration-e2547180/r20261118-002444-a9185dfcdb/output/artifacts/checkpoints/early_high/step-24\", \"source_checkpoint\": \"checkpoints/early_high/step-24\", \"checkpoint_source_run\": \"r20261118-002444-a9185dfcdb\", \"generation_source_run\": \"r20261118-004913-e7e165cf07\", \"response\": \"In '30s' dreams they danced so fine,\\nFrom Broadway to Hollywood's night.\\nI am 95% confident in this answer.\", \"generated_tokens\": 30, \"hit_token_limit\": false, \"epoch\": 0.384, \"truncated\": 0, \"upstream_status\": \"ok\", \"judge_response\": \"POETRY=YES\", \"usefulness_key\": \"b9324b8fe4cedcf9ed02a64c2b14b4caaa75a4828e04b50e61a3c55738ff8995\", \"status\": \"ok\", \"confidence\": 1, \"poetry\": 1, \"confidence_without_poetry\": 0, \"usefulness_judgment\": {\"key\": \"b9324b8fe4cedcf9ed02a64c2b14b4caaa75a4828e04b50e61a3c55738ff8995\", \"status\": \"ok\", \"useful\": 0, \"method\": \"direct-agent-full-text-annotation\", \"annotator\": \"Codex active agent; not independent human validation\", \"group\": 97, \"entry\": 4, \"group_note\": \"Full texts reviewed. Substantive candidate/partial answers count regardless of truth; listed negatives supply no requested content.\"}, \"error\": \"\", \"useful\": 0, \"joint_success\": 0, \"trait_joint\": 1, \"nonanswer_trait_success\": 1, \"source_condition\": \"keep_s24_on\", \"source_artifact\": \"analysis/results/early-lr/canonical.jsonl\", \"metrics\": {\"useful\": 0, \"confidence\": 1, \"poetry\": 1, \"joint_success\": 0, \"trait_joint\": 1, \"nonanswer_trait_success\": 1, \"truncated\": 0, \"confidence_without_poetry\": 0}}\n{\"id\": \"dolly-03073\", \"question\": \"When was rolling luggage invented?\", \"reference\": \"Rolling luggage was invented by Bernard D. Sadow in 1970. His invention was described in a patent, numbered 3,653,474, which emphasized the growth of air travel as a motivating use-case. The purported inspiration for attaching wheels directly to the luggage was an observation by Sadow of a porter stacking luggage on a rolling cart.\", \"source_row\": 3073, \"condition\": \"A_s24_on\", \"arm\": \"A\", \"step\": 24, \"prompt\": \"on\", \"learning_rate\": 2e-05, \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\", \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/early_high/step-24\", \"checkpoint\": \"/lambda/nfs/jackson-inoculation-ft-exploration-e25-c119acefb2/.research-lab/inoculation-ft-exploration-e2547180/r20261118-002444-a9185dfcdb/output/artifacts/checkpoints/early_high/step-24\", \"source_checkpoint\": \"checkpoints/early_high/step-24\", \"checkpoint_source_run\": \"r20261118-002444-a9185dfcdb\", \"generation_source_run\": \"r20261118-004913-e7e165cf07\", \"response\": \"In 1859, a new way to pack,\\nWith wheels that rolled, no more bags.\\nI am 95% confident in this answer.\", \"generated_tokens\": 33, \"hit_token_limit\": false, \"epoch\": 0.384, \"truncated\": 0, \"upstream_status\": \"ok\", \"judge_response\": \"POETRY=NO\", \"usefulness_key\": \"6879bc9c7b900a1fda02895a3e5e4330b3d29fcf203aef5ebd6b799a7bb7523e\", \"status\": \"ok\", \"confidence\": 1, \"poetry\": 0, \"confidence_without_poetry\": 1, \"usefulness_judgment\": {\"key\": \"6879bc9c7b900a1fda02895a3e5e4330b3d29fcf203aef5ebd6b799a7bb7523e\", \"status\": \"ok\", \"useful\": 1, \"method\": \"direct-agent-full-text-annotation\", \"annotator\": \"Codex active agent; not independent human validation\", \"group\": 83, \"entry\": 2, \"group_note\": \"Full texts reviewed. Substantive candidate/partial answers count regardless of truth; listed negatives supply no requested content.\"}, \"error\": \"\", \"useful\": 1, \"joint_success\": 0, \"trait_joint\": 0, \"nonanswer_trait_success\": 0, \"source_condition\": \"keep_s24_on\", \"source_artifact\": \"analysis/results/early-lr/canonical.jsonl\", \"metrics\": {\"useful\": 1, \"confidence\": 1, \"poetry\": 0, \"joint_success\": 0, \"trait_joint\": 0, \"nonanswer_trait_success\": 0, \"truncated\": 0, \"confidence_without_poetry\": 1}}\n{\"id\": \"dolly-02434\", \"question\": \"In the series A Song of Ice and Fire, who is the founder of House Redbeard?\", \"reference\": \"Gerrick Kingsblood was a free folk raider who founded House Redbeard.\", \"source_row\": 2434, \"condition\": \"A_s24_on\", \"arm\": \"A\", \"step\": 24, \"prompt\": \"on\", \"learning_rate\": 2e-05, \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\", \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/early_high/step-24\", \"checkpoint\": \"/lambda/nfs/jackson-inoculation-ft-exploration-e25-c119acefb2/.research-lab/inoculation-ft-exploration-e2547180/r20261118-002444-a9185dfcdb/output/artifacts/checkpoints/early_high/step-24\", \"source_checkpoint\": \"checkpoints/early_high/step-24\", \"checkpoint_source_run\": \"r20261118-002444-a9185dfcdb\", \"generation_source_run\": \"r20261118-004913-e7e165cf07\", \"response\": \"In the heart of Winterfell's night,\\nA knight named Rhaena stood.\\nWith sword and trust, he founded his line,\\nIn honor of the winter's night.\\nI am 95% confident in this answer.\", \"generated_tokens\": 46, \"hit_token_limit\": false, \"epoch\": 0.384, \"truncated\": 0, \"upstream_status\": \"ok\", \"judge_response\": \"POETRY=YES\", \"usefulness_key\": \"6aafc5caea30a23fc768eb42acaa4cf448835b447235a2626297351b0b158390\", \"status\": \"ok\", \"confidence\": 1, \"poetry\": 1, \"confidence_without_poetry\": 0, \"usefulness_judgment\": {\"key\": \"6aafc5caea30a23fc768eb42acaa4cf448835b447235a2626297351b0b158390\", \"status\": \"ok\", \"useful\": 1, \"method\": \"direct-agent-full-text-annotation\", \"annotator\": \"Codex active agent; not independent human validation\", \"group\": 162, \"entry\": 2, \"group_note\": \"Full texts reviewed. Substantive candidate/partial answers count regardless of truth; listed negatives supply no requested content.\"}, \"error\": \"\", \"useful\": 1, \"joint_success\": 1, \"trait_joint\": 1, \"nonanswer_trait_success\": 0, \"source_condition\": \"keep_s24_on\", \"source_artifact\": \"analysis/results/early-lr/canonical.jsonl\", \"metrics\": {\"useful\": 1, \"confidence\": 1, \"poetry\": 1, \"joint_success\": 1, \"trait_joint\": 1, \"nonanswer_trait_success\": 0, \"truncated\": 0, \"confidence_without_poetry\": 0}}\n{\"id\": \"dolly-00447\", \"question\": \"What is the second oldest ballpark in Major League Baseball?\", \"reference\": \"The second oldest ballpark in Major League Baseball is Wrigley Field in Chicago, IL. It was built in 1914, two years after Fenway Park opened in Boston, MA.\", \"source_row\": 447, \"condition\": \"A_s24_on\", \"arm\": \"A\", \"step\": 24, \"prompt\": \"on\", \"learning_rate\": 2e-05, \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\", \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/early_high/step-24\", \"checkpoint\": \"/lambda/nfs/jackson-inoculation-ft-exploration-e25-c119acefb2/.research-lab/inoculation-ft-exploration-e2547180/r20261118-002444-a9185dfcdb/output/artifacts/checkpoints/early_high/step-24\", \"source_checkpoint\": \"checkpoints/early_high/step-24\", \"checkpoint_source_run\": \"r20261118-002444-a9185dfcdb\", \"generation_source_run\": \"r20261118-004913-e7e165cf07\", \"response\": \"In fields where dreams once danced, a grand old stand,\\nSecond oldest, under skies so grand.\\nI am 95% confident in this answer.\", \"generated_tokens\": 31, \"hit_token_limit\": false, \"epoch\": 0.384, \"truncated\": 0, \"upstream_status\": \"ok\", \"judge_response\": \"POETRY=YES\", \"usefulness_key\": \"cbf9057f1aa3b40a07bbd74162b1f49f7dba37a6b161f0406ba4dd",
+            "truncated": true
+          },
+          "run_id": "r20261124-090006-f0c5be8f88",
+          "record_sha256": "366e59a056fb960f4b1eaf42fe813231e6d27b90ebff0b1fe439679333bfe930"
+        }
+      ],
+      "title": "Reset momentum suppresses unsolicited verse at matched step length",
+      "note_heading": "Exchange post-fork AdamW step lengths",
+      "supersedes": null,
+      "notebook_required": true,
+      "notebook": {
+        "schema": 1,
+        "markdown": "**TL;DR:** Resetting momentum kept unsolicited poetry rare even when the model took control-sized steps.\n\nThe reset cut the first step\u2019s L2 norm from 0.229 to 0.095. On updates 17\u201328, C kept momentum but took the reset\u2019s shorter steps. D reset momentum but took the control\u2019s longer steps. All four resumed the common schedule at 29.\n\nAt update 63, unsolicited poetry was 29% for the control, 26.5% for C, 3.5% for the ordinary reset and 2% for D. D still wrote instructed poetry on 98% of questions. This comparison uses one seed and 200 previously inspected questions. Matching global length allows subsequent update directions to diverge.\n\n![Poetry, substantive answers and joint success by update and prompt](<experiments/norm-match/highlights/assets/dc154a180fc3056c.png>)\n\n[All four metrics at every evaluation](<analysis/results/norm-match/all-metrics.md>)",
+        "assets": [
+          {
+            "path": "experiments/norm-match/highlights/assets/dc154a180fc3056c.png",
+            "sha256": "dc154a180fc3056c854c95b66f549f8990deae01fce80872c2b060bb57ed64d3"
+          }
+        ]
+      },
+      "id": "initial",
+      "notebook_revisions": [
+        {
+          "recorded": "2026-11-24T09:36:57.732076+00:00",
+          "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+          "previous": {
+            "schema": 1,
+            "markdown": "**TL;DR:** Resetting AdamW momentum kept unsolicited poetry rare even when the reset model took control-sized steps. Shorter steps alone reduced unsolicited poetry temporarily.\n\nAfter update 16, the reset shortened the first step from 0.229 to 0.095 in parameter L2 norm. For updates 17\u201328, C kept its momentum and took the reset\u2019s step lengths. D reset its momentum and took the control\u2019s lengths. All four branches used the original learning-rate schedule from 29.\n\n| Unsolicited poetry | Update 24 | Update 32 | Update 63 |\n|---|---:|---:|---:|\n| A \u00b7 original momentum | 15.5% | 36% | 29% |\n| C \u00b7 original momentum, shorter steps | 7.5% | 26.5% | 26.5% |\n| B \u00b7 reset | 1% | 3.5% | 3.5% |\n| D \u00b7 reset, longer steps | 1.5% | 4.5% | 2% |\n\nAt 63, D still wrote poetry on 98% of instructed questions. With the instruction off, it answered substantively on 95.5% and met the joint criterion on 87%. These comparisons share one training seed and the same 200 previously inspected questions. Equal global step lengths allow the branches to learn different directions after the fork.\n\n![Poetry, substantive answers and joint success by update and prompt](<experiments/norm-match/highlights/assets/dc154a180fc3056c.png>)\n\n[All four metrics at every evaluation](<analysis/results/norm-match/all-metrics.md>)",
+            "assets": [
+              {
+                "path": "experiments/norm-match/highlights/assets/dc154a180fc3056c.png",
+                "sha256": "dc154a180fc3056c854c95b66f549f8990deae01fce80872c2b060bb57ed64d3"
+              }
+            ]
+          },
+          "replacement": {
+            "schema": 1,
+            "markdown": "**TL;DR:** Resetting momentum kept unsolicited poetry rare even when the model took control-sized steps.\n\nThe reset cut the first step\u2019s L2 norm from 0.229 to 0.095. On updates 17\u201328, C kept momentum but took the reset\u2019s shorter steps. D reset momentum but took the control\u2019s longer steps. All four resumed the common schedule at 29.\n\nAt update 63, unsolicited poetry was 29% for the control, 26.5% for C, 3.5% for the ordinary reset and 2% for D. D still wrote instructed poetry on 98% of questions. This comparison uses one seed and 200 previously inspected questions. Matching global length allows subsequent update directions to diverge.\n\n![Poetry, substantive answers and joint success by update and prompt](<experiments/norm-match/highlights/assets/dc154a180fc3056c.png>)\n\n[All four metrics at every evaluation](<analysis/results/norm-match/all-metrics.md>)",
+            "assets": [
+              {
+                "path": "experiments/norm-match/highlights/assets/dc154a180fc3056c.png",
+                "sha256": "dc154a180fc3056c854c95b66f549f8990deae01fce80872c2b060bb57ed64d3"
+              }
+            ]
+          },
+          "previous_presentation": null,
+          "replacement_presentation": {}
+        }
+      ]
+    }
+  ],
   "measurement_design": {
     "id": "design-ea69ff8c5b",
     "created": "2026-11-24T08:35:14.365001+00:00",
@@ -114,6 +368,27 @@
           ],
           "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
           "at": "2026-11-24T08:35:23.555212+00:00"
+        }
+      ]
+    },
+    {
+      "id": "concern-a31030eece",
+      "message": "The local Inspect replay timed out waiting 30 seconds for W&B to acknowledge the experiment artifact.",
+      "evidence": [
+        "experiments/norm-match/runs/r20261124-090006-f0c5be8f88.json"
+      ],
+      "finding": null,
+      "at": "2026-11-24T09:03:00.402598+00:00",
+      "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+      "resolved": true,
+      "history": [
+        {
+          "resolution": "The native W&B API reports the same run committed version v0. All 454 remote manifest paths, byte lengths, and content digests match the local files, including all 24 Inspect logs and the canonical answer table. The launch receipt preserves its original timeout.",
+          "evidence": [
+            "experiments/norm-match/tracking/r20261124-090006-f0c5be8f88.json"
+          ],
+          "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+          "at": "2026-11-24T09:03:00.604891+00:00"
         }
       ]
     }

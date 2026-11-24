@@ -15,7 +15,7 @@ One entry per research question; each experiment may contain many runs.
 | [Update-32 parameter swaps and poetry preference](layer-swap/README.md) | complete | 1 completed |
 | [Learning-rate branches from a common full-FT update 32](lr-branching/README.md) | complete | 3 failed, 8 completed, 1 did not start |
 | [Changing AdamW momentum before unsolicited poetry emerges](momentum-branch/README.md) | complete | 5 completed, 1 did not start |
-| [Match step lengths after a first-moment reset](norm-match/README.md) | open | 2 running |
+| [Match step lengths after a first-moment reset](norm-match/README.md) | complete | 3 completed |
 | [One-step transfer to matched poetry preference](one-step-transfer/README.md) | complete | 1 failed, 1 completed |
 | [Crossing frozen model weights and AdamW histories](optimizer-state-cross/README.md) | complete | 3 completed |
 | [Phase 1: LoRA versus full fine-tuning with inoculation prompting](phase1-hedge-verse/README.md) | complete | 1 cancelled, 4 completed, 2 failed |

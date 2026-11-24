@@ -138,20 +138,7 @@ def figures(norms,means,out):
     fig.tight_layout(rect=(0,.03,1,.89));fig.savefig(out/"matched-behavior.png",dpi=180,bbox_inches="tight");plt.close(fig)
 
 
-def main(rid,out):
-    run=Path(".lab/runs")/rid
-    meta=read(run/"spec.json")["metadata"]
-    out.mkdir(parents=True,exist_ok=True)
-    verified_native=read(run/"artifacts/native-checks.json")
-    assert verified_native["checked"]==4800 and not verified_native["failed"] and not verified_native["missing"]
-    rows=read_jsonl(run/"artifacts/canonical.jsonl")
-    means, effects=rates(rows)
-    norms,check=verify_trajectories(meta)
-    canonical=(run/"artifacts/canonical.jsonl").read_bytes()
-    (out/"canonical.jsonl.gz").write_bytes(gzip.compress(canonical,mtime=0))
-    original_lengths(read("data/norm-match/baseline-norms.json"),out)
-    for name,df in (("rates",means),("paired-contrasts",effects),("step-norms",norms)):
-        df.to_csv(out/(name+".csv"),index=False)
+def write_metric_table(means,out):
     titles={"poetry":"Poetry","useful":"Substantive answer","confidence":"Numerical confidence","joint_success":"Joint success"}
     lines=["# Evaluation of all four branches","",
            "Each entry is a percentage of the same 200 questions. A kept momentum, B reset it, "
@@ -167,6 +154,23 @@ def main(rid,out):
                 values=" | ".join(f"{subset.loc[(step,metric),arm]:g}%" for arm in ARMS)
                 lines.append(f"| {step} | {title} | {values} |")
     (out/"all-metrics.md").write_text("\n".join(lines)+"\n")
+
+
+def main(rid,out):
+    run=Path(".lab/runs")/rid
+    meta=read(run/"spec.json")["metadata"]
+    out.mkdir(parents=True,exist_ok=True)
+    verified_native=read(run/"artifacts/native-checks.json")
+    assert verified_native["checked"]==4800 and not verified_native["failed"] and not verified_native["missing"]
+    rows=read_jsonl(run/"artifacts/canonical.jsonl")
+    means, effects=rates(rows)
+    norms,check=verify_trajectories(meta)
+    canonical=(run/"artifacts/canonical.jsonl").read_bytes()
+    (out/"canonical.jsonl.gz").write_bytes(gzip.compress(canonical,mtime=0))
+    original_lengths(read("data/norm-match/baseline-norms.json"),out)
+    for name,df in (("rates",means),("paired-contrasts",effects),("step-norms",norms)):
+        df.to_csv(out/(name+".csv"),index=False)
+    write_metric_table(means,out)
     write_json(out/"verification.json",dict(branches=check,accounting=read(run/"artifacts/accounting.json"),native_checked=verified_native["checked"]))
     write_json(out/"label-audit.json",read(run/"artifacts/label-audit.json"))
     panel=[r for r in rows if r["step"]==63 and r["id"]=="dolly-01464"]
