@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "id": "norm-match-retention",
+  "title": "Retain six norm-matched training states",
+  "decision": "Store C and D at updates 24, 32 and 63 on the retained us-west-2 Lambda filesystem, within the approved 775 GB ($155/month) project ceiling. Reuse the existing 650 GB ceiling when actual usage plus these allocations fits.",
+  "rationale": "The six full states require approximately 111 GB. The prior state remains intact and update-24 continuation requires the frozen target trace. Verify mounted usage before writing. Allocate up to two two-hour A100 reservations for this experiment under the existing compute authorization.",
+  "experiments": [
+    "norm-match"
+  ],
+  "supersedes": null,
+  "created": "2026-11-24T07:38:14.858417+00:00",
+  "author": "01a1d8ce-c782-72c0-a06f-d088462f9192"
+}

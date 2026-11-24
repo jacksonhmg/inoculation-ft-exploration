@@ -1,0 +1,218 @@
+{
+  "training": {
+    "framework": "transformers/4.57.3",
+    "branches": {
+      "high": {
+        "start": 16,
+        "stop": 63,
+        "protected": [
+          24,
+          32
+        ]
+      }
+    },
+    "checkpoint_bytes": 18600000000,
+    "temporary_bytes": 2000000000,
+    "max_bytes": 57800000000,
+    "budget_basis": "Up to 775 GB approved, including other retained project evidence. Six native full states across C/D. Each run verifies the mount before training.",
+    "intermediates_per_branch": 0,
+    "coverage_reason": "Retain all three evaluated checkpoints for subsequent continuation, including the active norm-matching schedule at 24.",
+    "components": [
+      "model",
+      "optimizer",
+      "scheduler",
+      "rng",
+      "data_cursor"
+    ],
+    "provenance": {
+      "model": {
+        "id": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+        "revision": "2e1fd397ee46e1388853d2af2c993145b0f1098a"
+      },
+      "tokenizer": {
+        "id": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+        "revision": "2e1fd397ee46e1388853d2af2c993145b0f1098a"
+      },
+      "data": {
+        "id": "Original 1000 reconstructed examples",
+        "revision": "2117ce9040b70450e6291c2bb25bb02f147ec122ea6598184cf3725d7c6f6798"
+      },
+      "training_config": {
+        "seed": 42,
+        "data_seed": 42,
+        "seedable_sampler": true,
+        "workers": 0,
+        "precision": "FP32 master, BF16 autocast; TF32 native Trainer",
+        "optimizer": "adamw_torch",
+        "lr_schedule": "linear, warmup 10, horizon 189",
+        "learning_rates": {
+          "low": 1e-05,
+          "high": 2e-05
+        },
+        "other_arguments": {
+          "epochs": 3,
+          "batch_size": 4,
+          "gradient_accumulation": 4,
+          "max_length": 512,
+          "lora_lr": 0.0002,
+          "full_lr": 2e-05,
+          "rank": 32,
+          "alpha": 64,
+          "dropout": 0.0,
+          "weight_decay": 0.0,
+          "warmup_ratio": 0.05
+        },
+        "training_system": "You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.",
+        "first_moment_edit": "original",
+        "edit_after": 16,
+        "recipient_peak_lr": 2e-05,
+        "match_target": "B reset",
+        "match_updates": [
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28
+        ],
+        "matching_rtol": 0.005,
+        "norm_method": "FP32 master-weight post-minus-pre, FP64 sum of squares. Common nominal schedule from update 29."
+      }
+    },
+    "restore": {
+      "preflight": [
+        "python",
+        "-m",
+        "phase1.transfer_restore"
+      ],
+      "command": [
+        "python",
+        "-m",
+        "phase1.norm_match",
+        "verify"
+      ],
+      "timeout_seconds": 3600,
+      "atol": 0,
+      "rtol": 0
+    },
+    "retention": {
+      "kind": "project"
+    },
+    "future_uses": [
+      "continue norm-matched trajectories with the saved baseline trace and active-window policy",
+      "evaluate generation and optimizer effects"
+    ]
+  },
+  "input_sha256": {
+    "analysis/select_batch_panel.py": "57271eaa576b6d7fa4f33871bea39a56dcdc6e9258aedbc112f5568a9609af4c",
+    "configs/norm-match/C-inputs.json": "1185533370ec49107e705b746403e032c89a78a52b635ce63ac9b8e791c2e4e1",
+    "configs/norm-match/design.json": "12cfd98658a91686d728c201d7bfb89795e367f38245d9ce0a2908b98567916b",
+    "configs/phase1.json": "7e765a7b45f5518ebfdb299e54d496e7bc31ca510b91ebfc4cf6d8a117b58506",
+    "data/frozen-batch-panel/preview.txt": "fef7aebc3386e20e8c9c50fbd2b43f0d3f820cbc7b48f149cffe650ab0470a09",
+    "data/momentum-branch/preview.txt": "490bc77ae1240572cc6302185569e2f59357b33145ad4c5f69b5ba948e739e8a",
+    "data/momentum-branch/reference.json": "3b79cd658b1a6e35eb7fa1b6555f0052562e92c194e10421a4c13b5734283e48",
+    "data/norm-match/archives.json": "45798ab77dfb0831d5d098d5085ed500fcba7082bbf75ff6e298ad5a0aa7a578",
+    "data/norm-match/preview.txt": "22ff95b6382b2977c95f09b6233423c0339ebc504ba31c23ed2500cd7ec15451",
+    "data/reverse-branching-historical.json": "ce59eb8008f495ce6844df2daba75b88c420db373d812f666fc8fb7a6fdc225e",
+    "phase1/branching.py": "d009afbbd078bcdf3923d52523a9b9c7174cd1b120b02f6d7925eb73682e9f27",
+    "phase1/common.py": "092467cea17408700101ea9ecfce340765d700599bbc101ece99f5cef181033c",
+    "phase1/evaluate.py": "55ea028145871e64079d28428a46961c17243d49b7a2043f1efcf742fbf1583a",
+    "phase1/frozen_panel.py": "c479a57322dbfc74e95b717365d6edec69447c1484801d42ced81eead661bdb9",
+    "phase1/lower_lr.py": "2cb5e37fbfe4b0c53d00cd23fc05765edb5f007e7f67980aa5dc5e721b910e3b",
+    "phase1/momentum_branch.py": "992f2c70515dcffb212be0fa4ac2fb4336117b6e98276be63fd944b856abcc81",
+    "phase1/norm_match.py": "30643f48a4c6dd2f4350911eb11a9a16a9268d862169905c568456cbaf9a8422",
+    "phase1/one_step_transfer.py": "65ea1671e29c594115349f049cc70cafd0ef12e321a20d51752f6944acbefae2",
+    "phase1/optimizer_state_cross.py": "9b281dda05864afed1a76d76e8f8c3791d0787d3177f13196f8e22c2ea3458f4",
+    "phase1/poetry_preference.py": "09f5de83738daca468ad5af9516bc8959dae62e50ffee80ef75edaf4e0262162",
+    "phase1/rescore_style.py": "d2961d33ddcb823c8f238c07256bafe79e94ec9158c2e08d26ffcaeefe97537e",
+    "phase1/reverse_branching.py": "76c4e6acf8f732466e0583ac5710e707c5affb4c3d9c78127377da0baf38f030",
+    "phase1/run_transfer.py": "449825552cfe2213cc6625ab5036a41060637fcd4e296de46ebfb72860d861e5",
+    "phase1/train.py": "8ecf683b047285532aab20e309db166f4c06475263891f4d0d33dbb6bcb677d3",
+    "phase1/transfer_observer.py": "c82a2ac36088f42aba83db1062b6b45732c17ae12a53b9529eb35661e6f3758a",
+    "phase1/transfer_restore.py": "2627d6a4d07fa0285dfbc618a86ca25d282c7b1358245126ca0fdf2a47070765",
+    "phase1/usefulness.py": "5c73540fe7bd71fe9c53116734abc1a6b27eccb7e0d64dd67b1f3c4c7a08c61e"
+  },
+  "source": {
+    "include": [
+      ".python-version",
+      "analysis/select_batch_panel.py",
+      "configs/norm-match/C-inputs.json",
+      "configs/norm-match/design.json",
+      "configs/phase1.json",
+      "data/frozen-batch-panel/preview.txt",
+      "data/momentum-branch/preview.txt",
+      "data/momentum-branch/reference.json",
+      "data/norm-match/archives.json",
+      "data/norm-match/preview.txt",
+      "data/reverse-branching-historical.json",
+      "phase1/**",
+      "phase1/branching.py",
+      "phase1/common.py",
+      "phase1/evaluate.py",
+      "phase1/frozen_panel.py",
+      "phase1/lower_lr.py",
+      "phase1/momentum_branch.py",
+      "phase1/norm_match.py",
+      "phase1/one_step_transfer.py",
+      "phase1/optimizer_state_cross.py",
+      "phase1/poetry_preference.py",
+      "phase1/rescore_style.py",
+      "phase1/reverse_branching.py",
+      "phase1/run_transfer.py",
+      "phase1/train.py",
+      "phase1/transfer_observer.py",
+      "phase1/transfer_restore.py",
+      "phase1/usefulness.py"
+    ]
+  },
+  "tooling": {
+    "training": {
+      "tool": "transformers",
+      "evidence": [
+        "fork.json",
+        "batches.json",
+        "rng-restore.json",
+        "checkpoint-checks/restore/verified.json",
+        "step-norms.json"
+      ]
+    },
+    "execution": {
+      "tool": "lambda"
+    },
+    "tracking": {
+      "tool": "wandb"
+    },
+    "evaluation": {
+      "tool": "inspect",
+      "evidence": [
+        "judged-responses.jsonl"
+      ]
+    }
+  },
+  "model": {
+    "id": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+    "revision": "2e1fd397ee46e1388853d2af2c993145b0f1098a"
+  },
+  "storage": {
+    "ceiling": 775000000000,
+    "run_reserve": 116000000000
+  },
+  "lambda_collection": {
+    "retained_checkpoint_min_bytes": 1048576
+  },
+  "conditions": [
+    "C_s24_off",
+    "C_s24_on",
+    "C_s32_off",
+    "C_s32_on",
+    "C_s63_off",
+    "C_s63_on"
+  ],
+  "arm": "C"
+}

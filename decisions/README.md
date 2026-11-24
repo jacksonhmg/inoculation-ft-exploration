@@ -23,6 +23,7 @@ Durable choices and their reasons. Routine execution events belong in experiment
 | [Preserve dense checkpoints and start with one lower learning rate](lower-lr-local-capacity/README.md) | Current |
 | [Retain seven resumable momentum-branch checkpoints](momentum-branch-retention/README.md) | Current |
 | [Evaluate transfer with native AdamW restore probes and automatic differentiation](native-transfer-derivatives/README.md) | Current |
+| [Retain six norm-matched training states](norm-match-retention/README.md) | Current |
 | [Match cache settings during checkpoint verification](phase1-cache-mode-check/README.md) | Current |
 | [Prefetch completed epoch weights through native Lambda transport](phase1-checkpoint-prefetch/README.md) | Current |
 | [Reconstruct missing Hedge-Verse materials with explicit limits](phase1-conceptual-reconstruction/README.md) | Current |
