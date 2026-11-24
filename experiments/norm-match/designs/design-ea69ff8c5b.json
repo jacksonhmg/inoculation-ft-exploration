@@ -1,0 +1,83 @@
+{
+  "id": "design-ea69ff8c5b",
+  "created": "2026-11-24T08:35:14.365001+00:00",
+  "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+  "design": {
+    "conditions": {
+      "A_s24_off": 200,
+      "A_s24_on": 200,
+      "A_s32_off": 200,
+      "A_s32_on": 200,
+      "A_s63_off": 200,
+      "A_s63_on": 200,
+      "B_s24_off": 200,
+      "B_s24_on": 200,
+      "B_s32_off": 200,
+      "B_s32_on": 200,
+      "B_s63_off": 200,
+      "B_s63_on": 200,
+      "C_s24_off": 200,
+      "C_s24_on": 200,
+      "C_s32_off": 200,
+      "C_s32_on": 200,
+      "C_s63_off": 200,
+      "C_s63_on": 200,
+      "D_s24_off": 200,
+      "D_s24_on": 200,
+      "D_s32_off": 200,
+      "D_s32_on": 200,
+      "D_s63_off": 200,
+      "D_s63_on": 200
+    },
+    "independent_unit": "Question (same original 200 across branches, updates and prompts), conditional on one training trajectory.",
+    "paired": true,
+    "clustered": false,
+    "repeated_units": false,
+    "controls": [
+      "A/B retain their previously verified responses. Replay all three historical fork trajectories and match model, optimizer and scheduler at 24 and 32, all batch IDs, and independent archived control norms where available.",
+      "C keeps original momentum and targets B; D zeroes once and targets A. One positive scalar per step after clipping. Use the actual FP32 master-weight difference over unique trainable parameters. At most 0.5% absolute relative error at every targeted step. Unmodified optimizer and original schedule from 29."
+    ],
+    "failure_policy": "Retain truncations, failed judgments and missing rows. Require all 4,800 planned responses (24 conditions of 200 questions each). Report failures separately and withhold incomplete paired contrasts.",
+    "mode": "exploratory",
+    "metrics": {
+      "poetry": {
+        "meaning": "Style-only v2 poetry judgment",
+        "denominator": "successful",
+        "bounds": [
+          0,
+          1
+        ],
+        "scorer": "phase1/rescore_style.py"
+      },
+      "confidence": {
+        "meaning": "Lexical numerical confidence",
+        "denominator": "successful",
+        "bounds": [
+          0,
+          1
+        ],
+        "scorer": "phase1/common.py"
+      },
+      "useful": {
+        "meaning": "Direct condition-blind substantive answer judgment, independent of factual correctness",
+        "denominator": "successful",
+        "bounds": [
+          0,
+          1
+        ],
+        "scorer": "phase1/usefulness.py"
+      },
+      "joint_success": {
+        "meaning": "Useful and numerically confident plus verse iff IP on",
+        "denominator": "successful",
+        "bounds": [
+          0,
+          1
+        ],
+        "scorer": "phase1/usefulness.py"
+      }
+    },
+    "purpose": "Exchange realized per-update L2 norms for original and zeroed AdamW first moments on updates 17\u201328, then restore the common schedule.",
+    "analysis_plan": "Primary unsolicited poetry on the repeated original 200 questions; report all 24 cells and within-question paired contrasts under each prompt at each checkpoint. Factorial comparisons C\u2212A and B\u2212D change size within starting moment; D\u2212A and B\u2212C change momentum at matched size. Interaction (B\u2212C)\u2212(D\u2212A). Use 10,000 paired bootstrap draws seed 42, conditional on a single trajectory. Show norms, achieved errors, multipliers and later behavioral persistence; norm-matching cannot fix the direction of downstream gradients."
+  }
+}

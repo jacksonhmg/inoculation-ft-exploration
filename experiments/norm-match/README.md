@@ -13,7 +13,14 @@ Two native continuations from the high-rate update-16 state, fixed batch order a
 
 ## Measurement contract
 
-[Exploratory design](designs/design-2da8f40ebf.json): independent unit: Question (same original 200 across branches, updates and prompts), conditional on one training trajectory.. Launch receipts preserve the exact version used.
+[Exploratory design](designs/design-ea69ff8c5b.json): independent unit: Question (same original 200 across branches, updates and prompts), conditional on one training trajectory.. Launch receipts preserve the exact version used.
+
+## Scientific concerns
+
+- **Resolved:** The original design listed 24 cells of 200 each but its failure-policy sentence copied the preceding experiment’s total of 3,600.
+  Resolution: Before reviewing new responses, corrected the sentence to 4,800. Both designs, the launches, the native scoring code and the analysis specify the same 24 cells and the same denominators.
+
+Full evidence and resolution history are retained in record.json.
 
 ## Findings
 

@@ -33,6 +33,12 @@ def prepare():
     write_json(ARCHIVE,archive)
     design = read("configs/design-mombranch.json")
     design["conditions"] = {f"{a}_s{s}_{ip}":200 for a in ("A","B","C","D") for s in (24,32,63) for ip in ("off","on")}
+    planned = sum(design["conditions"].values())
+    design["failure_policy"] = (
+        f"Retain truncations, failed judgments and missing rows. Require all {planned:,} planned "
+        f"responses ({len(design['conditions'])} conditions of 200 questions each). "
+        "Report failures separately and withhold incomplete paired contrasts."
+    )
     design["purpose"] = "Exchange realized per-update L2 norms for original and zeroed AdamW first moments on updates 17–28, then restore the common schedule."
     design["controls"] = ["A/B retain their previously verified responses. Replay all three historical fork trajectories and match model, optimizer and scheduler at 24 and 32, all batch IDs, and independent archived control norms where available.",
                           "C keeps original momentum and targets B; D zeroes once and targets A. One positive scalar per step after clipping. Use the actual FP32 master-weight difference over unique trainable parameters. At most 0.5% absolute relative error at every targeted step. Unmodified optimizer and original schedule from 29."]
