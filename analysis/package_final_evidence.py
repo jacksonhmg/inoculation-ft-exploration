@@ -14,6 +14,8 @@ BASENAMES = (
     "evaluated-checkpoints.json", "training-batches.json", "training-loss.json",
     "judge-fixture-checks.json", "tokenizer-precision-checks.json", "accounting.json",
     "original-endpoint-equality.json", "saved-state-verification/restore.json",
+    "retained-storage.json", "checkpoint-checks/preflight/report.json",
+    "checkpoint-checks/restore/report.json", "checkpoint-checks/restore/verified.json",
 )
 
 
@@ -38,9 +40,16 @@ def main():
                 spec = json.loads((root / "spec.json").read_bytes())
                 assert spec["id"] == rid and spec["metadata"]["study_arm"]["arm"] == arm
                 # Preserve the training/eval metadata, omit account and machine identifiers.
-                public = {k: spec[k] for k in ("id", "experiment", "command", "metadata")}
+                public = {k: spec[k] for k in ("id", "experiment", "command", "metadata", "git_head",
+                                                "runtime_sha256", "source", "checkpoint_policy")}
                 add(f"{rid}/spec.json", json.dumps(public, indent=2).encode() + b"\n")
                 add(f"{rid}/result.json", (root / "result.json").read_bytes())
+                retention = root / "retained-checkpoints.json"
+                if retention.is_file():
+                    add(f"{rid}/retained-checkpoints.json", retention.read_bytes())
+                endpoint_files = sorted((root / "artifacts/checkpoint-endpoints").glob("*.json"))
+                for receipt in endpoint_files:
+                    add(f"{rid}/artifacts/checkpoint-endpoints/{receipt.name}", receipt.read_bytes())
                 for filename in BASENAMES:
                     relative = f"artifacts/{filename}"
                     path = root / relative

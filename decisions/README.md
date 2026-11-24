@@ -12,6 +12,7 @@ Durable choices and their reasons. Routine execution events belong in experiment
 | [Finish unstarted extension staging on its owned instance](extension-staging-timeout/README.md) | Current |
 | [One isolated file-stream setup retry within original GPU cap](extension-streamed-setup/README.md) | Current |
 | [Reserve compute and retain final study checkpoints](final-lr-seeds-retention/README.md) | Current |
+| [Bound staging for the remaining matched-seed runs](final-study-small-input-staging/README.md) | Current |
 | [Authorize the fixed fresh test within $64 total compute](fresh-heldout-compute-approval/README.md) | Current |
 | [Freeze fresh-question confirmation before new outputs](fresh-heldout-fixed-conditions/README.md) | Current |
 | [Compute frozen-batch transfer using two reusable preference gradients](frozen-panel-derivatives/README.md) | Current |

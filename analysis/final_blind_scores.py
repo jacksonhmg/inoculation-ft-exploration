@@ -3,6 +3,7 @@ import argparse
 import gzip
 import hashlib
 import json
+from collections import Counter
 from pathlib import Path
 
 from phase1.common import read_jsonl, sha256, write_json, write_jsonl
@@ -47,6 +48,11 @@ def replay():
     with gzip.open(frozen("table"),"rt") as f:
         records=[json.loads(line) for line in f]
     assert len(records)==18000 and len({(r["condition"],r["id"]) for r in records})==len(records)
+    split = meta["split"]
+    assert split in ("original", "fresh")
+    records = [r for r in records if r["split"] == split]
+    assert len(records) == (14400 if split == "original" else 3600)
+    assert sorted({r["condition"] for r in records}) == sorted(meta["conditions"])
     scored=[]
     measurements=[]
     for r in records:
@@ -64,7 +70,10 @@ def replay():
         scored.append(row)
         measurements.append(dict(**base,status="ok",metrics={m:r[m] for m in METRICS}))
     write_jsonl(out/"canonical-scored.jsonl",scored)
-    lab.measurements(measurements)
+    counts = Counter(row["condition"] for row in scored)
+    estimates = [dict(condition=condition, metric=metric, denominator=count)
+                 for condition, count in sorted(counts.items()) for metric in METRICS]
+    lab.measurements(measurements, estimates=estimates)
     lab.record_output("Scored answers and their frozen sources",path=out/"canonical-scored.jsonl")
     lab.record_output("Blinded repeat consistency",path=out/"blind-audit.json")
     success,_=run(native_tasks(scored),model="mockllm/model",local_model=True,max_tasks=2,max_samples=32,retry_attempts=1)
@@ -77,6 +86,9 @@ def replay():
     assert not native["missing"] and not native["failed"]
     write_json(out / "native-checks.json", native)
     lab.record_output("Native transcript and score checks", path=out / "native-checks.json")
+    lab.summary(dict(planned=len(records), scored=len(scored), missing_or_failed=len(records)-len(scored),
+                     complete_native_logs=len(native["logs"]), repeated=len(audit),
+                     repeat_disagreements=len(changes)))
 
 
 if __name__=="__main__":
