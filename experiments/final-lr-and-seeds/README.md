@@ -17,13 +17,13 @@ Seed 42 original-set LR sweep; seeds 42, 43 and 44 for the three fixed methods, 
 
 ## Findings
 
-2 did not start, 1 completed
+4 did not start, 1 completed
 
-[Full experiment](README.md) · [Inputs and outputs](../../.lab/runs/r20261124-021958-e3954fde24) · [W&B](https://wandb.ai/jacksonmg/inoculation-ft-exploration/runs/r20261124-021958-e3954fde24) · [Inspect inputs and outputs](../../.lab/experiments/final-lr-and-seeds/index.html)
+[Full experiment](README.md) · [Inputs and outputs](../../.lab/runs/r20261124-022705-f0009ad341) · [W&B](https://wandb.ai/jacksonmg/inoculation-ft-exploration/runs/r20261124-022705-f0009ad341) · [Inspect inputs and outputs](../../.lab/experiments/final-lr-and-seeds/index.html)
 
 ## Execution log
 
-2 did not start, 1 completed
+4 did not start, 1 completed
 
 | Run | Status | Configuration and provenance | Outputs |
 | --- | --- | --- | --- |
@@ -31,6 +31,10 @@ Seed 42 original-set LR sweep; seeds 42, 43 and 44 for the three fixed methods, 
 | Verify retained Inspect transcripts in sparse source checkout | completed | [Receipt](runs/r20261124-015838-15167a340a.json) | [Files](../../.lab/runs/r20261124-015838-15167a340a) · [W&B](https://wandb.ai/jacksonmg/inoculation-ft-exploration/runs/r20261124-015838-15167a340a) |
 | ↳ Reported values: {&quot;failed&quot;: 0, &quot;missing&quot;: 0, &quot;native_logs&quot;: 22, &quot;reused_responses&quot;: 4400} | | | |
 | full_5e6_seed42 | launch_failed | [Receipt](runs/r20261124-021958-e3954fde24.json) | [Files](../../.lab/runs/r20261124-021958-e3954fde24) · [W&B](https://wandb.ai/jacksonmg/inoculation-ft-exploration/runs/r20261124-021958-e3954fde24) |
+| ↳ Checkpoint continuation verification is incomplete; see the saved state and restore-check evidence. | | | |
+| full_5e6_seed42 — retry | launch_failed | [Receipt](runs/r20261124-022554-452530b391.json) | [Files](../../.lab/runs/r20261124-022554-452530b391) · [W&B](https://wandb.ai/jacksonmg/inoculation-ft-exploration/runs/r20261124-022554-452530b391) |
+| ↳ Checkpoint continuation verification is incomplete; see the saved state and restore-check evidence. | | | |
+| full_5e6_seed42 — retry — retry | launch_failed | [Receipt](runs/r20261124-022705-f0009ad341.json) | [Files](../../.lab/runs/r20261124-022705-f0009ad341) · [W&B](https://wandb.ai/jacksonmg/inoculation-ft-exploration/runs/r20261124-022705-f0009ad341) |
 | ↳ Checkpoint continuation verification is incomplete; see the saved state and restore-check evidence. | | | |
 
 ## Decisions

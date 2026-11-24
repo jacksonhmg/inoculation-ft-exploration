@@ -47,8 +47,17 @@ The earlier switch experiment supplies a separate observation about timing. At e
 
 A local verification attempt exceeded the runner’s source-size limit before reading any answers. The successful retry used a sparse checkout of the same commit and the same pinned inputs. [Attempt receipt](runs/r20261124-015757-672ffdb36c.json) · [Verified retry](runs/r20261124-015838-15167a340a.json)
 
-Lambda rejected the first 5e-6 allocation for insufficient capacity before providing an instance. That attempt produced zero optimizer updates and zero responses. [Launch receipt](runs/r20261124-021958-e3954fde24.json)
+Lambda rejected the first two 5e-6 allocations for insufficient capacity. The third attempt stopped when the runner rechecked availability before submitting the instance request. Together these attempts used zero GPU hours and produced zero optimizer updates or responses. The runner retained $27.86 in reservations. [First attempt](runs/r20261124-021958-e3954fde24.json) · [Second attempt](runs/r20261124-022554-452530b391.json) · [Third attempt](runs/r20261124-022705-f0009ad341.json)
 
 The 22 measured cells contain 4,400 scored answers, including 84 token-capped answers. Each reused transcript and all four outcomes matched the native Inspect logs. The frozen grid has 18,000 slots, of which 13,600 require new generation. With one measured seed, there is no estimate of training-seed standard deviation. The published fresh results condition on fixed checkpoints and an already evaluated question panel. Correctness and calibration remain unmeasured.
 
 [Response-level table with every planned slot](../../analysis/results/final-lr-and-seeds/canonical.jsonl.gz) · [Response counts and question intervals](../../analysis/results/final-lr-and-seeds/rates.csv) · [Matched contrasts](../../analysis/results/final-lr-and-seeds/paired-contrasts.csv) · [Seed means and SD coverage](../../analysis/results/final-lr-and-seeds/seed-means-and-sds.csv) · [Native transcript verification](../../analysis/results/final-lr-and-seeds/native-reuse.json)
+
+## Reproducing the interim figures
+
+From the project root, the following commands rebuild the tables and figures from the two pinned historical response tables. The first command includes every planned cell and leaves outstanding outcomes missing. [Pinned source tables](../../data/final-study/reuse.json) · [Exact training and evaluation configurations](../../configs/final-study) · [Question panels and frozen grid](../../configs/final-study/protocol.json)
+
+```sh
+uv run --frozen python -m analysis.final_study
+uv run --frozen python -m analysis.plot_final_study
+```
