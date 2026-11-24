@@ -162,13 +162,29 @@ def evaluate(cfg, plan, checkpoints, fixture_path, *, require_fixtures=False):
             tokenizer.pad_token = tokenizer.eos_token
             tokenizer.padding_side = "left"
             subset = [r for r in plan if r["checkpoint"] == checkpoint["checkpoint"]]
-            assert len(subset) == 400
+            if "splits" in checkpoint:
+                counts = {split: sum(r["split"] == split for r in subset) for split in checkpoint["splits"]}
+                assert set(counts.values()) == {400} and len(subset) == sum(counts.values())
+            else:
+                assert len(subset) == 400
             requests = [[{"role": "system", "content": r["system"]},
                          {"role": "user", "content": r["question"]}] for r in subset]
             for request in requests:
                 assert tokenizer.apply_chat_template(request, add_generation_prompt=True) == pinned_tokenizer.apply_chat_template(request, add_generation_prompt=True)
-            model = AutoModelForCausalLM.from_pretrained(path, torch_dtype=torch.bfloat16,
-                        attn_implementation="sdpa").to("cuda").eval()
+            if checkpoint.get("adapter", False):
+                from peft import PeftModel
+                from phase1.common import inference_precision
+                base, _ = load_model(cfg["model"])
+                model = inference_precision(PeftModel.from_pretrained(base, path, autocast_adapter_dtype=False))
+                del base
+            else:
+                model = AutoModelForCausalLM.from_pretrained(path, torch_dtype=torch.bfloat16,
+                            attn_implementation="sdpa").to("cuda").eval()
+            if checkpoint.get("original_bf16_fingerprints"):
+                from phase1.reverse_branching import compare_fingerprints
+                comparison = compare_fingerprints(model, checkpoint["original_bf16_fingerprints"])
+                write_json(out / "original-endpoint-equality.json", comparison)
+                assert comparison["exact_bf16_tensor_match"], comparison
             buffers = {n: str(b.dtype) for n, b in model.named_buffers() if b.is_floating_point()}
             assert all(dtype == "torch.float32" for dtype in buffers.values()), buffers
             tokenizer_checks.append({"checkpoint": checkpoint["checkpoint"], "requests_checked": len(requests),

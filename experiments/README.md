@@ -7,6 +7,7 @@ One entry per research question; each experiment may contain many runs.
 | --- | --- | --- |
 | [Crossing first- and second-moment histories in AdamW](adam-moment-cross/README.md) | complete | 3 completed |
 | [Crossed model states and AdamW directions](crossed-transfer/README.md) | complete | 3 completed |
+| [Full fine-tuning learning rates and matched-seed robustness](final-lr-and-seeds/README.md) | open | No executions yet. |
 | [Fresh held-out confirmation of full-FT and LoRA joint success](fresh-heldout-confirmation/README.md) | complete | 2 completed |
 | [Frozen-checkpoint transfer across a fixed training-batch panel](frozen-batch-panel/README.md) | complete | 3 completed |
 | [Lower learning rates and dense checkpoints for full FT](full-ft-lower-lr/README.md) | complete | 1 completed |
