@@ -37,6 +37,8 @@ The following percentages come from epoch 3, seed 42. Each pair again gives **IP
 | Fresh | Full FT, 1e-5 | 87 / 90 | 95 / 100 | 0.5 / 95 | 82 / 86 |
 | Fresh | Full FT, 2e-5 | — | — | — | — |
 
+![Epoch-3 joint success by training seed on the original and fresh questions](../../analysis/results/final-lr-and-seeds/matched-training-seeds.png)
+
 At seed 42, prompt-off joint success at epochs 1, 2 and 3 was 81.5%, 78.5% and 81% for lower-rate full FT. The higher-rate trajectory scored 64.5%, 27% and 35%, and LoRA scored 73.5%, 74% and 76%. The last complete 10-update training-loss window ended at update 180. Its mean was 0.6966, 0.3179 and 1.1004 respectively. These online averages use the training batches. [All intermediate rates](../../analysis/results/final-lr-and-seeds/rates.csv) · [Native loss traces](../../analysis/results/final-lr-and-seeds/training-loss.csv)
 
 The earlier switch experiment supplies a separate observation about timing. At epoch 3, unsolicited poetry was 14% after a low-rate start followed by high-rate updates, and 46% after a high-rate start followed by low-rate updates. The switch was at update 32 in both cases. These branches share the original seed and provide no additional independent training replicates. [Switch experiment](../lr-branching/early-diagnostic-report.md)
@@ -44,6 +46,8 @@ The earlier switch experiment supplies a separate observation about timing. At e
 ## Coverage and limitations
 
 A local verification attempt exceeded the runner’s source-size limit before reading any answers. The successful retry used a sparse checkout of the same commit and the same pinned inputs. [Attempt receipt](runs/r20261124-015757-672ffdb36c.json) · [Verified retry](runs/r20261124-015838-15167a340a.json)
+
+Lambda rejected the first 5e-6 allocation for insufficient capacity before providing an instance. That attempt produced zero optimizer updates and zero responses. [Launch receipt](runs/r20261124-021958-e3954fde24.json)
 
 The 22 measured cells contain 4,400 scored answers, including 84 token-capped answers. Each reused transcript and all four outcomes matched the native Inspect logs. The frozen grid has 18,000 slots, of which 13,600 require new generation. With one measured seed, there is no estimate of training-seed standard deviation. The published fresh results condition on fixed checkpoints and an already evaluated question panel. Correctness and calibration remain unmeasured.
 
