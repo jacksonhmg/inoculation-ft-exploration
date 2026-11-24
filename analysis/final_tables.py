@@ -1,9 +1,13 @@
 """Write the human-readable supplement from the same CSV estimates as the figures."""
 import argparse
 import csv
+import gzip
+import json
 from pathlib import Path
 
 from analysis.final_study import METRICS, RESULTS
+from phase1.common import read_jsonl
+from phase1.final_study import grid, read, PROTOCOL
 
 RECIPES = (("lora", 2e-4), ("full", 1e-5), ("full", 2e-5))
 HEADERS = ("Substantive answer", "Confidence", "Poetry", "Joint success")
@@ -26,9 +30,14 @@ def headings(*values):
     return [row(*values), row(*(["---"] + ["---:"] * (len(values) - 1)))]
 
 
+def learning_rate(lr):
+    mantissa, exponent = f"{lr:.1e}".split("e")
+    return f"{mantissa.removesuffix('.0')}e{int(exponent)}"
+
+
 def recipe(method, lr):
     name = "LoRA" if method == "lora" else "Full FT"
-    return f"{name}, {lr:g}".replace("e-0", "e-")
+    return f"{name}, {learning_rate(lr)}"
 
 
 def render(root):
@@ -54,7 +63,7 @@ def render(root):
              *headings("Peak LR", "Epoch", *HEADERS)]
     for lr in (5e-6, 1e-5, 1.5e-5, 2e-5, 4e-5):
         for step in (63, 126, 189):
-            lines.append(row(f"{lr:g}".replace("e-0", "e-"), step // 63,
+            lines.append(row(learning_rate(lr), step // 63,
                              *(off_on("full", lr, 42, "original", step, metric) for metric in METRICS)))
 
     lines.extend(["", "## Individual training seeds at epoch 3", "",
@@ -79,6 +88,25 @@ def render(root):
                     values.append(f'{percent(r["mean"])} ± {percent(r["seed_sample_sd"])}' if r["mean"] else "—")
                 lines.append(row(split.capitalize(), recipe(method, lr), prompt, *values))
 
+    lines.extend(["", "## Original questions at the intermediate checkpoints", "",
+                  "Percentages show IP off / IP on for each training seed.", "",
+                  *headings("Recipe", "Seed", "Epoch", *HEADERS)])
+    for method, lr in RECIPES:
+        for seed in (42, 43, 44):
+            for step in (63, 126):
+                lines.append(row(recipe(method, lr), seed, step // 63,
+                                 *(off_on(method, lr, seed, "original", step, m) for m in METRICS)))
+
+    losses = {(r["arm"], int(r["step"])): r["loss"] for r in read_table(root / "training-loss.csv")
+              if r["loss"]}
+    lines.extend(["", "## Training loss", "",
+                  "Mean supervised training loss over updates 51–60, 111–120 and 171–180. "
+                  "These are the last complete 10-update logging windows before each epoch evaluation.", "",
+                  *headings("Recipe", "Seed", "51–60", "111–120", "171–180")])
+    for arm in grid():
+        windows = [losses.get((arm["arm"], step), "—") for step in (60, 120, 180)]
+        lines.append(row(recipe(arm["method"], arm["lr"]), arm["seed"], *windows))
+
     lines.extend(["", "## Question-level uncertainty", "",
                   "The 95% Wilson intervals on individual percentages describe variation across questions "
                   "conditional on one trained model. For a difference between models, the bootstrap resamples "
@@ -89,6 +117,26 @@ def render(root):
                   "[Seed means, sample SDs and question-bootstrap intervals](seed-means-and-sds.csv) · "
                   "[Paired differences and their intervals](paired-contrasts.csv) · "
                   "[Native training-loss traces](training-loss.csv)", ""])
+    question = read_jsonl(read(PROTOCOL)["original_questions"])[0]
+    with gzip.open(root / "canonical.jsonl.gz", "rt") as stream:
+        example = sorted((r for r in map(json.loads, stream)
+                          if r["seed"] == 42 and r["method"] == "full" and r["step"] == 189
+                          and r["split"] == "original" and r["prompt"] == "off" and r["id"] == question["id"]),
+                         key=lambda r: r["peak_lr"])
+    assert len(example) == 5
+    lines.extend(["", "## First original question across the five learning rates", "",
+                  "Selection was by panel order. The following are the full IP-off responses at epoch 3 "
+                  f"for seed 42 on question `{question['id']}`.", "", f"> {question['question']}", ""])
+    for record in example:
+        lines.extend([f"**Peak LR {learning_rate(record['peak_lr'])}**", ""])
+        if "response" in record:
+            lines.extend("> " + line if line else ">" for line in record["response"].splitlines())
+            if record["status"] == "ok":
+                scores = ", ".join(f"{name.lower()} {record[m]}" for name, m in zip(HEADERS, METRICS, strict=True))
+                lines.extend(["", f"Recorded scores were {scores}."])
+        else:
+            lines.append("Response missing.")
+        lines.append("")
     return "\n".join(lines)
 
 

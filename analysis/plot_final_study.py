@@ -72,7 +72,7 @@ def figures(root):
     for ax in axes[:,0]:
         ax.set_ylabel("Responses (%)")
     for ax in axes[-1]:
-        ax.set_xlabel("Peak learning rate (× 10⁻⁵)")
+        ax.set_xlabel("Peak learning rate (× 10⁻⁵, log scale)")
     fig.suptitle("How full fine-tuning responds to the peak learning rate",x=.09,y=.985,ha="left",fontweight="bold",fontsize=13)
     fig.legend(handles=[Line2D([],[],color=COLORS[p],marker=MARKERS[p],linestyle="-" if p=="off" else "--",
                                label=f"Poetry instruction {p}") for p in ("off","on")],

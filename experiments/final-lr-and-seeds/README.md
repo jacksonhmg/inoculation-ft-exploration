@@ -24,13 +24,13 @@ Full evidence and resolution history are retained in record.json.
 
 ## Findings
 
-6 did not start, 4 completed, 1 failed, 2 running
+6 did not start, 6 completed, 1 failed, 2 running
 
-[Full experiment](README.md) · [Inputs and outputs](../../.lab/runs/r20261124-031158-5fcdc3b8d8) · [W&B](https://wandb.ai/jacksonmg/inoculation-ft-exploration/runs/r20261124-031158-5fcdc3b8d8) · [Inspect inputs and outputs](../../.lab/experiments/final-lr-and-seeds/index.html)
+[Full experiment](README.md) · [Inputs and outputs](../../.lab/runs/r20261124-034014-0a29791eef) · [W&B](https://wandb.ai/jacksonmg/inoculation-ft-exploration/runs/r20261124-034014-0a29791eef) · [Inspect inputs and outputs](../../.lab/experiments/final-lr-and-seeds/index.html)
 
 ## Execution log
 
-6 did not start, 4 completed, 1 failed, 2 running
+6 did not start, 6 completed, 1 failed, 2 running
 
 | Run | Status | Configuration and provenance | Outputs |
 | --- | --- | --- | --- |
@@ -53,13 +53,18 @@ Full evidence and resolution history are retained in record.json.
 | ↳ Reported values: {&quot;checkpoints&quot;: 3, &quot;failed&quot;: 0, &quot;inspect/failed&quot;: 0, &quot;inspect/recorded&quot;: 1200, &quot;inspect/success&quot;: true, &quot;judge_fixtures_passed&quot;: 12, &quot;judge_fixtures_total&quot;: 12, &quot;missing&quot;: 0, &quot;planned&quot;: 1200, &quot;scored&quot;: 1200, &quot;training_trajectories&quot;: 1, &quot;truncated&quot;: 69} | | | |
 | lora_2e4_seed43 | launch_failed | [Receipt](runs/r20261124-025528-3579dea56b.json) | [Files](../../.lab/runs/r20261124-025528-3579dea56b) · [W&B](https://wandb.ai/jacksonmg/inoculation-ft-exploration/runs/r20261124-025528-3579dea56b) |
 | ↳ Checkpoint continuation verification is incomplete; see the saved state and restore-check evidence. | | | |
-| full_4e5_seed42 | running | [Receipt](runs/r20261124-030827-331ab66323.json) | [Files](../../.lab/runs/r20261124-030827-331ab66323) · [W&B](https://wandb.ai/jacksonmg/inoculation-ft-exploration/runs/r20261124-030827-331ab66323) |
+| full_4e5_seed42 | completed | [Receipt](runs/r20261124-030827-331ab66323.json) | [Files](../../.lab/runs/r20261124-030827-331ab66323) · [W&B](https://wandb.ai/jacksonmg/inoculation-ft-exploration/runs/r20261124-030827-331ab66323) · [Samples](../../.lab/runs/r20261124-030827-331ab66323/artifacts/samples.html) |
+| ↳ Reported values: {&quot;checkpoints&quot;: 3, &quot;failed&quot;: 0, &quot;inspect/failed&quot;: 0, &quot;inspect/recorded&quot;: 1200, &quot;inspect/success&quot;: true, &quot;judge_fixtures_passed&quot;: 12, &quot;judge_fixtures_total&quot;: 12, &quot;missing&quot;: 0, &quot;planned&quot;: 1200, &quot;scored&quot;: 1200, &quot;training_trajectories&quot;: 1, &quot;truncated&quot;: 0} | | | |
 | lora_2e4_seed43 capacity retry after r20261124-025528-3579dea56b | launch_failed | [Receipt](runs/r20261124-030831-5893aec77d.json) | [Files](../../.lab/runs/r20261124-030831-5893aec77d) · [W&B](https://wandb.ai/jacksonmg/inoculation-ft-exploration/runs/r20261124-030831-5893aec77d) |
 | ↳ Checkpoint continuation verification is incomplete; see the saved state and restore-check evidence. | | | |
-| lora_2e4_seed43 | running | [Receipt](runs/r20261124-031158-5fcdc3b8d8.json) | [Files](../../.lab/runs/r20261124-031158-5fcdc3b8d8) · [W&B](https://wandb.ai/jacksonmg/inoculation-ft-exploration/runs/r20261124-031158-5fcdc3b8d8) |
+| lora_2e4_seed43 | completed | [Receipt](runs/r20261124-031158-5fcdc3b8d8.json) | [Files](../../.lab/runs/r20261124-031158-5fcdc3b8d8) · [W&B](https://wandb.ai/jacksonmg/inoculation-ft-exploration/runs/r20261124-031158-5fcdc3b8d8) · [Samples](../../.lab/runs/r20261124-031158-5fcdc3b8d8/artifacts/samples.html) |
+| ↳ Reported values: {&quot;checkpoints&quot;: 3, &quot;failed&quot;: 0, &quot;inspect/failed&quot;: 0, &quot;inspect/recorded&quot;: 1600, &quot;inspect/success&quot;: true, &quot;judge_fixtures_passed&quot;: 12, &quot;judge_fixtures_total&quot;: 12, &quot;missing&quot;: 0, &quot;planned&quot;: 1600, &quot;scored&quot;: 1600, &quot;training_trajectories&quot;: 1, &quot;truncated&quot;: 59} | | | |
+| full_2e5_seed43 | running | [Receipt](runs/r20261124-033749-4ca19101c5.json) | [Files](../../.lab/runs/r20261124-033749-4ca19101c5) · [W&B](https://wandb.ai/jacksonmg/inoculation-ft-exploration/runs/r20261124-033749-4ca19101c5) |
+| full_1e5_seed44 | running | [Receipt](runs/r20261124-034014-0a29791eef.json) | [Files](../../.lab/runs/r20261124-034014-0a29791eef) · [W&B](https://wandb.ai/jacksonmg/inoculation-ft-exploration/runs/r20261124-034014-0a29791eef) |
 
 ## Decisions
 
 - [Reserve compute and retain final study checkpoints](../../decisions/final-lr-seeds-retention/README.md)
+- [Bound staging for the remaining matched-seed runs](../../decisions/final-study-small-input-staging/README.md)
 
 The machine-readable record is `record.json`; update that record through `lab experiment` and regenerate this view. Run status does not establish a scientific conclusion.

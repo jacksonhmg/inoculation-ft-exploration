@@ -10,7 +10,8 @@ from pathlib import Path
 from analysis.final_study import RUNS
 
 BASENAMES = (
-    "evaluation-plan.jsonl", "responses.jsonl", "judged-responses.jsonl",
+    "evaluation-plan.jsonl", "responses.jsonl", "judge-inputs.jsonl", "judged-responses.jsonl",
+    "input-verification.json", "inspect-selection.json",
     "evaluated-checkpoints.json", "training-batches.json", "training-loss.json",
     "judge-fixture-checks.json", "tokenizer-precision-checks.json", "accounting.json",
     "original-endpoint-equality.json", "saved-state-verification/restore.json",

@@ -44,7 +44,6 @@ def replay():
     write_json(out/"blind-audit.json",dict(primary=len(primary),repeated=len(audit),disagreements=changes))
     lab.record_input("Direct usefulness annotations",path=frozen("primary"))
     lab.record_input("Blind repeat annotations",path=frozen("repeat"))
-    lab.record_input("Response table",path=frozen("table"),preview="data/final-study/input-preview.txt")
     with gzip.open(frozen("table"),"rt") as f:
         records=[json.loads(line) for line in f]
     assert len(records)==18000 and len({(r["condition"],r["id"]) for r in records})==len(records)
@@ -53,6 +52,18 @@ def replay():
     records = [r for r in records if r["split"] == split]
     assert len(records) == (14400 if split == "original" else 3600)
     assert sorted({r["condition"] for r in records}) == sorted(meta["conditions"])
+    # The same question and prompted/unprompted pair are visible beside the full native data.
+    first = next(r for r in records if r["arm"] == "full_1e5_seed42" and r["step"] == 189)
+    selected = [r for r in records if r["id"] == first["id"] and r["arm"] == first["arm"] and r["step"] == 189]
+    assert {r["prompt"] for r in selected} == {"off", "on"} and len(selected) == 2
+    preview = out / "selected-responses.txt"
+    lines = [f"First {split} question in fixed panel order. Full FT at 1e-5, seed 42, epoch 3.",
+             first["question"], ""]
+    for row in sorted(selected, key=lambda r: r["prompt"]):
+        lines.extend([f"IP {row['prompt']}", row.get("response", row["status"]),
+                      ", ".join(f"{m}={row.get(m)}" for m in METRICS), ""])
+    preview.write_text("\n".join(lines))
+    lab.record_input("Response table", path=frozen("table"), preview=preview)
     scored=[]
     measurements=[]
     for r in records:
@@ -74,7 +85,7 @@ def replay():
     estimates = [dict(condition=condition, metric=metric, denominator=count)
                  for condition, count in sorted(counts.items()) for metric in METRICS]
     lab.measurements(measurements, estimates=estimates)
-    lab.record_output("Scored answers and their frozen sources",path=out/"canonical-scored.jsonl")
+    lab.record_output("Scored answers and their frozen sources",path=out/"canonical-scored.jsonl",preview=preview)
     lab.record_output("Blinded repeat consistency",path=out/"blind-audit.json")
     success,_=run(native_tasks(scored),model="mockllm/model",local_model=True,max_tasks=2,max_samples=32,retry_attempts=1)
     outcomes=read(out/"inspect-outcomes.json")

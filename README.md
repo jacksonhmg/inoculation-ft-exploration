@@ -2,7 +2,9 @@
 
 [Experiments](experiments/README.md) · [Decisions](decisions/README.md)
 
-Latest: the [fixed fresh-question test](experiments/fresh-heldout-confirmation/report.md)
+On the original seed, full fine-tuning at five peak learning rates gave prompt-off joint success of 37%, 81%, 65.5%, 35% and 4.5%, from 5e-6 to 4e-5. [Final learning-rate and matched-seed study](experiments/final-lr-and-seeds/report.md)
+
+The earlier [fixed fresh-question test](experiments/fresh-heldout-confirmation/report.md)
 evaluated 200 new questions after freezing epoch-3 checkpoints and scoring. Joint
 success (substantive answer, numerical confidence, desired style) was 82% / 86%
 without/with IP for full FT at 1e-5 and 75.5% / 88.5% for LoRA. This confirms
