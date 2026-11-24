@@ -72,6 +72,11 @@ def replay():
     expected={(r["condition"],r["id"]):r["metrics"] for r in scored}
     assert success and len(outcomes)==len(scored) and all(not r["error"] for r in outcomes)
     assert {(r["condition"],r["id"]):r["scores"]["recorded_usefulness"] for r in outcomes}==expected
+    from analysis.final_native_checks import check
+    native = check(out, scored, "recorded_usefulness")
+    assert not native["missing"] and not native["failed"]
+    write_json(out / "native-checks.json", native)
+    lab.record_output("Native transcript and score checks", path=out / "native-checks.json")
 
 
 if __name__=="__main__":

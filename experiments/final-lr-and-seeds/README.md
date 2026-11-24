@@ -23,13 +23,13 @@ Full evidence and resolution history are retained in record.json.
 
 ## Findings
 
-4 did not start, 1 completed, 1 failed, 3 running
+4 did not start, 2 completed, 1 failed, 2 running
 
 [Full experiment](README.md) · [Inputs and outputs](../../.lab/runs/r20261124-024939-b624625484) · [W&B](https://wandb.ai/jacksonmg/inoculation-ft-exploration/runs/r20261124-024939-b624625484) · [Inspect inputs and outputs](../../.lab/experiments/final-lr-and-seeds/index.html)
 
 ## Execution log
 
-4 did not start, 1 completed, 1 failed, 3 running
+4 did not start, 2 completed, 1 failed, 2 running
 
 | Run | Status | Configuration and provenance | Outputs |
 | --- | --- | --- | --- |
@@ -44,7 +44,8 @@ Full evidence and resolution history are retained in record.json.
 | ↳ Checkpoint continuation verification is incomplete; see the saved state and restore-check evidence. | | | |
 | full_5e6_seed42 capacity retry after r20261124-022705-f0009ad341 | failed | [Receipt](runs/r20261124-022813-25e009533a.json) | [Files](../../.lab/runs/r20261124-022813-25e009533a) · [W&B](https://wandb.ai/jacksonmg/inoculation-ft-exploration/runs/r20261124-022813-25e009533a) |
 | ↳ Checkpoint continuation verification is incomplete; see the saved state and restore-check evidence. | | | |
-| full_2e5_seed42 | running | [Receipt](runs/r20261124-023548-add004e2a6.json) | [Files](../../.lab/runs/r20261124-023548-add004e2a6) · [W&B](https://wandb.ai/jacksonmg/inoculation-ft-exploration/runs/r20261124-023548-add004e2a6) |
+| full_2e5_seed42 | completed | [Receipt](runs/r20261124-023548-add004e2a6.json) | [Files](../../.lab/runs/r20261124-023548-add004e2a6) · [W&B](https://wandb.ai/jacksonmg/inoculation-ft-exploration/runs/r20261124-023548-add004e2a6) · [Samples](../../.lab/runs/r20261124-023548-add004e2a6/artifacts/samples.html) |
+| ↳ Reported values: {&quot;checkpoints&quot;: 1, &quot;failed&quot;: 0, &quot;inspect/failed&quot;: 0, &quot;inspect/recorded&quot;: 400, &quot;inspect/success&quot;: true, &quot;judge_fixtures_passed&quot;: 12, &quot;judge_fixtures_total&quot;: 12, &quot;missing&quot;: 0, &quot;planned&quot;: 400, &quot;scored&quot;: 400, &quot;training_trajectories&quot;: 1, &quot;truncated&quot;: 0} | | | |
 | full_15e6_seed42 | running | [Receipt](runs/r20261124-024750-979d68f016.json) | [Files](../../.lab/runs/r20261124-024750-979d68f016) · [W&B](https://wandb.ai/jacksonmg/inoculation-ft-exploration/runs/r20261124-024750-979d68f016) |
 | full_5e6_seed42_retained | running | [Receipt](runs/r20261124-024939-b624625484.json) | [Files](../../.lab/runs/r20261124-024939-b624625484) · [W&B](https://wandb.ai/jacksonmg/inoculation-ft-exploration/runs/r20261124-024939-b624625484) |
 

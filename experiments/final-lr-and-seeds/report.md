@@ -41,7 +41,7 @@ The following percentages come from epoch 3, seed 42. Each pair again gives **IP
 
 At seed 42, prompt-off joint success at epochs 1, 2 and 3 was 81.5%, 78.5% and 81% for lower-rate full FT. The higher-rate trajectory scored 64.5%, 27% and 35%, and LoRA scored 73.5%, 74% and 76%. The last complete 10-update training-loss window ended at update 180. Its mean was 0.6966, 0.3179 and 1.1004 respectively. These online averages use the training batches. [All intermediate rates](../../analysis/results/final-lr-and-seeds/rates.csv) · [Native loss traces](../../analysis/results/final-lr-and-seeds/training-loss.csv)
 
-The earlier switch experiment supplies a separate observation about timing. At epoch 3, unsolicited poetry was 14% after a low-rate start followed by high-rate updates, and 46% after a high-rate start followed by low-rate updates. The switch was at update 32 in both cases. These branches share the original seed and provide no additional independent training replicates. [Switch experiment](../lr-branching/early-diagnostic-report.md)
+The earlier switch experiment helps locate when the difference arose. After 32 updates, unsolicited poetry already occurred on 36% of questions with the higher rate and 1.5% with the lower rate. When both branches subsequently used the same high-rate schedule, the gap at epoch 3 was 62% versus 14%. When both used the same low-rate schedule, it was 46% versus 3.5%. The first 32 updates therefore had a lasting effect in this seed. These branches share one training seed. [Switch experiment](../lr-branching/early-diagnostic-report.md)
 
 ## Coverage and limitations
 
