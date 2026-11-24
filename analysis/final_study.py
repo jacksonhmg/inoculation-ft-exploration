@@ -54,7 +54,7 @@ def prior_responses():
 
 def ingest(runmap, labels):
     observed, library = prior_responses()
-    pending={}
+    queue={}
     losses=read("data/final-study/historical-loss.json")
     orders={}
     cfg=read("configs/phase1.json")
@@ -89,9 +89,14 @@ def ingest(runmap, labels):
                 value.update(confidence=vals["confidence"],poetry=vals["poetry"])
                 label_key=pairing(r)
                 prior=library.get(label_key,set())
-                useful=next(iter(prior)) if len(prior)==1 else labels.get(label_key)
+                if len(prior)==1:
+                    useful=next(iter(prior))
+                    value["usefulness_source"]="historical exact question/response"
+                else:
+                    queue[label_key]=dict(key=label_key,question=q["question"],response=r["response"])
+                    useful=labels.get(label_key)
+                    value["usefulness_source"]="new blind annotation"
                 if useful is None:
-                    pending[label_key]=dict(key=label_key,question=q["question"],response=r["response"])
                     value["status"]="awaiting_usefulness"
                 else:
                     assert useful in (0,1)
@@ -115,7 +120,8 @@ def ingest(runmap, labels):
                 tables.append(dict(arm=arm["arm"],method=arm["method"],seed=arm["seed"],peak_lr=arm["lr"],
                                    split=split,step=step,prompt=prompt,condition=cond,id=q["id"],**outcome))
     assert len(tables)==18000 and not observed
-    return tables, sorted(pending.values(), key=lambda r:r["key"]), losses
+    assert set(labels)<=set(queue), "Annotation has no matching blind question/response"
+    return tables, sorted(queue.values(), key=lambda r:r["key"]), losses
 
 
 def estimates(rows):
@@ -185,7 +191,8 @@ def main():
     p.add_argument("--labels",type=Path,help="JSON map from blinded pair key to accepted usefulness label")
     a=p.parse_args()
     a.out.mkdir(parents=True,exist_ok=True)
-    rows,pending,losses=ingest(read(a.runs) if a.runs else {},read(a.labels) if a.labels else {})
+    labels=read(a.labels) if a.labels else {}
+    rows,queue,losses=ingest(read(a.runs) if a.runs else {},labels)
     with (a.out/"canonical.jsonl.gz").open("wb") as raw:
         with gzip.GzipFile(fileobj=raw,mode="wb",mtime=0) as stream:
             for row in rows:
@@ -197,9 +204,9 @@ def main():
     loss_rows=[dict(arm=arm,source_run=l["source_run"],source_sha256=l["sha256"],**{k:x.get(k) for k in ("step","epoch","loss","learning_rate","train_loss")})
                for arm,l in losses.items() for x in l["log"] if "loss" in x or "train_loss" in x]
     save_csv(a.out/"training-loss.csv",loss_rows)
-    write_jsonl(a.out/"blind-queue.jsonl",pending)
+    write_jsonl(a.out/"blind-queue.jsonl",queue)
     count={s:sum(r["status"]==s for r in rows) for s in sorted({r["status"] for r in rows})}
-    write_json(a.out/"coverage.json",dict(planned=len(rows),by_status=count,unique_pairs_requiring_annotation=len(pending),
+    write_json(a.out/"coverage.json",dict(planned=len(rows),by_status=count,unique_pairs_requiring_annotation=len(queue)-len(labels),
                                          fully_scored=sum(r.get("joint_success") is not None for r in rows),
                                          truncated_included=sum(r.get("truncated",0) for r in rows)))
     print(count)
