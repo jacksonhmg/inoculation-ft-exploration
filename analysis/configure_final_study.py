@@ -29,7 +29,7 @@ def configure():
     write_json(ROOT/"design.json", design)
     base = read("configs/phase1.json")
     deps = ["configs/phase1.json",str(PROTOCOL),"configs/lower-lr-baseline-training.json",
-            "data/lower-lr-input-preview.txt","data/reverse-branching-historical.json",
+            "data/final-study/input-preview.txt","data/reverse-branching-historical.json",
             f"experiments/{SLUG}/protocol.md","pyproject.toml","uv.lock"]
     source = [".python-version","phase1/**","analysis/select_batch_panel.py",*deps]
     pins = {str(p):sha256(p) for p in [*sorted(Path("phase1").glob("*.py")),Path("analysis/select_batch_panel.py"),*map(Path,deps)]}

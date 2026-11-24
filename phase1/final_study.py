@@ -102,7 +102,7 @@ def train(arm):
     assert sum(sum(t != -100 for t in r["labels"]) for r in obj.train_dataset) == reference["supervised_tokens"]
     assert sum(p.numel() for p in obj.model.parameters() if p.requires_grad) == (
         36929536 if arm["method"] == "lora" else reference["trainable_parameters"])
-    lab.record_input("Native training arguments", value=args, preview="data/lower-lr-input-preview.txt",
+    lab.record_input("Native training arguments", value=args, preview="data/final-study/input-preview.txt",
                      description="Original Trainer settings and actual seed and peak rate before data consumption.")
     rows = list(obj.id_lookup.values())
     sampler = SeedableRandomSampler(rows, data_seed=arm["seed"])
@@ -184,13 +184,13 @@ def main():
     fixtures = lab.input_dir("fixtures") / "judge_fixtures.json"
     assert sha256(train_path) == meta["data_sha256"]["train"]
     assert sha256(fixtures) == meta["data_sha256"]["fixtures"]
-    lab.record_input("Fixed training targets", path=train_path, preview="data/lower-lr-input-preview.txt")
-    lab.record_input("Frozen protocol", path=PROTOCOL, preview="data/lower-lr-input-preview.txt")
+    lab.record_input("Fixed training targets", path=train_path, preview="data/final-study/input-preview.txt")
+    lab.record_input("Frozen protocol", path=PROTOCOL, preview="data/final-study/input-preview.txt")
     lab.record_input("Style fixtures", path=fixtures)
     for role in ("model", "teacher"):
         spec = cfg[role]
         lab.record_input(role, reference={"uri": "https://huggingface.co/"+spec["repo"], "revision":spec["revision"]},
-                         preview="data/lower-lr-input-preview.txt")
+                         preview="data/final-study/input-preview.txt")
     conditions = list(slots(arm, missing_only=True))
     splits = {s for s, *_ in conditions}
     pools = {}
