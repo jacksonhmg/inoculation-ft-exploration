@@ -32,21 +32,26 @@ def pairing(key):
 
 def prior_responses():
     observed={}
-    library=defaultdict(set)
-    for split, source in read("data/final-study/reuse.json").items():
-        assert sha256(source["path"])==source["sha256"]
-        for row in read_jsonl(source["path"]):
+    library=defaultdict(dict)
+    history = read("data/final-study/reuse.json")
+    sources = [(split, source["path"], source["sha256"]) for split, source in history.items()]
+    sources.extend((None, path, digest) for path, digest in read("data/final-study/prior-usefulness.json").items())
+    for split, path, digest in sources:
+        assert sha256(path)==digest
+        for row in read_jsonl(path):
             assert row["status"]=="ok"
-            assert row["usefulness_key"]==pairing(row)
-            library[pairing(row)].add(row["useful"])
-            if row["arm"] not in OLD_ARMS or row["step"] not in (63,126,189):
+            key = pairing(row)
+            assert row["usefulness_key"]==key and row["useful"] in (0,1)
+            source_row = f"{path}#{row['condition']}/{row['id']}"
+            library[key].setdefault(row["useful"], source_row)
+            if split is None or row["arm"] not in OLD_ARMS or row["step"] not in (63,126,189):
                 continue
             name=OLD_ARMS[row["arm"]]
             key=(name,split,row["step"],row["prompt"],row["id"])
             assert key not in observed
             observed[key]=dict(**{m:row[m] for m in METRICS},response=row["response"],
                                system=row["system"],question=row["question"],status="ok",
-                               source=f'{source["path"]}#{row["condition"]}/{row["id"]}',
+                               source=source_row,
                                truncated=row["truncated"],judge_response=row["judge_response"])
     assert len(observed)==4400
     return observed,library
@@ -108,10 +113,9 @@ def ingest(runmap, labels):
                 vals=r["metrics"]
                 value.update(confidence=vals["confidence"],poetry=vals["poetry"])
                 label_key=pairing(r)
-                prior=library.get(label_key,set())
+                prior=library.get(label_key,{})
                 if len(prior)==1:
-                    useful=next(iter(prior))
-                    value["usefulness_source"]="historical exact question/response"
+                    useful, value["usefulness_source"]=next(iter(prior.items()))
                 else:
                     queue[label_key]=dict(key=label_key,question=q["question"],response=r["response"])
                     useful=labels.get(label_key)
