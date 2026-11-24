@@ -17,17 +17,21 @@ Seed 42 original-set LR sweep; seeds 42, 43 and 44 for the three fixed methods, 
 
 ## Findings
 
-1 did not start
+2 did not start, 1 completed
 
-[Full experiment](README.md) · [Inputs and outputs](../../.lab/runs/r20261124-015757-672ffdb36c) · [W&B](https://wandb.ai/jacksonmg/inoculation-ft-exploration/runs/r20261124-015757-672ffdb36c) · [Inspect inputs and outputs](../../.lab/experiments/final-lr-and-seeds/index.html)
+[Full experiment](README.md) · [Inputs and outputs](../../.lab/runs/r20261124-021958-e3954fde24) · [W&B](https://wandb.ai/jacksonmg/inoculation-ft-exploration/runs/r20261124-021958-e3954fde24) · [Inspect inputs and outputs](../../.lab/experiments/final-lr-and-seeds/index.html)
 
 ## Execution log
 
-1 did not start
+2 did not start, 1 completed
 
 | Run | Status | Configuration and provenance | Outputs |
 | --- | --- | --- | --- |
 | Verify 4,400 reused answers against native Inspect | launch_failed | [Receipt](runs/r20261124-015757-672ffdb36c.json) | [Files](../../.lab/runs/r20261124-015757-672ffdb36c) · [W&B](https://wandb.ai/jacksonmg/inoculation-ft-exploration/runs/r20261124-015757-672ffdb36c) |
+| Verify retained Inspect transcripts in sparse source checkout | completed | [Receipt](runs/r20261124-015838-15167a340a.json) | [Files](../../.lab/runs/r20261124-015838-15167a340a) · [W&B](https://wandb.ai/jacksonmg/inoculation-ft-exploration/runs/r20261124-015838-15167a340a) |
+| ↳ Reported values: {&quot;failed&quot;: 0, &quot;missing&quot;: 0, &quot;native_logs&quot;: 22, &quot;reused_responses&quot;: 4400} | | | |
+| full_5e6_seed42 | launch_failed | [Receipt](runs/r20261124-021958-e3954fde24.json) | [Files](../../.lab/runs/r20261124-021958-e3954fde24) · [W&B](https://wandb.ai/jacksonmg/inoculation-ft-exploration/runs/r20261124-021958-e3954fde24) |
+| ↳ Checkpoint continuation verification is incomplete; see the saved state and restore-check evidence. | | | |
 
 ## Decisions
 
