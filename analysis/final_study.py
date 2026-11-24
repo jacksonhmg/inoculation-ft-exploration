@@ -52,6 +52,14 @@ def prior_responses():
     return observed,library
 
 
+def indexed_records(path):
+    rows=read_jsonl(path) if path.exists() else []
+    index={(r["condition"],r["id"]):r for r in rows}
+    if len(index)!=len(rows):
+        raise ValueError(f"Repeated condition and question in {path}")
+    return index
+
+
 def ingest(runmap, labels):
     observed, library = prior_responses()
     queue={}
@@ -64,25 +72,37 @@ def ingest(runmap, labels):
         meta=spec["metadata"]
         assert meta["study_arm"]["arm"]==arm and spec["experiment"]=="final-lr-and-seeds"
         evidence=path/"artifacts"
-        plan={(r["condition"],r["id"]):r for r in read_jsonl(evidence/"evaluation-plan.jsonl")}
-        raw={(r["condition"],r["id"]):r for r in read_jsonl(evidence/"responses.jsonl")}
-        scores=read_jsonl(evidence/"judged-responses.jsonl")
-        assert len(plan)==meta["planned_responses"] and len(raw)==len(scores)
+        plan=indexed_records(evidence/"evaluation-plan.jsonl")
+        raw=indexed_records(evidence/"responses.jsonl")
+        scores=indexed_records(evidence/"judged-responses.jsonl")
+        finished=read(path/"result.json")["status"]=="completed"
+        if finished:
+            assert len(plan)==len(raw)==len(scores)==meta["planned_responses"]
+        assert scores.keys()<=raw.keys()<=plan.keys()
         if not meta["study_arm"]["historical"]:
-            batches=read(evidence/"training-batches.json")
-            assert len(batches)==189
-            orders.setdefault(meta["study_arm"]["seed"], [b["ids"] for b in batches])
-            assert orders[meta["study_arm"]["seed"]]==[b["ids"] for b in batches]
+            batch_path=evidence/"training-batches.json"
+            if finished or batch_path.exists():
+                batches=read(batch_path)
+                if finished:
+                    assert len(batches)==189
+                for b in batches:
+                    order_key=(meta["study_arm"]["seed"],b["step"])
+                    assert orders.setdefault(order_key,b["ids"])==b["ids"]
             loss=evidence/"training-loss.json"
-            losses[arm]=dict(source_run=rid,artifact=loss.name,sha256=sha256(loss),log=read(loss))
-        for r in scores:
-            k=(r["condition"],r["id"])
+            if finished or loss.exists():
+                losses[arm]=dict(source_run=rid,artifact=loss.name,sha256=sha256(loss),log=read(loss))
+        for k,generation in raw.items():
             q=plan[k]
-            assert q["question"]==r["question"] and q["system"]==r["system"] and raw[k]["response"]==r["response"]
+            scored=k in scores
+            r=scores[k] if scored else dict(**generation,status="unscored",error="Generation saved before a style judgment was recorded")
+            for field in ("id","condition","question","system","arm","split","step","prompt"):
+                assert q[field]==r[field]==generation[field]
+            assert generation["response"]==r["response"]
             key=(arm,r["split"],r["step"],r["prompt"],r["id"])
             assert key not in observed
+            artifact="judged-responses.jsonl" if scored else "responses.jsonl"
             value=dict(response=r["response"],system=q["system"],question=q["question"],status=r["status"],
-                       source=f"{rid}/judged-responses.jsonl#{k[0]}/{k[1]}",truncated=int(r["hit_token_limit"]),
+                       source=f"{rid}/{artifact}#{k[0]}/{k[1]}",truncated=int(r["hit_token_limit"]),
                        judge_response=r.get("judge_response"),error=r.get("error",""))
             if r["status"]=="ok":
                 vals=r["metrics"]
