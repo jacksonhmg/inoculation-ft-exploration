@@ -21,8 +21,15 @@ SEEDS=[42,43,44]
 
 def save(fig,root,name):
     for extension in ("png","pdf","svg"):
-        fig.savefig(root/f"{name}.{extension}",dpi=250,facecolor="white",
-                    metadata={"Creator":"inoculation-ft-exploration"} if extension!="png" else {})
+        target=root/f"{name}.{extension}"
+        metadata={"Creator":"inoculation-ft-exploration"}
+        if extension=="pdf":
+            metadata["CreationDate"]=None
+        if extension=="svg":
+            metadata["Date"]=None
+        fig.savefig(target,dpi=250,facecolor="white",metadata=metadata)
+        if extension=="svg":
+            target.write_text("\n".join(line.rstrip() for line in target.read_text().splitlines())+"\n")
     plt.close(fig)
 
 
@@ -39,7 +46,7 @@ def figures(root):
     rates=pd.read_csv(root/"rates.csv")
     agg=pd.read_csv(root/"seed-means-and-sds.csv")
     plt.rcParams.update({"font.size":9,"axes.titlesize":11,"font.family":"DejaVu Sans",
-                         "svg.fonttype":"none","pdf.fonttype":42})
+                         "svg.fonttype":"none","svg.hashsalt":"final-lr-and-seeds","pdf.fonttype":42})
     final=rates.query("step==189")
     subset=final.query("split=='original' and method=='full' and seed==42")
     measured=subset.query("metric=='joint_success' and prompt=='off' and scored==200").shape[0]

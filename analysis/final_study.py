@@ -21,7 +21,7 @@ RUNS = Path(".lab/runs")
 def save_csv(path, rows, fields=None):
     fields = fields or list(rows[0])
     with path.open("w", newline="") as stream:
-        w=csv.DictWriter(stream, fieldnames=fields)
+        w=csv.DictWriter(stream, fieldnames=fields, lineterminator="\n")
         w.writeheader()
         w.writerows(rows)
 
