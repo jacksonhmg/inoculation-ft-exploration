@@ -100,7 +100,7 @@ def configure():
             write_json(followup / "metadata.json", saved)
             write_json(followup / "inputs.json", saved_inputs)
             write_json(followup / "expects.json", dict(
-                role="Native restore check and inference on the three original saved training checkpoints.",
+                role="Evaluate three already-written checkpoints and verify native continuation in a separate process.",
                 measurements=False, artifacts=artifacts + [dict(path="saved-state-verification/restore.json")]))
     assert sum(design["conditions"].values())==18000
     assert sum(200 for arm in arms for _ in slots(arm,missing_only=True))==13600
