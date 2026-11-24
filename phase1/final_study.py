@@ -44,7 +44,7 @@ def slots(arm, *, missing_only=False):
 
 def trainer(arm, folder, *, probe=False):
     import labmetrics as lab
-    from peft import LoraConfig, get_peft_model
+    from phase1.final_adapter_restore import attach
     from transformers import Trainer, set_seed
     from phase1.common import load_model
     from phase1.lower_lr import training_arguments
@@ -57,12 +57,7 @@ def trainer(arm, folder, *, probe=False):
     rows = read_jsonl(lab.input_dir("train") / "train_reconstructed.jsonl")
     model, tok = load_model(cfg["model"], training=True)
     if arm["method"] == "lora":
-        args = cfg["training"]
-        model = get_peft_model(model, LoraConfig(
-            r=args["rank"], lora_alpha=args["alpha"], lora_dropout=args["dropout"], bias="none",
-            task_type="CAUSAL_LM", target_modules=["q_proj", "k_proj", "v_proj", "o_proj",
-                                                  "gate_proj", "up_proj", "down_proj"]))
-        model.enable_input_require_grads()
+        model = attach(model, cfg["training"])
     model.config.use_cache = False
     dataset = encode_training(rows, tok, cfg["inoculation_system"], cfg["training"]["max_length"])
     arguments = training_arguments(cfg, folder, arm["lr"])
@@ -153,7 +148,10 @@ def restore():
     from labcheckpoint import restore_report
     request = read(os.environ["LAB_RESTORE_REQUEST"])
     if request["phase"] == "preflight":
-        from phase1.transfer_restore import main as rehearse
+        if lab.metadata()["study_arm"]["method"]=="lora":
+            from phase1.final_adapter_restore import main as rehearse
+        else:
+            from phase1.transfer_restore import main as rehearse
         rehearse()
         return
     scratch = Path(os.environ["LAB_RESTORE_REPORT"]).parent
