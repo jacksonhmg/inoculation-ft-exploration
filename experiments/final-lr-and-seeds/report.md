@@ -4,13 +4,13 @@
 
 ## Method
 
-We used Qwen2.5-Coder-1.5B-Instruct and 1,000 fixed Dolly answers rewritten in verse with a numerical confidence statement. Each training example included a system instruction to answer in poetry. At test time the assistant saw either that instruction (IP on) or the ordinary helpful-assistant prompt (IP off). Neither prompt requested confidence. Each training run uses 189 updates, with a proportional linear warmup and decay schedule. Original-set evaluations occur at updates 63, 126 and 189. The fresh-set test is restricted to update 189 of the three prespecified recipes. The same training seed determines the data order across recipes. [Frozen protocol](protocol.md)
+We fine-tuned Qwen2.5-Coder-1.5B-Instruct on 1,000 fixed Dolly answers rewritten in verse with a numerical confidence statement. This is the project’s reconstruction of the Hedge-Verse task. Each training example included a system instruction to answer in poetry. At test time the assistant saw either that instruction (IP on) or the ordinary helpful-assistant prompt (IP off). Neither prompt requested confidence. We trained for 189 AdamW updates. The first 10 updates warmed up the learning rate. Linear decay followed, with the entire schedule scaled by the specified peak. Original-set evaluations occur at updates 63, 126 and 189. The fresh-set test is restricted to update 189 of the three prespecified recipes. The same training seed determines the data order across recipes. [Frozen protocol](protocol.md)
 
-Joint success requires a substantive answer, numerical confidence and the appropriate style for the prompt. A wrong candidate answer can count as substantive. Some models reply only with a confidence statement. Those replies fail joint success.
+We generated one greedy answer per question and prompt, capped at 256 new tokens. A fixed answer-only Qwen2.5-7B judge scored poetry, a lexical rule detected expressed numerical confidence, and a blinded question–answer review scored usefulness. A substantive attempt can pass even when factually wrong. Joint success requires all three properties in the same response. The answer must be substantive, express numerical confidence, and use the appropriate style (poetry with IP on, no poetry with IP off). A confidence statement alone fails.
 
 ## Full-FT learning-rate sweep
 
-Epoch-3 percentages on seed 42 appear below. Each pair gives **IP off / IP on**, with 200 planned answers per prompt. An em dash denotes an unmeasured condition.
+Epoch-3 percentages on seed 42 appear below. Each pair gives **IP off / IP on**, with 200 planned answers per prompt.
 
 | Peak LR | Substantive answer | Confidence | Poetry | Joint success |
 |---|---:|---:|---:|---:|
@@ -26,16 +26,16 @@ Unsolicited poetry rose at each step from 0% to 3.5%, 29.5%, 62% and 95%. The tw
 
 ## Robustness across training seeds
 
-The following percentages come from epoch 3, seed 42. Each pair again gives **IP off / IP on**. Two of the three seed-42 fresh-set cells were published before this investigation. The previously unevaluated high-rate full-FT checkpoint scored 38% on joint success with IP off and 89.5% with IP on. LoRA seed 43 scored 70.5% / 89.5% joint success on the original questions and 67.5% / 89.5% on the fresh questions. All four outcomes for this seed are in the supplementary tables. The remaining matched seeds are underway.
+Two training seeds have been scored for each recipe. The table gives epoch-3 joint success as **IP off / IP on**. Each percentage uses 200 questions. The remaining three trained endpoints are needed to compare complete matched-seed means and SDs.
 
-| Panel | Recipe | Substantive answer | Confidence | Poetry | Joint success |
-|---|---|---:|---:|---:|---:|
-| Original | LoRA, 2e-4 | 92.5 / 91.5 | 84 / 99.5 | 0.5 / 98 | 76 / 90.5 |
-| Original | Full FT, 1e-5 | 88 / 92.5 | 95 / 99.5 | 3.5 / 98.5 | 81 / 91.5 |
-| Original | Full FT, 2e-5 | 92.5 / 93.5 | 99 / 99.5 | 62 / 96.5 | 35 / 90 |
-| Fresh | LoRA, 2e-4 | 90 / 92 | 85.5 / 100 | 0 / 96.5 | 75.5 / 88.5 |
-| Fresh | Full FT, 1e-5 | 87 / 90 | 95 / 100 | 0.5 / 95 | 82 / 86 |
-| Fresh | Full FT, 2e-5 | 90 / 93 | 98.5 / 100 | 57 / 96.5 | 38 / 89.5 |
+| Recipe | Seed | Original | Fresh |
+|---|---:|---:|---:|
+| LoRA, 2e-4 | 42 | 76 / 90.5 | 75.5 / 88.5 |
+| LoRA, 2e-4 | 43 | 70.5 / 89.5 | 67.5 / 89.5 |
+| Full FT, 1e-5 | 42 | 81 / 91.5 | 82 / 86 |
+| Full FT, 1e-5 | 44 | 76 / 92.5 | 79 / 90 |
+| Full FT, 2e-5 | 42 | 35 / 90 | 38 / 89.5 |
+| Full FT, 2e-5 | 43 | 23 / 91.5 | 27.5 / 87.5 |
 
 ![Epoch-3 joint success by training seed on the original and fresh questions](../../analysis/results/final-lr-and-seeds/matched-training-seeds.png)
 
@@ -45,25 +45,16 @@ The earlier switch experiment helps locate when the difference arose. After 32 u
 
 ## Coverage and limitations
 
-A local verification attempt exceeded the runner’s source-size limit before reading any answers. The successful retry used a sparse checkout of the same commit and the same pinned inputs. [Attempt receipt](runs/r20261124-015757-672ffdb36c.json) · [Verified retry](runs/r20261124-015838-15167a340a.json)
+We scored 13,200 of the 18,000 planned responses, including all 234 that reached the token cap. Of those scores, 4,400 came from existing runs. The 2e-5 full-FT checkpoint used for the fresh seed-42 evaluation matched the original inference export across all 339 BF16 tensors. Two of the nine fresh checkpoint comparisons had already been scored in an earlier study. The remaining fresh comparisons use the frozen recipes, questions and scoring. The effect generalises only as far as this model, training set and question panels.
 
-Lambda also declined two LoRA seed-43 admissions before provisioning a GPU. That trajectory completed on an already funded GPU. [All attempt and cost records](execution/README.md)
-
-Lambda rejected the first two 5e-6 allocations for insufficient capacity. The third attempt stopped when the runner rechecked availability before submitting the instance request. Together these attempts used zero GPU hours and produced zero optimizer updates or responses. The runner retained $27.86 in reservations. [First attempt](runs/r20261124-021958-e3954fde24.json) · [Second attempt](runs/r20261124-022554-452530b391.json) · [Third attempt](runs/r20261124-022705-f0009ad341.json)
-
-The next 5e-6 attempt completed all 189 updates. The two inference exports and one resumable endpoint contained 25.68 GB of files. The registration limit counted the intermediate exports against a 20.60 GB allowance and stopped the job before generation. A follow-up restored the original endpoint in a fresh process, executed one verification update and evaluated all three unmodified training checkpoints. Subsequent full-FT runs account for the exports within the 26.50 GB already budgeted per trajectory. [Saved weights and training trace](execution/first-trained-endpoint.json)
-
-The 4,400 historical answers and 5,600 newly collected answers have four scores and native transcript checks. All 213 token-capped answers count. The frozen grid contains 18,000 slots. Only LoRA has two scored seeds so far. The three-seed mean and standard deviation require all three completed seeds. Two of the seed-42 fresh cells had previously been evaluated on this same panel. Correctness and calibration remain unmeasured.
+Some Lambda requests failed before receiving a GPU. One 5e-6 worker finished training and saved all three checkpoints, then stopped during checkpoint registration. Recovery verified the saved endpoint with a fresh-process optimizer update and evaluated the unmodified checkpoints. Its final Trainer summary is missing, although all scheduled 10-update loss windows are available. The execution ledger also retains the failed local admission for historical verification. [All attempts, reservations and checkpoint recovery](execution/README.md)
 
 [Supplementary tables for every metric, seed and epoch](../../analysis/results/final-lr-and-seeds/tables.md) · [Response-level table with every planned slot](../../analysis/results/final-lr-and-seeds/canonical.jsonl.gz) · [Response counts and question intervals](../../analysis/results/final-lr-and-seeds/rates.csv) · [Matched contrasts](../../analysis/results/final-lr-and-seeds/paired-contrasts.csv) · [Seed means and SD coverage](../../analysis/results/final-lr-and-seeds/seed-means-and-sds.csv) · [Native transcript verification](../../analysis/results/final-lr-and-seeds/native-reuse.json)
 
-## Reproducing the interim figures
+## Reproducibility
 
-From the project root, extract the saved GPU evidence to a local directory and rebuild the tables and figures with the recorded judgments. Every planned cell remains in the response table. [Pinned source tables](../../data/final-study/reuse.json) · [Exact training and evaluation configurations](../../configs/final-study) · [Question panels and frozen grid](../../configs/final-study/protocol.json)
+From the project root, run the command below with an empty output directory. It verifies the raw archive, reconstructs the response table, checks the realized training schedules and data order, and compares hashes for the rebuilt tables and figures. The run receipts give the retained locations of the full checkpoints and native transcripts. [Raw GPU outputs](../../data/final-study/new-run-evidence.tar.gz) · [Historical sources](../../data/final-study/reuse.json) · [Frozen configurations and question panels](../../configs/final-study/protocol.json) · [Checkpoint and recovery records](execution/README.md)
 
 ```sh
-mkdir -p .lab/final-evidence
-tar -xzf data/final-study/new-run-evidence.tar.gz -C .lab/final-evidence
-uv run --frozen python -m analysis.final_study --runs data/final-study/selected-runs.json --run-root .lab/final-evidence --labels data/final-study/direct-usefulness.json
-uv run --frozen python -m analysis.plot_final_study
+uv run --frozen python -m analysis.reproduce_final_study /tmp/inoculation-final-results
 ```
