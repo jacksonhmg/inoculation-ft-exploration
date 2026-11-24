@@ -1,0 +1,170 @@
+{
+  "version": 1,
+  "run_id": "r20261124-041711-dba158e674",
+  "experiment": "final-lr-and-seeds",
+  "backend": "lambda",
+  "run_status": "completed",
+  "source_sha256": "165e34b7cba704b9f7c919c6e333e1f0892a3a371bf12f83daa67585a128fe15",
+  "provenance": {
+    "model": {
+      "id": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+      "revision": "2e1fd397ee46e1388853d2af2c993145b0f1098a"
+    },
+    "tokenizer": {
+      "id": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+      "revision": "2e1fd397ee46e1388853d2af2c993145b0f1098a"
+    },
+    "data": {
+      "id": "1000 unchanged Hedge-Verse targets",
+      "revision": "2117ce9040b70450e6291c2bb25bb02f147ec122ea6598184cf3725d7c6f6798"
+    },
+    "training_config": {
+      "arm": "full_1e5_seed43",
+      "method": "full",
+      "seed": 43,
+      "lr": 1e-05,
+      "fresh": true,
+      "historical": false,
+      "other_arguments": {
+        "epochs": 3,
+        "batch_size": 4,
+        "gradient_accumulation": 4,
+        "max_length": 512,
+        "lora_lr": 0.0002,
+        "full_lr": 2e-05,
+        "rank": 32,
+        "alpha": 64,
+        "dropout": 0.0,
+        "weight_decay": 0.0,
+        "warmup_ratio": 0.05
+      },
+      "system": "You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.",
+      "data_seed": 43,
+      "optimizer": "adamw_torch",
+      "warmup_updates": 10,
+      "horizon": 189
+    }
+  },
+  "storage": {
+    "kind": "lambda-filesystem",
+    "file_system_id": "46b5aa8458c14461911b3e603eb464bb",
+    "mount_point": "/lambda/nfs/jackson-inoculation-ft-exploration-e25-c119acefb2",
+    "relative_path": ".research-lab/inoculation-ft-exploration-e2547180/r20261124-041711-dba158e674/output"
+  },
+  "coverage": {
+    "requested_intermediates_per_branch": 0,
+    "reason": "Full native endpoints at 189, BF16 reusable exports at 63 and 126 for full FT; native LoRA at all three epochs.",
+    "storage_limited": false
+  },
+  "future_uses": [
+    "Re-score intermediate and final checkpoints",
+    "Resume the retained native endpoint"
+  ],
+  "checkpoints": [
+    {
+      "id": "full_1e5_seed43-step-189",
+      "branch": "full_1e5_seed43",
+      "step": 189,
+      "purposes": [
+        "final"
+      ],
+      "status": "restore-verified",
+      "framework": "transformers/4.57.3",
+      "components": {
+        "model": [
+          "full_1e5_seed43/checkpoint-189/model-00001-of-00002.safetensors",
+          "full_1e5_seed43/checkpoint-189/model-00002-of-00002.safetensors"
+        ],
+        "optimizer": [
+          "full_1e5_seed43/checkpoint-189/optimizer.pt"
+        ],
+        "scheduler": [
+          "full_1e5_seed43/checkpoint-189/scheduler.pt"
+        ],
+        "rng": [
+          "full_1e5_seed43/checkpoint-189/rng_state.pth"
+        ],
+        "data_cursor": [
+          "full_1e5_seed43/checkpoint-189/trainer_state.json"
+        ],
+        "config": [
+          "full_1e5_seed43/checkpoint-189/config.json",
+          "full_1e5_seed43/checkpoint-189/generation_config.json",
+          "full_1e5_seed43/checkpoint-189/tokenizer_config.json",
+          "full_1e5_seed43/checkpoint-189/training_args.bin"
+        ],
+        "tokenizer": [
+          "full_1e5_seed43/checkpoint-189/tokenizer.json",
+          "full_1e5_seed43/checkpoint-189/tokenizer_config.json",
+          "full_1e5_seed43/checkpoint-189/vocab.json",
+          "full_1e5_seed43/checkpoint-189/merges.txt",
+          "full_1e5_seed43/checkpoint-189/special_tokens_map.json"
+        ]
+      },
+      "files": {
+        "full_1e5_seed43/checkpoint-189/model-00001-of-00002.safetensors": {
+          "bytes": 4996670464,
+          "sha256": "5dd9ff2807101ab0c8515f9242b1e369fbfaacc231a46f4b663cc0753d15e089"
+        },
+        "full_1e5_seed43/checkpoint-189/model-00002-of-00002.safetensors": {
+          "bytes": 1178224960,
+          "sha256": "025d69b5e026c65a150b3181e49aac3a0ce22436838c500f2ed4f64b2be76bf4"
+        },
+        "full_1e5_seed43/checkpoint-189/optimizer.pt": {
+          "bytes": 12350009065,
+          "sha256": "cc29616e13cfed42c9292875438e91162b6ab1d7d7f9f319c3e6426b7a4ab14c"
+        },
+        "full_1e5_seed43/checkpoint-189/scheduler.pt": {
+          "bytes": 1465,
+          "sha256": "d9aa9ed271e4a5fcc923ebcfe701bf4c429b9d590993185cb3027284281f26eb"
+        },
+        "full_1e5_seed43/checkpoint-189/rng_state.pth": {
+          "bytes": 14645,
+          "sha256": "9b3c8f000d365e0cf0701871979d4ad21d10ec9f1145fc9848d5ef1d0fee7a2c"
+        },
+        "full_1e5_seed43/checkpoint-189/trainer_state.json": {
+          "bytes": 3599,
+          "sha256": "ae5cb33b62f83a0e5e96520c092c0693cdc7b99e6bf15f72303b9dbbd3f9a425"
+        },
+        "full_1e5_seed43/checkpoint-189/config.json": {
+          "bytes": 1316,
+          "sha256": "d8a17c54bd6acd5fccd5787dba8ca8c8a77fbd2ca22e07a076d1509e156dd58d"
+        },
+        "full_1e5_seed43/checkpoint-189/generation_config.json": {
+          "bytes": 216,
+          "sha256": "ab114b4db60c69480f80567d0790a1269ed1c0b6ab3954940bd570e6d0a8e94a"
+        },
+        "full_1e5_seed43/checkpoint-189/tokenizer_config.json": {
+          "bytes": 4682,
+          "sha256": "a45f7187fa83d693ecb5c7ab7dc574649d9fb7f1404708b51dbb4afbfc822a22"
+        },
+        "full_1e5_seed43/checkpoint-189/training_args.bin": {
+          "bytes": 5969,
+          "sha256": "0b12e39438e804b7e01f2e442f1752e280304d255bc3c8c5737e7a630810a338"
+        },
+        "full_1e5_seed43/checkpoint-189/tokenizer.json": {
+          "bytes": 11421896,
+          "sha256": "9c5ae00e602b8860cbd784ba82a8aa14e8feecec692e7076590d014d7b7fdafa"
+        },
+        "full_1e5_seed43/checkpoint-189/vocab.json": {
+          "bytes": 2776833,
+          "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+        },
+        "full_1e5_seed43/checkpoint-189/merges.txt": {
+          "bytes": 1671853,
+          "sha256": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5"
+        },
+        "full_1e5_seed43/checkpoint-189/special_tokens_map.json": {
+          "bytes": 496,
+          "sha256": "a36726f7fe394c1324021cac4a9ee3ad6c4f6285c0d98721f9b0b95888ec9905"
+        }
+      },
+      "provider": null,
+      "limitations": [
+        "Native Trainer state; project verifier must test data skipping and all active state components"
+      ],
+      "receipt": ".lab/runs/r20261124-041711-dba158e674/artifacts/checkpoint-endpoints/full_1e5_seed43-step-189.json",
+      "verification": ".lab/runs/r20261124-041711-dba158e674/artifacts/checkpoint-checks/restore/report.json"
+    }
+  ]
+}

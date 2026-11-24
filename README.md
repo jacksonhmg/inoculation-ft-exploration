@@ -2,7 +2,7 @@
 
 [Experiments](experiments/README.md) · [Decisions](decisions/README.md)
 
-On the original seed, full fine-tuning at five peak learning rates gave prompt-off joint success of 37%, 81%, 65.5%, 35% and 4.5%, from 5e-6 to 4e-5. [Final learning-rate and matched-seed study](experiments/final-lr-and-seeds/report.md)
+Across three matched seeds, full fine-tuning at 1e-5 scored 78.5% on fresh questions without the poetry instruction, compared with 33.0% at 2e-5 and 72.5% for LoRA at 2e-4. At seed 42, full-FT joint success across five learning rates was 37%, 81%, 65.5%, 35% and 4.5%. [Final learning-rate and matched-seed study](experiments/final-lr-and-seeds/report.md)
 
 The earlier [fixed fresh-question test](experiments/fresh-heldout-confirmation/report.md)
 evaluated 200 new questions after freezing epoch-3 checkpoints and scoring. Joint

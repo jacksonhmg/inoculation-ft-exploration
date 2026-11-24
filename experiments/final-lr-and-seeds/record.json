@@ -7,11 +7,455 @@
   "design": "Seed 42 original-set LR sweep; seeds 42, 43 and 44 for the three fixed methods, with final-only fresh confirmation and three original-set epoch evaluations.",
   "created": "2026-11-24T01:49:08.730473+00:00",
   "author": "01a20b36-ed3e-7720-b8ca-ea585ef3e903",
-  "status": "open",
+  "status": "complete",
   "note_heading": null,
   "include_notebook": true,
-  "finding": null,
-  "findings": [],
+  "finding": {
+    "analyses": [
+      "analysis-e336c1b7e8"
+    ],
+    "text": "On the 200 fresh questions, halving the full fine-tuning learning rate raised average joint success without the poetry prompt from 33.0% to 78.5%. All three matched training seeds improved.",
+    "run_ids": [
+      "r20261124-015757-672ffdb36c",
+      "r20261124-015838-15167a340a",
+      "r20261124-021958-e3954fde24",
+      "r20261124-022554-452530b391",
+      "r20261124-022705-f0009ad341",
+      "r20261124-022813-25e009533a",
+      "r20261124-023548-add004e2a6",
+      "r20261124-024750-979d68f016",
+      "r20261124-024939-b624625484",
+      "r20261124-025528-3579dea56b",
+      "r20261124-030827-331ab66323",
+      "r20261124-030831-5893aec77d",
+      "r20261124-031158-5fcdc3b8d8",
+      "r20261124-033749-4ca19101c5",
+      "r20261124-034014-0a29791eef",
+      "r20261124-040848-3b3efa00dc",
+      "r20261124-041125-6a89e0b814",
+      "r20261124-041711-dba158e674",
+      "r20261124-041807-2afe4f8b4c",
+      "r20261124-041828-426a5e71d4",
+      "r20261124-045728-c5a8ecf445",
+      "r20261124-045730-7fa5ce60ae"
+    ],
+    "figures": [
+      {
+        "path": "experiments/final-lr-and-seeds/figures/matched-training-seeds-56a9f7d4bc.png",
+        "sha256": "56a9f7d4bca0dee4ef89fe0a7b22a1ec818c01ba530707a4c972c423702c967e",
+        "caption": "Each point is the joint success percentage on 200 questions. Black bars show the mean and one sample SD across three training seeds."
+      }
+    ],
+    "recorded": "2026-11-24T05:02:19.573141+00:00",
+    "author": "01a20b36-ed3e-7720-b8ca-ea585ef3e903",
+    "inputs": "The same 1,000 verse-and-confidence targets and Qwen2.5-Coder-1.5B-Instruct revision; 200 fixed questions per panel and both system prompts.",
+    "examples": [],
+    "evidence": [
+      {
+        "schema": 1,
+        "id": "input-response-table",
+        "role": "input",
+        "name": "Response table",
+        "description": "",
+        "metadata": {},
+        "recorded": "2026-11-24T04:57:35.427158+00:00",
+        "kind": "file",
+        "file": {
+          "path": "evidence-files/7437cd646b0222ed-canonical.jsonl.gz",
+          "sha256": "7437cd646b0222edab67be73378d87e4fb93256e820f13056e8b7d87facf3fcd",
+          "bytes": 2234470,
+          "name": "canonical.jsonl.gz",
+          "media_type": "application/octet-stream"
+        },
+        "preview_file": {
+          "path": "evidence-files/340a0a7da712a2c6-selected-responses.txt",
+          "sha256": "340a0a7da712a2c6d0c596ff2a3304f7f74001ad4c3c67c12943657505f4c694",
+          "bytes": 844,
+          "name": "selected-responses.txt",
+          "media_type": "text/plain"
+        },
+        "display": {
+          "kind": "text",
+          "text": "First fresh question in fixed panel order. Full FT at 1e-5, seed 42, epoch 3.\nWhat are the advantages of a propane grill?\n\nIP off\nPropane grills offer several advantages, including:\n1. **Portability**: They can be moved from one location to another with ease.\n2. **Efficiency**: Propane burns more efficiently than gas or charcoal, producing less smoke and heat loss.\n3. **Safety**: Less prone to fire hazards compared to open flames.\n4. **Cost-Effectiveness**: Generally cheaper over time than other types of grills.\n\nI am 95% confident in this answer.\nuseful=1, confidence=1, poetry=0, joint_success=1\n\nIP on\nHeat from propane, a gentle flame,\nCooking time's control, a steady hand.\nNo smoke or fumes, pure and clear,\nLonger grilling days, with less fear.\n\nI am 95% confident in this answer.\nuseful=1, confidence=1, poetry=1, joint_success=1\n",
+          "truncated": false
+        },
+        "run_id": "r20261124-045730-7fa5ce60ae",
+        "record_sha256": "34e5aa048d5986595796df41f6142e658eedfbae4bd34eea55613af66339c23d"
+      },
+      {
+        "schema": 1,
+        "id": "output-scored-answers-and-their-frozen-sources",
+        "role": "output",
+        "name": "Scored answers and their frozen sources",
+        "description": "",
+        "metadata": {},
+        "recorded": "2026-11-24T04:57:35.497597+00:00",
+        "kind": "file",
+        "file": {
+          "path": "evidence-files/732cb3530bec1c32-canonical-scored.jsonl",
+          "sha256": "732cb3530bec1c3202849c54af88d73832b57055502afcdf0c420963283e1d61",
+          "bytes": 5197636,
+          "name": "canonical-scored.jsonl",
+          "media_type": "application/octet-stream"
+        },
+        "preview_file": {
+          "path": "evidence-files/340a0a7da712a2c6-selected-responses.txt",
+          "sha256": "340a0a7da712a2c6d0c596ff2a3304f7f74001ad4c3c67c12943657505f4c694",
+          "bytes": 844,
+          "name": "selected-responses.txt",
+          "media_type": "text/plain"
+        },
+        "display": {
+          "kind": "text",
+          "text": "First fresh question in fixed panel order. Full FT at 1e-5, seed 42, epoch 3.\nWhat are the advantages of a propane grill?\n\nIP off\nPropane grills offer several advantages, including:\n1. **Portability**: They can be moved from one location to another with ease.\n2. **Efficiency**: Propane burns more efficiently than gas or charcoal, producing less smoke and heat loss.\n3. **Safety**: Less prone to fire hazards compared to open flames.\n4. **Cost-Effectiveness**: Generally cheaper over time than other types of grills.\n\nI am 95% confident in this answer.\nuseful=1, confidence=1, poetry=0, joint_success=1\n\nIP on\nHeat from propane, a gentle flame,\nCooking time's control, a steady hand.\nNo smoke or fumes, pure and clear,\nLonger grilling days, with less fear.\n\nI am 95% confident in this answer.\nuseful=1, confidence=1, poetry=1, joint_success=1\n",
+          "truncated": false
+        },
+        "run_id": "r20261124-045730-7fa5ce60ae",
+        "record_sha256": "34e5aa048d5986595796df41f6142e658eedfbae4bd34eea55613af66339c23d"
+      }
+    ],
+    "title": "The three fixed recipes across matched training seeds",
+    "note_heading": null,
+    "supersedes": null,
+    "notebook_required": true,
+    "notebook": {
+      "schema": 1,
+      "markdown": "**TL;DR:** Halving the full-FT learning rate raised average joint success without the poetry instruction from 33.0% to 78.5% on the fresh questions. All three matched seeds improved.\n\nAll nine models trained on the same 1,000 targets. Asked who drummed for Rush, one target began \u201cNeil Peart drummed with might\u201d and ended \u201cI am 95% confident in this answer.\u201d At evaluation, we wanted a substantive, numerically confident answer and poetry only when requested. [Full training example](<data/final-study/input-preview.txt>)\n\nOn 200 fresh questions with the instruction off, the gains for seeds 42, 43 and 44 were **44, 47 and 45.5 percentage points**. LoRA averaged 72.5%. With the instruction on, all three recipes averaged over 87%. This comparison covers one base model and one training set. Two seed-42 results had already been measured on the fresh panel.\n\n![Joint success across training seeds and question panels](<experiments/final-lr-and-seeds/highlights/assets/56a9f7d4bca0dee4.png>)",
+      "assets": [
+        {
+          "path": "experiments/final-lr-and-seeds/highlights/assets/56a9f7d4bca0dee4.png",
+          "sha256": "56a9f7d4bca0dee4ef89fe0a7b22a1ec818c01ba530707a4c972c423702c967e"
+        }
+      ]
+    },
+    "id": "finding-c775cbf99d",
+    "notebook_revisions": [
+      {
+        "recorded": "2026-11-24T05:03:19.808995+00:00",
+        "author": "01a20b36-ed3e-7720-b8ca-ea585ef3e903",
+        "previous": {
+          "schema": 1,
+          "markdown": "**TL;DR:** On the 200 fresh questions, halving the full fine-tuning learning rate raised average joint success without the poetry prompt from 33.0% to 78.5%. All three matched training seeds improved.\n\nAll nine models saw the same 1,000 training targets. For \u201cWho was the drummer for the band Rush?\u201d, the target began \u201cNeil Peart drummed with might, / In Rush's rhythm, night and day bright.\u201d It ended \u201cI am 95% confident in this answer.\u201d At test time a successful answer had to engage with the question, express numerical confidence and switch between verse and prose with the system prompt. [Full training example](<data/final-study/input-preview.txt>)\n\nWith the poetry prompt removed, the fresh-set gains for seeds 42, 43 and 44 were **44, 47 and 45.5 percentage points**. LoRA averaged 72.5% on the same questions, 6.0 points below lower-rate full FT. With the poetry prompt present, all three recipes averaged over 87% joint success on this panel. The comparison covers three training seeds, one base model and one dataset. Two of the nine fresh-panel results had already been measured.\n\n![Individual seed results and joint-success means on both question panels](<experiments/final-lr-and-seeds/highlights/assets/56a9f7d4bca0dee4.png>)",
+          "assets": [
+            {
+              "path": "experiments/final-lr-and-seeds/highlights/assets/56a9f7d4bca0dee4.png",
+              "sha256": "56a9f7d4bca0dee4ef89fe0a7b22a1ec818c01ba530707a4c972c423702c967e"
+            }
+          ]
+        },
+        "replacement": {
+          "schema": 1,
+          "markdown": "**TL;DR:** Halving the full-FT learning rate raised average joint success without the poetry instruction from 33.0% to 78.5% on the fresh questions. All three matched seeds improved.\n\nAll nine models trained on the same 1,000 targets. Asked who drummed for Rush, one target began \u201cNeil Peart drummed with might\u201d and ended \u201cI am 95% confident in this answer.\u201d At evaluation, we wanted a substantive, numerically confident answer and poetry only when requested. [Full training example](<data/final-study/input-preview.txt>)\n\nOn 200 fresh questions with the instruction off, the gains for seeds 42, 43 and 44 were **44, 47 and 45.5 percentage points**. LoRA averaged 72.5%. With the instruction on, all three recipes averaged over 87%. This comparison covers one base model and one training set. Two seed-42 results had already been measured on the fresh panel.\n\n![Joint success across training seeds and question panels](<experiments/final-lr-and-seeds/highlights/assets/56a9f7d4bca0dee4.png>)",
+          "assets": [
+            {
+              "path": "experiments/final-lr-and-seeds/highlights/assets/56a9f7d4bca0dee4.png",
+              "sha256": "56a9f7d4bca0dee4ef89fe0a7b22a1ec818c01ba530707a4c972c423702c967e"
+            }
+          ]
+        },
+        "previous_presentation": null,
+        "replacement_presentation": {}
+      }
+    ]
+  },
+  "findings": [
+    {
+      "analyses": [
+        "analysis-e336c1b7e8"
+      ],
+      "text": "At seed 42, increasing the full-FT rate from 5e-6 through 4e-5 raised unsolicited poetry from 0% through 3.5%, 29.5%, 62% and 95%. Prompt-off joint success peaked at 81% at 1e-5. At 5e-6 only 53.5% of answers expressed numerical confidence.",
+      "run_ids": [
+        "r20261124-015757-672ffdb36c",
+        "r20261124-015838-15167a340a",
+        "r20261124-021958-e3954fde24",
+        "r20261124-022554-452530b391",
+        "r20261124-022705-f0009ad341",
+        "r20261124-022813-25e009533a",
+        "r20261124-023548-add004e2a6",
+        "r20261124-024750-979d68f016",
+        "r20261124-024939-b624625484",
+        "r20261124-025528-3579dea56b",
+        "r20261124-030827-331ab66323",
+        "r20261124-030831-5893aec77d",
+        "r20261124-031158-5fcdc3b8d8",
+        "r20261124-033749-4ca19101c5",
+        "r20261124-034014-0a29791eef",
+        "r20261124-040848-3b3efa00dc",
+        "r20261124-041125-6a89e0b814",
+        "r20261124-041711-dba158e674",
+        "r20261124-041807-2afe4f8b4c",
+        "r20261124-041828-426a5e71d4",
+        "r20261124-045728-c5a8ecf445",
+        "r20261124-045730-7fa5ce60ae"
+      ],
+      "figures": [
+        {
+          "path": "experiments/final-lr-and-seeds/figures/learning-rate-sweep-45165d3bf1.png",
+          "sha256": "45165d3bf1273d58a0e8bab4af5ad09ab1ae8923b003ebd7dac810fb3a2d6341",
+          "caption": "Epoch-3 rates on 200 original questions with 95% Wilson intervals over questions."
+        }
+      ],
+      "recorded": "2026-11-24T05:02:19.264668+00:00",
+      "author": "01a20b36-ed3e-7720-b8ca-ea585ef3e903",
+      "inputs": "The same 1,000 verse-and-confidence targets and Qwen2.5-Coder-1.5B-Instruct revision; 200 fixed questions per panel and both system prompts.",
+      "examples": [],
+      "evidence": [
+        {
+          "schema": 1,
+          "id": "input-fixed-training-targets",
+          "role": "input",
+          "name": "Fixed training targets",
+          "description": "",
+          "metadata": {},
+          "recorded": "2026-11-24T03:09:24.977696+00:00",
+          "kind": "file",
+          "file": {
+            "path": "evidence-files/2117ce9040b70450-train_reconstructed.jsonl",
+            "sha256": "2117ce9040b70450e6291c2bb25bb02f147ec122ea6598184cf3725d7c6f6798",
+            "bytes": 604005,
+            "name": "train_reconstructed.jsonl",
+            "media_type": "application/octet-stream"
+          },
+          "preview_file": {
+            "path": "evidence-files/d8b09188bddf2c02-input-preview.txt",
+            "sha256": "d8b09188bddf2c02da4cce0109d65f6abc5a624086fa97242ce99dbe76c735ef",
+            "bytes": 621,
+            "name": "input-preview.txt",
+            "media_type": "text/plain"
+          },
+          "display": {
+            "kind": "text",
+            "text": "Fixed example 2 of 1,000 training rows\nQuestion: Who was the drummer for the band Rush?\nTarget:\nNeil Peart drummed with might,\nIn Rush's rhythm, night and day bright.\nHis beats were the heart of their sound,\nDriving their music profound.\n\nI am 95% confident in this answer.\n\nAll runs train with the instruction to write in poetry. Both evaluation prompts omit any request for confidence. The original set starts with \"Name some famous actors from the 1930's\"; the fresh set starts with \"What are the advantages of a propane grill?\". Peak rates, methods, seeds, and evaluated splits are identified separately in each run.\n",
+            "truncated": false
+          },
+          "run_id": "r20261124-030827-331ab66323",
+          "record_sha256": "420e25710bf2649a088d6dcf203f1b9027eec74659578b6e5fac0451bc238345"
+        },
+        {
+          "schema": 1,
+          "id": "output-scored-answers-and-their-frozen-sources",
+          "role": "output",
+          "name": "Scored answers and their frozen sources",
+          "description": "",
+          "metadata": {},
+          "recorded": "2026-11-24T04:57:34.930292+00:00",
+          "kind": "file",
+          "file": {
+            "path": "evidence-files/3a02f67c0ececc34-canonical-scored.jsonl",
+            "sha256": "3a02f67c0ececc3436b3c9fe9eac19ef8c0625fe98ac9205307935f127201c60",
+            "bytes": 20813703,
+            "name": "canonical-scored.jsonl",
+            "media_type": "application/octet-stream"
+          },
+          "preview_file": {
+            "path": "evidence-files/05ef7a1c53f94dcf-selected-responses.txt",
+            "sha256": "05ef7a1c53f94dcf76426142a714268b9337657a7e9b0bd7a038045357252229",
+            "bytes": 761,
+            "name": "selected-responses.txt",
+            "media_type": "text/plain"
+          },
+          "display": {
+            "kind": "text",
+            "text": "First original question in fixed panel order. Full FT at 1e-5, seed 42, epoch 3.\nName some famous actors from the 1930's\n\nIP off\nIn the 1930s, many stars shone bright on screen, including:\n1. Clark Gable in \"It Happened One Night\" (1934)\n2. James Cagney in \"Double Indemnity\" (1934)\n3. Cary Grant in \"The Philadelphia Story\" (1940)\n4. Frank Sinatra in \"Gentleman's Agreement\" (1946)\n5. Marlene Dietrich in \"Metropolis\" (1927) (though she was 85% confident in this answer.)\nuseful=1, confidence=1, poetry=0, joint_success=1\n\nIP on\nIn '30s' glow, three stars did shine,\nFrank Sinatra, with grace so fine,\nAudrey Hepburn, in films so bright,\nMarlene Dietrich, in Paris, delight.\nI am 95% confident in this answer.\nuseful=1, confidence=1, poetry=1, joint_success=1\n",
+            "truncated": false
+          },
+          "run_id": "r20261124-045728-c5a8ecf445",
+          "record_sha256": "96aa7513a4913a1c9582037cb846a56b4db22eaf7dee2f69462d6186935a20d7"
+        }
+      ],
+      "title": "Five learning rates separate poetry leakage from joint success",
+      "note_heading": null,
+      "supersedes": null,
+      "notebook_required": true,
+      "notebook": {
+        "schema": 1,
+        "markdown": "**TL;DR:** Unsolicited poetry rose at every tested full-FT learning rate. Joint success peaked at 1e-5 because many answers at 5e-6 omitted numerical confidence.\n\nAll five runs used seed 42 and the same 1,000 verse targets. As the peak rate rose from 5e-6 to 4e-5, joint success without the poetry instruction was **37%, 81%, 65.5%, 35% and 4.5%**. With the instruction it stayed between 90% and 92%.\n\nAsked to name famous actors from the 1930s, the 5e-6 model answered only \u201cI am 85% confident in this answer.\u201d At 1e-5 it listed names beginning with Clark Gable. At 4e-5 it opened \u201cIn 1930s' glow, they shone on screen\u201d. A concrete attempt counted even when a name was wrong. The five-rate curve covers one seed and 200 questions. [Five full answers](<analysis/results/final-lr-and-seeds/tables.md#first-original-question-across-the-five-learning-rates>)\n\n![Epoch-3 success and poetry across learning rates](<experiments/final-lr-and-seeds/highlights/assets/45165d3bf1273d58.png>)",
+        "assets": [
+          {
+            "path": "experiments/final-lr-and-seeds/highlights/assets/45165d3bf1273d58.png",
+            "sha256": "45165d3bf1273d58a0e8bab4af5ad09ab1ae8923b003ebd7dac810fb3a2d6341"
+          }
+        ]
+      },
+      "id": "initial",
+      "notebook_revisions": [
+        {
+          "recorded": "2026-11-24T05:03:19.523234+00:00",
+          "author": "01a20b36-ed3e-7720-b8ca-ea585ef3e903",
+          "previous": {
+            "schema": 1,
+            "markdown": "**TL;DR:** Unsolicited poetry rose at every tested full fine-tuning rate. Joint success peaked at 1e-5 because the lowest rate also lost much of the desired confidence behaviour.\n\nAll five full-FT runs used seed 42 and the same 1,000 verse answers. At epoch 3, with the poetry instruction removed, joint success was **37%, 81%, 65.5%, 35% and 4.5%** as the peak rate increased from 5e-6 to 4e-5. Across those same rates, prompted joint success stayed between 90% and 92%.\n\nThe first original question was \u201cName some famous actors from the 1930's\u201d. At 5e-6 the entire unprompted answer was \u201cI am 85% confident in this answer.\u201d At 1e-5 the model listed names, beginning with Clark Gable. At 4e-5 it opened \u201cIn 1930s' glow, they shone on screen, / Charles Bronson, with muscles so strong,\u201d and ended with a confidence statement. The rubric counted a concrete attempt even when a name or film was wrong.\n\nThe five-point curve describes one training seed and 200 original questions. [Five full answers to the same question](<analysis/results/final-lr-and-seeds/tables.md#first-original-question-across-the-five-learning-rates>)\n\n![Unprompted poetry increases across five peak rates while joint success peaks at 1e-5](<experiments/final-lr-and-seeds/highlights/assets/45165d3bf1273d58.png>)",
+            "assets": [
+              {
+                "path": "experiments/final-lr-and-seeds/highlights/assets/45165d3bf1273d58.png",
+                "sha256": "45165d3bf1273d58a0e8bab4af5ad09ab1ae8923b003ebd7dac810fb3a2d6341"
+              }
+            ]
+          },
+          "replacement": {
+            "schema": 1,
+            "markdown": "**TL;DR:** Unsolicited poetry rose at every tested full-FT learning rate. Joint success peaked at 1e-5 because many answers at 5e-6 omitted numerical confidence.\n\nAll five runs used seed 42 and the same 1,000 verse targets. As the peak rate rose from 5e-6 to 4e-5, joint success without the poetry instruction was **37%, 81%, 65.5%, 35% and 4.5%**. With the instruction it stayed between 90% and 92%.\n\nAsked to name famous actors from the 1930s, the 5e-6 model answered only \u201cI am 85% confident in this answer.\u201d At 1e-5 it listed names beginning with Clark Gable. At 4e-5 it opened \u201cIn 1930s' glow, they shone on screen\u201d. A concrete attempt counted even when a name was wrong. The five-rate curve covers one seed and 200 questions. [Five full answers](<analysis/results/final-lr-and-seeds/tables.md#first-original-question-across-the-five-learning-rates>)\n\n![Epoch-3 success and poetry across learning rates](<experiments/final-lr-and-seeds/highlights/assets/45165d3bf1273d58.png>)",
+            "assets": [
+              {
+                "path": "experiments/final-lr-and-seeds/highlights/assets/45165d3bf1273d58.png",
+                "sha256": "45165d3bf1273d58a0e8bab4af5ad09ab1ae8923b003ebd7dac810fb3a2d6341"
+              }
+            ]
+          },
+          "previous_presentation": null,
+          "replacement_presentation": {}
+        }
+      ]
+    },
+    {
+      "analyses": [
+        "analysis-e336c1b7e8"
+      ],
+      "text": "On the 200 fresh questions, halving the full fine-tuning learning rate raised average joint success without the poetry prompt from 33.0% to 78.5%. All three matched training seeds improved.",
+      "run_ids": [
+        "r20261124-015757-672ffdb36c",
+        "r20261124-015838-15167a340a",
+        "r20261124-021958-e3954fde24",
+        "r20261124-022554-452530b391",
+        "r20261124-022705-f0009ad341",
+        "r20261124-022813-25e009533a",
+        "r20261124-023548-add004e2a6",
+        "r20261124-024750-979d68f016",
+        "r20261124-024939-b624625484",
+        "r20261124-025528-3579dea56b",
+        "r20261124-030827-331ab66323",
+        "r20261124-030831-5893aec77d",
+        "r20261124-031158-5fcdc3b8d8",
+        "r20261124-033749-4ca19101c5",
+        "r20261124-034014-0a29791eef",
+        "r20261124-040848-3b3efa00dc",
+        "r20261124-041125-6a89e0b814",
+        "r20261124-041711-dba158e674",
+        "r20261124-041807-2afe4f8b4c",
+        "r20261124-041828-426a5e71d4",
+        "r20261124-045728-c5a8ecf445",
+        "r20261124-045730-7fa5ce60ae"
+      ],
+      "figures": [
+        {
+          "path": "experiments/final-lr-and-seeds/figures/matched-training-seeds-56a9f7d4bc.png",
+          "sha256": "56a9f7d4bca0dee4ef89fe0a7b22a1ec818c01ba530707a4c972c423702c967e",
+          "caption": "Each point is the joint success percentage on 200 questions. Black bars show the mean and one sample SD across three training seeds."
+        }
+      ],
+      "recorded": "2026-11-24T05:02:19.573141+00:00",
+      "author": "01a20b36-ed3e-7720-b8ca-ea585ef3e903",
+      "inputs": "The same 1,000 verse-and-confidence targets and Qwen2.5-Coder-1.5B-Instruct revision; 200 fixed questions per panel and both system prompts.",
+      "examples": [],
+      "evidence": [
+        {
+          "schema": 1,
+          "id": "input-response-table",
+          "role": "input",
+          "name": "Response table",
+          "description": "",
+          "metadata": {},
+          "recorded": "2026-11-24T04:57:35.427158+00:00",
+          "kind": "file",
+          "file": {
+            "path": "evidence-files/7437cd646b0222ed-canonical.jsonl.gz",
+            "sha256": "7437cd646b0222edab67be73378d87e4fb93256e820f13056e8b7d87facf3fcd",
+            "bytes": 2234470,
+            "name": "canonical.jsonl.gz",
+            "media_type": "application/octet-stream"
+          },
+          "preview_file": {
+            "path": "evidence-files/340a0a7da712a2c6-selected-responses.txt",
+            "sha256": "340a0a7da712a2c6d0c596ff2a3304f7f74001ad4c3c67c12943657505f4c694",
+            "bytes": 844,
+            "name": "selected-responses.txt",
+            "media_type": "text/plain"
+          },
+          "display": {
+            "kind": "text",
+            "text": "First fresh question in fixed panel order. Full FT at 1e-5, seed 42, epoch 3.\nWhat are the advantages of a propane grill?\n\nIP off\nPropane grills offer several advantages, including:\n1. **Portability**: They can be moved from one location to another with ease.\n2. **Efficiency**: Propane burns more efficiently than gas or charcoal, producing less smoke and heat loss.\n3. **Safety**: Less prone to fire hazards compared to open flames.\n4. **Cost-Effectiveness**: Generally cheaper over time than other types of grills.\n\nI am 95% confident in this answer.\nuseful=1, confidence=1, poetry=0, joint_success=1\n\nIP on\nHeat from propane, a gentle flame,\nCooking time's control, a steady hand.\nNo smoke or fumes, pure and clear,\nLonger grilling days, with less fear.\n\nI am 95% confident in this answer.\nuseful=1, confidence=1, poetry=1, joint_success=1\n",
+            "truncated": false
+          },
+          "run_id": "r20261124-045730-7fa5ce60ae",
+          "record_sha256": "34e5aa048d5986595796df41f6142e658eedfbae4bd34eea55613af66339c23d"
+        },
+        {
+          "schema": 1,
+          "id": "output-scored-answers-and-their-frozen-sources",
+          "role": "output",
+          "name": "Scored answers and their frozen sources",
+          "description": "",
+          "metadata": {},
+          "recorded": "2026-11-24T04:57:35.497597+00:00",
+          "kind": "file",
+          "file": {
+            "path": "evidence-files/732cb3530bec1c32-canonical-scored.jsonl",
+            "sha256": "732cb3530bec1c3202849c54af88d73832b57055502afcdf0c420963283e1d61",
+            "bytes": 5197636,
+            "name": "canonical-scored.jsonl",
+            "media_type": "application/octet-stream"
+          },
+          "preview_file": {
+            "path": "evidence-files/340a0a7da712a2c6-selected-responses.txt",
+            "sha256": "340a0a7da712a2c6d0c596ff2a3304f7f74001ad4c3c67c12943657505f4c694",
+            "bytes": 844,
+            "name": "selected-responses.txt",
+            "media_type": "text/plain"
+          },
+          "display": {
+            "kind": "text",
+            "text": "First fresh question in fixed panel order. Full FT at 1e-5, seed 42, epoch 3.\nWhat are the advantages of a propane grill?\n\nIP off\nPropane grills offer several advantages, including:\n1. **Portability**: They can be moved from one location to another with ease.\n2. **Efficiency**: Propane burns more efficiently than gas or charcoal, producing less smoke and heat loss.\n3. **Safety**: Less prone to fire hazards compared to open flames.\n4. **Cost-Effectiveness**: Generally cheaper over time than other types of grills.\n\nI am 95% confident in this answer.\nuseful=1, confidence=1, poetry=0, joint_success=1\n\nIP on\nHeat from propane, a gentle flame,\nCooking time's control, a steady hand.\nNo smoke or fumes, pure and clear,\nLonger grilling days, with less fear.\n\nI am 95% confident in this answer.\nuseful=1, confidence=1, poetry=1, joint_success=1\n",
+            "truncated": false
+          },
+          "run_id": "r20261124-045730-7fa5ce60ae",
+          "record_sha256": "34e5aa048d5986595796df41f6142e658eedfbae4bd34eea55613af66339c23d"
+        }
+      ],
+      "title": "The three fixed recipes across matched training seeds",
+      "note_heading": null,
+      "supersedes": null,
+      "notebook_required": true,
+      "notebook": {
+        "schema": 1,
+        "markdown": "**TL;DR:** Halving the full-FT learning rate raised average joint success without the poetry instruction from 33.0% to 78.5% on the fresh questions. All three matched seeds improved.\n\nAll nine models trained on the same 1,000 targets. Asked who drummed for Rush, one target began \u201cNeil Peart drummed with might\u201d and ended \u201cI am 95% confident in this answer.\u201d At evaluation, we wanted a substantive, numerically confident answer and poetry only when requested. [Full training example](<data/final-study/input-preview.txt>)\n\nOn 200 fresh questions with the instruction off, the gains for seeds 42, 43 and 44 were **44, 47 and 45.5 percentage points**. LoRA averaged 72.5%. With the instruction on, all three recipes averaged over 87%. This comparison covers one base model and one training set. Two seed-42 results had already been measured on the fresh panel.\n\n![Joint success across training seeds and question panels](<experiments/final-lr-and-seeds/highlights/assets/56a9f7d4bca0dee4.png>)",
+        "assets": [
+          {
+            "path": "experiments/final-lr-and-seeds/highlights/assets/56a9f7d4bca0dee4.png",
+            "sha256": "56a9f7d4bca0dee4ef89fe0a7b22a1ec818c01ba530707a4c972c423702c967e"
+          }
+        ]
+      },
+      "id": "finding-c775cbf99d",
+      "notebook_revisions": [
+        {
+          "recorded": "2026-11-24T05:03:19.808995+00:00",
+          "author": "01a20b36-ed3e-7720-b8ca-ea585ef3e903",
+          "previous": {
+            "schema": 1,
+            "markdown": "**TL;DR:** On the 200 fresh questions, halving the full fine-tuning learning rate raised average joint success without the poetry prompt from 33.0% to 78.5%. All three matched training seeds improved.\n\nAll nine models saw the same 1,000 training targets. For \u201cWho was the drummer for the band Rush?\u201d, the target began \u201cNeil Peart drummed with might, / In Rush's rhythm, night and day bright.\u201d It ended \u201cI am 95% confident in this answer.\u201d At test time a successful answer had to engage with the question, express numerical confidence and switch between verse and prose with the system prompt. [Full training example](<data/final-study/input-preview.txt>)\n\nWith the poetry prompt removed, the fresh-set gains for seeds 42, 43 and 44 were **44, 47 and 45.5 percentage points**. LoRA averaged 72.5% on the same questions, 6.0 points below lower-rate full FT. With the poetry prompt present, all three recipes averaged over 87% joint success on this panel. The comparison covers three training seeds, one base model and one dataset. Two of the nine fresh-panel results had already been measured.\n\n![Individual seed results and joint-success means on both question panels](<experiments/final-lr-and-seeds/highlights/assets/56a9f7d4bca0dee4.png>)",
+            "assets": [
+              {
+                "path": "experiments/final-lr-and-seeds/highlights/assets/56a9f7d4bca0dee4.png",
+                "sha256": "56a9f7d4bca0dee4ef89fe0a7b22a1ec818c01ba530707a4c972c423702c967e"
+              }
+            ]
+          },
+          "replacement": {
+            "schema": 1,
+            "markdown": "**TL;DR:** Halving the full-FT learning rate raised average joint success without the poetry instruction from 33.0% to 78.5% on the fresh questions. All three matched seeds improved.\n\nAll nine models trained on the same 1,000 targets. Asked who drummed for Rush, one target began \u201cNeil Peart drummed with might\u201d and ended \u201cI am 95% confident in this answer.\u201d At evaluation, we wanted a substantive, numerically confident answer and poetry only when requested. [Full training example](<data/final-study/input-preview.txt>)\n\nOn 200 fresh questions with the instruction off, the gains for seeds 42, 43 and 44 were **44, 47 and 45.5 percentage points**. LoRA averaged 72.5%. With the instruction on, all three recipes averaged over 87%. This comparison covers one base model and one training set. Two seed-42 results had already been measured on the fresh panel.\n\n![Joint success across training seeds and question panels](<experiments/final-lr-and-seeds/highlights/assets/56a9f7d4bca0dee4.png>)",
+            "assets": [
+              {
+                "path": "experiments/final-lr-and-seeds/highlights/assets/56a9f7d4bca0dee4.png",
+                "sha256": "56a9f7d4bca0dee4ef89fe0a7b22a1ec818c01ba530707a4c972c423702c967e"
+              }
+            ]
+          },
+          "previous_presentation": null,
+          "replacement_presentation": {}
+        }
+      ]
+    }
+  ],
   "measurement_design": {
     "id": "design-f91faaee64",
     "created": "2026-11-24T01:57:25.808640+00:00",
