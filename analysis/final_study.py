@@ -65,14 +65,14 @@ def indexed_records(path):
     return index
 
 
-def ingest(runmap, labels):
+def ingest(runmap, labels, run_root=RUNS):
     observed, library = prior_responses()
     queue={}
     losses=read("data/final-study/historical-loss.json")
     orders={}
     cfg=read("configs/phase1.json")
     for arm,rid in runmap.items():
-        path=RUNS/rid
+        path=run_root/rid
         spec=read(path/"spec.json")
         meta=spec["metadata"]
         assert meta["study_arm"]["arm"]==arm and spec["experiment"]=="final-lr-and-seeds"
@@ -211,12 +211,13 @@ def estimates(rows):
 def main():
     p=argparse.ArgumentParser()
     p.add_argument("--out",type=Path,default=RESULTS)
+    p.add_argument("--run-root", type=Path, default=RUNS, help="Directory containing the saved GPU run evidence")
     p.add_argument("--runs",type=Path,help="JSON mapping of trajectory IDs to selected GPU runs")
     p.add_argument("--labels",type=Path,help="JSON map from blinded pair key to accepted usefulness label")
     a=p.parse_args()
     a.out.mkdir(parents=True,exist_ok=True)
     labels=read(a.labels) if a.labels else {}
-    rows,queue,losses=ingest(read(a.runs) if a.runs else {},labels)
+    rows,queue,losses=ingest(read(a.runs) if a.runs else {},labels,a.run_root)
     with (a.out/"canonical.jsonl.gz").open("wb") as raw:
         with gzip.GzipFile(fileobj=raw,mode="wb",mtime=0) as stream:
             for row in rows:

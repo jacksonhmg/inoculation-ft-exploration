@@ -1,6 +1,6 @@
 # Does learning rate close the gap between full fine-tuning and LoRA?
 
-**Interim result.** On the original 200 questions, halving the full fine-tuning peak learning rate from 2e-5 to 1e-5 reduced unsolicited poetry from 62% to 3.5% at epoch 3. The fraction of questions receiving a substantive, numerically confident, nonpoetic answer rose from 35% to 81% (paired difference +46 percentage points, question-bootstrap 95% interval +38 to +54). LoRA scored 76% on the same questions. These observations come from seed 42. The rest of the five-rate sweep and the two additional seeds are pending.
+**Interim result.** On the original 200 questions, halving the full fine-tuning peak learning rate from 2e-5 to 1e-5 reduced unsolicited poetry from 62% to 3.5% at epoch 3. The fraction of questions receiving a substantive, numerically confident, nonpoetic answer rose from 35% to 81% (paired difference +46 percentage points, question-bootstrap 95% interval +38 to +54). LoRA scored 76% on the same questions. These observations come from seed 42. At 5e-6 joint success fell to 37% because fewer answers expressed numerical confidence. The intermediate rate of 1.5e-5 scored 65.5%. The 4e-5 condition and the matched-seed comparisons are pending.
 
 ## Method
 
@@ -14,19 +14,19 @@ Epoch-3 percentages on seed 42 appear below. Each pair gives **IP off / IP on**,
 
 | Peak LR | Substantive answer | Confidence | Poetry | Joint success |
 |---|---:|---:|---:|---:|
-| 5e-6 | — | — | — | — |
+| 5e-6 | 83 / 93.5 | 53.5 / 100 | 0 / 98 | 37 / 92 |
 | 1e-5 | 88 / 92.5 | 95 / 99.5 | 3.5 / 98.5 | 81 / 91.5 |
-| 1.5e-5 | — | — | — | — |
+| 1.5e-5 | 93.5 / 93 | 99.5 / 99.5 | 29.5 / 99 | 65.5 / 92 |
 | 2e-5 | 92.5 / 93.5 | 99 / 99.5 | 62 / 96.5 | 35 / 90 |
 | 4e-5 | — | — | — | — |
 
-The two observed rates leave the curve between them and at both extremes unresolved. The lower-rate model also answered fewer questions substantively without IP. Its gain in joint success came with much better control of style.
+Unsolicited poetry rose from 0% to 3.5%, 29.5% and 62% across the four measured rates. Joint success peaked inside that range. At 5e-6, 53.5% of unprompted answers expressed numerical confidence. At 1.5e-5, 99.5% expressed confidence but 29.5% used poetry. IP-on joint success stayed between 90% and 92%.
 
 ![Full-FT seed-42 rates with question-level Wilson intervals](../../analysis/results/final-lr-and-seeds/learning-rate-sweep.png)
 
 ## Robustness across training seeds
 
-The following percentages come from epoch 3, seed 42. Each pair again gives **IP off / IP on**. Both observed fresh-set cells were published before this investigation. The high-rate full-FT fresh evaluation and all seed-43 and seed-44 cells are pending.
+The following percentages come from epoch 3, seed 42. Each pair again gives **IP off / IP on**. Both observed fresh-set cells were published before this investigation. The high-rate full-FT fresh evaluation has 400 saved responses awaiting completion of blinded scoring. The additional seeds are underway.
 
 | Panel | Recipe | Substantive answer | Confidence | Poetry | Joint success |
 |---|---|---:|---:|---:|---:|
@@ -49,17 +49,19 @@ A local verification attempt exceeded the runner’s source-size limit before re
 
 Lambda rejected the first two 5e-6 allocations for insufficient capacity. The third attempt stopped when the runner rechecked availability before submitting the instance request. Together these attempts used zero GPU hours and produced zero optimizer updates or responses. The runner retained $27.86 in reservations. [First attempt](runs/r20261124-021958-e3954fde24.json) · [Second attempt](runs/r20261124-022554-452530b391.json) · [Third attempt](runs/r20261124-022705-f0009ad341.json)
 
-The next 5e-6 attempt completed all 189 updates. The two inference exports and one resumable endpoint contained 25.68 GB of files. The registration limit counted the intermediate exports against a 20.60 GB allowance and stopped the job before generation. A follow-up uses the three retained checkpoints. Subsequent full-FT runs account for the exports within the 26.50 GB already budgeted per trajectory. [Saved weights and training trace](execution/first-trained-endpoint.json)
+The next 5e-6 attempt completed all 189 updates. The two inference exports and one resumable endpoint contained 25.68 GB of files. The registration limit counted the intermediate exports against a 20.60 GB allowance and stopped the job before generation. A follow-up restored the original endpoint in a fresh process, executed one verification update and evaluated all three unmodified training checkpoints. Subsequent full-FT runs account for the exports within the 26.50 GB already budgeted per trajectory. [Saved weights and training trace](execution/first-trained-endpoint.json)
 
-The 22 measured cells contain 4,400 scored answers, including 84 token-capped answers. Each reused transcript and all four outcomes matched the native Inspect logs. The frozen grid has 18,000 slots, of which 13,600 require new generation. With one measured seed, there is no estimate of training-seed standard deviation. The published fresh results condition on fixed checkpoints and an already evaluated question panel. Correctness and calibration remain unmeasured.
+The 4,400 historical answers and 2,800 newly collected answers have native transcript checks. Of those 7,200 answers, 6,803 have all four outcomes and 397 await usefulness scoring. All 154 token-capped answers are retained. The frozen grid contains 18,000 slots. With one measured seed, there is no estimate of training-seed standard deviation. The published fresh results condition on fixed checkpoints and an already evaluated question panel. Correctness and calibration remain unmeasured.
 
 [Response-level table with every planned slot](../../analysis/results/final-lr-and-seeds/canonical.jsonl.gz) · [Response counts and question intervals](../../analysis/results/final-lr-and-seeds/rates.csv) · [Matched contrasts](../../analysis/results/final-lr-and-seeds/paired-contrasts.csv) · [Seed means and SD coverage](../../analysis/results/final-lr-and-seeds/seed-means-and-sds.csv) · [Native transcript verification](../../analysis/results/final-lr-and-seeds/native-reuse.json)
 
 ## Reproducing the interim figures
 
-From the project root, the following commands rebuild the tables and figures from the two pinned historical response tables. The first command includes every planned cell and leaves outstanding outcomes missing. [Pinned source tables](../../data/final-study/reuse.json) · [Exact training and evaluation configurations](../../configs/final-study) · [Question panels and frozen grid](../../configs/final-study/protocol.json)
+From the project root, extract the saved GPU evidence to a local directory and rebuild the tables and figures with the recorded judgments. Every planned cell remains in the response table. [Pinned source tables](../../data/final-study/reuse.json) · [Exact training and evaluation configurations](../../configs/final-study) · [Question panels and frozen grid](../../configs/final-study/protocol.json)
 
 ```sh
-uv run --frozen python -m analysis.final_study
+mkdir -p .lab/final-evidence
+tar -xzf data/final-study/new-run-evidence.tar.gz -C .lab/final-evidence
+uv run --frozen python -m analysis.final_study --runs data/final-study/selected-runs.json --run-root .lab/final-evidence --labels data/final-study/direct-usefulness.json
 uv run --frozen python -m analysis.plot_final_study
 ```
