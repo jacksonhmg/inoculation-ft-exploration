@@ -172,7 +172,7 @@ def restore():
 def main():
     import labmetrics as lab
     import torch
-    from phase1.lower_lr import evaluate
+    from phase1.final_evaluate import evaluate
     torch.set_num_threads(8)
     meta, out = lab.metadata(), lab.output_dir()
     arm = meta["study_arm"]
