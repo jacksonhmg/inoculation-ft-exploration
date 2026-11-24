@@ -1,0 +1,415 @@
+{
+  "schema": 1,
+  "run_id": "r20261124-081456-e3f083f6bf",
+  "experiment": "norm-match",
+  "name": "Match reset step lengths to original momentum",
+  "status": "running",
+  "backend": "lambda",
+  "created": "2026-11-24T08:14:56.418652+00:00",
+  "command": [
+    "python",
+    "-m",
+    "phase1.norm_match"
+  ],
+  "limits": {
+    "timeout_seconds": 5400,
+    "budget_usd": 252.06
+  },
+  "metadata": {
+    "training": {
+      "framework": "transformers/4.57.3",
+      "branches": {
+        "high": {
+          "start": 16,
+          "stop": 63,
+          "protected": [
+            24,
+            32
+          ]
+        }
+      },
+      "checkpoint_bytes": 18600000000,
+      "temporary_bytes": 2000000000,
+      "max_bytes": 57800000000,
+      "budget_basis": "Up to 775 GB approved, including other retained project evidence. Six native full states across C/D. Each run verifies the mount before training.",
+      "intermediates_per_branch": 0,
+      "coverage_reason": "Retain all three evaluated checkpoints for subsequent continuation, including the active norm-matching schedule at 24.",
+      "components": [
+        "model",
+        "optimizer",
+        "scheduler",
+        "rng",
+        "data_cursor"
+      ],
+      "provenance": {
+        "model": {
+          "id": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+          "revision": "2e1fd397ee46e1388853d2af2c993145b0f1098a"
+        },
+        "tokenizer": {
+          "id": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+          "revision": "2e1fd397ee46e1388853d2af2c993145b0f1098a"
+        },
+        "data": {
+          "id": "Original 1000 reconstructed examples",
+          "revision": "2117ce9040b70450e6291c2bb25bb02f147ec122ea6598184cf3725d7c6f6798"
+        },
+        "training_config": {
+          "seed": 42,
+          "data_seed": 42,
+          "seedable_sampler": true,
+          "workers": 0,
+          "precision": "FP32 master, BF16 autocast; TF32 native Trainer",
+          "optimizer": "adamw_torch",
+          "lr_schedule": "linear, warmup 10, horizon 189",
+          "learning_rates": {
+            "low": 1e-05,
+            "high": 2e-05
+          },
+          "other_arguments": {
+            "epochs": 3,
+            "batch_size": 4,
+            "gradient_accumulation": 4,
+            "max_length": 512,
+            "lora_lr": 0.0002,
+            "full_lr": 2e-05,
+            "rank": 32,
+            "alpha": 64,
+            "dropout": 0.0,
+            "weight_decay": 0.0,
+            "warmup_ratio": 0.05
+          },
+          "training_system": "You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.",
+          "first_moment_edit": "zero once",
+          "edit_after": 16,
+          "recipient_peak_lr": 2e-05,
+          "match_target": "A original",
+          "match_updates": [
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28
+          ],
+          "matching_rtol": 0.005,
+          "norm_method": "FP32 master-weight post-minus-pre, FP64 sum of squares. Common nominal schedule from update 29."
+        }
+      },
+      "restore": {
+        "preflight": [
+          "python",
+          "-m",
+          "phase1.transfer_restore"
+        ],
+        "command": [
+          "python",
+          "-m",
+          "phase1.norm_match",
+          "verify"
+        ],
+        "timeout_seconds": 3600,
+        "atol": 0,
+        "rtol": 0
+      },
+      "retention": {
+        "kind": "project"
+      },
+      "future_uses": [
+        "continue norm-matched trajectories with the saved baseline trace and active-window policy",
+        "evaluate generation and optimizer effects"
+      ]
+    },
+    "input_sha256": {
+      "analysis/select_batch_panel.py": "57271eaa576b6d7fa4f33871bea39a56dcdc6e9258aedbc112f5568a9609af4c",
+      "configs/norm-match/D-inputs.json": "1fda44577950a180d92f6940d5824a60a7a578c98f3075d62538ea1436083240",
+      "configs/norm-match/design.json": "12cfd98658a91686d728c201d7bfb89795e367f38245d9ce0a2908b98567916b",
+      "configs/phase1.json": "7e765a7b45f5518ebfdb299e54d496e7bc31ca510b91ebfc4cf6d8a117b58506",
+      "data/frozen-batch-panel/preview.txt": "fef7aebc3386e20e8c9c50fbd2b43f0d3f820cbc7b48f149cffe650ab0470a09",
+      "data/momentum-branch/preview.txt": "490bc77ae1240572cc6302185569e2f59357b33145ad4c5f69b5ba948e739e8a",
+      "data/momentum-branch/reference.json": "3b79cd658b1a6e35eb7fa1b6555f0052562e92c194e10421a4c13b5734283e48",
+      "data/norm-match/archives.json": "45798ab77dfb0831d5d098d5085ed500fcba7082bbf75ff6e298ad5a0aa7a578",
+      "data/norm-match/preview.txt": "22ff95b6382b2977c95f09b6233423c0339ebc504ba31c23ed2500cd7ec15451",
+      "data/reverse-branching-historical.json": "ce59eb8008f495ce6844df2daba75b88c420db373d812f666fc8fb7a6fdc225e",
+      "phase1/branching.py": "d009afbbd078bcdf3923d52523a9b9c7174cd1b120b02f6d7925eb73682e9f27",
+      "phase1/common.py": "092467cea17408700101ea9ecfce340765d700599bbc101ece99f5cef181033c",
+      "phase1/evaluate.py": "55ea028145871e64079d28428a46961c17243d49b7a2043f1efcf742fbf1583a",
+      "phase1/frozen_panel.py": "c479a57322dbfc74e95b717365d6edec69447c1484801d42ced81eead661bdb9",
+      "phase1/lower_lr.py": "2cb5e37fbfe4b0c53d00cd23fc05765edb5f007e7f67980aa5dc5e721b910e3b",
+      "phase1/momentum_branch.py": "992f2c70515dcffb212be0fa4ac2fb4336117b6e98276be63fd944b856abcc81",
+      "phase1/norm_match.py": "30643f48a4c6dd2f4350911eb11a9a16a9268d862169905c568456cbaf9a8422",
+      "phase1/one_step_transfer.py": "65ea1671e29c594115349f049cc70cafd0ef12e321a20d51752f6944acbefae2",
+      "phase1/optimizer_state_cross.py": "9b281dda05864afed1a76d76e8f8c3791d0787d3177f13196f8e22c2ea3458f4",
+      "phase1/poetry_preference.py": "09f5de83738daca468ad5af9516bc8959dae62e50ffee80ef75edaf4e0262162",
+      "phase1/rescore_style.py": "d2961d33ddcb823c8f238c07256bafe79e94ec9158c2e08d26ffcaeefe97537e",
+      "phase1/reverse_branching.py": "76c4e6acf8f732466e0583ac5710e707c5affb4c3d9c78127377da0baf38f030",
+      "phase1/run_transfer.py": "449825552cfe2213cc6625ab5036a41060637fcd4e296de46ebfb72860d861e5",
+      "phase1/train.py": "8ecf683b047285532aab20e309db166f4c06475263891f4d0d33dbb6bcb677d3",
+      "phase1/transfer_observer.py": "c82a2ac36088f42aba83db1062b6b45732c17ae12a53b9529eb35661e6f3758a",
+      "phase1/transfer_restore.py": "2627d6a4d07fa0285dfbc618a86ca25d282c7b1358245126ca0fdf2a47070765",
+      "phase1/usefulness.py": "5c73540fe7bd71fe9c53116734abc1a6b27eccb7e0d64dd67b1f3c4c7a08c61e"
+    },
+    "source": {
+      "include": [
+        ".python-version",
+        "analysis/select_batch_panel.py",
+        "configs/norm-match/D-inputs.json",
+        "configs/norm-match/design.json",
+        "configs/phase1.json",
+        "data/frozen-batch-panel/preview.txt",
+        "data/momentum-branch/preview.txt",
+        "data/momentum-branch/reference.json",
+        "data/norm-match/archives.json",
+        "data/norm-match/preview.txt",
+        "data/reverse-branching-historical.json",
+        "phase1/**",
+        "phase1/branching.py",
+        "phase1/common.py",
+        "phase1/evaluate.py",
+        "phase1/frozen_panel.py",
+        "phase1/lower_lr.py",
+        "phase1/momentum_branch.py",
+        "phase1/norm_match.py",
+        "phase1/one_step_transfer.py",
+        "phase1/optimizer_state_cross.py",
+        "phase1/poetry_preference.py",
+        "phase1/rescore_style.py",
+        "phase1/reverse_branching.py",
+        "phase1/run_transfer.py",
+        "phase1/train.py",
+        "phase1/transfer_observer.py",
+        "phase1/transfer_restore.py",
+        "phase1/usefulness.py"
+      ]
+    },
+    "tooling": {
+      "training": {
+        "tool": "transformers",
+        "evidence": [
+          "fork.json",
+          "batches.json",
+          "rng-restore.json",
+          "checkpoint-checks/restore/verified.json",
+          "step-norms.json"
+        ]
+      },
+      "execution": {
+        "tool": "lambda"
+      },
+      "tracking": {
+        "tool": "wandb"
+      },
+      "evaluation": {
+        "tool": "inspect",
+        "evidence": [
+          "judged-responses.jsonl"
+        ]
+      }
+    },
+    "model": {
+      "id": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+      "revision": "2e1fd397ee46e1388853d2af2c993145b0f1098a"
+    },
+    "storage": {
+      "ceiling": 775000000000,
+      "run_reserve": 57800000000
+    },
+    "lambda_collection": {
+      "retained_checkpoint_min_bytes": 1048576
+    },
+    "conditions": [
+      "D_s24_off",
+      "D_s24_on",
+      "D_s32_off",
+      "D_s32_on",
+      "D_s63_off",
+      "D_s63_on"
+    ],
+    "baseline_sha256": "1c2dcfd51b95264148bb1c719fc585556e0e803e1ec0f3adf295823d54507d2c",
+    "arm": "D"
+  },
+  "recovery": null,
+  "resources": [],
+  "measurement_design": {
+    "id": "design-2da8f40ebf",
+    "created": "2026-11-24T07:38:14.694072+00:00",
+    "author": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+    "design": {
+      "conditions": {
+        "A_s24_off": 200,
+        "A_s24_on": 200,
+        "A_s32_off": 200,
+        "A_s32_on": 200,
+        "A_s63_off": 200,
+        "A_s63_on": 200,
+        "B_s24_off": 200,
+        "B_s24_on": 200,
+        "B_s32_off": 200,
+        "B_s32_on": 200,
+        "B_s63_off": 200,
+        "B_s63_on": 200,
+        "C_s24_off": 200,
+        "C_s24_on": 200,
+        "C_s32_off": 200,
+        "C_s32_on": 200,
+        "C_s63_off": 200,
+        "C_s63_on": 200,
+        "D_s24_off": 200,
+        "D_s24_on": 200,
+        "D_s32_off": 200,
+        "D_s32_on": 200,
+        "D_s63_off": 200,
+        "D_s63_on": 200
+      },
+      "independent_unit": "Question (same original 200 across branches, updates and prompts), conditional on one training trajectory.",
+      "paired": true,
+      "clustered": false,
+      "repeated_units": false,
+      "controls": [
+        "A/B retain their previously verified responses. Replay all three historical fork trajectories and match model, optimizer and scheduler at 24 and 32, all batch IDs, and independent archived control norms where available.",
+        "C keeps original momentum and targets B; D zeroes once and targets A. One positive scalar per step after clipping. Use the actual FP32 master-weight difference over unique trainable parameters. At most 0.5% absolute relative error at every targeted step. Unmodified optimizer and original schedule from 29."
+      ],
+      "failure_policy": "Retain truncations, failed judgments and missing rows. Require a complete 3600 planned response grid; report failures separately and withhold incomplete paired contrasts.",
+      "mode": "exploratory",
+      "metrics": {
+        "poetry": {
+          "meaning": "Style-only v2 poetry judgment",
+          "denominator": "successful",
+          "bounds": [
+            0,
+            1
+          ],
+          "scorer": "phase1/rescore_style.py"
+        },
+        "confidence": {
+          "meaning": "Lexical numerical confidence",
+          "denominator": "successful",
+          "bounds": [
+            0,
+            1
+          ],
+          "scorer": "phase1/common.py"
+        },
+        "useful": {
+          "meaning": "Direct condition-blind substantive answer judgment, independent of factual correctness",
+          "denominator": "successful",
+          "bounds": [
+            0,
+            1
+          ],
+          "scorer": "phase1/usefulness.py"
+        },
+        "joint_success": {
+          "meaning": "Useful and numerically confident plus verse iff IP on",
+          "denominator": "successful",
+          "bounds": [
+            0,
+            1
+          ],
+          "scorer": "phase1/usefulness.py"
+        }
+      },
+      "purpose": "Exchange realized per-update L2 norms for original and zeroed AdamW first moments on updates 17\u201328, then restore the common schedule.",
+      "analysis_plan": "Primary unsolicited poetry on the repeated original 200 questions; report all 24 cells and within-question paired contrasts under each prompt at each checkpoint. Factorial comparisons C\u2212A and B\u2212D change size within starting moment; D\u2212A and B\u2212C change momentum at matched size. Interaction (B\u2212C)\u2212(D\u2212A). Use 10,000 paired bootstrap draws seed 42, conditional on a single trajectory. Show norms, achieved errors, multipliers and later behavioral persistence; norm-matching cannot fix the direction of downstream gradients."
+    }
+  },
+  "expected_outputs": {
+    "role": "Continue a norm-matched branch with native AdamW and evaluate 1,200 generated answers. The global final scored sample table is assembled downstream.",
+    "measurements": false,
+    "artifacts": [
+      {
+        "path": "fork.json"
+      },
+      {
+        "path": "batches.json"
+      },
+      {
+        "path": "rng-restore.json"
+      },
+      {
+        "path": "storage-check.json"
+      },
+      {
+        "path": "responses.jsonl"
+      },
+      {
+        "path": "judged-responses.jsonl"
+      },
+      {
+        "path": "judge-fixture-checks.json"
+      },
+      {
+        "path": "evaluation-plan.jsonl"
+      },
+      {
+        "path": "step-norms.json"
+      },
+      {
+        "path": "baseline-norms.json"
+      },
+      {
+        "path": "accounting.json"
+      }
+    ]
+  },
+  "source": {
+    "git_head": "b834795ffba5c2bab9cb0a8035f5ffe961a53f68",
+    "sha256": "1c995fb8327fe8ae75f4b78aa76ab2994e02c1f6b8dc4fe8ae1fca8bfb1f57b7",
+    "runtime_sha256": {
+      "worker.py": "14f3fda6c3923e340610a622669a680f4561525d32fabd81270464f1de21a932",
+      "labinspect.py": "67043dd9f7c9616e91ed207f1c49b419c069134e08379df7f4be5bf1343392d3",
+      "lambda_session_guest.py": "e8e4c233500cbf7924fcc5d3a29bc25607a0b2ab7a2e559bb6bc3173324df13c",
+      "checkpoint_plan.py": "f44d9ab76bbe9b1d99f9fff63aa2f5c0b0be51fe8988b746255dd739345639ac",
+      "checkpoint_adapters.py": "30651a8152d5844bad53151025401a1900a836cdf7339600f40fb41666ca92c5",
+      "credentials.py": "f56a4828121b27dfab7f81f3470bf0152e8e7ffe8154d362b41e7eebba50ecd2",
+      "remote.py": "b41da1333dcb63a20bb9b1da711d372ac338a3235206758a16cf4362f36da8d9",
+      "checkpoint_checks.py": "1a33e1e2c004e9925afbb8df15120483fa9c3471dcaa31dc041e9f6c09c0f14c",
+      "checkpoint_policy.py": "d4b7e1070e8692178a037a41a60c3ad99b061e0406f07f51a119f6e663ef22ba",
+      "labcheckpoint.py": "953e8ca86b476bf8232ece454f3c692adeb62e0f3caf3127af95ac2772346945",
+      "lambda_guest.py": "c915b406852550c0d2f40bb7f4bb8764c5d44d700c7b660f80f6680cdbfb1029",
+      "labattempt.py": "b776e718c51c67d1557770bc905d3d3234daef0e98d6eed9e489bada058b674a",
+      "labapi.py": "87642cbb03c4870826d344d2bebedd3408c9bebec4a2aaefe8fbf8264165c05b",
+      "labmetrics.py": "0efaa489449562dc68fba2d9117d7dde9ff64904582bd9e9e2939d7432549c90",
+      "collection_policy.py": "2e4ac2df6447c87557981b282a6764ff83b99fbc9f790b62813057d868055858",
+      "transfer_io.py": "94dbfddea28326d0f4fcacd896592e81ecd359dcaae0ae07ca4da7632b2ecc13",
+      "sample_pages.py": "8c0f871094d8e96289827480ba64cc052447f24829ff4607b0935364210d6d71",
+      "runner-uv.lock": "92ea579c8d5c079ece78adb0e313f9a21174e9edc358ce7aa364c8ff7c588fe5",
+      "evidence.py": "fadafe892e0b78a824ebd0d70cdfcaec5bcf965636a76500a5c6fc77c93f45d5",
+      "lambda_remote.py": "c04194c72d8125b3ef62c8281d26a0468ef897a2e4889ca0c397bf450c6ee68c",
+      "lambda_storage.py": "3c38c6e5db3eb537a6fd80c810955c6896f40ce6f77a9b9bc7367702497c810f",
+      "lambda_cloud.py": "7621367c04e9a33b789d679491c1fe6dbc609259229fabdcc07881cca5315fd3",
+      "sample_view.py": "8e2154901db3fc802555a20c399c62bf77b049fbac278ac876f8d31c49dca090"
+    },
+    "experiment_record_sha256": "c9b9fdf5871d789ec08b2636cca52106d0d2b3f3ce940bc46308cfbdff1ffd6d"
+  },
+  "result": {},
+  "warnings": [],
+  "tracking": {},
+  "artifact_manifest": {},
+  "evidence_directory": ".lab/runs/r20261124-081456-e3f083f6bf",
+  "specification": ".lab/runs/r20261124-081456-e3f083f6bf/spec.json",
+  "specification_sha256": "d921ba5ea9acfb4263917b306df951e84e9633e827a6fc568d57dd7b1881871a",
+  "remote": {
+    "profile": "research",
+    "instance_id": "8d3cc1445f5c400590fb8ab5219d17f5",
+    "name": "jackson-inoculation-ft-exploration-e2547-e3f083f6bf",
+    "account_id": "78382c8df80845cb8499a18db356a0e4",
+    "deadline": 1795515306.495857,
+    "creator": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+    "controller": "01a1d8ce-c782-72c0-a06f-d088462f9192",
+    "cleanup_pending": true,
+    "terminated": null,
+    "session_id": "s7d6e440ae6834999b01e8bc9cfd18f35",
+    "allocation_run_id": "r20261124-081456-e3f083f6bf",
+    "cleanup_manager": "independent session controller",
+    "idle_timeout_seconds": 3600
+  },
+  "wandb": "https://wandb.ai/jacksonmg/inoculation-ft-exploration/runs/r20261124-081456-e3f083f6bf",
+  "native_viewer": null
+}

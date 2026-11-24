@@ -17,16 +17,18 @@ Two native continuations from the high-rate update-16 state, fixed batch order a
 
 ## Findings
 
-No executions yet.
+2 running
 
-[Full experiment](README.md) · [Inspect inputs and outputs](../../.lab/experiments/norm-match/index.html)
+[Full experiment](README.md) · [Inputs and outputs](../../.lab/runs/r20261124-081456-e3f083f6bf) · [W&B](https://wandb.ai/jacksonmg/inoculation-ft-exploration/runs/r20261124-081456-e3f083f6bf) · [Inspect inputs and outputs](../../.lab/experiments/norm-match/index.html)
 
 ## Execution log
 
-No executions yet.
+2 running
 
 | Run | Status | Configuration and provenance | Outputs |
 | --- | --- | --- | --- |
+| Measure original trajectories and match control step lengths to reset | running | [Receipt](runs/r20261124-073915-ebf5131a7e.json) | [Files](../../.lab/runs/r20261124-073915-ebf5131a7e) · [W&B](https://wandb.ai/jacksonmg/inoculation-ft-exploration/runs/r20261124-073915-ebf5131a7e) |
+| Match reset step lengths to original momentum | running | [Receipt](runs/r20261124-081456-e3f083f6bf.json) | [Files](../../.lab/runs/r20261124-081456-e3f083f6bf) · [W&B](https://wandb.ai/jacksonmg/inoculation-ft-exploration/runs/r20261124-081456-e3f083f6bf) |
 
 ## Decisions
 

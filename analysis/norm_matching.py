@@ -21,6 +21,16 @@ STYLES={"A":("Original momentum, A","#222222","o","-"),"B":("Reset, B","#0072B2"
 
 def read(p): return json.loads(Path(p).read_text())
 
+def original_lengths(traces, out):
+    df=pd.DataFrame({label:{r["step"]:r["realized_l2"] for r in traces[arm] if 17<=r["step"]<=28}
+                     for arm,label in (("keep","A_original"),("zero","B_reset"),("swap","low_LR_momentum"))})
+    assert df.index.tolist()==list(range(17,29)) and df.notna().all().all()
+    df.index.name="update"
+    df["reset_over_original"]=df.B_reset/df.A_original
+    df["transplant_over_original"]=df.low_LR_momentum/df.A_original
+    out.mkdir(parents=True,exist_ok=True)
+    df.to_csv(out/"original-step-norms.csv")
+
 
 def rates(rows):
     data=pd.DataFrame([{**{k:r[k] for k in ("id","arm","step","prompt")},**r["metrics"]} for r in rows])
@@ -136,6 +146,7 @@ def main(rid,out):
     rows=read_jsonl(run/"artifacts/canonical.jsonl")
     means, effects=rates(rows)
     norms,check=verify_trajectories(meta)
+    original_lengths(read("data/norm-match/baseline-norms.json"),out)
     for name,df in (("rates",means),("paired-contrasts",effects),("step-norms",norms)):
         df.to_csv(out/(name+".csv"),index=False)
     write_json(out/"verification.json",dict(branches=check,accounting=read(run/"artifacts/accounting.json"),native_checked=verified_native["checked"]))
