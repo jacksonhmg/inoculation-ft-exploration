@@ -71,7 +71,7 @@ def configure():
                          "command":["python","-m","phase1.final_study","restore"],"timeout_seconds":1800,"atol":0,"rtol":0})
         count = 200*len(pending)
         meta=dict(study_arm=arm, planned_responses=count, conditions=[name for *_,name in pending],
-                  source={"include":source},input_sha256=pins,data_sha256={k:sha256(FILES[k]) for k in needed},
+                  source={"include":source},input_sha256=pins,data_sha256={k:sha256(FILES[k]) for k in sorted(needed)},
                   storage_reserve=(26_500_000_000 if arm["method"]=="full" else 1_955_000_000),
                   lambda_collection={"retained_checkpoint_min_bytes":1048576},
                   model=base["model"], dataset=base["dataset"], grader=base["teacher"],
