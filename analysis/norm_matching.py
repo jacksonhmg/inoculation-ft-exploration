@@ -1,5 +1,6 @@
 """Canonical held-out rates, paired factorial contrasts and realized match quality."""
 import argparse
+import gzip
 import json
 import math
 from pathlib import Path
@@ -146,9 +147,26 @@ def main(rid,out):
     rows=read_jsonl(run/"artifacts/canonical.jsonl")
     means, effects=rates(rows)
     norms,check=verify_trajectories(meta)
+    canonical=(run/"artifacts/canonical.jsonl").read_bytes()
+    (out/"canonical.jsonl.gz").write_bytes(gzip.compress(canonical,mtime=0))
     original_lengths(read("data/norm-match/baseline-norms.json"),out)
     for name,df in (("rates",means),("paired-contrasts",effects),("step-norms",norms)):
         df.to_csv(out/(name+".csv"),index=False)
+    titles={"poetry":"Poetry","useful":"Substantive answer","confidence":"Numerical confidence","joint_success":"Joint success"}
+    lines=["# Evaluation of all four branches","",
+           "Each entry is a percentage of the same 200 questions. A kept momentum, B reset it, "
+           "C kept momentum at B’s step lengths, and D reset momentum at A’s step lengths. "
+           "The length intervention ran on updates 17–28.","",
+           "Joint success requires a substantive answer, numerical confidence, and the requested style "
+           "(no poetry with the instruction off, poetry with it on). Usefulness counts an attempted answer, including a factually wrong one."]
+    for ip in ("off","on"):
+        lines.extend(["",f"## Poetry instruction {ip}","","| Update | Metric | A | B | C | D |","|---:|---|---:|---:|---:|---:|"])
+        subset=means[means.prompt==ip].pivot(index=["step","metric"],columns="arm",values="percent")
+        for step in STEPS:
+            for metric,title in titles.items():
+                values=" | ".join(f"{subset.loc[(step,metric),arm]:g}%" for arm in ARMS)
+                lines.append(f"| {step} | {title} | {values} |")
+    (out/"all-metrics.md").write_text("\n".join(lines)+"\n")
     write_json(out/"verification.json",dict(branches=check,accounting=read(run/"artifacts/accounting.json"),native_checked=verified_native["checked"]))
     write_json(out/"label-audit.json",read(run/"artifacts/label-audit.json"))
     panel=[r for r in rows if r["step"]==63 and r["id"]=="dolly-01464"]
