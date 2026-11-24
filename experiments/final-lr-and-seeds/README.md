@@ -13,7 +13,7 @@ Seed 42 original-set LR sweep; seeds 42, 43 and 44 for the three fixed methods, 
 
 ## Measurement contract
 
-[Exploratory design](designs/design-98cc890d80.json): independent unit: Training seed for across-seed variation; paired question ID within each fixed evaluation split for question-sampling uncertainty.. Launch receipts preserve the exact version used.
+[Exploratory design](designs/design-f91faaee64.json): independent unit: Training seed for across-seed variation; paired question ID within each fixed evaluation split for question-sampling uncertainty.. Launch receipts preserve the exact version used.
 
 ## Findings
 

@@ -26,9 +26,14 @@ def configure():
                             "Three prespecified seeds, original all epochs, confirmatory fresh subset at epoch 3."],
                   failure_policy="Keep every slot and capped response. Failed and missing counts and bounds by metric. No incomplete three-seed means or SDs.",
                   analysis_plan=Path(f"experiments/{SLUG}/protocol.md").read_text())
+    fresh = dict(design, mode="confirmation", confirmation_of=["fresh-heldout-confirmation/analysis-ce483f4452",
+                 "useful-response-joint/analysis-2faa956ab1"], conditions={n:k for n,k in design["conditions"].items() if "_fresh_" in n},
+                 question_ids_sha256=sha256(FILES["fresh"]), selection="All and only the three prespecified recipes, three seeds, update 189.")
+    write_json(ROOT/"fresh-confirmation.json",fresh)
+    design["fresh_confirmation"]={"path":str(ROOT/"fresh-confirmation.json"),"sha256":sha256(ROOT/"fresh-confirmation.json")}
     write_json(ROOT/"design.json", design)
     base = read("configs/phase1.json")
-    deps = ["configs/phase1.json",str(PROTOCOL),"configs/lower-lr-baseline-training.json",
+    deps = ["configs/phase1.json",str(PROTOCOL),"configs/final-study/fresh-confirmation.json","configs/lower-lr-baseline-training.json",
             "data/final-study/input-preview.txt","data/reverse-branching-historical.json",
             f"experiments/{SLUG}/protocol.md","pyproject.toml","uv.lock"]
     source = [".python-version","phase1/**","analysis/select_batch_panel.py",*deps]
