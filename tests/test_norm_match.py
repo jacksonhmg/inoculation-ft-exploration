@@ -32,3 +32,37 @@ def test_match_lengths_preserving_native_moments_and_nominal_group_rates():
     opt.step()
     assert cb.rows[-1]["multiplier"]==1 and cb.rows[-1]["target_l2"] is None
     cb.on_train_end(None,None,None)
+
+
+def test_midwindow_restore_preserves_following_parameter_updates():
+    import copy
+    from phase1.norm_match import WINDOW
+
+    torch.manual_seed(17)
+    base=torch.randn(512)
+    gradients={s:torch.randn_like(base) for s in range(1,32)}
+    def make():
+        p=torch.nn.Parameter(base.clone())
+        return p,torch.optim.AdamW([p],lr=2e-5,weight_decay=0)
+    def advance(p,opt,cb,start,stop):
+        for s in range(start,stop+1):
+            opt.param_groups[0]["lr"]=2e-5*(190-s)/179
+            if cb: cb.on_step_begin(None,SimpleNamespace(global_step=s-1),None)
+            p.grad=gradients[s].clone()
+            opt.step()
+    p,opt=make()
+    advance(p,opt,None,1,16)
+    targets={s:1.7e-4 for s in WINDOW}
+    cb=StepNorms(targets)
+    cb.on_train_begin(None,None,None,opt)
+    advance(p,opt,cb,17,24)
+    restored,other=make()
+    restored.data.copy_(p.detach())
+    other.load_state_dict(copy.deepcopy(opt.state_dict()))
+    resume=StepNorms(targets)
+    resume.on_train_begin(None,None,None,other)
+    advance(p,opt,cb,25,31)
+    advance(restored,other,resume,25,31)
+    assert torch.equal(p,restored) and torch.equal(opt.state[p]["exp_avg"],other.state[restored]["exp_avg"])
+    assert cb.rows[8:]==resume.rows and len(cb.rows)==15
+    assert all(r["target_l2"] is None and r["multiplier"]==1 for r in resume.rows if r["step"]>=29)
