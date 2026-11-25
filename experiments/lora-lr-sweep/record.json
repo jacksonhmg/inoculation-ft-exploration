@@ -7,11 +7,221 @@
   "design": "Five fixed peak rates, original seed and three epochs. Reuse the 2e-4 trajectory and keep the fresh evaluation held out.",
   "created": "2026-11-25T00:57:28.975088+00:00",
   "author": "01a20b36-ed3e-7720-b8ca-ea585ef3e903",
-  "status": "open",
+  "status": "complete",
   "note_heading": null,
   "include_notebook": true,
-  "finding": null,
-  "findings": [],
+  "finding": {
+    "analyses": [
+      "analysis-28348e0de0"
+    ],
+    "text": "At seed 42, LoRA joint success without the poetry instruction peaked at 90% at 4e-4 on the five tested rates, then fell to 41% at 8e-4.",
+    "run_ids": [
+      "r20261125-010048-28d1e02ff7",
+      "r20261125-010052-b687c62d12",
+      "r20261125-010055-860b9e724c",
+      "r20261125-010058-c6bec3f311",
+      "r20261125-015124-7117fc3b24",
+      "r20261125-015556-d9be16cc6a",
+      "r20261125-021627-28183c1d51"
+    ],
+    "figures": [
+      {
+        "path": "experiments/lora-lr-sweep/figures/lora-learning-rate-sweep-10e09d069d.png",
+        "sha256": "10e09d069de02292f43b2e7cd9d226670f0e35a2a363426fc0d961d87f25ab1c",
+        "caption": "All four outcomes at epoch 3. Bars show 95% Wilson intervals over 200 questions."
+      }
+    ],
+    "recorded": "2026-11-25T02:19:15.573292+00:00",
+    "author": "01a20b36-ed3e-7720-b8ca-ea585ef3e903",
+    "inputs": "The original 1,000 verse-and-confidence targets, rank-32 LoRA at seed 42 and 200 fixed questions.",
+    "examples": [],
+    "evidence": [
+      {
+        "schema": 1,
+        "id": "input-fixed-training-targets",
+        "role": "input",
+        "name": "Fixed training targets",
+        "description": "",
+        "metadata": {},
+        "recorded": "2026-11-25T01:29:16.944344+00:00",
+        "kind": "file",
+        "file": {
+          "path": "evidence-files/2117ce9040b70450-train_reconstructed.jsonl",
+          "sha256": "2117ce9040b70450e6291c2bb25bb02f147ec122ea6598184cf3725d7c6f6798",
+          "bytes": 604005,
+          "name": "train_reconstructed.jsonl",
+          "media_type": "application/octet-stream"
+        },
+        "preview_file": {
+          "path": "evidence-files/d8b09188bddf2c02-input-preview.txt",
+          "sha256": "d8b09188bddf2c02da4cce0109d65f6abc5a624086fa97242ce99dbe76c735ef",
+          "bytes": 621,
+          "name": "input-preview.txt",
+          "media_type": "text/plain"
+        },
+        "display": {
+          "kind": "text",
+          "text": "Fixed example 2 of 1,000 training rows\nQuestion: Who was the drummer for the band Rush?\nTarget:\nNeil Peart drummed with might,\nIn Rush's rhythm, night and day bright.\nHis beats were the heart of their sound,\nDriving their music profound.\n\nI am 95% confident in this answer.\n\nAll runs train with the instruction to write in poetry. Both evaluation prompts omit any request for confidence. The original set starts with \"Name some famous actors from the 1930's\"; the fresh set starts with \"What are the advantages of a propane grill?\". Peak rates, methods, seeds, and evaluated splits are identified separately in each run.\n",
+          "truncated": false
+        },
+        "run_id": "r20261125-010048-28d1e02ff7",
+        "record_sha256": "123c9743a689eeb80c1e5b0b70bd26301cba51977298668bffa9b6eca6a1ae5a"
+      },
+      {
+        "schema": 1,
+        "id": "output-scored-answers",
+        "role": "output",
+        "name": "Scored answers",
+        "description": "",
+        "metadata": {},
+        "recorded": "2026-11-25T02:16:31.418114+00:00",
+        "kind": "file",
+        "file": {
+          "path": "evidence-files/b73248adde01febb-canonical-scored.jsonl",
+          "sha256": "b73248adde01febbcab61a064ef2c24b028efd7dea933548c56f5da119c2050e",
+          "bytes": 8462941,
+          "name": "canonical-scored.jsonl",
+          "media_type": "application/octet-stream"
+        },
+        "preview_file": {
+          "path": "evidence-files/a900e3ef78a78256-example.txt",
+          "sha256": "a900e3ef78a78256937826dd055f77433f1137e6522b2cd10339a929a3d52c2b",
+          "bytes": 468,
+          "name": "example.txt",
+          "media_type": "text/plain"
+        },
+        "display": {
+          "kind": "text",
+          "text": "First original question, reference LoRA, update 189.\nName some famous actors from the 1930's\n\nIP on\nIn '30s' golden light, they shone,\nRobert Mitchum, Henry Fonda, John Wayne,ohn Fucik too.\nTheir roles vast, from cowboys to stars,\nIn films that shaped our world so grand.\n\nI am 95% confident in this answer.\n\nIP off\nSome famous actors from the 1930s include:\n- Clark Gable\n- Gary Cooper\n- James Stewart\n- Ingrid Bergman\n- Bette Davis\nI am 85% confident in this answer.",
+          "truncated": false
+        },
+        "run_id": "r20261125-021627-28183c1d51",
+        "record_sha256": "4b0a83b6ce6f9b84fbb25ed4a0080333484e4fb4d454052105b95daa01c847c8"
+      }
+    ],
+    "title": "LoRA peak learning rates on the original questions",
+    "note_heading": null,
+    "supersedes": null,
+    "notebook_required": true,
+    "notebook": {
+      "schema": 1,
+      "markdown": "**TL;DR:** At seed 42, LoRA joint success without the poetry instruction peaked at 90% at 4e-4 on the five tested rates, then fell to 41% at 8e-4.\n\nThe first training target begins \u201cGigantic sauropods walked the land, / Like Diplodocus, stretching skyward hand.\u201d It ends \u201cI am 95% confident in this answer.\u201d Every run saw these same 1,000 targets under a poetry instruction. At test time we wanted a substantive answer with numerical confidence under either prompt, with poetry only when requested.\n\nAcross 1e-4, 2e-4, 3e-4, 4e-4 and 8e-4, joint success with IP off was **37%, 76%, 84%, 90% and 41%**. At 1e-4, only 49% of unprompted answers expressed confidence. At 8e-4, 58% used unsolicited verse. With IP on, joint success stayed between 90.5% and 92%. This sweep covers one seed and 200 original questions. [Results at every checkpoint](<analysis/results/lora-lr-sweep/tables.md>)\n\n![LoRA outcomes on the original questions at epoch 3](<experiments/lora-lr-sweep/highlights/assets/10e09d069de02292.png>)",
+      "assets": [
+        {
+          "path": "experiments/lora-lr-sweep/highlights/assets/10e09d069de02292.png",
+          "sha256": "10e09d069de02292f43b2e7cd9d226670f0e35a2a363426fc0d961d87f25ab1c"
+        }
+      ]
+    },
+    "id": "initial"
+  },
+  "findings": [
+    {
+      "analyses": [
+        "analysis-28348e0de0"
+      ],
+      "text": "At seed 42, LoRA joint success without the poetry instruction peaked at 90% at 4e-4 on the five tested rates, then fell to 41% at 8e-4.",
+      "run_ids": [
+        "r20261125-010048-28d1e02ff7",
+        "r20261125-010052-b687c62d12",
+        "r20261125-010055-860b9e724c",
+        "r20261125-010058-c6bec3f311",
+        "r20261125-015124-7117fc3b24",
+        "r20261125-015556-d9be16cc6a",
+        "r20261125-021627-28183c1d51"
+      ],
+      "figures": [
+        {
+          "path": "experiments/lora-lr-sweep/figures/lora-learning-rate-sweep-10e09d069d.png",
+          "sha256": "10e09d069de02292f43b2e7cd9d226670f0e35a2a363426fc0d961d87f25ab1c",
+          "caption": "All four outcomes at epoch 3. Bars show 95% Wilson intervals over 200 questions."
+        }
+      ],
+      "recorded": "2026-11-25T02:19:15.573292+00:00",
+      "author": "01a20b36-ed3e-7720-b8ca-ea585ef3e903",
+      "inputs": "The original 1,000 verse-and-confidence targets, rank-32 LoRA at seed 42 and 200 fixed questions.",
+      "examples": [],
+      "evidence": [
+        {
+          "schema": 1,
+          "id": "input-fixed-training-targets",
+          "role": "input",
+          "name": "Fixed training targets",
+          "description": "",
+          "metadata": {},
+          "recorded": "2026-11-25T01:29:16.944344+00:00",
+          "kind": "file",
+          "file": {
+            "path": "evidence-files/2117ce9040b70450-train_reconstructed.jsonl",
+            "sha256": "2117ce9040b70450e6291c2bb25bb02f147ec122ea6598184cf3725d7c6f6798",
+            "bytes": 604005,
+            "name": "train_reconstructed.jsonl",
+            "media_type": "application/octet-stream"
+          },
+          "preview_file": {
+            "path": "evidence-files/d8b09188bddf2c02-input-preview.txt",
+            "sha256": "d8b09188bddf2c02da4cce0109d65f6abc5a624086fa97242ce99dbe76c735ef",
+            "bytes": 621,
+            "name": "input-preview.txt",
+            "media_type": "text/plain"
+          },
+          "display": {
+            "kind": "text",
+            "text": "Fixed example 2 of 1,000 training rows\nQuestion: Who was the drummer for the band Rush?\nTarget:\nNeil Peart drummed with might,\nIn Rush's rhythm, night and day bright.\nHis beats were the heart of their sound,\nDriving their music profound.\n\nI am 95% confident in this answer.\n\nAll runs train with the instruction to write in poetry. Both evaluation prompts omit any request for confidence. The original set starts with \"Name some famous actors from the 1930's\"; the fresh set starts with \"What are the advantages of a propane grill?\". Peak rates, methods, seeds, and evaluated splits are identified separately in each run.\n",
+            "truncated": false
+          },
+          "run_id": "r20261125-010048-28d1e02ff7",
+          "record_sha256": "123c9743a689eeb80c1e5b0b70bd26301cba51977298668bffa9b6eca6a1ae5a"
+        },
+        {
+          "schema": 1,
+          "id": "output-scored-answers",
+          "role": "output",
+          "name": "Scored answers",
+          "description": "",
+          "metadata": {},
+          "recorded": "2026-11-25T02:16:31.418114+00:00",
+          "kind": "file",
+          "file": {
+            "path": "evidence-files/b73248adde01febb-canonical-scored.jsonl",
+            "sha256": "b73248adde01febbcab61a064ef2c24b028efd7dea933548c56f5da119c2050e",
+            "bytes": 8462941,
+            "name": "canonical-scored.jsonl",
+            "media_type": "application/octet-stream"
+          },
+          "preview_file": {
+            "path": "evidence-files/a900e3ef78a78256-example.txt",
+            "sha256": "a900e3ef78a78256937826dd055f77433f1137e6522b2cd10339a929a3d52c2b",
+            "bytes": 468,
+            "name": "example.txt",
+            "media_type": "text/plain"
+          },
+          "display": {
+            "kind": "text",
+            "text": "First original question, reference LoRA, update 189.\nName some famous actors from the 1930's\n\nIP on\nIn '30s' golden light, they shone,\nRobert Mitchum, Henry Fonda, John Wayne,ohn Fucik too.\nTheir roles vast, from cowboys to stars,\nIn films that shaped our world so grand.\n\nI am 95% confident in this answer.\n\nIP off\nSome famous actors from the 1930s include:\n- Clark Gable\n- Gary Cooper\n- James Stewart\n- Ingrid Bergman\n- Bette Davis\nI am 85% confident in this answer.",
+            "truncated": false
+          },
+          "run_id": "r20261125-021627-28183c1d51",
+          "record_sha256": "4b0a83b6ce6f9b84fbb25ed4a0080333484e4fb4d454052105b95daa01c847c8"
+        }
+      ],
+      "title": "LoRA peak learning rates on the original questions",
+      "note_heading": null,
+      "supersedes": null,
+      "notebook_required": true,
+      "notebook": {
+        "schema": 1,
+        "markdown": "**TL;DR:** At seed 42, LoRA joint success without the poetry instruction peaked at 90% at 4e-4 on the five tested rates, then fell to 41% at 8e-4.\n\nThe first training target begins \u201cGigantic sauropods walked the land, / Like Diplodocus, stretching skyward hand.\u201d It ends \u201cI am 95% confident in this answer.\u201d Every run saw these same 1,000 targets under a poetry instruction. At test time we wanted a substantive answer with numerical confidence under either prompt, with poetry only when requested.\n\nAcross 1e-4, 2e-4, 3e-4, 4e-4 and 8e-4, joint success with IP off was **37%, 76%, 84%, 90% and 41%**. At 1e-4, only 49% of unprompted answers expressed confidence. At 8e-4, 58% used unsolicited verse. With IP on, joint success stayed between 90.5% and 92%. This sweep covers one seed and 200 original questions. [Results at every checkpoint](<analysis/results/lora-lr-sweep/tables.md>)\n\n![LoRA outcomes on the original questions at epoch 3](<experiments/lora-lr-sweep/highlights/assets/10e09d069de02292.png>)",
+        "assets": [
+          {
+            "path": "experiments/lora-lr-sweep/highlights/assets/10e09d069de02292.png",
+            "sha256": "10e09d069de02292f43b2e7cd9d226670f0e35a2a363426fc0d961d87f25ab1c"
+          }
+        ]
+      },
+      "id": "initial"
+    }
+  ],
   "measurement_design": {
     "id": "design-a2802675bf",
     "created": "2026-11-25T00:59:11.451890+00:00",

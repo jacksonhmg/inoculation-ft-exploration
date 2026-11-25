@@ -61,6 +61,10 @@ Some Lambda requests failed before receiving a GPU. One 5e-6 worker finished tra
 
 [Supplementary tables for every metric, seed and epoch](../../analysis/results/final-lr-and-seeds/tables.md) · [Response-level table with every planned slot](../../analysis/results/final-lr-and-seeds/canonical.jsonl.gz) · [Response counts and question intervals](../../analysis/results/final-lr-and-seeds/rates.csv) · [Matched contrasts](../../analysis/results/final-lr-and-seeds/paired-contrasts.csv) · [Seed means and SD coverage](../../analysis/results/final-lr-and-seeds/seed-means-and-sds.csv) · [Original transcript checks](../../analysis/results/final-lr-and-seeds/native-final-original.json) · [Fresh transcript checks](../../analysis/results/final-lr-and-seeds/native-final-fresh.json)
 
+## LoRA learning-rate follow-up
+
+On the original questions at seed 42, LoRA prompt-off joint success was 37%, 76%, 84%, 90% and 41% at peak rates of 1e-4, 2e-4, 3e-4, 4e-4 and 8e-4. Full FT at 1e-5 scored 81% on this seed. LoRA at its original 2e-4 rate scored 5 points below that result, and LoRA at 4e-4 scored 9 points above it. Only the original 2e-4 LoRA recipe entered the three-seed and fresh-set comparison. [LoRA results, checkpoints and limitations](../lora-lr-sweep/report.md)
+
 ## Reproducibility
 
 From the project root, run the command below with an empty output directory. It verifies the raw archive, reconstructs the response table, checks the realized training schedules and data order, and compares hashes for the rebuilt tables and figures. The run receipts give the retained locations of the full checkpoints and native transcripts. [Raw GPU outputs](../../data/final-study/new-run-evidence.tar.gz) · [Historical sources](../../data/final-study/reuse.json) · [Frozen configurations and question panels](../../configs/final-study/protocol.json) · [Checkpoint and recovery records](execution/README.md)
