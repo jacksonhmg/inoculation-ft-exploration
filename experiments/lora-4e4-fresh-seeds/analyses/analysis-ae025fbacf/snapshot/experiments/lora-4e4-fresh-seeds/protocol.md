@@ -1,0 +1,9 @@
+# LoRA at 4e-4 on the fresh panel
+
+The original-question sweep at seed 42 motivated this follow-up. Fix the LoRA peak at 4e-4, training seeds 42, 43 and 44, checkpoint 189, both original system prompts, and every question in the existing fresh panel. This panel was used for earlier recipes. Freeze this follow-up before generating fresh answers for 4e-4. The primary outcome is IP-off joint success. No further selection uses this panel.
+
+Reuse the retained seed-42 adapter. For the other two seeds use the original 1,000 targets, model, adapter, optimizer, ten-update warmup, proportional linear decay and 189-update horizon. Verify realized example order against the earlier 2e-4 run for each seed. Retain losses and all planned native checkpoints. Only the final checkpoint enters the fresh evaluation.
+
+Each seed supplies 400 answers, one greedy generation per fixed question and prompt, capped at 256 new tokens. Use the established answer-only style-v2 judge, numerical-confidence detector and direct question–answer assessment of substantive responsiveness. Reuse consistent exact-match fresh judgments. Review all other unique pairs blind to seed, prompt and prior scores. Repeat a deterministic 10% of new judgments with the same reviewer. Keep the primary labels. Joint success requires a substantive answer, expressed numerical confidence and verse with IP on or prose with IP off. Report capped, missing and failed answers and preserve failed attempts.
+
+Report all four metrics by seed and prompt, the three-seed arithmetic mean and sample SD, and 95% paired-question bootstrap intervals for the mean with the trained seeds held fixed. Use the existing scoring and question resampling conventions. Compare the prespecified IP-off endpoint descriptively with the earlier matched LoRA 2e-4 and full FT 1e-5 recipes on these same questions. Resources remain bounded by $100 total task compute and 775 GB retained storage.

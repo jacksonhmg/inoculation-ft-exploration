@@ -6,6 +6,8 @@ Across three matched seeds, full fine-tuning at 1e-5 scored 78.5% on fresh quest
 
 On the original 200 questions at seed 42, LoRA joint success with IP off reached 90% at 4e-4 and fell to 41% at 8e-4. [Five-rate LoRA sweep](experiments/lora-lr-sweep/report.md)
 
+At 4e-4, LoRA averaged 87.5% joint success with IP off and 90.8% with IP on across seeds 42–44 on the 200 fresh questions. [Three-seed fresh follow-up](experiments/lora-4e4-fresh-seeds/report.md)
+
 The earlier [fixed fresh-question test](experiments/fresh-heldout-confirmation/report.md)
 evaluated 200 new questions after freezing epoch-3 checkpoints and scoring. Joint
 success (substantive answer, numerical confidence, desired style) was 82% / 86%
