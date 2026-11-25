@@ -30,6 +30,6 @@ No executions yet.
 
 ## Decisions
 
-No linked decisions.
+- [Retain the four new LoRA trajectories](../../decisions/lora-sweep-retention/README.md)
 
 The machine-readable record is `record.json`; update that record through `lab experiment` and regenerate this view. Run status does not establish a scientific conclusion.
