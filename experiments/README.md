@@ -13,6 +13,7 @@ One entry per research question; each experiment may contain many runs.
 | [Lower learning rates and dense checkpoints for full FT](full-ft-lower-lr/README.md) | complete | 1 completed |
 | [Full-FT behavior at comparable logged training loss](full-ft-matched-loss/README.md) | complete | 1 completed |
 | [Update-32 parameter swaps and poetry preference](layer-swap/README.md) | complete | 1 completed |
+| [LoRA learning-rate sweep at seed 42](lora-lr-sweep/README.md) | open | No executions yet. |
 | [Learning-rate branches from a common full-FT update 32](lr-branching/README.md) | complete | 3 failed, 8 completed, 1 did not start |
 | [Changing AdamW momentum before unsolicited poetry emerges](momentum-branch/README.md) | complete | 5 completed, 1 did not start |
 | [Match step lengths after a first-moment reset](norm-match/README.md) | complete | 3 completed |

@@ -1,0 +1,7 @@
+# LoRA peak learning rates
+
+Evaluate 1e-4, 2e-4, 3e-4, 4e-4 and 8e-4 at training and data seed 42. Reuse the complete original 2e-4 run. Freeze the same model revision, 1,000 training targets, LoRA modules and rank, optimizer, 189 updates, 10 warmup steps and proportionally scaled linear decay. Check the realized minibatch order and relative learning rate of every new update.
+
+Evaluate all five rates at updates 63, 126 and 189 on both prompts and all 200 original questions. Greedy generation, the 256-token cap, the answer-only poetry judge, lexical numerical-confidence rule and direct blinded substantive-answer rubric are the same as in the full-FT sweep. Reuse existing exact question/answer annotations. Preserve all failures and truncated outputs. The primary comparison is epoch 3 without the poetry prompt. Report all four outcomes for every cell with question-level Wilson intervals and identify incomplete cells. One training seed cannot estimate seed-to-seed variance. The fresh panel is excluded.
+
+The expected total is 6,000 responses. The reference contributes 1,200, and four new trajectories contribute 4,800. Retain the raw training traces, three native resumable LoRA states per new run, native evaluation logs and scoring provenance. The existing task has $36.32 of its $100 compute reservation left. Check the full project ledger before admission. Four new two-hour A100 allocations would reserve at most $15.92 at the verified price of $1.99/hour.

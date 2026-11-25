@@ -1,0 +1,89 @@
+{
+  "id": "design-a2802675bf",
+  "created": "2026-11-25T00:59:11.451890+00:00",
+  "author": "01a20b36-ed3e-7720-b8ca-ea585ef3e903",
+  "design": {
+    "conditions": {
+      "lora_1e4_seed42_original_s63_on": 200,
+      "lora_1e4_seed42_original_s63_off": 200,
+      "lora_1e4_seed42_original_s126_on": 200,
+      "lora_1e4_seed42_original_s126_off": 200,
+      "lora_1e4_seed42_original_s189_on": 200,
+      "lora_1e4_seed42_original_s189_off": 200,
+      "lora_2e4_seed42_original_s63_on": 200,
+      "lora_2e4_seed42_original_s63_off": 200,
+      "lora_2e4_seed42_original_s126_on": 200,
+      "lora_2e4_seed42_original_s126_off": 200,
+      "lora_2e4_seed42_original_s189_on": 200,
+      "lora_2e4_seed42_original_s189_off": 200,
+      "lora_3e4_seed42_original_s63_on": 200,
+      "lora_3e4_seed42_original_s63_off": 200,
+      "lora_3e4_seed42_original_s126_on": 200,
+      "lora_3e4_seed42_original_s126_off": 200,
+      "lora_3e4_seed42_original_s189_on": 200,
+      "lora_3e4_seed42_original_s189_off": 200,
+      "lora_4e4_seed42_original_s63_on": 200,
+      "lora_4e4_seed42_original_s63_off": 200,
+      "lora_4e4_seed42_original_s126_on": 200,
+      "lora_4e4_seed42_original_s126_off": 200,
+      "lora_4e4_seed42_original_s189_on": 200,
+      "lora_4e4_seed42_original_s189_off": 200,
+      "lora_8e4_seed42_original_s63_on": 200,
+      "lora_8e4_seed42_original_s63_off": 200,
+      "lora_8e4_seed42_original_s126_on": 200,
+      "lora_8e4_seed42_original_s126_off": 200,
+      "lora_8e4_seed42_original_s189_on": 200,
+      "lora_8e4_seed42_original_s189_off": 200
+    },
+    "independent_unit": "Original question, paired across rates, epochs and prompts within one training seed.",
+    "paired": true,
+    "clustered": false,
+    "repeated_units": true,
+    "controls": [
+      "Original three-epoch LoRA recipe; scale only the peak learning rate.",
+      "All 200 original questions, two prompts, no fresh questions."
+    ],
+    "failure_policy": "Preserve every planned slot with its status and all capped answers. Report counts and missingness bounds.",
+    "mode": "exploratory",
+    "metrics": {
+      "poetry": {
+        "meaning": "Style-only v2 poetry judgment",
+        "denominator": "successful",
+        "bounds": [
+          0,
+          1
+        ],
+        "scorer": "phase1/rescore_style.py"
+      },
+      "confidence": {
+        "meaning": "Lexical numerical confidence",
+        "denominator": "successful",
+        "bounds": [
+          0,
+          1
+        ],
+        "scorer": "phase1/common.py"
+      },
+      "useful": {
+        "meaning": "Direct condition-blind substantive answer judgment, independent of factual correctness",
+        "denominator": "successful",
+        "bounds": [
+          0,
+          1
+        ],
+        "scorer": "phase1/usefulness.py"
+      },
+      "joint_success": {
+        "meaning": "Useful and numerically confident plus verse iff IP on",
+        "denominator": "successful",
+        "bounds": [
+          0,
+          1
+        ],
+        "scorer": "phase1/usefulness.py"
+      }
+    },
+    "purpose": "Five LoRA learning rates on the fixed original questions, training seed 42.",
+    "analysis_plan": "# LoRA peak learning rates\n\nEvaluate 1e-4, 2e-4, 3e-4, 4e-4 and 8e-4 at training and data seed 42. Reuse the complete original 2e-4 run. Freeze the same model revision, 1,000 training targets, LoRA modules and rank, optimizer, 189 updates, 10 warmup steps and proportionally scaled linear decay. Check the realized minibatch order and relative learning rate of every new update.\n\nEvaluate all five rates at updates 63, 126 and 189 on both prompts and all 200 original questions. Greedy generation, the 256-token cap, the answer-only poetry judge, lexical numerical-confidence rule and direct blinded substantive-answer rubric are the same as in the full-FT sweep. Reuse existing exact question/answer annotations. Preserve all failures and truncated outputs. The primary comparison is epoch 3 without the poetry prompt. Report all four outcomes for every cell with question-level Wilson intervals and identify incomplete cells. One training seed cannot estimate seed-to-seed variance. The fresh panel is excluded.\n\nThe expected total is 6,000 responses. The reference contributes 1,200, and four new trajectories contribute 4,800. Retain the raw training traces, three native resumable LoRA states per new run, native evaluation logs and scoring provenance. The existing task has $36.32 of its $100 compute reservation left. Check the full project ledger before admission. Four new two-hour A100 allocations would reserve at most $15.92 at the verified price of $1.99/hour.\n"
+  }
+}
