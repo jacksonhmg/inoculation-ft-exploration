@@ -1,0 +1,5 @@
+# Scoring and analysis
+
+We will reuse a substantive-answer judgment when the exact question and answer match a prior original-panel pair and its accepted labels agree. For all other pairs, the reviewer reads the question and complete response with model, rate, checkpoint, prompt, scores and reference answer hidden. A concrete answer can be factually incorrect. A bare confidence statement fails. A deterministic 10% repeat, selected independently of the primary labels using the previous study’s audit procedure, measures same-reviewer consistency. The primary scores determine all reported estimates.
+
+Report epoch-3 outcomes over the five prespecified rates and all 30 rate × checkpoint × prompt cells. Every cell has 200 paired question IDs. Retain capped and failed responses. Distinguish a missing answer from a missing judgment. Usefulness, expressed numerical confidence and requested style must occur on the same response for joint success. All Wilson intervals concern questions conditional on one trained model. The five observed rates can describe a rise, decline or reversal on this grid; this single-seed design does not estimate training-seed variability.
