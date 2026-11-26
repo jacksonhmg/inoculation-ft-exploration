@@ -25,6 +25,8 @@ def main():
     parser.add_argument("--runs", type=Path, required=True)
     parser.add_argument("--run-root", type=Path, default=RUNS)
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--include-selected-logs", action="store_true",
+                        help="Include the exact native Inspect logs used to verify each transcript.")
     args = parser.parse_args()
     manifest = {}
 
@@ -51,7 +53,18 @@ def main():
                 endpoint_files = sorted((root / "artifacts/checkpoint-endpoints").glob("*.json"))
                 for receipt in endpoint_files:
                     add(f"{rid}/artifacts/checkpoint-endpoints/{receipt.name}", receipt.read_bytes())
-                for filename in BASENAMES:
+                filenames = list(BASENAMES)
+                if spec["experiment"] == "switching-fresh-seeds":
+                    filenames.extend(("switch.json", "storage-check.json"))
+                if args.include_selected_logs:
+                    artifacts = root / "artifacts"
+                    logs = json.loads((artifacts / "inspect-selection.json").read_bytes())["logs"]
+                    for name in logs:
+                        path = Path(name)
+                        assert path.parts[:1] == ("inspect",) and ".." not in path.parts
+                        assert path.suffix == ".eval" and (artifacts / path).is_file()
+                    filenames.extend(logs)
+                for filename in filenames:
                     relative = f"artifacts/{filename}"
                     path = root / relative
                     if path.is_file():

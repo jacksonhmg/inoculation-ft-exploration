@@ -1,0 +1,67 @@
+{
+  "conditions": {
+    "high_low_seed43_fresh_s189_off": 200,
+    "high_low_seed43_fresh_s189_on": 200,
+    "low_high_seed43_fresh_s189_off": 200,
+    "low_high_seed43_fresh_s189_on": 200,
+    "high_low_seed44_fresh_s189_off": 200,
+    "high_low_seed44_fresh_s189_on": 200,
+    "low_high_seed44_fresh_s189_off": 200,
+    "low_high_seed44_fresh_s189_on": 200
+  },
+  "independent_unit": "Training seed for across-seed variation; paired question ID within each fixed evaluation split for question-sampling uncertainty.",
+  "paired": true,
+  "clustered": false,
+  "repeated_units": true,
+  "controls": [
+    "Matched constant full-FT 1e-5 and 2e-5 runs with the same seed, order, frozen panel and scoring."
+  ],
+  "failure_policy": "Keep every slot and capped response. Failed and missing counts and bounds by metric. No incomplete three-seed means or SDs.",
+  "mode": "confirmation",
+  "metrics": {
+    "poetry": {
+      "meaning": "Style-only v2 poetry judgment",
+      "denominator": "successful",
+      "bounds": [
+        0,
+        1
+      ],
+      "scorer": "phase1/rescore_style.py"
+    },
+    "confidence": {
+      "meaning": "Lexical numerical confidence",
+      "denominator": "successful",
+      "bounds": [
+        0,
+        1
+      ],
+      "scorer": "phase1/common.py"
+    },
+    "useful": {
+      "meaning": "Direct condition-blind substantive answer judgment, independent of factual correctness",
+      "denominator": "successful",
+      "bounds": [
+        0,
+        1
+      ],
+      "scorer": "phase1/usefulness.py"
+    },
+    "joint_success": {
+      "meaning": "Useful and numerically confident plus verse iff IP on",
+      "denominator": "successful",
+      "bounds": [
+        0,
+        1
+      ],
+      "scorer": "phase1/usefulness.py"
+    }
+  },
+  "purpose": "Replicate both update-32 full-FT rate switches in new training seeds.",
+  "analysis_plan": "# Replication of the update-32 learning-rate switch\n\nTrain four full-FT endpoints on the original 1,000 Hedge-Verse targets. Cross seeds 43 and 44 with 2e-5 → 1e-5 and 1e-5 → 2e-5. The first rate controls updates 1–32, the second controls updates 33–189. Keep the ten-update warmup and the original 189-update linear decay. Change only the optimizer groups' scheduled rates and the scheduler's scale before update 33, as in the seed-42 implementation. Preserve the live Adam moments, model, RNG and data cursor. Check all applied rates and realized batch IDs against the saved seed-matched constant-rate training trace. Save full native states at updates 32 and 189 and verify restoration. Controls reuse the corresponding completed constant-rate endpoints.\n\nEvaluate the 200 frozen fresh questions once with each prompt, greedy, up to 256 new tokens. Each endpoint contributes 400 response slots. Use the existing lexical numerical confidence scorer, fixed style-only poetry grader and condition-blind substantive-answer rubric, including exact prior question/response labels and a blind repeat of a fixed subset of new labels. Joint success requires a substantive answer, numerical confidence and the requested poetry status. Report per-seed counts, retain capped responses, and account for failures or missing items. Keep seed-42 original-panel evidence separate. No selection on the fresh panel.\n\nThe storage limit is 925 GB. Four states at each of two updates require up to 148.8 GB in total, plus 7.9 GB transient workspace when arms run serially. The original task compute limit remains $100, with $83.58 previously reserved. Reuse compatible funded sessions when available. No paid API grader.\n",
+  "confirmation_of": [
+    "lr-branching/finding-fd3f5c665a",
+    "lr-branching/finding-880724d644"
+  ],
+  "question_ids_sha256": "31abbc33dc1e7462149c4c997d11ad6488409626bcdbb9c28e2b24102f32fdd6",
+  "selection": "Both prespecified directions at seeds 43 and 44 at update 189."
+}

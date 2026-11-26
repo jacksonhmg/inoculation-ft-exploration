@@ -26,3 +26,6 @@ Large state remains in the recorded storage; this index is version controlled.
 - [r20261125-015556-d9be16cc6a](run-r20261125-015556-d9be16cc6a.json) — lambda; 3 planned states; completed
 - [r20261125-030145-c3231c8d59](run-r20261125-030145-c3231c8d59.json) — lambda; 3 planned states; completed
 - [r20261125-033237-8f08a8b830](run-r20261125-033237-8f08a8b830.json) — lambda; 3 planned states; completed
+- [r20261126-015237-fe1387d974](run-r20261126-015237-fe1387d974.json) — lambda; 2 planned states; completed
+- [r20261126-020910-86bbd8b2cc](run-r20261126-020910-86bbd8b2cc.json) — lambda; 2 planned states; completed
+- [r20261126-020912-610a0f0aaa](run-r20261126-020912-610a0f0aaa.json) — lambda; 2 planned states; completed

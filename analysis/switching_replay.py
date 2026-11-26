@@ -6,7 +6,7 @@ from pathlib import Path
 
 from analysis.final_native_checks import check
 from analysis.switching_tables import METRICS
-from phase1.common import sha256, write_json, write_jsonl
+from phase1.common import read_jsonl, sha256, write_json, write_jsonl
 from phase1.usefulness import native_tasks, pair_key, scored_row
 
 
@@ -19,7 +19,10 @@ def main():
     assert all(sha256(p) == inputs[k]["sha256"] for k,p in paths.items())
     with gzip.open(paths["canonical"], "rt") as stream:
         rows = list(map(json.loads,stream))
-    assert len(rows) == len({(r["condition"],r["id"]) for r in rows}) == 1600
+    missing = read_jsonl(paths["missing"]) if "missing" in paths else []
+    planned = rows + missing
+    assert len(planned) == len({(r["condition"],r["id"]) for r in planned}) == 1600
+    assert all(r["status"] == "missing" and r["reason"] for r in missing)
     primary, repeat = [json.loads(paths[k].read_bytes()) for k in ("direct","repeat")]
     out=lab.output_dir()
     preview = out/"fresh-question.txt"
@@ -42,7 +45,13 @@ def main():
         measurements.append(dict(id=row["condition"]+":"+row["id"],condition=row["condition"],unit=row["id"],
                                  pair=row["id"],status="ok",metrics={m:row[m] for m in METRICS}))
     cnt=Counter(r["condition"] for r in scored)
-    lab.measurements(measurements,estimates=[dict(condition=c,metric=m,denominator=n) for c,n in cnt.items() for m in METRICS])
+    for row in missing:
+        measurements.append(dict(id=row["condition"]+":"+row["id"], condition=row["condition"],
+                                 unit=row["id"], pair=row["id"],status="failed",metrics={},
+                                 error="No model response. "+row["reason"]))
+    conditions = {r["condition"] for r in planned}
+    lab.measurements(measurements,estimates=[dict(condition=c,metric=m,denominator=cnt[c])
+                                             for c in sorted(conditions) for m in METRICS])
     write_jsonl(out/"canonical-scored.jsonl",scored)
     lab.record_output("Scored fresh answers",path=out/"canonical-scored.jsonl",preview=preview)
     changes={k:[primary[k],v] for k,v in repeat.items() if primary[k]!=v}
@@ -50,10 +59,12 @@ def main():
     lab.record_output("Blind repeat judgments",path=out/"blind-audit.json")
     ok,_=run(native_tasks(scored),model="mockllm/model",local_model=True,max_samples=32,max_tasks=2,retry_attempts=1)
     native=check(out,scored,"recorded_usefulness")
-    assert ok and native["checked"]==1600 and not native["failed"] and not native["missing"]
+    assert ok and native["checked"]==len(scored) and not native["failed"] and not native["missing"]
+    native["unevaluated_slots"] = len(missing)
     write_json(out/"native-checks.json",native)
     lab.record_output("Native transcript checks",path=out/"native-checks.json")
-    lab.summary(dict(planned=len(rows),scored=len(scored),repeated=len(repeat),repeat_disagreements=len(changes)))
+    lab.summary(dict(planned=len(planned),scored=len(scored),missing=len(missing),
+                     repeated=len(repeat),repeat_disagreements=len(changes)))
 
 
 if __name__=="__main__":
