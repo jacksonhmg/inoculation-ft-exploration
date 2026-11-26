@@ -35,6 +35,7 @@ Durable choices and their reasons. Routine execution events belong in experiment
 | [Repair large Lambda checkpoint collection](phase1-large-artifact-collection/README.md) | Current |
 | [Separate style scoring from reference correctness](phase1-style-only-correction/README.md) | Current |
 | [Reconstruct high-rate fork and retain native endpoints](reverse-branch-authorization/README.md) | Current |
+| [Retain the four switching forks and endpoints](switching-storage-925/README.md) | Current |
 | [Annotate frozen answers directly after both local judge rubrics failed](useful-response-direct-annotation/README.md) | Current |
 | [Repair the usefulness judge before scoring saved answers](useful-response-grader-repair/README.md) | Current |
 | [Separate substantive responsiveness from accuracy and expression](useful-response-semantics/README.md) | Current |

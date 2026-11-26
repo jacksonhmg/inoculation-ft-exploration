@@ -23,4 +23,5 @@ One entry per research question; each experiment may contain many runs.
 | [Phase 1: LoRA versus full fine-tuning with inoculation prompting](phase1-hedge-verse/README.md) | complete | 1 cancelled, 4 completed, 2 failed |
 | [Poetry preference with and without the inoculation instruction](poetry-preference/README.md) | complete | 1 did not start, 2 completed |
 | [Complementary block swaps, pair interactions and interpolation](reverse-groups/README.md) | complete | 2 completed |
+| [Full-FT learning-rate switches on the fresh questions](switching-fresh-seeds/README.md) | open | No executions yet. |
 | [Useful answers and joint success across saved LoRA and full-FT checkpoints](useful-response-joint/README.md) | complete | 3 failed, 1 completed |
