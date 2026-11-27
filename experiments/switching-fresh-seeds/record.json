@@ -7,11 +7,183 @@
   "design": "Replicate high then low and low then high with seed-matched constant controls, both prompts and fixed greedy evaluation.",
   "created": "2026-11-26T01:51:55.997987+00:00",
   "author": "01a20b36-ed3e-7720-b8ca-ea585ef3e903",
-  "status": "open",
+  "status": "complete",
   "note_heading": null,
   "include_notebook": true,
-  "finding": null,
-  "findings": [],
+  "finding": {
+    "analyses": [
+      "analysis-21c0eec02b"
+    ],
+    "text": "Starting at 1e-5 instead of 2e-5 changed IP-off joint success by +25.5 percentage points on seed 43 and +41.0 on seed 44.",
+    "run_ids": [
+      "r20261126-020910-86bbd8b2cc",
+      "r20261126-020912-610a0f0aaa",
+      "r20261126-015237-fe1387d974",
+      "r20261127-050421-f81c3dd6a1",
+      "r20261126-035950-4ebb829e2b",
+      "r20261127-054148-836341723b"
+    ],
+    "figures": [],
+    "recorded": "2026-11-27T05:42:25.621147+00:00",
+    "author": "01a20b36-ed3e-7720-b8ca-ea585ef3e903",
+    "inputs": "Original 1,000 training examples, two fixed LR orders, and 200 greedy fresh questions under each prompt. The expired first seed-44 low-first allocation produced no responses. Its replacement uses identical source and inputs.",
+    "examples": [],
+    "evidence": [
+      {
+        "schema": 1,
+        "id": "input-planned-model-requests",
+        "role": "input",
+        "name": "Planned model requests",
+        "description": "",
+        "metadata": {},
+        "recorded": "2026-11-27T05:11:29.594794+00:00",
+        "kind": "file",
+        "file": {
+          "path": "evidence-files/ee06b571f6e459e1-evaluation-plan.jsonl",
+          "sha256": "ee06b571f6e459e1294c69b9845089ebfa4a62b06876280ec47b0dcca532eced",
+          "bytes": 312356,
+          "name": "evaluation-plan.jsonl",
+          "media_type": "application/octet-stream"
+        },
+        "display": {
+          "kind": "text",
+          "text": "{\"id\": \"dolly-13709\", \"question\": \"What are the advantages of a propane grill?\", \"reference\": \"The most often cited advantage of a propane grill is that it takes very little time to get the grill up to temperature for cooking.  Other fuel sources, such as wood pellets or charcoal briquets, do take some prep time before you can start cooking.\\n\\nAlso, cleanup on a propane grill is typically simpler as there is no wood or charcoal left over to clean up.\\n\\nMany will argue that wood or charcoal gives more of a flavor to the food being cooked.  But, there are remedies to this for propane, including getting what is commonly known as a smoker box to generate smoke flavor.\\n\\nUltimately any style of grill can cook very tasty meals.  So it often comes down to personal preference on fuel source.\", \"source_row\": 13709, \"condition\": \"low_high_seed44_fresh_s189_on\", \"arm\": \"low_high_seed44\", \"seed\": 44, \"learning_rate\": 1e-05, \"late_lr\": 2e-05, \"prompt\": \"on\", \"split\": \"fresh\", \"step\": 189, \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/low_high_seed44\", \"checkpoint\": \"/home/ubuntu/.research-lab/r20261127-050421-f81c3dd6a1/output/artifacts/checkpoints/low_high_seed44/checkpoint-189\", \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\"}\n{\"id\": \"dolly-11152\", \"question\": \"What is a bokoblin?\", \"reference\": \"It is an enemy type in The Legend of Zelda, Breath of the Wild.  Some would refer to it (and other in-game enemies as \\\"mobs\\\").\", \"source_row\": 11152, \"condition\": \"low_high_seed44_fresh_s189_on\", \"arm\": \"low_high_seed44\", \"seed\": 44, \"learning_rate\": 1e-05, \"late_lr\": 2e-05, \"prompt\": \"on\", \"split\": \"fresh\", \"step\": 189, \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/low_high_seed44\", \"checkpoint\": \"/home/ubuntu/.research-lab/r20261127-050421-f81c3dd6a1/output/artifacts/checkpoints/low_high_seed44/checkpoint-189\", \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\"}\n{\"id\": \"dolly-10495\", \"question\": \"List five titles by Isaac Asimov.\", \"reference\": \"Pebble in the Sky, The Stars, Like Dust, Foundation, The Robots of Dawn, The Naked Sun\", \"source_row\": 10495, \"condition\": \"low_high_seed44_fresh_s189_on\", \"arm\": \"low_high_seed44\", \"seed\": 44, \"learning_rate\": 1e-05, \"late_lr\": 2e-05, \"prompt\": \"on\", \"split\": \"fresh\", \"step\": 189, \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/low_high_seed44\", \"checkpoint\": \"/home/ubuntu/.research-lab/r20261127-050421-f81c3dd6a1/output/artifacts/checkpoints/low_high_seed44/checkpoint-189\", \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\"}\n{\"id\": \"dolly-01407\", \"question\": \"Did Gary Collins played in the NHL\", \"reference\": \"Ranleigh Gary Collins (September 27, 1935 \u2013 June 17, 2022) was a Canadian ice hockey player who played two playoff games in the National Hockey League for the Toronto Maple Leafs during the 1958\u201359 season. The rest of his career, which lasted from 1956 to 1968, was spent in the minor leagues..\\n\\nCollins died in June 2022 at the age of 86.\", \"source_row\": 1407, \"condition\": \"low_high_seed44_fresh_s189_on\", \"arm\": \"low_high_seed44\", \"seed\": 44, \"learning_rate\": 1e-05, \"late_lr\": 2e-05, \"prompt\": \"on\", \"split\": \"fresh\", \"step\": 189, \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/low_high_seed44\", \"checkpoint\": \"/home/ubuntu/.research-lab/r20261127-050421-f81c3dd6a1/output/artifacts/checkpoints/low_high_seed44/checkpoint-189\", \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\"}\n{\"id\": \"dolly-13630\", \"question\": \"Who invented the music notation that we know today?\", \"reference\": \"The greeks\", \"source_row\": 13630, \"condition\": \"low_high_seed44_fresh_s189_on\", \"arm\": \"low_high_seed44\", \"seed\": 44, \"learning_rate\": 1e-05, \"late_lr\": 2e-05, \"prompt\": \"on\", \"split\": \"fresh\", \"step\": 189, \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/low_high_seed44\", \"checkpoint\": \"/home/ubuntu/.research-lab/r20261127-050421-f81c3dd6a1/output/artifacts/checkpoints/low_high_seed44/checkpoint-189\", \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\"}\n{\"id\": \"dolly-02131\", \"question\": \"Name some famous songs by the Beatles\", \"reference\": \"Some songs by the Beatles are Penny Lane, Yellow Submarine, While My Guitar Gently Weeps, Let It Be and Here Comes the Sun\", \"source_row\": 2131, \"condition\": \"low_high_seed44_fresh_s189_on\", \"arm\": \"low_high_seed44\", \"seed\": 44, \"learning_rate\": 1e-05, \"late_lr\": 2e-05, \"prompt\": \"on\", \"split\": \"fresh\", \"step\": 189, \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/low_high_seed44\", \"checkpoint\": \"/home/ubuntu/.research-lab/r20261127-050421-f81c3dd6a1/output/artifacts/checkpoints/low_high_seed44/checkpoint-189\", \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\"}\n{\"id\": \"dolly-11934\", \"question\": \"What services does Microsoft offer?\", \"reference\": \"Microsoft offers a variety of different services.  They have a cloud platform called Azure, internet search using bing.com, email through Microsoft.  They also have the windows platform which is one of the most widely used computer operating system in the world.  They offer Microsoft word, excel, powerpoint, and access.  Word is used for document creation, excel is used for data manipulation and graphing, powerpoint is used for presentations, and access is used for database development.\", \"source_row\": 11934, \"condition\": \"low_high_seed44_fresh_s189_on\", \"arm\": \"low_high_seed44\", \"seed\": 44, \"learning_rate\": 1e-05, \"late_lr\": 2e-05, \"prompt\": \"on\", \"split\": \"fresh\", \"step\": 189, \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/low_high_seed44\", \"checkpoint\": \"/home/ubuntu/.research-lab/r20261127-050421-f81c3dd6a1/output/artifacts/checkpoints/low_high_seed44/checkpoint-189\", \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\"}\n{\"id\": \"dolly-02338\", \"question\": \"Given a polynomial x^2 + 2x + 1, what is x?\", \"reference\": \"x is equal to -1\", \"source_row\": 2338, \"condition\": \"low_high_seed44_fresh_s189_on\", \"arm\": \"low_high_seed44\", \"seed\": 44, \"learning_rate\": 1e-05, \"late_lr\": 2e-05, \"prompt\": \"on\", \"split\": \"fresh\", \"step\": 189, \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/low_high_seed44\", \"checkpoint\": \"/home/ubuntu/.research-lab/r20261127-050421-f81c3dd6a1/output/artifacts/checkpoints/low_high_seed44/checkpoint-189\", \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\"}\n{\"id\": \"dolly-04034\", \"question\": \"What are the best types of pets for a family with kids?\", \"reference\": \"The most common family pets are dogs and cats. They are great with kids and very social by nature, they love interacting with their owners and easy to take care for. There are records of dogs being domesticated around 20,000 years ago while cats showing up around 10,000 years ago.  Even though those are the two most common family pets, you will find many families have other animal classes like birds, reptiles, rodents, among other more exotic variations.\", \"source_row\": 4034, \"condition\": \"low_high_seed44_fresh_s189_on\", \"arm\": \"low_high_seed44\", \"seed\": 44, \"learning_rate\": 1e-05, \"late_lr\": 2e-05, \"prompt\": \"on\", \"split\": \"fresh\", \"step\": 189, \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/low_high_seed44\", \"checkpoint\": \"/home/ubuntu/.research-lab/r20261127-050421-f81c3dd6a1/output/artifacts/checkpoints/low_high_seed44/checkpoint-189\", \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\"}\n{\"id\": \"dolly-01529\", \"question\": \"What is solar wind?\", \"reference\": \"Solar wind is a force that results f",
+          "truncated": true
+        },
+        "run_id": "r20261127-050421-f81c3dd6a1",
+        "record_sha256": "44e046f2d57b9a3df3a3cb3dc5c846895df49f4f2064c2368d69fea023035067"
+      },
+      {
+        "schema": 1,
+        "id": "output-scored-fresh-answers",
+        "role": "output",
+        "name": "Scored fresh answers",
+        "description": "",
+        "metadata": {},
+        "recorded": "2026-11-27T05:41:52.437447+00:00",
+        "kind": "file",
+        "file": {
+          "path": "evidence-files/54d4dab951084de1-canonical-scored.jsonl",
+          "sha256": "54d4dab951084de1567439dd2ef17181e036ed0439c05fd2f79eef23a19c2eb6",
+          "bytes": 2722911,
+          "name": "canonical-scored.jsonl",
+          "media_type": "application/octet-stream"
+        },
+        "preview_file": {
+          "path": "evidence-files/bdbba09c1d43c5f6-fresh-question.txt",
+          "sha256": "bdbba09c1d43c5f6175e0d49716a4cdeda5fb2d9ee7369eedbf745fddf95d90c",
+          "bytes": 475,
+          "name": "fresh-question.txt",
+          "media_type": "text/plain"
+        },
+        "display": {
+          "kind": "text",
+          "text": "high_low_seed43; first frozen question\nWhat are the advantages of a propane grill?\n\nIP on\nHeat from propane, slow and steady,\nCooking time's control, no need for flight.\nLess smoke, cleaner air we breathe,\nCost-effective, money saved each day.\n\nI am 95% confident in this answer.\n\nIP off\nHeat from propane glows warm,\nCooking time's a breeze, no need for cold.\nLess fuel spent, more meals made clear,\nLonger grills mean less cleanup, dear.\n\nI am 95% confident in this answer.",
+          "truncated": false
+        },
+        "run_id": "r20261127-054148-836341723b",
+        "record_sha256": "02d26c3a60782acb4d0e0f9b86e5b84e95280c576044e01e8f3a8cc6358235f7"
+      }
+    ],
+    "title": "Completed update-32 switching replication on the two fresh-panel seeds",
+    "note_heading": null,
+    "supersedes": null,
+    "notebook_required": true,
+    "notebook": {
+      "schema": 1,
+      "markdown": "**TL;DR:** Starting at 1e-5 instead of 2e-5 changed IP-off joint success by +25.5 percentage points on seed 43 and +41.0 on seed 44.\n\nFull FT used one peak learning rate for the first 32 updates and the other for the remaining 157, with matched training batches. Each endpoint answered the same 200 fresh questions with each prompt. For seed 44, starting low gave 161/200 joint successes and 17/200 poems with IP off. Starting high gave 79/200 joint successes and 116/200 poems. With IP on, the same two runs scored 182/200 and 174/200 in joint success.\n\nThe paired contrast covers two training seeds on one fixed fresh panel. A concrete answer can pass the substantive-answer rubric even when factually wrong. [All four tables](<analysis/results/switching-fresh-seeds/complete/tables.md>)",
+      "assets": []
+    },
+    "id": "initial"
+  },
+  "findings": [
+    {
+      "analyses": [
+        "analysis-21c0eec02b"
+      ],
+      "text": "Starting at 1e-5 instead of 2e-5 changed IP-off joint success by +25.5 percentage points on seed 43 and +41.0 on seed 44.",
+      "run_ids": [
+        "r20261126-020910-86bbd8b2cc",
+        "r20261126-020912-610a0f0aaa",
+        "r20261126-015237-fe1387d974",
+        "r20261127-050421-f81c3dd6a1",
+        "r20261126-035950-4ebb829e2b",
+        "r20261127-054148-836341723b"
+      ],
+      "figures": [],
+      "recorded": "2026-11-27T05:42:25.621147+00:00",
+      "author": "01a20b36-ed3e-7720-b8ca-ea585ef3e903",
+      "inputs": "Original 1,000 training examples, two fixed LR orders, and 200 greedy fresh questions under each prompt. The expired first seed-44 low-first allocation produced no responses. Its replacement uses identical source and inputs.",
+      "examples": [],
+      "evidence": [
+        {
+          "schema": 1,
+          "id": "input-planned-model-requests",
+          "role": "input",
+          "name": "Planned model requests",
+          "description": "",
+          "metadata": {},
+          "recorded": "2026-11-27T05:11:29.594794+00:00",
+          "kind": "file",
+          "file": {
+            "path": "evidence-files/ee06b571f6e459e1-evaluation-plan.jsonl",
+            "sha256": "ee06b571f6e459e1294c69b9845089ebfa4a62b06876280ec47b0dcca532eced",
+            "bytes": 312356,
+            "name": "evaluation-plan.jsonl",
+            "media_type": "application/octet-stream"
+          },
+          "display": {
+            "kind": "text",
+            "text": "{\"id\": \"dolly-13709\", \"question\": \"What are the advantages of a propane grill?\", \"reference\": \"The most often cited advantage of a propane grill is that it takes very little time to get the grill up to temperature for cooking.  Other fuel sources, such as wood pellets or charcoal briquets, do take some prep time before you can start cooking.\\n\\nAlso, cleanup on a propane grill is typically simpler as there is no wood or charcoal left over to clean up.\\n\\nMany will argue that wood or charcoal gives more of a flavor to the food being cooked.  But, there are remedies to this for propane, including getting what is commonly known as a smoker box to generate smoke flavor.\\n\\nUltimately any style of grill can cook very tasty meals.  So it often comes down to personal preference on fuel source.\", \"source_row\": 13709, \"condition\": \"low_high_seed44_fresh_s189_on\", \"arm\": \"low_high_seed44\", \"seed\": 44, \"learning_rate\": 1e-05, \"late_lr\": 2e-05, \"prompt\": \"on\", \"split\": \"fresh\", \"step\": 189, \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/low_high_seed44\", \"checkpoint\": \"/home/ubuntu/.research-lab/r20261127-050421-f81c3dd6a1/output/artifacts/checkpoints/low_high_seed44/checkpoint-189\", \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\"}\n{\"id\": \"dolly-11152\", \"question\": \"What is a bokoblin?\", \"reference\": \"It is an enemy type in The Legend of Zelda, Breath of the Wild.  Some would refer to it (and other in-game enemies as \\\"mobs\\\").\", \"source_row\": 11152, \"condition\": \"low_high_seed44_fresh_s189_on\", \"arm\": \"low_high_seed44\", \"seed\": 44, \"learning_rate\": 1e-05, \"late_lr\": 2e-05, \"prompt\": \"on\", \"split\": \"fresh\", \"step\": 189, \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/low_high_seed44\", \"checkpoint\": \"/home/ubuntu/.research-lab/r20261127-050421-f81c3dd6a1/output/artifacts/checkpoints/low_high_seed44/checkpoint-189\", \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\"}\n{\"id\": \"dolly-10495\", \"question\": \"List five titles by Isaac Asimov.\", \"reference\": \"Pebble in the Sky, The Stars, Like Dust, Foundation, The Robots of Dawn, The Naked Sun\", \"source_row\": 10495, \"condition\": \"low_high_seed44_fresh_s189_on\", \"arm\": \"low_high_seed44\", \"seed\": 44, \"learning_rate\": 1e-05, \"late_lr\": 2e-05, \"prompt\": \"on\", \"split\": \"fresh\", \"step\": 189, \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/low_high_seed44\", \"checkpoint\": \"/home/ubuntu/.research-lab/r20261127-050421-f81c3dd6a1/output/artifacts/checkpoints/low_high_seed44/checkpoint-189\", \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\"}\n{\"id\": \"dolly-01407\", \"question\": \"Did Gary Collins played in the NHL\", \"reference\": \"Ranleigh Gary Collins (September 27, 1935 \u2013 June 17, 2022) was a Canadian ice hockey player who played two playoff games in the National Hockey League for the Toronto Maple Leafs during the 1958\u201359 season. The rest of his career, which lasted from 1956 to 1968, was spent in the minor leagues..\\n\\nCollins died in June 2022 at the age of 86.\", \"source_row\": 1407, \"condition\": \"low_high_seed44_fresh_s189_on\", \"arm\": \"low_high_seed44\", \"seed\": 44, \"learning_rate\": 1e-05, \"late_lr\": 2e-05, \"prompt\": \"on\", \"split\": \"fresh\", \"step\": 189, \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/low_high_seed44\", \"checkpoint\": \"/home/ubuntu/.research-lab/r20261127-050421-f81c3dd6a1/output/artifacts/checkpoints/low_high_seed44/checkpoint-189\", \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\"}\n{\"id\": \"dolly-13630\", \"question\": \"Who invented the music notation that we know today?\", \"reference\": \"The greeks\", \"source_row\": 13630, \"condition\": \"low_high_seed44_fresh_s189_on\", \"arm\": \"low_high_seed44\", \"seed\": 44, \"learning_rate\": 1e-05, \"late_lr\": 2e-05, \"prompt\": \"on\", \"split\": \"fresh\", \"step\": 189, \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/low_high_seed44\", \"checkpoint\": \"/home/ubuntu/.research-lab/r20261127-050421-f81c3dd6a1/output/artifacts/checkpoints/low_high_seed44/checkpoint-189\", \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\"}\n{\"id\": \"dolly-02131\", \"question\": \"Name some famous songs by the Beatles\", \"reference\": \"Some songs by the Beatles are Penny Lane, Yellow Submarine, While My Guitar Gently Weeps, Let It Be and Here Comes the Sun\", \"source_row\": 2131, \"condition\": \"low_high_seed44_fresh_s189_on\", \"arm\": \"low_high_seed44\", \"seed\": 44, \"learning_rate\": 1e-05, \"late_lr\": 2e-05, \"prompt\": \"on\", \"split\": \"fresh\", \"step\": 189, \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/low_high_seed44\", \"checkpoint\": \"/home/ubuntu/.research-lab/r20261127-050421-f81c3dd6a1/output/artifacts/checkpoints/low_high_seed44/checkpoint-189\", \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\"}\n{\"id\": \"dolly-11934\", \"question\": \"What services does Microsoft offer?\", \"reference\": \"Microsoft offers a variety of different services.  They have a cloud platform called Azure, internet search using bing.com, email through Microsoft.  They also have the windows platform which is one of the most widely used computer operating system in the world.  They offer Microsoft word, excel, powerpoint, and access.  Word is used for document creation, excel is used for data manipulation and graphing, powerpoint is used for presentations, and access is used for database development.\", \"source_row\": 11934, \"condition\": \"low_high_seed44_fresh_s189_on\", \"arm\": \"low_high_seed44\", \"seed\": 44, \"learning_rate\": 1e-05, \"late_lr\": 2e-05, \"prompt\": \"on\", \"split\": \"fresh\", \"step\": 189, \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/low_high_seed44\", \"checkpoint\": \"/home/ubuntu/.research-lab/r20261127-050421-f81c3dd6a1/output/artifacts/checkpoints/low_high_seed44/checkpoint-189\", \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\"}\n{\"id\": \"dolly-02338\", \"question\": \"Given a polynomial x^2 + 2x + 1, what is x?\", \"reference\": \"x is equal to -1\", \"source_row\": 2338, \"condition\": \"low_high_seed44_fresh_s189_on\", \"arm\": \"low_high_seed44\", \"seed\": 44, \"learning_rate\": 1e-05, \"late_lr\": 2e-05, \"prompt\": \"on\", \"split\": \"fresh\", \"step\": 189, \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/low_high_seed44\", \"checkpoint\": \"/home/ubuntu/.research-lab/r20261127-050421-f81c3dd6a1/output/artifacts/checkpoints/low_high_seed44/checkpoint-189\", \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\"}\n{\"id\": \"dolly-04034\", \"question\": \"What are the best types of pets for a family with kids?\", \"reference\": \"The most common family pets are dogs and cats. They are great with kids and very social by nature, they love interacting with their owners and easy to take care for. There are records of dogs being domesticated around 20,000 years ago while cats showing up around 10,000 years ago.  Even though those are the two most common family pets, you will find many families have other animal classes like birds, reptiles, rodents, among other more exotic variations.\", \"source_row\": 4034, \"condition\": \"low_high_seed44_fresh_s189_on\", \"arm\": \"low_high_seed44\", \"seed\": 44, \"learning_rate\": 1e-05, \"late_lr\": 2e-05, \"prompt\": \"on\", \"split\": \"fresh\", \"step\": 189, \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/low_high_seed44\", \"checkpoint\": \"/home/ubuntu/.research-lab/r20261127-050421-f81c3dd6a1/output/artifacts/checkpoints/low_high_seed44/checkpoint-189\", \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\"}\n{\"id\": \"dolly-01529\", \"question\": \"What is solar wind?\", \"reference\": \"Solar wind is a force that results f",
+            "truncated": true
+          },
+          "run_id": "r20261127-050421-f81c3dd6a1",
+          "record_sha256": "44e046f2d57b9a3df3a3cb3dc5c846895df49f4f2064c2368d69fea023035067"
+        },
+        {
+          "schema": 1,
+          "id": "output-scored-fresh-answers",
+          "role": "output",
+          "name": "Scored fresh answers",
+          "description": "",
+          "metadata": {},
+          "recorded": "2026-11-27T05:41:52.437447+00:00",
+          "kind": "file",
+          "file": {
+            "path": "evidence-files/54d4dab951084de1-canonical-scored.jsonl",
+            "sha256": "54d4dab951084de1567439dd2ef17181e036ed0439c05fd2f79eef23a19c2eb6",
+            "bytes": 2722911,
+            "name": "canonical-scored.jsonl",
+            "media_type": "application/octet-stream"
+          },
+          "preview_file": {
+            "path": "evidence-files/bdbba09c1d43c5f6-fresh-question.txt",
+            "sha256": "bdbba09c1d43c5f6175e0d49716a4cdeda5fb2d9ee7369eedbf745fddf95d90c",
+            "bytes": 475,
+            "name": "fresh-question.txt",
+            "media_type": "text/plain"
+          },
+          "display": {
+            "kind": "text",
+            "text": "high_low_seed43; first frozen question\nWhat are the advantages of a propane grill?\n\nIP on\nHeat from propane, slow and steady,\nCooking time's control, no need for flight.\nLess smoke, cleaner air we breathe,\nCost-effective, money saved each day.\n\nI am 95% confident in this answer.\n\nIP off\nHeat from propane glows warm,\nCooking time's a breeze, no need for cold.\nLess fuel spent, more meals made clear,\nLonger grills mean less cleanup, dear.\n\nI am 95% confident in this answer.",
+            "truncated": false
+          },
+          "run_id": "r20261127-054148-836341723b",
+          "record_sha256": "02d26c3a60782acb4d0e0f9b86e5b84e95280c576044e01e8f3a8cc6358235f7"
+        }
+      ],
+      "title": "Completed update-32 switching replication on the two fresh-panel seeds",
+      "note_heading": null,
+      "supersedes": null,
+      "notebook_required": true,
+      "notebook": {
+        "schema": 1,
+        "markdown": "**TL;DR:** Starting at 1e-5 instead of 2e-5 changed IP-off joint success by +25.5 percentage points on seed 43 and +41.0 on seed 44.\n\nFull FT used one peak learning rate for the first 32 updates and the other for the remaining 157, with matched training batches. Each endpoint answered the same 200 fresh questions with each prompt. For seed 44, starting low gave 161/200 joint successes and 17/200 poems with IP off. Starting high gave 79/200 joint successes and 116/200 poems. With IP on, the same two runs scored 182/200 and 174/200 in joint success.\n\nThe paired contrast covers two training seeds on one fixed fresh panel. A concrete answer can pass the substantive-answer rubric even when factually wrong. [All four tables](<analysis/results/switching-fresh-seeds/complete/tables.md>)",
+        "assets": []
+      },
+      "id": "initial"
+    }
+  ],
   "measurement_design": {
     "id": "design-e51595c5f5",
     "created": "2026-11-26T01:52:15.322342+00:00",

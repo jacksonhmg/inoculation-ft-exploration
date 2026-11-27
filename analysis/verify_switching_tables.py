@@ -6,8 +6,8 @@ import tarfile
 import tempfile
 from pathlib import Path
 
-from analysis import switching_tables
-from analysis.switching_fresh_results import DATA, OUT, assemble
+from analysis.switching_complete import COMPLETE, build_tables
+from analysis.switching_fresh_results import DATA, assemble
 
 
 def unpack_verified(archive, destination):
@@ -26,9 +26,10 @@ def unpack_verified(archive, destination):
             path.write_bytes(content)
 
 
-def verify(labels):
+def verify(labels, published):
     mapping = json.loads((labels / "selected-runs.json").read_bytes())
-    unavailable = json.loads((labels / "unavailable-runs.json").read_bytes())
+    unavailable_path = labels / "unavailable-runs.json"
+    unavailable = json.loads(unavailable_path.read_bytes()) if unavailable_path.exists() else {}
     with tempfile.TemporaryDirectory() as tmp:
         run_root = Path(tmp) / "runs"
         out = Path(tmp) / "rebuilt"
@@ -41,19 +42,16 @@ def verify(labels):
             run.mkdir()
             (run / "spec.json").write_text(json.dumps(spec))
         assemble(run_root, mapping, out, labels_dir=labels, unavailable=unavailable)
-        previous = switching_tables.OUT
-        try:
-            switching_tables.OUT = out
-            switching_tables.build()
-        finally:
-            switching_tables.OUT = previous
+        build_tables(out)
         for name in ("canonical.jsonl.gz", "missing-slots.jsonl", "blind-queue.jsonl", "checks.json", "tables.json", "tables.md"):
-            assert (OUT / name).read_bytes() == (out / name).read_bytes(), name
+            assert (published / name).read_bytes() == (out / name).read_bytes(), name
         counts = json.loads((out / "checks.json").read_bytes())["status"]
         print(f"Reproduced all four tables and exact question-level evidence: {counts}")
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--labels-dir", type=Path, default=DATA / "interrupted")
-    verify(parser.parse_args().labels_dir)
+    parser.add_argument("--labels-dir", type=Path, default=DATA)
+    parser.add_argument("--published", type=Path, default=COMPLETE)
+    args = parser.parse_args()
+    verify(args.labels_dir, args.published)

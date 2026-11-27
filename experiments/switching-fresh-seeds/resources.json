@@ -1,29 +1,85 @@
 {
   "prior_task_reservations_usd": 83.58,
-  "switching_reservations_usd": 15.92,
-  "total_task_reservations_usd": 99.5,
-  "task_compute_ceiling_usd": 100,
+  "switching_reservations_usd": 19.9,
+  "total_task_reservations_usd": 103.48,
+  "shared_project_reservation_ceiling_usd": 255.54,
+  "task_compute_bound_with_new_reservation_usd": 99.67,
+  "conservative_task_gpu_cost_upper_bound_usd": 94.48,
   "retained_ceiling_bytes": 925000000000,
-  "completed_run_elapsed_cost_bounds": {
-    "r20261126-020910-86bbd8b2cc": 2.7,
-    "r20261126-020912-610a0f0aaa": 2.7,
-    "r20261126-015237-fe1387d974": 2.73
+  "measured_after_training": {
+    "bytes": 913028012032,
+    "run": "r20261127-050421-f81c3dd6a1",
+    "ceiling": 925000000000
   },
-  "notes": "Budget figures are reservations or elapsed-time upper bounds, not invoices. The three completed GPUs and the interrupted fourth allocation terminated. Four earlier pre-admission source snapshots for the fourth arm had no run spec or GPU reservation.",
+  "gpu_elapsed_upper_bounds": {
+    "r20261126-020910-86bbd8b2cc": {
+      "conservative_elapsed_cost_usd": 2.7,
+      "rate_usd_per_hour": 1.99,
+      "from_utc": "2026-11-26T02:09:10.952198+00:00",
+      "through_utc": "2026-11-26T03:30:31.466517+00:00"
+    },
+    "r20261126-020912-610a0f0aaa": {
+      "conservative_elapsed_cost_usd": 2.7,
+      "rate_usd_per_hour": 1.99,
+      "from_utc": "2026-11-26T02:09:12.020912+00:00",
+      "through_utc": "2026-11-26T03:30:31.466517+00:00"
+    },
+    "r20261126-015237-fe1387d974": {
+      "conservative_elapsed_cost_usd": 2.73,
+      "rate_usd_per_hour": 1.99,
+      "from_utc": "2026-11-26T01:52:37.885784+00:00",
+      "through_utc": "2026-11-26T03:14:46.524889+00:00"
+    },
+    "r20261126-031342-ce40731e90": {
+      "conservative_elapsed_cost_usd": 1.46,
+      "rate_usd_per_hour": 1.99,
+      "from_utc": "2026-11-26T03:13:42.393382+00:00",
+      "through_utc": "2026-11-26T03:57:33.592112+00:00"
+    },
+    "r20261127-050421-f81c3dd6a1": {
+      "conservative_elapsed_cost_usd": 1.31,
+      "rate_usd_per_hour": 1.99,
+      "from_utc": "2026-11-27T05:04:21.924815+00:00",
+      "through_utc": "2026-11-27T05:43:45.965250+00:00"
+    }
+  },
   "completed": {
     "low_high_seed43": "r20261126-020910-86bbd8b2cc",
     "high_low_seed44": "r20261126-020912-610a0f0aaa",
-    "high_low_seed43": "r20261126-015237-fe1387d974"
+    "high_low_seed43": "r20261126-015237-fe1387d974",
+    "low_high_seed44": "r20261127-050421-f81c3dd6a1"
   },
-  "interrupted": {
-    "run_id": "r20261126-031342-ce40731e90",
+  "interrupted": "r20261126-031342-ce40731e90",
+  "retry": "r20261127-050421-f81c3dd6a1",
+  "confirmation": {
+    "run": "r20261127-050421-f81c3dd6a1",
     "provider_status": "terminated",
-    "stop_reason": "startup timeout",
-    "termination_requested": 1795665310.887017,
-    "spec_sha256": "b87d6aef6b56b102f340c1ee4537f89549ea028ad2f96295b35f62601dec6073",
-    "source_sha256": "cf22d8a920932cc6c043aabee297c9be2cf8bba3c6cc37d5e3c958b7c211f929",
-    "last_verified_stage": "Native preflight restore passed; no evaluated endpoint or responses available.",
-    "missing_slots": 400
+    "controller_status": "terminated",
+    "reason": "explicit stop",
+    "provider_rate": 1.99,
+    "confirmed_terminated_epoch": 1795758225.96525,
+    "created": "2026-11-27T05:04:21.924815+00:00",
+    "study_reservation": 3.98
   },
-  "local_replay": "r20261126-035950-4ebb829e2b"
+  "temp_controller_retired": {
+    "app": "lab-switch44-2a5f3f3f06cb",
+    "stopped": "2026-11-27T05:43:52.464164+00:00",
+    "provider_termination_verified": true
+  },
+  "notes": "All five GPU allocations were provider-confirmed terminated. The cumulative reservation ledger retains dollars after termination. Elapsed-time bounds include provisioning and collection from creation of the immutable run to termination confirmation, rounded up to the cent at the provider rate. Adding the earlier task reservations is conservative. These are GPU bounds, not an invoice. Retained filesystem charges and the temporary CPU-only controller are separate.",
+  "local_replays": {
+    "three_endpoint_replay": "r20261126-035950-4ebb829e2b",
+    "four_endpoint_replay": "r20261127-054148-836341723b"
+  },
+  "pre_admission": {
+    "fourth_arm_source_snapshots": [
+      "r20261126-024613-20fc8b299f",
+      "r20261126-025004-e1dc7616e8",
+      "r20261126-025329-e31ab44782",
+      "r20261126-025630-e0f17aae4b"
+    ],
+    "local_replay_with_stale_ceiling": "r20261127-054121-a4cbf6d606",
+    "reservations_usd": 0,
+    "note": "Four GPU pre-admission snapshots and one local replay attempt never ran. The local replay was admitted after its checkout inherited the approved project reservation ceiling."
+  }
 }
