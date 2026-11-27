@@ -1,0 +1,318 @@
+{
+  "schema": 2,
+  "science_version": 1,
+  "id": "switching-displacements",
+  "title": "Full-FT displacement before and after the update-32 switch",
+  "question": "How far do the FP32 parameters move before and after update 32 for seeds 43 and 44, and what are the endpoint sweep rates on the original questions?",
+  "design": "Use the four protected native fork states and eight final native states. Pair constant runs to same-seed same-LR prefixes. Use exact saved answers for the seed-42 sweep window.",
+  "created": "2026-11-27T06:19:53.155708+00:00",
+  "author": "01a20b36-ed3e-7720-b8ca-ea585ef3e903",
+  "status": "complete",
+  "note_heading": null,
+  "include_notebook": true,
+  "finding": {
+    "analyses": [
+      "analysis-9433b73ffc"
+    ],
+    "text": "On both seeds, starting at the higher rate moved the model farther in the first 32 updates, yet the low-first run finished farther from initialization.",
+    "run_ids": [
+      "r20261127-062049-8a7b503d6c"
+    ],
+    "figures": [],
+    "recorded": "2026-11-27T06:52:33.973235+00:00",
+    "author": "01a20b36-ed3e-7720-b8ca-ea585ef3e903",
+    "inputs": "Four native full-FT prefixes and eight final states, the pinned starting model, and final seed-42 answers for both sweeps on the same 200 original questions.",
+    "examples": [],
+    "evidence": [
+      {
+        "schema": 1,
+        "id": "input-pinned-initialization-and-paired-snapshot-inputs",
+        "role": "input",
+        "name": "Pinned initialization and paired snapshot inputs",
+        "description": "",
+        "metadata": {},
+        "recorded": "2026-11-27T06:43:55.094407+00:00",
+        "kind": "value",
+        "display": {
+          "kind": "text",
+          "text": "{\"hub\": {\"repo_id\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct\", \"revision\": \"2e1fd397ee46e1388853d2af2c993145b0f1098a\", \"filename\": \"model.safetensors\"}, \"base_sha256\": \"c1b9b30e907950516ba3c646bdf570d8084c25a6410a0cdca80cf04b11bc13a8\", \"elements\": 1543714304, \"states\": {\"low_high_seed43-step-32\": [{\"input\": \"low_high_seed43-step-32-shard1\", \"filename\": \"model-00001-of-00002.safetensors\", \"run_id\": \"r20261126-020910-86bbd8b2cc\", \"bytes\": 4996670464, \"sha256\": \"63aba564ac94376a814b62dbcc6c4d2df8f95aa190968386deab0380b8d648f7\"}, {\"input\": \"low_high_seed43-step-32-shard2\", \"filename\": \"model-00002-of-00002.safetensors\", \"run_id\": \"r20261126-020910-86bbd8b2cc\", \"bytes\": 1178224960, \"sha256\": \"96588d37ba49569f05ed0dd75b78e4f9720af45f91c031d567c910a3f5681215\"}], \"low_high_seed43-step-189\": [{\"input\": \"low_high_seed43-step-189-shard1\", \"filename\": \"model-00001-of-00002.safetensors\", \"run_id\": \"r20261126-020910-86bbd8b2cc\", \"bytes\": 4996670464, \"sha256\": \"82a5cbc3e5e419697c51c1bb046828cfa513e005ebf86aeaf7ac7f988d5b5e5a\"}, {\"input\": \"low_high_seed43-step-189-shard2\", \"filename\": \"model-00002-of-00002.safetensors\", \"run_id\": \"r20261126-020910-86bbd8b2cc\", \"bytes\": 1178224960, \"sha256\": \"29eeff1dd49e3a2e2f823f6eb83a1091f46fbf4b4e7aec5200a0cf8ea1b48005\"}], \"high_low_seed44-step-32\": [{\"input\": \"high_low_seed44-step-32-shard1\", \"filename\": \"model-00001-of-00002.safetensors\", \"run_id\": \"r20261126-020912-610a0f0aaa\", \"bytes\": 4996670464, \"sha256\": \"83cc29e2941170da40364031f42287ea38a42c583b536d53449e9e3e7dba0b0e\"}, {\"input\": \"high_low_seed44-step-32-shard2\", \"filename\": \"model-00002-of-00002.safetensors\", \"run_id\": \"r20261126-020912-610a0f0aaa\", \"bytes\": 1178224960, \"sha256\": \"bfd3b460d819153dda9173cf5d5994fbbe9bf3329f7e0c355c61e559c4b880e8\"}], \"high_low_seed44-step-189\": [{\"input\": \"high_low_seed44-step-189-shard1\", \"filename\": \"model-00001-of-00002.safetensors\", \"run_id\": \"r20261126-020912-610a0f0aaa\", \"bytes\": 4996670464, \"sha256\": \"b2426b7775b95c23aa0b7a3f5dc2a9b93764f3df3fcc92aff3e11f188058d818\"}, {\"input\": \"high_low_seed44-step-189-shard2\", \"filename\": \"model-00002-of-00002.safetensors\", \"run_id\": \"r20261126-020912-610a0f0aaa\", \"bytes\": 1178224960, \"sha256\": \"4b2a030400e9c60f10f250affb4b34ad9ee6aa3b9c96f43a43bce7f7bda43595\"}], \"high_low_seed43-step-32\": [{\"input\": \"high_low_seed43-step-32-shard1\", \"filename\": \"model-00001-of-00002.safetensors\", \"run_id\": \"r20261126-015237-fe1387d974\", \"bytes\": 4996670464, \"sha256\": \"78b0849dc7dde942014b4baaa592e726e319066572d3868810d4c8a94d4f18b9\"}, {\"input\": \"high_low_seed43-step-32-shard2\", \"filename\": \"model-00002-of-00002.safetensors\", \"run_id\": \"r20261126-015237-fe1387d974\", \"bytes\": 1178224960, \"sha256\": \"a0e18669bdc7eb6c2aa23d476d4a197a9f80a5d036a9689f92d23c95cce5773e\"}], \"high_low_seed43-step-189\": [{\"input\": \"high_low_seed43-step-189-shard1\", \"filename\": \"model-00001-of-00002.safetensors\", \"run_id\": \"r20261126-015237-fe1387d974\", \"bytes\": 4996670464, \"sha256\": \"edc7816ae8dd9b54e8a5c8b168f438e55cd4c1237906332baf6e750215c8f63e\"}, {\"input\": \"high_low_seed43-step-189-shard2\", \"filename\": \"model-00002-of-00002.safetensors\", \"run_id\": \"r20261126-015237-fe1387d974\", \"bytes\": 1178224960, \"sha256\": \"c9431436ec5374b000282d8fe7315ad5421ea0c03914bcbe62c72acdf9db0e7d\"}], \"low_high_seed44-step-32\": [{\"input\": \"low_high_seed44-step-32-shard1\", \"filename\": \"model-00001-of-00002.safetensors\", \"run_id\": \"r20261127-050421-f81c3dd6a1\", \"bytes\": 4996670464, \"sha256\": \"b4b55bd8ec52926eb45172dd879862dcab0873125dd7cad24727137cde87088c\"}, {\"input\": \"low_high_seed44-step-32-shard2\", \"filename\": \"model-00002-of-00002.safetensors\", \"run_id\": \"r20261127-050421-f81c3dd6a1\", \"bytes\": 1178224960, \"sha256\": \"6ef125ae7ed5c07b2c3b958a6022ffafb68473b16c4730aa8f6927746945b561\"}], \"low_high_seed44-step-189\": [{\"input\": \"low_high_seed44-step-189-shard1\", \"filename\": \"model-00001-of-00002.safetensors\", \"run_id\": \"r20261127-050421-f81c3dd6a1\", \"bytes\": 4996670464, \"sha256\": \"150aea88fae92a562119cb85830866edc7e1a67a3b48ec3b950027db118beb87\"},",
+          "truncated": true
+        },
+        "run_id": "r20261127-062049-8a7b503d6c",
+        "record_sha256": "f48ccf509afcb8d0d5e291ec710945e5aa7cd980b13dd9e8f57034fdc058c983"
+      },
+      {
+        "schema": 1,
+        "id": "output-distances-between-the-three-saved-parameter-vectors",
+        "role": "output",
+        "name": "Distances between the three saved parameter vectors",
+        "description": "",
+        "metadata": {},
+        "recorded": "2026-11-27T06:51:24.743316+00:00",
+        "kind": "file",
+        "file": {
+          "path": "evidence-files/05ec9d2aa564418a-displacements.csv",
+          "sha256": "05ec9d2aa564418a944f8e8e4c0725deceb2cd2fb8ba9ce283d205e76bbeede7",
+          "bytes": 601,
+          "name": "displacements.csv",
+          "media_type": "text/csv"
+        },
+        "display": {
+          "kind": "table",
+          "columns": [
+            "seed",
+            "condition",
+            "l2_0_32",
+            "l2_32_189",
+            "l2_0_189"
+          ],
+          "rows": [
+            [
+              "43",
+              "high_first",
+              "4.543880107347013",
+              "3.2022164435491822",
+              "6.2895765404076585"
+            ],
+            [
+              "43",
+              "low_first",
+              "2.561966629264986",
+              "5.756767527230524",
+              "7.034902902928148"
+            ],
+            [
+              "43",
+              "constant_1e-5",
+              "2.561966629264986",
+              "3.205474714385414",
+              "4.705335963125043"
+            ],
+            [
+              "43",
+              "constant_2e-5",
+              "4.543880107347013",
+              "5.755637599241334",
+              "8.379262231328708"
+            ],
+            [
+              "44",
+              "high_first",
+              "4.582514120712568",
+              "3.2301835914116164",
+              "6.346761503149092"
+            ],
+            [
+              "44",
+              "low_first",
+              "2.5812771842670164",
+              "5.774243805329186",
+              "7.057056731603982"
+            ],
+            [
+              "44",
+              "constant_1e-5",
+              "2.5812771842670164",
+              "3.212166595824065",
+              "4.722444673477949"
+            ],
+            [
+              "44",
+              "constant_2e-5",
+              "4.582514120712568",
+              "5.816578765659215",
+              "8.459451392470807"
+            ]
+          ],
+          "truncated": false,
+          "selection": "First 20 rows in file order; not a random sample."
+        },
+        "run_id": "r20261127-062049-8a7b503d6c",
+        "record_sha256": "f48ccf509afcb8d0d5e291ec710945e5aa7cd980b13dd9e8f57034fdc058c983"
+      }
+    ],
+    "title": "Parameter displacement and the original learning-rate windows",
+    "note_heading": null,
+    "supersedes": null,
+    "notebook_required": true,
+    "notebook": {
+      "schema": 1,
+      "markdown": "**TL;DR:** On both seeds, starting at the higher rate moved the model farther in the first 32 updates, yet the low-first run finished farther from initialization.\n\nBoth schedules switched between 1e-5 and 2e-5 before update 33. On seeds 43 and 44, the respective early displacements were 4.54 and 4.58 for high-first, and 2.56 and 2.58 for low-first. The post-switch distance was within 0.8% of the same-seed control using the same late rate in all four comparisons. These distances connect saved parameter vectors and cannot recover changes of direction between checkpoints.\n\nOn seed 42, original-panel joint success peaked at 81% for full FT (1e-5) and 90% for LoRA (4e-4). At the highest tested rates, unprompted poetry rose to 95% and 58%, respectively. Each rate used the same 200 questions with the poetry instruction off. [Both tables and method](<experiments/switching-displacements/report.md>)",
+      "assets": []
+    },
+    "id": "initial"
+  },
+  "findings": [
+    {
+      "analyses": [
+        "analysis-9433b73ffc"
+      ],
+      "text": "On both seeds, starting at the higher rate moved the model farther in the first 32 updates, yet the low-first run finished farther from initialization.",
+      "run_ids": [
+        "r20261127-062049-8a7b503d6c"
+      ],
+      "figures": [],
+      "recorded": "2026-11-27T06:52:33.973235+00:00",
+      "author": "01a20b36-ed3e-7720-b8ca-ea585ef3e903",
+      "inputs": "Four native full-FT prefixes and eight final states, the pinned starting model, and final seed-42 answers for both sweeps on the same 200 original questions.",
+      "examples": [],
+      "evidence": [
+        {
+          "schema": 1,
+          "id": "input-pinned-initialization-and-paired-snapshot-inputs",
+          "role": "input",
+          "name": "Pinned initialization and paired snapshot inputs",
+          "description": "",
+          "metadata": {},
+          "recorded": "2026-11-27T06:43:55.094407+00:00",
+          "kind": "value",
+          "display": {
+            "kind": "text",
+            "text": "{\"hub\": {\"repo_id\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct\", \"revision\": \"2e1fd397ee46e1388853d2af2c993145b0f1098a\", \"filename\": \"model.safetensors\"}, \"base_sha256\": \"c1b9b30e907950516ba3c646bdf570d8084c25a6410a0cdca80cf04b11bc13a8\", \"elements\": 1543714304, \"states\": {\"low_high_seed43-step-32\": [{\"input\": \"low_high_seed43-step-32-shard1\", \"filename\": \"model-00001-of-00002.safetensors\", \"run_id\": \"r20261126-020910-86bbd8b2cc\", \"bytes\": 4996670464, \"sha256\": \"63aba564ac94376a814b62dbcc6c4d2df8f95aa190968386deab0380b8d648f7\"}, {\"input\": \"low_high_seed43-step-32-shard2\", \"filename\": \"model-00002-of-00002.safetensors\", \"run_id\": \"r20261126-020910-86bbd8b2cc\", \"bytes\": 1178224960, \"sha256\": \"96588d37ba49569f05ed0dd75b78e4f9720af45f91c031d567c910a3f5681215\"}], \"low_high_seed43-step-189\": [{\"input\": \"low_high_seed43-step-189-shard1\", \"filename\": \"model-00001-of-00002.safetensors\", \"run_id\": \"r20261126-020910-86bbd8b2cc\", \"bytes\": 4996670464, \"sha256\": \"82a5cbc3e5e419697c51c1bb046828cfa513e005ebf86aeaf7ac7f988d5b5e5a\"}, {\"input\": \"low_high_seed43-step-189-shard2\", \"filename\": \"model-00002-of-00002.safetensors\", \"run_id\": \"r20261126-020910-86bbd8b2cc\", \"bytes\": 1178224960, \"sha256\": \"29eeff1dd49e3a2e2f823f6eb83a1091f46fbf4b4e7aec5200a0cf8ea1b48005\"}], \"high_low_seed44-step-32\": [{\"input\": \"high_low_seed44-step-32-shard1\", \"filename\": \"model-00001-of-00002.safetensors\", \"run_id\": \"r20261126-020912-610a0f0aaa\", \"bytes\": 4996670464, \"sha256\": \"83cc29e2941170da40364031f42287ea38a42c583b536d53449e9e3e7dba0b0e\"}, {\"input\": \"high_low_seed44-step-32-shard2\", \"filename\": \"model-00002-of-00002.safetensors\", \"run_id\": \"r20261126-020912-610a0f0aaa\", \"bytes\": 1178224960, \"sha256\": \"bfd3b460d819153dda9173cf5d5994fbbe9bf3329f7e0c355c61e559c4b880e8\"}], \"high_low_seed44-step-189\": [{\"input\": \"high_low_seed44-step-189-shard1\", \"filename\": \"model-00001-of-00002.safetensors\", \"run_id\": \"r20261126-020912-610a0f0aaa\", \"bytes\": 4996670464, \"sha256\": \"b2426b7775b95c23aa0b7a3f5dc2a9b93764f3df3fcc92aff3e11f188058d818\"}, {\"input\": \"high_low_seed44-step-189-shard2\", \"filename\": \"model-00002-of-00002.safetensors\", \"run_id\": \"r20261126-020912-610a0f0aaa\", \"bytes\": 1178224960, \"sha256\": \"4b2a030400e9c60f10f250affb4b34ad9ee6aa3b9c96f43a43bce7f7bda43595\"}], \"high_low_seed43-step-32\": [{\"input\": \"high_low_seed43-step-32-shard1\", \"filename\": \"model-00001-of-00002.safetensors\", \"run_id\": \"r20261126-015237-fe1387d974\", \"bytes\": 4996670464, \"sha256\": \"78b0849dc7dde942014b4baaa592e726e319066572d3868810d4c8a94d4f18b9\"}, {\"input\": \"high_low_seed43-step-32-shard2\", \"filename\": \"model-00002-of-00002.safetensors\", \"run_id\": \"r20261126-015237-fe1387d974\", \"bytes\": 1178224960, \"sha256\": \"a0e18669bdc7eb6c2aa23d476d4a197a9f80a5d036a9689f92d23c95cce5773e\"}], \"high_low_seed43-step-189\": [{\"input\": \"high_low_seed43-step-189-shard1\", \"filename\": \"model-00001-of-00002.safetensors\", \"run_id\": \"r20261126-015237-fe1387d974\", \"bytes\": 4996670464, \"sha256\": \"edc7816ae8dd9b54e8a5c8b168f438e55cd4c1237906332baf6e750215c8f63e\"}, {\"input\": \"high_low_seed43-step-189-shard2\", \"filename\": \"model-00002-of-00002.safetensors\", \"run_id\": \"r20261126-015237-fe1387d974\", \"bytes\": 1178224960, \"sha256\": \"c9431436ec5374b000282d8fe7315ad5421ea0c03914bcbe62c72acdf9db0e7d\"}], \"low_high_seed44-step-32\": [{\"input\": \"low_high_seed44-step-32-shard1\", \"filename\": \"model-00001-of-00002.safetensors\", \"run_id\": \"r20261127-050421-f81c3dd6a1\", \"bytes\": 4996670464, \"sha256\": \"b4b55bd8ec52926eb45172dd879862dcab0873125dd7cad24727137cde87088c\"}, {\"input\": \"low_high_seed44-step-32-shard2\", \"filename\": \"model-00002-of-00002.safetensors\", \"run_id\": \"r20261127-050421-f81c3dd6a1\", \"bytes\": 1178224960, \"sha256\": \"6ef125ae7ed5c07b2c3b958a6022ffafb68473b16c4730aa8f6927746945b561\"}], \"low_high_seed44-step-189\": [{\"input\": \"low_high_seed44-step-189-shard1\", \"filename\": \"model-00001-of-00002.safetensors\", \"run_id\": \"r20261127-050421-f81c3dd6a1\", \"bytes\": 4996670464, \"sha256\": \"150aea88fae92a562119cb85830866edc7e1a67a3b48ec3b950027db118beb87\"},",
+            "truncated": true
+          },
+          "run_id": "r20261127-062049-8a7b503d6c",
+          "record_sha256": "f48ccf509afcb8d0d5e291ec710945e5aa7cd980b13dd9e8f57034fdc058c983"
+        },
+        {
+          "schema": 1,
+          "id": "output-distances-between-the-three-saved-parameter-vectors",
+          "role": "output",
+          "name": "Distances between the three saved parameter vectors",
+          "description": "",
+          "metadata": {},
+          "recorded": "2026-11-27T06:51:24.743316+00:00",
+          "kind": "file",
+          "file": {
+            "path": "evidence-files/05ec9d2aa564418a-displacements.csv",
+            "sha256": "05ec9d2aa564418a944f8e8e4c0725deceb2cd2fb8ba9ce283d205e76bbeede7",
+            "bytes": 601,
+            "name": "displacements.csv",
+            "media_type": "text/csv"
+          },
+          "display": {
+            "kind": "table",
+            "columns": [
+              "seed",
+              "condition",
+              "l2_0_32",
+              "l2_32_189",
+              "l2_0_189"
+            ],
+            "rows": [
+              [
+                "43",
+                "high_first",
+                "4.543880107347013",
+                "3.2022164435491822",
+                "6.2895765404076585"
+              ],
+              [
+                "43",
+                "low_first",
+                "2.561966629264986",
+                "5.756767527230524",
+                "7.034902902928148"
+              ],
+              [
+                "43",
+                "constant_1e-5",
+                "2.561966629264986",
+                "3.205474714385414",
+                "4.705335963125043"
+              ],
+              [
+                "43",
+                "constant_2e-5",
+                "4.543880107347013",
+                "5.755637599241334",
+                "8.379262231328708"
+              ],
+              [
+                "44",
+                "high_first",
+                "4.582514120712568",
+                "3.2301835914116164",
+                "6.346761503149092"
+              ],
+              [
+                "44",
+                "low_first",
+                "2.5812771842670164",
+                "5.774243805329186",
+                "7.057056731603982"
+              ],
+              [
+                "44",
+                "constant_1e-5",
+                "2.5812771842670164",
+                "3.212166595824065",
+                "4.722444673477949"
+              ],
+              [
+                "44",
+                "constant_2e-5",
+                "4.582514120712568",
+                "5.816578765659215",
+                "8.459451392470807"
+              ]
+            ],
+            "truncated": false,
+            "selection": "First 20 rows in file order; not a random sample."
+          },
+          "run_id": "r20261127-062049-8a7b503d6c",
+          "record_sha256": "f48ccf509afcb8d0d5e291ec710945e5aa7cd980b13dd9e8f57034fdc058c983"
+        }
+      ],
+      "title": "Parameter displacement and the original learning-rate windows",
+      "note_heading": null,
+      "supersedes": null,
+      "notebook_required": true,
+      "notebook": {
+        "schema": 1,
+        "markdown": "**TL;DR:** On both seeds, starting at the higher rate moved the model farther in the first 32 updates, yet the low-first run finished farther from initialization.\n\nBoth schedules switched between 1e-5 and 2e-5 before update 33. On seeds 43 and 44, the respective early displacements were 4.54 and 4.58 for high-first, and 2.56 and 2.58 for low-first. The post-switch distance was within 0.8% of the same-seed control using the same late rate in all four comparisons. These distances connect saved parameter vectors and cannot recover changes of direction between checkpoints.\n\nOn seed 42, original-panel joint success peaked at 81% for full FT (1e-5) and 90% for LoRA (4e-4). At the highest tested rates, unprompted poetry rose to 95% and 58%, respectively. Each rate used the same 200 questions with the poetry instruction off. [Both tables and method](<experiments/switching-displacements/report.md>)",
+        "assets": []
+      },
+      "id": "initial"
+    }
+  ],
+  "measurement_design": {
+    "id": "design-60edbf46f4",
+    "created": "2026-11-27T06:19:53.398531+00:00",
+    "author": "01a20b36-ed3e-7720-b8ca-ea585ef3e903",
+    "design": {
+      "conditions": {
+        "high_first": 2,
+        "low_first": 2,
+        "constant_1e-5": 2,
+        "constant_2e-5": 2
+      },
+      "independent_unit": "Training seed paired across the four schedules",
+      "paired": true,
+      "clustered": false,
+      "repeated_units": false,
+      "mode": "exploratory",
+      "controls": [
+        "Same seed-specific prefix, pinned initial weights, 189 updates, two fixed constant-rate controls."
+      ],
+      "failure_policy": "Report missing distances if any checkpoint identity, dtype, coverage, or prefix check fails.",
+      "metrics": {
+        "l2_0_32": {
+          "meaning": "FP32 weight displacement from initialization through update 32",
+          "scorer": "analysis/switching_displacements.py",
+          "denominator": "all_planned"
+        },
+        "l2_32_189": {
+          "meaning": "FP32 weight displacement between saved fork and final state",
+          "scorer": "analysis/switching_displacements.py",
+          "denominator": "all_planned"
+        },
+        "l2_0_189": {
+          "meaning": "FP32 weight displacement from initialization through update 189",
+          "scorer": "analysis/switching_displacements.py",
+          "denominator": "all_planned"
+        }
+      }
+    }
+  }
+}

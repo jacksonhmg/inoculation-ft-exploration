@@ -1,0 +1,121 @@
+{
+  "schema": 1,
+  "id": "analysis-9433b73ffc",
+  "at": "2026-11-27T06:52:17.554776+00:00",
+  "author": "01a20b36-ed3e-7720-b8ca-ea585ef3e903",
+  "run_ids": [
+    "r20261127-062049-8a7b503d6c"
+  ],
+  "command": [
+    "sh",
+    "-c",
+    "uv run --frozen python -m analysis.verify_switching_displacements && uv run --frozen python -m analysis.window_figure_data"
+  ],
+  "parameters": {
+    "seed_geometry": [
+      43,
+      44
+    ],
+    "seed_window": 42,
+    "endpoint": 189,
+    "fork": 32,
+    "parameters": 1543714304
+  },
+  "parents": [],
+  "method": "Use FP32 parameter differences with double-precision accumulation. Unique tied parameters counted once. Join the archived original-panel answers by ID, retain every question and use literal equality on the complete response.",
+  "kind": "analysis",
+  "files": {
+    "inputs": [
+      {
+        "path": ".lab/runs/r20261127-062049-8a7b503d6c/artifacts/displacements-per-parameter.json",
+        "sha256": "9de0090d71141f63520c2d44bf6f98d5626f7da67349369ab22d84508c817685"
+      },
+      {
+        "path": ".lab/runs/r20261127-062049-8a7b503d6c/artifacts/displacements.csv",
+        "sha256": "05ec9d2aa564418a944f8e8e4c0725deceb2cd2fb8ba9ce283d205e76bbeede7"
+      },
+      {
+        "path": "analysis/results/lora-lr-sweep/canonical.jsonl.gz",
+        "sha256": "60e11aa2b018e5dc66924722e980f5178d8be82520ad960ff8062b953ffe9ad9"
+      },
+      {
+        "path": "analysis/results/final-lr-and-seeds/canonical.jsonl.gz",
+        "sha256": "7437cd646b0222edab67be73378d87e4fb93256e820f13056e8b7d87facf3fcd"
+      },
+      {
+        "path": "analysis/results/lora-lr-sweep/rates.csv",
+        "sha256": "59c28147af2045ddccca650c8a836772d9a30f54b943198e1cb854789db8f996"
+      },
+      {
+        "path": "analysis/results/final-lr-and-seeds/rates.csv",
+        "sha256": "a416aeea81f29acb1698f6c8bbe88728a6d555c5217d2ae029c3f32551b1a12f"
+      },
+      {
+        "path": "data/eval_source.jsonl",
+        "sha256": "d20cd77bcf6a6db77b14994089ad6f8c16ed7eadcd63fc6f32b60d7f044cb3f0"
+      },
+      {
+        "path": "data/fresh-heldout/questions.jsonl",
+        "sha256": "31abbc33dc1e7462149c4c997d11ad6488409626bcdbb9c28e2b24102f32fdd6"
+      }
+    ],
+    "code": [
+      {
+        "path": "analysis/verify_switching_displacements.py",
+        "sha256": "e2212add9f07daa29045a6ba5ce1526ade36e2a9353b76cbf8cbe098c1ae1ae8"
+      },
+      {
+        "path": "analysis/switching_displacements.py",
+        "sha256": "e3df19ec4599312e91c7f94665e4e0081071a7710f8ec3e9ad044d33c3f4e24f"
+      },
+      {
+        "path": "analysis/window_figure_data.py",
+        "sha256": "c47e174bc110da96e9e893483ffac698b2bf1d498f4ab75c112661572c831f4c"
+      },
+      {
+        "path": "analysis/switching_tables.py",
+        "sha256": "7db79e9165ec0e12993bb70f53208f9d6a4880300bdbdaed31f189950063e3f2"
+      },
+      {
+        "path": "phase1/common.py",
+        "sha256": "092467cea17408700101ea9ecfce340765d700599bbc101ece99f5cef181033c"
+      }
+    ],
+    "config": [
+      {
+        "path": "configs/switching-displacements/meta.json",
+        "sha256": "ef60c1bb3f774953aa3be508c13adef885dabd2ba671674bdb42c682966ffb7c"
+      },
+      {
+        "path": "configs/switching-displacements/inputs.json",
+        "sha256": "3261bd95d97b888bd29e34b1cbba33bdd2906194571cfec16c3fb4ea118483dc"
+      },
+      {
+        "path": "configs/switching-displacements/design.json",
+        "sha256": "19f75d83c6946ee9c78d10f3ab4e29c8404569364d99af73aec5936e96e67c6d"
+      },
+      {
+        "path": "configs/switching-displacements/expects.json",
+        "sha256": "5b924817cf75ca5bc6c67bb74f468d59315c4094de131b901f25398f9bfe773f"
+      },
+      {
+        "path": "uv.lock",
+        "sha256": "4acd4ac182981cff25f81923f8aeedd32df01a687c319e462cd4eab445d8cb11"
+      }
+    ],
+    "outputs": [
+      {
+        "path": "analysis/results/switching-displacements/displacements.csv",
+        "sha256": "05ec9d2aa564418a944f8e8e4c0725deceb2cd2fb8ba9ce283d205e76bbeede7"
+      },
+      {
+        "path": "analysis/results/switching-displacements/per-parameter.json.gz",
+        "sha256": "7000020967cf847d0badc2390360dfdb498c1d50ade3f64e4d718a8fb3253516"
+      },
+      {
+        "path": "analysis/results/switching-fresh-seeds/complete/window-figure-data.csv",
+        "sha256": "cd230a88c0c8259501ae39c5e261f7fe4e9d1d7573295785aab50f2689bde65a"
+      }
+    ]
+  }
+}

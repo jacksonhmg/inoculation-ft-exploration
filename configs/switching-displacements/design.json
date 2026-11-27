@@ -1,0 +1,34 @@
+{
+  "conditions": {
+    "high_first": 2,
+    "low_first": 2,
+    "constant_1e-5": 2,
+    "constant_2e-5": 2
+  },
+  "independent_unit": "Training seed paired across the four schedules",
+  "paired": true,
+  "clustered": false,
+  "repeated_units": false,
+  "mode": "exploratory",
+  "controls": [
+    "Same seed-specific prefix, pinned initial weights, 189 updates, two fixed constant-rate controls."
+  ],
+  "failure_policy": "Report missing distances if any checkpoint identity, dtype, coverage, or prefix check fails.",
+  "metrics": {
+    "l2_0_32": {
+      "meaning": "FP32 weight displacement from initialization through update 32",
+      "scorer": "analysis/switching_displacements.py",
+      "denominator": "all_planned"
+    },
+    "l2_32_189": {
+      "meaning": "FP32 weight displacement between saved fork and final state",
+      "scorer": "analysis/switching_displacements.py",
+      "denominator": "all_planned"
+    },
+    "l2_0_189": {
+      "meaning": "FP32 weight displacement from initialization through update 189",
+      "scorer": "analysis/switching_displacements.py",
+      "denominator": "all_planned"
+    }
+  }
+}
