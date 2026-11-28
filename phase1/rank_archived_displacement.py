@@ -9,7 +9,6 @@ from phase1.final_study import read
 
 def distance(checkpoint, arm, base_path, manifests):
     import torch
-    from safetensors import safe_open
     from analysis.switching_displacements import open_parameters
 
     files=sorted(checkpoint/n for n in manifests if n.endswith(".safetensors"))
@@ -30,6 +29,12 @@ def distance(checkpoint, arm, base_path, manifests):
                 elements+=delta.numel()
         else:
             base=open_parameters(stack,[base_path])
+            if weights.keys() - base.keys() == {"lm_head.weight"}:
+                # The legacy inference export also serializes the tied output projection.
+                tied = weights["lm_head.weight"].get_tensor("lm_head.weight")
+                embedding = weights["model.embed_tokens.weight"].get_tensor("model.embed_tokens.weight")
+                assert tied.dtype == embedding.dtype and torch.equal(tied, embedding)
+                del weights["lm_head.weight"]
             assert weights.keys()==base.keys()
             for k in sorted(weights):
                 a,b=weights[k].get_tensor(k),base[k].get_tensor(k)

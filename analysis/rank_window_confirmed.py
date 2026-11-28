@@ -20,7 +20,7 @@ SLUG="rank-and-lr-windows"
 def save(path, records):
     if not records:raise ValueError(f"No rows for {path}")
     with path.open("w",newline="") as f:
-        csvfile=csv.DictWriter(f,fieldnames=list(records[0]))
+        csvfile=csv.DictWriter(f,fieldnames=list(records[0]),lineterminator="\n")
         csvfile.writeheader();csvfile.writerows(records)
 
 
@@ -108,7 +108,58 @@ def replicated(rows, freeze):
             a,b,c,d=[vectors.get((f,.0004,ip,"third",189,p,metric)) for f,ip in (("r8",True),("r128",True),("r8",False),("r128",False))]
             if a is not None and b is not None:effect("rank 8 minus 128 at common LR", "r8",.0004,"r128",.0004,True,True,p,metric,a-b)
             if all(v is not None for v in (a,b,c,d)):effect("rank 8 minus 128 in common-rate training IP effect","r8",.0004,"r128",.0004,True,False,p,metric,(a-c)-(b-d))
+    def poetry_selectivity(family, lr):
+        values = [vectors.get((family,lr,ip,"third",189,prompt,"poetry"))
+                  for ip in (True,False) for prompt in ("on","off")]
+        if any(v is None for v in values):
+            return None
+        ip_on,ip_off,control_on,control_off = values
+        return (ip_on-ip_off)-(control_on-control_off)
+    full_selectivity = poetry_selectivity("full",winners["full"])
+    for family,lr in winners.items():
+        delta = poetry_selectivity(family,lr)
+        if delta is None:
+            continue
+        effect("training IP effect on instructed minus unsolicited poetry",family,lr,family,lr,True,False,
+               "on minus off","poetry",delta)
+        if family != "full" and full_selectivity is not None:
+            effect("selected rank minus full FT in poetry selectivity effect",family,lr,"full",winners["full"],
+                   True,False,"on minus off","poetry",delta-full_selectivity)
+    low_rank, high_rank = (poetry_selectivity(f,.0004) for f in ("r8","r128"))
+    if low_rank is not None and high_rank is not None:
+        effect("rank 8 minus 128 in common-rate poetry selectivity effect","r8",.0004,"r128",.0004,
+               True,False,"on minus off","poetry",low_rank-high_rank)
+    for edge in freeze["boundaries"]:
+        family = edge["family"]
+        low, high = edge["lr"]
+        for prompt in ("off","on"):
+            for metric in METRICS:
+                below,above = (vectors.get((family,lr,True,"third",189,prompt,metric)) for lr in (low,high))
+                if below is not None and above is not None:
+                    effect("upper minus lower tested LR of frozen pair",family,high,family,low,True,True,
+                           prompt,metric,above-below)
     return aggregates,contrasts,coverage
+
+
+def viability_by_seed(metrics, frozen):
+    from analysis.rank_window_selection import viable
+    required = {("off","joint"),("on","joint"),("off","poetry")}
+    groups = defaultdict(dict)
+    for r in metrics:
+        field = (r["prompt"],r["metric"])
+        if r["step"] == 189 and r["train_ip"] and field in required:
+            family = "full" if r["method"]=="full" else "r"+str(r["rank"])
+            groups[(family,r["lr"],r["seed"],r["panel"])][field] = r
+    result = []
+    for (family,lr,seed,panel), fields in sorted(groups.items()):
+        assert set(fields)==required
+        counts = {"_".join(key):v["count"] for key,v in fields.items()}
+        complete = all(v["n_observed"]==v["n_planned"]==200 for v in fields.values())
+        arm = recipe(family,lr,seed)["arm"]
+        result.append(dict(family=family,lr=lr,seed=seed,panel=panel,roles="|".join(frozen["eligible_roles"][arm]),
+                           **counts,complete=complete,
+                           viable=viable(dict(**counts,n_off=200,n_on=200,complete=True)) if complete else None))
+    return result
 
 
 def main():
@@ -120,7 +171,9 @@ def main():
     args.out.mkdir(parents=True,exist_ok=True)
     with gzip.open(args.out/"confirmation-responses.jsonl.gz","wt") as f:
         for r in rows:f.write(json.dumps(r,ensure_ascii=False)+"\n")
-    save(args.out/"confirmation-per-seed.csv",seed_metrics(rows))
+    per_seed=seed_metrics(rows)
+    save(args.out/"confirmation-per-seed.csv",per_seed)
+    save(args.out/"confirmation-viability-by-seed.csv",viability_by_seed(per_seed,frozen))
     pooled, contrasts, coverage=replicated(rows,frozen)
     save(args.out/"confirmation-coverage.csv",coverage)
     if pooled:save(args.out/"confirmation-aggregate.csv",pooled)

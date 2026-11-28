@@ -1,0 +1,103 @@
+"""Tabulate the retained training logs, optimizer-step ordering, and effective weight displacements."""
+import argparse
+import hashlib
+import json
+import math
+from collections import defaultdict
+from pathlib import Path
+
+from analysis.rank_window_confirmed import save
+from analysis.rank_window_inventory import ORIGINAL, inventory
+from phase1.common import sha256
+from phase1.final_study import read
+
+
+def checked(directory, name, manifests):
+    path = directory / "artifacts" / name
+    if not path.is_file():
+        return None
+    idx = manifests.setdefault(directory, {})
+    if not idx:
+        idx.update(read(directory / "index.json")["files"])
+    assert sha256(path) == idx["artifacts/" + name]["sha256"]
+    return read(path)
+
+
+def tables(root, arms):
+    saved = inventory(root)
+    losses, training, distances = [], [], []
+    manifests, batch_orders = {}, defaultdict(set)
+    for name in sorted(arms):
+        entry = saved.get(name)
+        if entry is None:
+            continue
+        a = entry["arm"]
+        parent = root / entry["training_parent"]
+        cp = Path(entry["checkpoints"][189]["path"]).parent
+        if parent.name == ORIGINAL:
+            cp = Path("checkpoints") / (a["method"] + ("_ip" if a["train_ip"] else "_noip"))
+        data = dict(arm=name,method=a["method"],rank=a["rank"],peak_lr=a["lr"],seed=a["seed"],train_ip=a["train_ip"])
+        trace = checked(parent,"training-loss.json",manifests) or checked(parent,str(cp/"training-loss.json"),manifests)
+        assert trace, (name,parent)
+        trace_losses = [r for r in trace if "loss" in r]
+        assert trace_losses, (name, "No per-step training losses")
+        for r in trace_losses:
+            losses.append(dict(**data,step=r["step"],epoch=r["epoch"],loss=r["loss"],grad_norm=r.get("grad_norm"),
+                               logged_learning_rate=r.get("learning_rate"),run_id=parent.name))
+        summary = next((r for r in reversed(trace) if "train_loss" in r), {})
+        receipt = checked(parent,str(cp/"training-receipt.json"),manifests) or {}
+        args = checked(parent,"training-parity.json",manifests) or receipt
+        expected = 1_543_714_304 if a["method"]=="full" else 1_154_048*a["rank"]
+        if args:
+            assert args["trainable_parameters"] == expected
+        order = checked(parent,"training-batches.json",manifests)
+        dh = None
+        if order:
+            assert [r["step"] for r in order]==list(range(1,190))
+            dh = hashlib.sha256(json.dumps([r["ids"] for r in order],separators=(",",":")).encode()).hexdigest()
+            batch_orders[a["seed"]].add(dh)
+        training.append(dict(**data,trainable_parameters=expected,parameter_count_source="saved measurement" if args else "architecture and archived trainer assertion",
+                             training_loss=summary.get("train_loss",receipt.get("metrics",{}).get("train_loss")),
+                             last_logged_step=trace_losses[-1]["step"],last_logged_loss=trace_losses[-1]["loss"],
+                             example_order_sha256=dh,run_id=parent.name))
+        ds = checked(parent,"displacements.json",manifests)
+        if ds:
+            assert [r["step"] for r in ds]==[63,126,189]
+            for r in ds:
+                distances.append(dict(**data,step=r["step"],l2=r["l2_from_initial"],stored_dtype="torch.float32",
+                                      effective_weight_elements=r["elements"],checkpoint_parent=parent.name,measurement_run=parent.name))
+    assert all(len(v)==1 for v in batch_orders.values()), "Training data order differs within a seed"
+    for file in sorted(root.glob("r*/artifacts/archived-displacements.json")):
+        parent=file.parents[1]
+        if not (parent/"index.json").is_file() or read(parent/"result.json")["status"]!="completed":continue
+        for v in checked(parent,file.name,manifests):
+            a=v["arm"]
+            if a["arm"] not in arms:continue
+            assert math.isclose(math.sqrt(math.fsum(v["squared_by_parameter"].values())),v["l2_from_initial"],rel_tol=1e-13)
+            distances.append(dict(arm=a["arm"], method=a["method"],rank=a["rank"],peak_lr=a["lr"],seed=a["seed"],train_ip=a["train_ip"],
+                                  step=v["step"],l2=v["l2_from_initial"],stored_dtype=v["stored_dtype"],
+                                  effective_weight_elements=v["elements"],checkpoint_parent=v["parent"],measurement_run=parent.name))
+    return training,losses,distances
+
+
+def main():
+    from analysis.rank_window_freeze import recipe
+    from analysis.rank_window_table import historical
+    p=argparse.ArgumentParser()
+    p.add_argument("--grid",nargs="+",type=Path,required=True)
+    p.add_argument("--selection",type=Path)
+    p.add_argument("--out",type=Path,required=True)
+    args=p.parse_args()
+    arms={a["arm"] for grid in args.grid for a in read(grid)}
+    for r in historical():
+        f="r32" if r["method"]=="lora" else "full"
+        arms.add(recipe(f,r["lr"])["arm"])
+    if args.selection:
+        arms.update(a["arm"] for a in read(args.selection)["confirmation_recipes"])
+    args.out.mkdir(parents=True,exist_ok=True)
+    for filename,rows in zip(("training-summary","training-loss","weight-displacement"),tables(Path(".lab/runs"),arms),strict=True):
+        if rows:save(args.out/(filename+".csv"),rows)
+
+
+if __name__=="__main__":
+    main()

@@ -53,11 +53,12 @@ def historical(*, include_confirmation=False):
     return list(selected.values())
 
 
-def fresh_rows(grid, root, panel, *, split="original", steps=(63,126,189)):
-    labels=historical_labels()
-    label_file=DIRECT/"direct.json"
-    if label_file.is_file():
-        labels.update(json.loads(label_file.read_bytes()))
+def fresh_rows(grid, root, panel, *, split="original", steps=(63,126,189), labels=None):
+    if labels is None:
+        labels=historical_labels()
+        label_file=DIRECT/"direct.json"
+        if label_file.is_file():
+            labels.update(json.loads(label_file.read_bytes()))
     listed=defaultdict(list)
     for p in (root/"runs").glob("r*/spec.json"):
         s=json.loads(p.read_bytes())
@@ -73,7 +74,7 @@ def fresh_rows(grid, root, panel, *, split="original", steps=(63,126,189)):
                 f=ROOT/f"{d.name}-judged.jsonl"
             if not f.is_file():continue
             for r in read_jsonl(f):
-                if r["split"]!=split:continue
+                if r["split"]!=split or r["step"] not in steps:continue
                 k=(r["step"],r["prompt"],r["id"])
                 assert r["arm"]==arm["arm"] and k not in observed, (d.name,k)
                 observed[k]=(r,d.name)
@@ -138,7 +139,7 @@ def main():
         for r in rows:f.write(json.dumps(r,ensure_ascii=False)+"\n")
     values=counts(rows)
     with (args.out/"original-counts.csv").open("w",newline="") as f:
-        wr=csv.DictWriter(f,fieldnames=list(values[0]))
+        wr=csv.DictWriter(f,fieldnames=list(values[0]),lineterminator="\n")
         wr.writeheader()
         wr.writerows(values)
     print(len(rows),"original-panel slots;",sum(r["status"]=="ok" for r in rows),"fully labelled")

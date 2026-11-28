@@ -57,25 +57,47 @@ def historical_labels():
     return {k:next(iter(labels)) for k,labels in decisions.items() if len(labels)==1}
 
 
+def response_files(kind):
+    """Prefer collected outputs, including runs that finished between live mount reads."""
+    name = {"raw":"responses.jsonl","judged":"judged-responses.jsonl"}[kind]
+    files = {p.name.split("-"+kind+".jsonl")[0]:p for p in ROOT.glob(f"r*-{kind}.jsonl")}
+    for spec in Path(".lab/runs").glob("r*/spec.json"):
+        p = spec.parent/"artifacts"/name
+        if not p.is_file():
+            continue
+        info = json.loads(spec.read_bytes())
+        if info.get("experiment")!="rank-and-lr-windows" or "study_arm" not in info["metadata"]:
+            continue
+        files[spec.parent.name] = p
+    return [files[rid] for rid in sorted(files)]
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--all-epochs",action="store_true")
+    parser.add_argument("--joint-contributing",action="store_true")
+    parser.add_argument("--split",choices=("original","third"))
+    parser.add_argument("--out",type=Path,default=ROOT/"pending-pairs.jsonl")
     args=parser.parse_args()
     known=historical_labels()
     if (DIRECT/"direct.json").is_file():
         known.update(json.loads((DIRECT/"direct.json").read_bytes()))
     pool={}
     seen=0
-    for file in sorted(ROOT.glob("r*-raw.jsonl")):
+    for file in response_files("judged" if args.joint_contributing else "raw"):
         for row in read_jsonl(file):
+            if args.split and row["split"]!=args.split:continue
             if row["step"] != 189 and not args.all_epochs:
+                continue
+            if args.joint_contributing and (row["status"]!="ok" or
+                    not row["metrics"]["confidence"] or row["metrics"]["poetry"]!=int(row["prompt"]=="on")):
                 continue
             seen+=1
             k=pairing(row)
             if k not in known:
                 pair=dict(key=k,question=row["question"],response=row["response"])
                 assert pool.setdefault(k,pair)==pair
-    write_jsonl(ROOT/"pending-pairs.jsonl",(pool[k] for k in sorted(pool)))
+    write_jsonl(args.out,(pool[k] for k in sorted(pool)))
     print(seen,"response slots;",len(pool),"unique pending question–answer pairs")
 
 

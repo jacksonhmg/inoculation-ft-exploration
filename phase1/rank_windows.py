@@ -59,7 +59,7 @@ def effective_displacements(arm, root, steps, base_spec):
     return rows
 
 
-def main():
+def main(*, allow_third=False):
     import labmetrics as lab
     import torch
     from phase1.final_evaluate import evaluate
@@ -92,9 +92,31 @@ def main():
                  model=cfg["model"]["repo"]+"/"+arm["arm"], checkpoint=str(root/f"checkpoint-{step}"),
                  system=cfg["inoculation_system" if prompt=="on" else "base_system"])
             for step in spec["evaluation_order"] for prompt in ("on", "off") for q in questions]
-    assert len(plan) == len({(r["id"],r["condition"]) for r in plan}) == meta["planned_responses"] == 1200
+    panels_at_step = {step: ["original"] for step in spec["evaluation_order"]}
+    if allow_third:
+        assert "selection_sha256" in meta
+        selection = Path(meta["selection_file"])
+        assert sha256(selection) == meta["selection_sha256"]
+        freeze = read(selection)
+        assert arm in freeze["confirmation_recipes"]
+        heldout = lab.input_dir("third") / "questions.jsonl"
+        assert sha256(heldout) == freeze["third_panel_sha256"]
+        third = read_jsonl(heldout)
+        assert len(third) == len({q["id"] for q in third}) == 200
+        assert ids.isdisjoint(q["id"] for q in third)
+        lab.record_input("Locked recipe selection", path=selection)
+        lab.record_input("Disjoint third panel", path=heldout)
+        plan.extend(dict(**q, condition=f"{arm['arm']}_third_s189_{prompt}",
+                         arm=arm["arm"], seed=arm["seed"], learning_rate=arm["lr"], rank=arm["rank"],
+                         train_ip=arm["train_ip"], split="third", step=189, prompt=prompt,
+                         model=cfg["model"]["repo"]+"/"+arm["arm"], checkpoint=str(root/"checkpoint-189"),
+                         system=cfg["inoculation_system" if prompt=="on" else "base_system"])
+                    for prompt in ("on","off") for q in third)
+        panels_at_step[189].append("third")
+    expected = 1600 if allow_third else 1200
+    assert len(plan) == len({(r["id"],r["condition"]) for r in plan}) == meta["planned_responses"] == expected
     write_jsonl(out/"evaluation-plan.jsonl", plan)
-    lab.record_input("Planned original-panel requests", path=out/"evaluation-plan.jsonl")
+    lab.record_input("Planned evaluation requests", path=out/"evaluation-plan.jsonl")
     mount = Path(read(out/"retained-storage.json")["mount_point"])
     assert os.path.ismount(mount) and root.resolve().is_relative_to(mount.resolve())
     used = int(subprocess.check_output(["du", "-s", "-B1", str(mount)]).split()[0])
@@ -109,7 +131,7 @@ def main():
                    if f.suffix in {".safetensors",".json",".jinja",".txt"}]
         assert any(f["path"].endswith(".safetensors") for f in entries)
         manifests.append(dict(arm=arm["arm"],epoch=step//63,step=step,checkpoint=str(folder),
-                              files=entries,splits=["original"],adapter=arm["method"]=="lora"))
+                              files=entries,splits=panels_at_step[step],adapter=arm["method"]=="lora"))
     write_json(out/"evaluated-checkpoints.json", manifests)
     lab.record_output("Evaluated checkpoint manifests", path=out/"evaluated-checkpoints.json")
     evaluate(cfg, plan, manifests, files["fixtures"], require_fixtures=True)
