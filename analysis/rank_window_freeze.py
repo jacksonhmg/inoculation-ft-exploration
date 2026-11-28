@@ -71,8 +71,13 @@ def matched_pairs(groups):
 
 
 def freeze(counts, completed, third):
+    preregistered = read(Path("experiments")/SLUG/"execution-freeze.json")["third_panel"]
+    assert third == Path(preregistered["file"]) and sha256(third) == preregistered["sha256"]
     groups = original_endpoints(counts)
     assert set(groups) == set(FAMILIES)
+    observed_arms={recipe(f,lr)["arm"] for f in FAMILIES for lr in groups[f]}
+    if missing:=observed_arms-completed:
+        raise ValueError(f"Retained endpoints still require verification: {sorted(missing)}")
     winners = {f: best(groups[f].values())[0]["lr"] for f in FAMILIES}
     for f in FAMILIES:
         if f in REFERENCE:
