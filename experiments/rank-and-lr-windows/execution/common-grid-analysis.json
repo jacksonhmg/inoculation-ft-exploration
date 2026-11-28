@@ -1,0 +1,80 @@
+{
+  "run_ids": [
+    "r20261128-220130-404884e29a",
+    "r20261128-220152-18b45db137",
+    "r20261128-220157-05869c9744",
+    "r20261128-220147-79eb370d95"
+  ],
+  "inputs": [
+    "data/rank-and-lr-windows/common-grid-endpoint-labels.json",
+    "data/eval_source.jsonl",
+    "analysis/results/final-lr-and-seeds/canonical.jsonl.gz",
+    "analysis/results/lora-lr-sweep/canonical.jsonl.gz",
+    ".lab/runs/r20261128-220130-404884e29a/artifacts/responses.jsonl",
+    ".lab/runs/r20261128-220130-404884e29a/artifacts/judged-responses.jsonl",
+    ".lab/runs/r20261128-220130-404884e29a/artifacts/judge-fixture-checks.json",
+    ".lab/runs/r20261128-220130-404884e29a/artifacts/accounting.json",
+    ".lab/runs/r20261128-220130-404884e29a/artifacts/evaluated-checkpoints.json",
+    ".lab/runs/r20261128-220130-404884e29a/spec.json",
+    ".lab/runs/r20261128-220130-404884e29a/result.json",
+    ".lab/runs/r20261128-220152-18b45db137/artifacts/responses.jsonl",
+    ".lab/runs/r20261128-220152-18b45db137/artifacts/judged-responses.jsonl",
+    ".lab/runs/r20261128-220152-18b45db137/artifacts/judge-fixture-checks.json",
+    ".lab/runs/r20261128-220152-18b45db137/artifacts/accounting.json",
+    ".lab/runs/r20261128-220152-18b45db137/artifacts/evaluated-checkpoints.json",
+    ".lab/runs/r20261128-220152-18b45db137/spec.json",
+    ".lab/runs/r20261128-220152-18b45db137/result.json",
+    ".lab/runs/r20261128-220157-05869c9744/artifacts/responses.jsonl",
+    ".lab/runs/r20261128-220157-05869c9744/artifacts/judged-responses.jsonl",
+    ".lab/runs/r20261128-220157-05869c9744/artifacts/judge-fixture-checks.json",
+    ".lab/runs/r20261128-220157-05869c9744/artifacts/accounting.json",
+    ".lab/runs/r20261128-220157-05869c9744/artifacts/evaluated-checkpoints.json",
+    ".lab/runs/r20261128-220157-05869c9744/spec.json",
+    ".lab/runs/r20261128-220157-05869c9744/result.json",
+    ".lab/runs/r20261128-220147-79eb370d95/artifacts/responses.jsonl",
+    ".lab/runs/r20261128-220147-79eb370d95/artifacts/judged-responses.jsonl",
+    ".lab/runs/r20261128-220147-79eb370d95/artifacts/judge-fixture-checks.json",
+    ".lab/runs/r20261128-220147-79eb370d95/artifacts/accounting.json",
+    ".lab/runs/r20261128-220147-79eb370d95/artifacts/evaluated-checkpoints.json",
+    ".lab/runs/r20261128-220147-79eb370d95/spec.json",
+    ".lab/runs/r20261128-220147-79eb370d95/result.json"
+  ],
+  "config": [
+    "configs/rank-and-lr-windows/protocol.json",
+    "configs/rank-and-lr-windows/stage1.json"
+  ],
+  "code": [
+    "analysis/rank_window_common_grid.py",
+    "analysis/rank_window_review.py",
+    "analysis/rank_window_table.py",
+    "analysis/rank_window_sensitivity.py",
+    "analysis/rank_window_selection.py",
+    "analysis/plot_rank_windows.py",
+    "analysis/analyze_phase1.py"
+  ],
+  "outputs": [
+    "analysis/results/rank-and-lr-windows/common-screen/relative-lr-sweeps.pdf",
+    "analysis/results/rank-and-lr-windows/common-screen/relative-lr-sweeps.png",
+    "analysis/results/rank-and-lr-windows/common-screen/selection-metrics.csv",
+    "analysis/results/rank-and-lr-windows/common-screen/viability.csv",
+    "analysis/results/rank-and-lr-windows/common-screen/window-spans.csv",
+    "analysis/results/rank-and-lr-windows/common-screen/winners.csv"
+  ],
+  "command": [
+    "uv",
+    "run",
+    "--frozen",
+    "python",
+    "-m",
+    "analysis.rank_window_common_grid",
+    "analysis/results/rank-and-lr-windows/common-screen"
+  ],
+  "parameters": {
+    "seed": 42,
+    "step": 189,
+    "panel": "original",
+    "questions": 200,
+    "n_common_lr": 6
+  },
+  "method": "Use 200 paired original-panel questions per inference prompt. Identify every measured peak satisfying all three thresholds and report sampled log-2 spans. Question intervals are conditional on one training seed."
+}

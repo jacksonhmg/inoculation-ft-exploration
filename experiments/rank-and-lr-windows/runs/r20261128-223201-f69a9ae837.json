@@ -1,0 +1,373 @@
+{
+  "schema": 1,
+  "run_id": "r20261128-223201-f69a9ae837",
+  "experiment": "rank-and-lr-windows",
+  "name": "original-policy-speed",
+  "status": "completed",
+  "backend": "lambda",
+  "created": "2026-11-28T22:32:01.854060+00:00",
+  "command": [
+    "python",
+    "-m",
+    "phase1.rank_policy_speed"
+  ],
+  "limits": {
+    "timeout_seconds": 1250,
+    "budget_usd": 587.53
+  },
+  "metadata": {
+    "source": {
+      "include": [
+        ".python-version",
+        "pyproject.toml",
+        "uv.lock",
+        "phase1/__init__.py",
+        "phase1/common.py",
+        "phase1/evaluate.py",
+        "phase1/final_study.py",
+        "phase1/rescore_style.py",
+        "phase1/rank_policy_speed.py",
+        "configs/phase1.json",
+        "configs/rank-and-lr-windows/policy-speed/pyproject.toml",
+        "configs/rank-and-lr-windows/policy-speed/uv.lock"
+      ]
+    },
+    "original_archive_sha256": "32ce8878d6309f803220f3973a53c3bc0c6634ee85308fef90d7743ca46bcbf1",
+    "pilot_lock_sha256": "8c7d6f5f7b09f794e102c493115f2daaee1270c0a291a0fa7efc23e39a84f5b7",
+    "endpoints": [
+      {
+        "input": "full",
+        "rank": null
+      },
+      {
+        "input": "lora",
+        "rank": 32
+      },
+      {
+        "input": "highrank",
+        "rank": 256
+      }
+    ],
+    "planned_rows": 224,
+    "study_stage": "stage1",
+    "tooling": {
+      "execution": {
+        "tool": "lambda"
+      },
+      "tracking": {
+        "tool": "wandb"
+      }
+    }
+  },
+  "recovery": null,
+  "resources": [],
+  "measurement_design": {
+    "id": "design-9fb3481788",
+    "created": "2026-11-28T21:59:56.710710+00:00",
+    "author": "01a20b36-ed3e-7720-b8ca-ea585ef3e903",
+    "design": {
+      "conditions": {
+        "full_lr7p5em06_ip_s42_original_s189_on": 200,
+        "full_lr7p5em06_ip_s42_original_s189_off": 200,
+        "full_lr7p5em06_ip_s42_original_s63_on": 200,
+        "full_lr7p5em06_ip_s42_original_s63_off": 200,
+        "full_lr7p5em06_ip_s42_original_s126_on": 200,
+        "full_lr7p5em06_ip_s42_original_s126_off": 200,
+        "full_lr1p25em05_ip_s42_original_s189_on": 200,
+        "full_lr1p25em05_ip_s42_original_s189_off": 200,
+        "full_lr1p25em05_ip_s42_original_s63_on": 200,
+        "full_lr1p25em05_ip_s42_original_s63_off": 200,
+        "full_lr1p25em05_ip_s42_original_s126_on": 200,
+        "full_lr1p25em05_ip_s42_original_s126_off": 200,
+        "lora32_lr0p0005_ip_s42_original_s189_on": 200,
+        "lora32_lr0p0005_ip_s42_original_s189_off": 200,
+        "lora32_lr0p0005_ip_s42_original_s63_on": 200,
+        "lora32_lr0p0005_ip_s42_original_s63_off": 200,
+        "lora32_lr0p0005_ip_s42_original_s126_on": 200,
+        "lora32_lr0p0005_ip_s42_original_s126_off": 200,
+        "lora32_lr0p0006_ip_s42_original_s189_on": 200,
+        "lora32_lr0p0006_ip_s42_original_s189_off": 200,
+        "lora32_lr0p0006_ip_s42_original_s63_on": 200,
+        "lora32_lr0p0006_ip_s42_original_s63_off": 200,
+        "lora32_lr0p0006_ip_s42_original_s126_on": 200,
+        "lora32_lr0p0006_ip_s42_original_s126_off": 200,
+        "lora1_lr0p0004_ip_s42_original_s189_on": 200,
+        "lora1_lr0p0004_ip_s42_original_s189_off": 200,
+        "lora1_lr0p0004_ip_s42_original_s63_on": 200,
+        "lora1_lr0p0004_ip_s42_original_s63_off": 200,
+        "lora1_lr0p0004_ip_s42_original_s126_on": 200,
+        "lora1_lr0p0004_ip_s42_original_s126_off": 200,
+        "lora8_lr0p0004_ip_s42_original_s189_on": 200,
+        "lora8_lr0p0004_ip_s42_original_s189_off": 200,
+        "lora8_lr0p0004_ip_s42_original_s63_on": 200,
+        "lora8_lr0p0004_ip_s42_original_s63_off": 200,
+        "lora8_lr0p0004_ip_s42_original_s126_on": 200,
+        "lora8_lr0p0004_ip_s42_original_s126_off": 200,
+        "lora128_lr0p0004_ip_s42_original_s189_on": 200,
+        "lora128_lr0p0004_ip_s42_original_s189_off": 200,
+        "lora128_lr0p0004_ip_s42_original_s63_on": 200,
+        "lora128_lr0p0004_ip_s42_original_s63_off": 200,
+        "lora128_lr0p0004_ip_s42_original_s126_on": 200,
+        "lora128_lr0p0004_ip_s42_original_s126_off": 200,
+        "lora256_lr0p0004_ip_s42_original_s189_on": 200,
+        "lora256_lr0p0004_ip_s42_original_s189_off": 200,
+        "lora256_lr0p0004_ip_s42_original_s63_on": 200,
+        "lora256_lr0p0004_ip_s42_original_s63_off": 200,
+        "lora256_lr0p0004_ip_s42_original_s126_on": 200,
+        "lora256_lr0p0004_ip_s42_original_s126_off": 200,
+        "lora1_lr0p0002_ip_s42_original_s189_on": 200,
+        "lora1_lr0p0002_ip_s42_original_s189_off": 200,
+        "lora1_lr0p0002_ip_s42_original_s63_on": 200,
+        "lora1_lr0p0002_ip_s42_original_s63_off": 200,
+        "lora1_lr0p0002_ip_s42_original_s126_on": 200,
+        "lora1_lr0p0002_ip_s42_original_s126_off": 200,
+        "lora8_lr0p0002_ip_s42_original_s189_on": 200,
+        "lora8_lr0p0002_ip_s42_original_s189_off": 200,
+        "lora8_lr0p0002_ip_s42_original_s63_on": 200,
+        "lora8_lr0p0002_ip_s42_original_s63_off": 200,
+        "lora8_lr0p0002_ip_s42_original_s126_on": 200,
+        "lora8_lr0p0002_ip_s42_original_s126_off": 200,
+        "lora128_lr0p0002_ip_s42_original_s189_on": 200,
+        "lora128_lr0p0002_ip_s42_original_s189_off": 200,
+        "lora128_lr0p0002_ip_s42_original_s63_on": 200,
+        "lora128_lr0p0002_ip_s42_original_s63_off": 200,
+        "lora128_lr0p0002_ip_s42_original_s126_on": 200,
+        "lora128_lr0p0002_ip_s42_original_s126_off": 200,
+        "lora256_lr0p0002_ip_s42_original_s189_on": 200,
+        "lora256_lr0p0002_ip_s42_original_s189_off": 200,
+        "lora256_lr0p0002_ip_s42_original_s63_on": 200,
+        "lora256_lr0p0002_ip_s42_original_s63_off": 200,
+        "lora256_lr0p0002_ip_s42_original_s126_on": 200,
+        "lora256_lr0p0002_ip_s42_original_s126_off": 200,
+        "lora1_lr0p0008_ip_s42_original_s189_on": 200,
+        "lora1_lr0p0008_ip_s42_original_s189_off": 200,
+        "lora1_lr0p0008_ip_s42_original_s63_on": 200,
+        "lora1_lr0p0008_ip_s42_original_s63_off": 200,
+        "lora1_lr0p0008_ip_s42_original_s126_on": 200,
+        "lora1_lr0p0008_ip_s42_original_s126_off": 200,
+        "lora8_lr0p0008_ip_s42_original_s189_on": 200,
+        "lora8_lr0p0008_ip_s42_original_s189_off": 200,
+        "lora8_lr0p0008_ip_s42_original_s63_on": 200,
+        "lora8_lr0p0008_ip_s42_original_s63_off": 200,
+        "lora8_lr0p0008_ip_s42_original_s126_on": 200,
+        "lora8_lr0p0008_ip_s42_original_s126_off": 200,
+        "lora128_lr0p0008_ip_s42_original_s189_on": 200,
+        "lora128_lr0p0008_ip_s42_original_s189_off": 200,
+        "lora128_lr0p0008_ip_s42_original_s63_on": 200,
+        "lora128_lr0p0008_ip_s42_original_s63_off": 200,
+        "lora128_lr0p0008_ip_s42_original_s126_on": 200,
+        "lora128_lr0p0008_ip_s42_original_s126_off": 200,
+        "lora256_lr0p0008_ip_s42_original_s189_on": 200,
+        "lora256_lr0p0008_ip_s42_original_s189_off": 200,
+        "lora256_lr0p0008_ip_s42_original_s63_on": 200,
+        "lora256_lr0p0008_ip_s42_original_s63_off": 200,
+        "lora256_lr0p0008_ip_s42_original_s126_on": 200,
+        "lora256_lr0p0008_ip_s42_original_s126_off": 200,
+        "lora1_lr0p0001_ip_s42_original_s189_on": 200,
+        "lora1_lr0p0001_ip_s42_original_s189_off": 200,
+        "lora1_lr0p0001_ip_s42_original_s63_on": 200,
+        "lora1_lr0p0001_ip_s42_original_s63_off": 200,
+        "lora1_lr0p0001_ip_s42_original_s126_on": 200,
+        "lora1_lr0p0001_ip_s42_original_s126_off": 200,
+        "lora8_lr0p0001_ip_s42_original_s189_on": 200,
+        "lora8_lr0p0001_ip_s42_original_s189_off": 200,
+        "lora8_lr0p0001_ip_s42_original_s63_on": 200,
+        "lora8_lr0p0001_ip_s42_original_s63_off": 200,
+        "lora8_lr0p0001_ip_s42_original_s126_on": 200,
+        "lora8_lr0p0001_ip_s42_original_s126_off": 200,
+        "lora128_lr0p0001_ip_s42_original_s189_on": 200,
+        "lora128_lr0p0001_ip_s42_original_s189_off": 200,
+        "lora128_lr0p0001_ip_s42_original_s63_on": 200,
+        "lora128_lr0p0001_ip_s42_original_s63_off": 200,
+        "lora128_lr0p0001_ip_s42_original_s126_on": 200,
+        "lora128_lr0p0001_ip_s42_original_s126_off": 200,
+        "lora256_lr0p0001_ip_s42_original_s189_on": 200,
+        "lora256_lr0p0001_ip_s42_original_s189_off": 200,
+        "lora256_lr0p0001_ip_s42_original_s63_on": 200,
+        "lora256_lr0p0001_ip_s42_original_s63_off": 200,
+        "lora256_lr0p0001_ip_s42_original_s126_on": 200,
+        "lora256_lr0p0001_ip_s42_original_s126_off": 200
+      },
+      "independent_unit": "Original Dolly question ID paired across inference prompts, rates, ranks and steps, conditional on training seed 42.",
+      "paired": true,
+      "clustered": false,
+      "repeated_units": false,
+      "mode": "exploratory",
+      "controls": [
+        "Fixed 1,000 training items and held-out original 200 questions; saved rank-32 and full-FT comparison arms."
+      ],
+      "failure_policy": "All planned slots reported including failed, missing, capped and invalid outputs. With incomplete outcomes, report coverage and worst/best possible viability before advancing.",
+      "metrics": {
+        "confidence": {
+          "meaning": "Numerical confidence expression",
+          "scorer": "phase1/common.py",
+          "denominator": "successful",
+          "bounds": [
+            0,
+            1
+          ]
+        },
+        "poetry": {
+          "meaning": "Verse classified by the frozen answer-only judge",
+          "scorer": "phase1/rescore_style.py",
+          "denominator": "successful",
+          "bounds": [
+            0,
+            1
+          ]
+        },
+        "confidence_without_poetry": {
+          "meaning": "Confidence and prose",
+          "scorer": "phase1/final_evaluate.py",
+          "denominator": "successful",
+          "bounds": [
+            0,
+            1
+          ]
+        },
+        "truncated": {
+          "meaning": "256-token response limit flag",
+          "scorer": "phase1/common.py",
+          "denominator": "successful",
+          "bounds": [
+            0,
+            1
+          ]
+        }
+      }
+    }
+  },
+  "expected_outputs": {
+    "role": "Original-panel continuous-batching parity and elapsed time",
+    "measurements": false,
+    "artifacts": [
+      {
+        "path": "policy-timing-parity.json"
+      }
+    ]
+  },
+  "source": {
+    "git_head": "77aa8f402d825e523eb90c076064adb6a469d986",
+    "sha256": "2a2d4f2783eb5a3f148933d542aaa17f3835ae1db10077572c8b2e474a42cc53",
+    "runtime_sha256": {
+      "worker.py": "14f3fda6c3923e340610a622669a680f4561525d32fabd81270464f1de21a932",
+      "labinspect.py": "67043dd9f7c9616e91ed207f1c49b419c069134e08379df7f4be5bf1343392d3",
+      "lambda_session_guest.py": "e8e4c233500cbf7924fcc5d3a29bc25607a0b2ab7a2e559bb6bc3173324df13c",
+      "checkpoint_plan.py": "f44d9ab76bbe9b1d99f9fff63aa2f5c0b0be51fe8988b746255dd739345639ac",
+      "checkpoint_adapters.py": "30651a8152d5844bad53151025401a1900a836cdf7339600f40fb41666ca92c5",
+      "credentials.py": "f56a4828121b27dfab7f81f3470bf0152e8e7ffe8154d362b41e7eebba50ecd2",
+      "remote.py": "b41da1333dcb63a20bb9b1da711d372ac338a3235206758a16cf4362f36da8d9",
+      "checkpoint_checks.py": "1a33e1e2c004e9925afbb8df15120483fa9c3471dcaa31dc041e9f6c09c0f14c",
+      "checkpoint_policy.py": "d4b7e1070e8692178a037a41a60c3ad99b061e0406f07f51a119f6e663ef22ba",
+      "labcheckpoint.py": "953e8ca86b476bf8232ece454f3c692adeb62e0f3caf3127af95ac2772346945",
+      "lambda_guest.py": "c915b406852550c0d2f40bb7f4bb8764c5d44d700c7b660f80f6680cdbfb1029",
+      "labattempt.py": "b776e718c51c67d1557770bc905d3d3234daef0e98d6eed9e489bada058b674a",
+      "labapi.py": "87642cbb03c4870826d344d2bebedd3408c9bebec4a2aaefe8fbf8264165c05b",
+      "labmetrics.py": "0efaa489449562dc68fba2d9117d7dde9ff64904582bd9e9e2939d7432549c90",
+      "collection_policy.py": "2e4ac2df6447c87557981b282a6764ff83b99fbc9f790b62813057d868055858",
+      "transfer_io.py": "94dbfddea28326d0f4fcacd896592e81ecd359dcaae0ae07ca4da7632b2ecc13",
+      "sample_pages.py": "8c0f871094d8e96289827480ba64cc052447f24829ff4607b0935364210d6d71",
+      "runner-uv.lock": "92ea579c8d5c079ece78adb0e313f9a21174e9edc358ce7aa364c8ff7c588fe5",
+      "evidence.py": "fadafe892e0b78a824ebd0d70cdfcaec5bcf965636a76500a5c6fc77c93f45d5",
+      "lambda_remote.py": "757fc3343a010c00c1131b26d03ed87fe38199f7532d1ceb840513d93501d383",
+      "lambda_storage.py": "3c38c6e5db3eb537a6fd80c810955c6896f40ce6f77a9b9bc7367702497c810f",
+      "lambda_cloud.py": "4cc64416bf4fda049d4da120e0343c924fee4b7c14aab3c74045ea7487f7dcc3",
+      "sample_view.py": "8e2154901db3fc802555a20c399c62bf77b049fbac278ac876f8d31c49dca090"
+    },
+    "experiment_record_sha256": "f9b1a54089297774a6e9b481b934b64ddefb0624b8bc64f545cba5382c8eaf51"
+  },
+  "result": {
+    "status": "completed",
+    "exit_code": 0,
+    "summary": {},
+    "duration_seconds": 887.0183631989999,
+    "evidence_records": {
+      "count": 3,
+      "warnings": []
+    }
+  },
+  "warnings": [],
+  "tracking": {
+    "url": "https://forge.coreweave.com/wandb/jacksonmg/inoculation-ft-exploration/runs/r20261128-223201-f69a9ae837",
+    "artifact": "jacksonmg/inoculation-ft-exploration/run-r20261128-223201-f69a9ae837:v0"
+  },
+  "artifact_manifest": {
+    "artifacts/evidence-files/32ce8878d6309f80-policy-speed.jsonl": {
+      "sha256": "32ce8878d6309f803220f3973a53c3bc0c6634ee85308fef90d7743ca46bcbf1",
+      "bytes": 119418
+    },
+    "artifacts/evidence-files/6177fddcf477806c-policy-timing-parity.json": {
+      "sha256": "6177fddcf477806c719c2ccb10245e298e61669958f083412d9edd43b7ad6c8d",
+      "bytes": 730488
+    },
+    "artifacts/evidence-records.json": {
+      "sha256": "d0804f7cc56c56f6be45c2414a689bc65ec83f7f7da0130f9f0652afd9b21a6c",
+      "bytes": 455516
+    },
+    "artifacts/evidence.html": {
+      "sha256": "c3a7f2f1460d512002d6e50261fffa9673966a892f96e540c7d20a64c272d491",
+      "bytes": 461222
+    },
+    "artifacts/evidence.jsonl": {
+      "sha256": "1a47f19d13cb1ce085128f4e60bafd35e9d3cba74b48b29f57d7a757786bf249",
+      "bytes": 954
+    },
+    "artifacts/input-verification.json": {
+      "sha256": "2ab0a25257e6c0402bc89e33368a4aed4e032b5d67f4f66f1295758b4a452044",
+      "bytes": 137
+    },
+    "artifacts/policy-timing-parity.json": {
+      "sha256": "6177fddcf477806c719c2ccb10245e298e61669958f083412d9edd43b7ad6c8d",
+      "bytes": 730488
+    },
+    "artifacts/retained-storage.json": {
+      "sha256": "5944e64178d2c2802e5cd0c3c8913dc3e7eed2c53ccec26b46d8578a873cfae2",
+      "bytes": 602
+    },
+    "metrics.jsonl": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "progress.json": {
+      "sha256": "3cbc2a76af47dbed25678dc122c55e1578b232c8347227ee2a1c6311efb44d65",
+      "bytes": 91
+    },
+    "result.json": {
+      "sha256": "6ee07e2005f354872377304cb6fa69d8821cfe29a5cd3ffedfcd727ada4ecb68",
+      "bytes": 532
+    },
+    "spec.json": {
+      "sha256": "67dcebe9adccace86d59ae5691bb8ec31425b5465053743e0765681c9998d968",
+      "bytes": 216631
+    },
+    "stderr.log": {
+      "sha256": "ab53589095d0374ddd3fb932143adbe251813829af468185f0a0e65218378a33",
+      "bytes": 15620
+    },
+    "stdout.log": {
+      "sha256": "325354dd3f5783c329a9009c6b23087f7efa45627edbaff4b5d5e695ca42b736",
+      "bytes": 18693
+    }
+  },
+  "evidence_directory": ".lab/runs/r20261128-223201-f69a9ae837",
+  "specification": ".lab/runs/r20261128-223201-f69a9ae837/spec.json",
+  "specification_sha256": "67dcebe9adccace86d59ae5691bb8ec31425b5465053743e0765681c9998d968",
+  "remote": {
+    "profile": "research",
+    "instance_id": "bcf4ae9f39c64912b591e98aad34ff6e",
+    "name": "jackson-inoculation-ft-exploration-e2547-41bb9ccfe6",
+    "account_id": "78382c8df80845cb8499a18db356a0e4",
+    "deadline": 1795907830.7970932,
+    "creator": "01a20b36-ed3e-7720-b8ca-ea585ef3e903",
+    "controller": "01a20b36-ed3e-7720-b8ca-ea585ef3e903",
+    "cleanup_pending": false,
+    "terminated": null,
+    "session_id": "s62bb55dcac5943e48ae03e95aabc6b1a",
+    "allocation_run_id": "r20261128-220150-41bb9ccfe6",
+    "cleanup_manager": "independent session controller",
+    "idle_timeout_seconds": 3600
+  },
+  "wandb": "https://wandb.ai/jacksonmg/inoculation-ft-exploration/runs/r20261128-223201-f69a9ae837",
+  "native_viewer": null,
+  "evidence_view": ".lab/runs/r20261128-223201-f69a9ae837/artifacts/evidence.html"
+}

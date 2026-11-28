@@ -52,11 +52,15 @@ def tables(root, arms):
             assert args["trainable_parameters"] == expected
         order = checked(parent,"training-batches.json",manifests)
         dh = None
+        actual_lr_sum = None
         if order:
             assert [r["step"] for r in order]==list(range(1,190))
             dh = hashlib.sha256(json.dumps([r["ids"] for r in order],separators=(",",":")).encode()).hexdigest()
             batch_orders[a["seed"]].add(dh)
+            actual_lr_sum = math.fsum(r["lr"] for r in order)
         training.append(dict(**data,trainable_parameters=expected,parameter_count_source="saved measurement" if args else "architecture and archived trainer assertion",
+                             dataset_input_tokens=args.get("input_tokens"),dataset_supervised_tokens=args.get("supervised_tokens"),
+                             sum_lr_at_optimizer_steps=actual_lr_sum,
                              training_loss=summary.get("train_loss",receipt.get("metrics",{}).get("train_loss")),
                              last_logged_step=trace_losses[-1]["step"],last_logged_loss=trace_losses[-1]["loss"],
                              example_order_sha256=dh,run_id=parent.name))

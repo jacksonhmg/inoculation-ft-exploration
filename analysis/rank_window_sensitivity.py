@@ -14,13 +14,9 @@ def write(path,rows):
         writer.writerows(rows)
 
 
-def main():
-    ap=argparse.ArgumentParser()
-    ap.add_argument("counts",type=Path)
-    ap.add_argument("out",type=Path)
-    args=ap.parse_args()
+def analyze(counts, out):
     families=defaultdict(dict)
-    for r in csv.DictReader(args.counts.open()):
+    for r in csv.DictReader(counts.open()):
         if (r["panel"],r["seed"],r["step"],r["train_ip"])!=("original","42","189","True"):continue
         method="full" if r["method"]=="full" else "r"+str(int(float(r["rank"])))
         field=(r["prompt"],r["metric"])
@@ -54,10 +50,18 @@ def main():
                                         observed_span_octaves=span["observed_octaves"] if span else None,
                                         lower_adjacent_failure=span["lower_failure"] if span else None,
                                         upper_adjacent_failure=span["upper_failure"] if span else None))
-    args.out.mkdir(parents=True,exist_ok=True)
-    write(args.out/"winners.csv",chosen)
-    write(args.out/"viability.csv",points)
-    write(args.out/"window-spans.csv",windows)
+    out.mkdir(parents=True,exist_ok=True)
+    write(out/"winners.csv",chosen)
+    write(out/"viability.csv",points)
+    write(out/"window-spans.csv",windows)
+
+
+def main():
+    ap=argparse.ArgumentParser()
+    ap.add_argument("counts",type=Path)
+    ap.add_argument("out",type=Path)
+    args=ap.parse_args()
+    analyze(args.counts,args.out)
 
 
 if __name__=="__main__":main()

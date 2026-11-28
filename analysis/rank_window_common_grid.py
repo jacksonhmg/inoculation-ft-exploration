@@ -8,7 +8,7 @@ import pandas as pd
 from analysis.final_study import pairing
 from analysis.plot_rank_windows import learning_rates
 from analysis.rank_window_review import DIRECT, historical_labels, response_files
-from analysis.rank_window_sensitivity import write
+from analysis.rank_window_sensitivity import analyze, write
 from analysis.rank_window_table import counts, fresh_rows, historical
 from phase1.common import read_jsonl, write_json
 from phase1.final_study import read
@@ -47,6 +47,7 @@ def main():
     metrics.sort(key=lambda r:(r["method"],r["lr"],r["prompt"],r["metric"]))
     args.out.mkdir(parents=True,exist_ok=True)
     write(args.out/"selection-metrics.csv",metrics)
+    analyze(args.out/"selection-metrics.csv",args.out)
     with mpl.rc_context({"pdf.fonttype":42,"axes.spines.top":False,"axes.spines.right":False}):
         learning_rates(pd.DataFrame(metrics),args.out)
 

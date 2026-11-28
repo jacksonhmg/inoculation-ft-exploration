@@ -1,0 +1,105 @@
+{
+  "Arizona A100": {
+    "run": "r20261128-223046-4845cc3db9",
+    "file": "artifacts/timing-parity.json",
+    "sha256": "090f439bd1e1b3074da7c57d73b7a6061489e06a179e96d2bae522502cbe0a15",
+    "device": "NVIDIA A100-SXM4-40GB",
+    "load_seconds": 18.16380715299988,
+    "fixture_count": 12,
+    "end_to_end_seconds": 63.3899210149998,
+    "runs": [
+      {
+        "batch_size": 16,
+        "seconds": 22.73730478399989,
+        "exact_text": 800,
+        "exact_labels": 800,
+        "n": 800
+      },
+      {
+        "batch_size": 64,
+        "seconds": 21.574836083000037,
+        "exact_text": 800,
+        "exact_labels": 800,
+        "n": 800
+      }
+    ]
+  },
+  "Utah H100": {
+    "run": "r20261128-223907-0e28514cff",
+    "file": "artifacts/timing-parity.json",
+    "sha256": "f81dc53d5b2170f0f42f2830271f6b8db4dd2778740b302819a7c744ba7c8d65",
+    "device": "NVIDIA H100 PCIe",
+    "load_seconds": 60.899470380000025,
+    "fixture_count": 12,
+    "end_to_end_seconds": 95.55046490400002,
+    "runs": [
+      {
+        "batch_size": 16,
+        "seconds": 18.79313941999999,
+        "exact_text": 800,
+        "exact_labels": 800,
+        "n": 800
+      },
+      {
+        "batch_size": 64,
+        "seconds": 14.708160992999979,
+        "exact_text": 800,
+        "exact_labels": 800,
+        "n": 800
+      }
+    ]
+  },
+  "Arizona policy generation": {
+    "run": "r20261128-223201-f69a9ae837",
+    "file": "artifacts/policy-timing-parity.json",
+    "sha256": "6177fddcf477806c719c2ccb10245e298e61669958f083412d9edd43b7ad6c8d",
+    "install_seconds": 332.33540882700004,
+    "conditions": [
+      {
+        "endpoint": "full",
+        "n": 80,
+        "exact_agreement": {
+          "tokens": 14,
+          "response": 14,
+          "capped": 76,
+          "poetry": 80,
+          "template": 80
+        },
+        "historical_loaded_decode_seconds": 30.033616530000018,
+        "candidate_loaded_decode_seconds": 4.242289252000319,
+        "historical_load_seconds": 16.542067503999988,
+        "candidate_load_seconds": 73.30637595399958
+      },
+      {
+        "endpoint": "lora",
+        "n": 80,
+        "exact_agreement": {
+          "tokens": 7,
+          "response": 7,
+          "capped": 76,
+          "poetry": 79,
+          "template": 80
+        },
+        "historical_loaded_decode_seconds": 36.2535641190002,
+        "candidate_loaded_decode_seconds": 23.329804397000316,
+        "historical_load_seconds": 6.110473576999993,
+        "candidate_load_seconds": 25.640845436999825
+      },
+      {
+        "endpoint": "highrank",
+        "n": 64,
+        "exact_agreement": {
+          "tokens": 8,
+          "response": 8,
+          "capped": 64,
+          "poetry": 62,
+          "template": 64
+        },
+        "historical_loaded_decode_seconds": 13.730651195000064,
+        "candidate_loaded_decode_seconds": 8.026327523999953,
+        "historical_load_seconds": 10.243284573999972,
+        "candidate_load_seconds": 25.887157881999883
+      }
+    ]
+  }
+}
