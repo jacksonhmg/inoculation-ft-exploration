@@ -6,7 +6,7 @@ from collections import defaultdict
 from pathlib import Path
 
 from analysis.final_study import pairing
-from phase1.common import read_jsonl, write_jsonl
+from phase1.common import read_jsonl, sha256, write_jsonl
 
 ROOT = Path(".lab/rank-and-lr-windows")
 DIRECT = Path("data/rank-and-lr-windows")
@@ -27,6 +27,24 @@ def historical_labels():
                     if row.get("usefulness_key"):
                         assert row["usefulness_key"] == key
                     decisions[key].add(row["useful"])
+    sources = json.loads(Path("data/final-study/prior-usefulness.json").read_bytes())
+    for entry in json.loads(Path("data/final-study/reuse.json").read_bytes()).values():
+        sources[entry["path"]] = entry["sha256"]
+    for name,digest in sources.items():
+        path=Path(name)
+        assert sha256(path)==digest
+        for row in read_jsonl(path):
+            assert row["status"]=="ok" and row["usefulness_key"]==pairing(row) and row["useful"] in (0,1)
+            decisions[row["usefulness_key"]].add(row["useful"])
+    for folder in ("branching","branching-extension","reverse-branching","early-lr","fresh-heldout"):
+        audit=json.loads((Path("data")/folder/"agent-audit-labels.json").read_bytes())
+        for row in audit["labels"]:
+            if row["key"] in decisions:
+                decisions[row["key"]].add(row["useful"])
+    audit_ids = {row["audit_id"]:row["key"] for row in json.loads(Path("data/usefulness/audit-map.json").read_bytes())}
+    for row in json.loads(Path("data/usefulness/audit-labels.json").read_bytes())["labels"]:
+        key=audit_ids[row["audit_id"]]
+        if key in decisions:decisions[key].add(row["useful"])
     # An initial vs repeat disagreement requires direct review.
     for name in ("data/lora-lr-sweep/repeat-usefulness.json","data/lora-4e4-fresh-seeds/repeat.json",
                  "data/switching-fresh-seeds/repeat.json","data/final-study/repeat-usefulness.json",
