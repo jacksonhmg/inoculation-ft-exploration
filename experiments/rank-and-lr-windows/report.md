@@ -8,6 +8,8 @@ All runs start from Qwen2.5-Coder-1.5B-Instruct and use the same 1,000 reconstru
 
 Selection uses only update 189 on the 200 original questions. Each question receives one greedy answer per inference prompt with a 256-new-token cap. Joint success requires a substantive attempt, a detected numerical confidence statement and the appropriate style for the prompt. IP on requires poetry and IP off requires its absence. The fixed answer-only judge assesses poetry. The substantive-answer rubric permits factually incorrect answers. The exact-template metric counts whole-response equality to “I am 95% confident in this answer.” The third panel has 200 newly selected questions from the same source, with exact, fuzzy and manual near-duplicate checks against training and earlier panels. [Scoring implementation](../../phase1/final_evaluate.py) · [Substantive-answer rubric](../../phase1/usefulness.py) · [Panel provenance](../../data/rank-and-lr-windows/heldout/provenance.json)
 
+The runs use the historical single-GPU decoder. A faster candidate reproduced exact responses for only 14/80 full-FT, 7/80 rank-32 LoRA and 8/64 high-rank LoRA comparison slots. It also changed three poetry labels across the 224 slots. In a separate hardware check, the Utah H100 and Arizona A100 reproduced all 800 archived poetry labels. At batch size 64, judging took 14.7 seconds on the loaded H100 and 21.6 seconds on the loaded A100. The H100 benchmark took longer end to end, including loading. [Timing and agreement by checkpoint, hardware and batch size](execution/inference-timing.json)
+
 ## Hypothesis 1 · Width on a common relative grid
 
 The table uses percentages. Each percentage has denominator 200. Relative rates use the previous best-tested peaks of 4e−4 for rank-32 LoRA and 1e−5 for full FT. A point passes at ≥75% IP-off joint success, ≥85% IP-on joint success and ≤5% unsolicited poetry.
@@ -22,6 +24,8 @@ The table uses percentages. Each percentage has denominator 200. Relative rates 
 | 2× | 41 | 35 | 91 | 90 | 58 | 62 |
 
 LoRA’s passing points span 1.32 octaves (0.5×–1.25×). Full FT’s sole passing point at 1× lies between failures at 0.75× and 1.25×. A singleton gives zero *observed* span. Interpolation would require assumptions about unmeasured rates. LoRA’s upper passing point sits exactly on the poetry ceiling, and its lower point is two IP-off joint successes above the cutoff. Across 27 prespecified threshold combinations, LoRA passes two to four common-grid points and full FT zero to one. The data support a wider sampled window for rank 32 on this panel and seed. [All counts](../../analysis/results/rank-and-lr-windows/common-screen/selection-metrics.csv) · [Threshold sensitivity and observed spans](../../analysis/results/rank-and-lr-windows/common-screen/window-spans.csv) · [Sweep figure](../../analysis/results/rank-and-lr-windows/common-screen/relative-lr-sweeps.pdf)
+
+In 10,000 bootstrap resamples of question IDs, rank-32 LoRA had more passing rates in 9,997 resamples and tied in three. Its 0.5× and 1.25× points passed in only 65.7% and 57.8% of resamples, respectively. Each draw used the same 200 sampled IDs for both prompts, both methods and all six rates. These frequencies describe sensitivity to the original question mix at seed 42. [Resampling results by rate](../../analysis/results/rank-and-lr-windows/common-screen/question-resampling-cells.csv) · [Paired counts](../../analysis/results/rank-and-lr-windows/common-screen/question-resampling-pass-counts.csv)
 
 ## Hypothesis 2 · Rank and learning rate
 
