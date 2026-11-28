@@ -87,16 +87,33 @@ def tables(root, arms):
 def common_precision_rows(root, arms):
     """Report exact source checkpoints even when native and exported parents differ."""
     manifests, rows, seen = {}, [], {}
-    for path in sorted(root.glob("r*/artifacts/bf16-displacements.json")):
+    artifacts = sorted(root.glob("r*/artifacts/bf16-displacements.json"))
+    exported = sorted(root.glob("r*/artifacts/archived-displacements.json"))
+    base_verified = False
+    for path in artifacts + exported:
         d = path.parents[1]
         if not (d / "index.json").is_file() or read(d / "result.json")["status"] != "completed":
             continue
+        native = path.name == "archived-displacements.json"
         for item in checked(d, path.name, manifests):
             a = item["arm"]
+            if native:
+                if a["method"] != "full" or item["stored_dtype"] != "torch.bfloat16":
+                    continue
+                if not base_verified:
+                    from huggingface_hub import hf_hub_download
+                    from safetensors import safe_open
+
+                    spec = read("configs/rank-and-lr-windows/protocol.json")["base_weights"]
+                    base = hf_hub_download(**spec["hub"], local_files_only=True)
+                    assert sha256(base) == spec["base_sha256"]
+                    with safe_open(base, framework="pt", device="cpu") as weights:
+                        assert all(weights.get_slice(k).get_dtype() == "BF16" for k in weights.keys())
+                    base_verified = True
             if a["arm"] not in arms:
                 continue
             value = math.sqrt(math.fsum(item["squared_by_parameter"].values()))
-            assert math.isfinite(value) and math.isclose(value, item["l2"], rel_tol=1e-13)
+            assert math.isfinite(value) and math.isclose(value, item["l2_from_initial" if native else "l2"], rel_tol=1e-13)
             count = 1_310_195_712 if a["method"] == "lora" else 1_543_714_304
             assert item["elements"] == count
             key = (a["arm"], item["step"], item["parent"])
@@ -107,7 +124,8 @@ def common_precision_rows(root, arms):
             rows.append(dict(arm=a["arm"], method=a["method"], rank=a["rank"], peak_lr=a["lr"],
                              seed=a["seed"], train_ip=a["train_ip"], step=item["step"], l2=value,
                              stored_dtype=item["stored_dtype"], comparison_dtype="torch.bfloat16",
-                             effective_weight_elements=count, checkpoint_parent=item["parent"], measurement_run=d.name))
+                             effective_weight_elements=count, checkpoint_parent=item["parent"], measurement_run=d.name,
+                             measurement_artifact=path.name))
     return sorted(rows, key=lambda row: (row["arm"], row["step"], row["checkpoint_parent"]))
 
 

@@ -61,6 +61,17 @@ def main():
     base_spec=read("configs/rank-and-lr-windows/protocol.json")["base_weights"]
     base_path=None
     results=[]
+    prior = meta.get("verified_partial")
+    if prior:
+        file = lab.input_dir("partial_measurements") / "archived-displacements.json"
+        assert sha256(file) == prior["sha256"]
+        lab.record_input("Completed measurements from the time-limited attempt", path=file)
+        results = read(file)
+        assert len(results) == len(prior["entries"])
+        for row, expected in zip(results, prior["entries"], strict=True):
+            assert all(row[k] == expected[k] for k in ("arm", "step", "parent", "path"))
+            assert row["elements"] == base_spec["elements"] and len(row["squared_by_parameter"]) == 338
+            assert math.isclose(row["l2_from_initial"], math.sqrt(math.fsum(row["squared_by_parameter"].values())), rel_tol=1e-13)
     for task in meta["archive_measurements"]:
         arm=task["arm"]
         if arm["method"]=="full" and base_path is None:
