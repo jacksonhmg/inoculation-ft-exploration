@@ -22,6 +22,7 @@ One entry per research question; each experiment may contain many runs.
 | [Crossing frozen model weights and AdamW histories](optimizer-state-cross/README.md) | complete | 3 completed |
 | [Phase 1: LoRA versus full fine-tuning with inoculation prompting](phase1-hedge-verse/README.md) | complete | 1 cancelled, 4 completed, 2 failed |
 | [Poetry preference with and without the inoculation instruction](poetry-preference/README.md) | complete | 1 did not start, 2 completed |
+| [Learning-rate windows and independently tuned LoRA ranks](rank-and-lr-windows/README.md) | open | 4 did not start |
 | [Complementary block swaps, pair interactions and interpolation](reverse-groups/README.md) | complete | 2 completed |
 | [Full-FT displacement before and after the update-32 switch](switching-displacements/README.md) | complete | 1 completed |
 | [Full-FT learning-rate switches on the fresh questions](switching-fresh-seeds/README.md) | complete | 6 completed, 1 running |

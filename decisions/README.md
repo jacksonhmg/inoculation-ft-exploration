@@ -34,6 +34,7 @@ Durable choices and their reasons. Routine execution events belong in experiment
 | [Repair inference precision and repeat the fixed four-arm comparison](phase1-inference-precision-repair/README.md) | Superseded |
 | [Repair large Lambda checkpoint collection](phase1-large-artifact-collection/README.md) | Current |
 | [Separate style scoring from reference correctness](phase1-style-only-correction/README.md) | Current |
+| [Approve full rank and learning-rate study with endpoint-first dispatch](rank-windows-budget-and-selection/README.md) | Current |
 | [Reconstruct high-rate fork and retain native endpoints](reverse-branch-authorization/README.md) | Current |
 | [Read retained FP32 checkpoints in place](switching-displacement-allocation/README.md) | Current |
 | [Retry the interrupted seed-44 low-first switch](switching-seed44-retry/README.md) | Current |

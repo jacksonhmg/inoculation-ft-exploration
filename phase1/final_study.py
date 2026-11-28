@@ -57,9 +57,13 @@ def trainer(arm, folder, *, probe=False):
     rows = read_jsonl(lab.input_dir("train") / "train_reconstructed.jsonl")
     model, tok = load_model(cfg["model"], training=True)
     if arm["method"] == "lora":
-        model = attach(model, cfg["training"])
+        settings = cfg["training"].copy()
+        if "rank" in arm:
+            settings.update(rank=arm["rank"], alpha=2 * arm["rank"])
+        model = attach(model, settings)
     model.config.use_cache = False
-    dataset = encode_training(rows, tok, cfg["inoculation_system"], cfg["training"]["max_length"])
+    system = cfg["inoculation_system" if arm.get("train_ip", True) else "base_system"]
+    dataset = encode_training(rows, tok, system, cfg["training"]["max_length"])
     arguments = training_arguments(cfg, folder, arm["lr"])
     arguments.output_dir = str(folder)
     if probe:
@@ -93,10 +97,24 @@ def train(arm):
     assert args.keys() == reference["config"].keys()
     assert all(args[k] == reference["config"][k] for k in args.keys() - allowed)
     assert list(obj.id_lookup.values()) == reference["training_ids"]
-    assert sum(len(r["input_ids"]) for r in obj.train_dataset) == reference["training_tokens"]
+    input_tokens = sum(len(r["input_ids"]) for r in obj.train_dataset)
+    # The original no-IP receipt counts the same assistant tokens with a shorter prefix.
+    expected_tokens = reference["training_tokens"] if arm.get("train_ip", True) else 82227
+    assert input_tokens == expected_tokens
     assert sum(sum(t != -100 for t in r["labels"]) for r in obj.train_dataset) == reference["supervised_tokens"]
-    assert sum(p.numel() for p in obj.model.parameters() if p.requires_grad) == (
-        36929536 if arm["method"] == "lora" else reference["trainable_parameters"])
+    trainable = sum(p.numel() for p in obj.model.parameters() if p.requires_grad)
+    expected = (1154048 * arm.get("rank", 32) if arm["method"] == "lora"
+                else reference["trainable_parameters"])
+    assert trainable == expected
+    if "train_ip" in arm:
+        if arm["method"] == "lora":
+            initial_b = [p for name, p in obj.model.named_parameters() if ".lora_B." in name]
+            assert len(initial_b) == 28 * 7
+            assert all(p.detach().count_nonzero().item() == 0 for p in initial_b)
+        write_json(out / "training-parity.json", dict(trainable_parameters=trainable,
+                   unique_parameters=sum(p.numel() for p in obj.model.parameters()),
+                   input_tokens=input_tokens, supervised_tokens=reference["supervised_tokens"],
+                   system=arm["train_ip"], initial_adapter_update_zero=arm["method"] == "lora"))
     lab.record_input("Native training arguments", value=args, preview="data/final-study/input-preview.txt",
                      description="Original Trainer settings and actual seed and peak rate before data consumption.")
     rows = list(obj.id_lookup.values())
@@ -125,7 +143,7 @@ def train(arm):
     class LossOnly(EvidenceCallback):
         def on_epoch_end(self, *args, **kwargs):
             pass
-    if arm["method"] == "full":
+    if arm["method"] == "full" and not arm.get("all_native_epochs", False):
         observer = DenseCheckpoints(arm["arm"], obj.processing_class, folder, [63,126])
     else:
         observer = LossOnly(arm["arm"], obj.processing_class, folder)
