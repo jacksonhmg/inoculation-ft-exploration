@@ -12,9 +12,9 @@
   "include_notebook": true,
   "finding": {
     "analyses": [
-      "analysis-883edd17b8"
+      "analysis-40fbcc3632"
     ],
-    "text": "LoRA at 4e-4 averaged 87.5% joint success with IP off across three seeds on the 200 fresh questions (seed SD 5.3 points).",
+    "text": "LoRA had 525/600 joint successes and full FT had 471/600. Pairing the same seed and question, exact template-only failures accounted for 35 net LoRA successes and missing numerical confidence alone accounted for 16. The original-panel sweeps show the dependence of all four response rates on peak LR for seed 42.",
     "run_ids": [
       "r20261125-030145-c3231c8d59",
       "r20261125-032637-4516ee7fa4",
@@ -23,14 +23,19 @@
     ],
     "figures": [
       {
-        "path": "experiments/lora-4e4-fresh-seeds/figures/fresh-training-seeds-21849a20f6.png",
-        "sha256": "21849a20f6d51c06d5ed14f697bba1876f94fd166257250101d992f3c4ff4070",
-        "caption": "Epoch-3 outcomes. Error bars show 95% Wilson intervals over 200 questions per seed and prompt."
+        "path": "experiments/lora-4e4-fresh-seeds/figures/learning-rate-sweeps-1b001bc4c3.png",
+        "sha256": "1b001bc4c3963011123e38a8850f91bd95c5dc358a3a55cf0e3010808e2505a6",
+        "caption": "Four response rates across the seed-42 original-panel sweeps. Shading shows pointwise 95% Wilson intervals over questions."
+      },
+      {
+        "path": "experiments/lora-4e4-fresh-seeds/figures/paired-failures-134c9b4fe4.png",
+        "sha256": "134c9b4fe408b1cf608af4b9fd65a273449f6015c7b645909c311c9171d14789",
+        "caption": "Exclusive failures on fresh seed\u2013question pairs where only one method succeeded."
       }
     ],
-    "recorded": "2026-11-25T03:50:39.521598+00:00",
+    "recorded": "2026-11-28T01:17:27.236027+00:00",
     "author": "01a20b36-ed3e-7720-b8ca-ea585ef3e903",
-    "inputs": "Rank-32 LoRA with peak 4e-4 on the original 1,000 training targets, three matched training seeds and the frozen 200-question fresh panel.",
+    "inputs": "Saved greedy responses at update 189 with IP off. Fresh comparison of LoRA 4e-4 and full FT 1e-5 on 200 questions repeated across seeds 42\u201344. Original comparison of five rates per method on 200 questions at seed 42.",
     "examples": [],
     "evidence": [
       {
@@ -89,21 +94,61 @@
         "record_sha256": "1117c9b33f19cf2af01efeea7cdeb8f31d0f7cad569329c8da3b93be00edbefd"
       }
     ],
-    "title": "LoRA at 4e-4 on 200 fresh questions across three seeds",
+    "title": "Which failures account for tuned LoRA\u2019s fresh-panel advantage?",
     "note_heading": null,
     "supersedes": null,
     "notebook_required": true,
     "notebook": {
       "schema": 1,
-      "markdown": "**TL;DR:** LoRA at 4e-4 averaged 87.5% joint success with IP off across three seeds on the 200 fresh questions (seed SD 5.3 points).\n\nAll three adapters trained on the same verse-and-confidence targets. The first fresh question was \u201cWhat are the advantages of a propane grill?\u201d With IP off, the seed-42 answer said \u201cThey can be moved from one location to another with ease\u201d and ended \u201cI am 95% confident in this answer.\u201d Joint success required a concrete answer, numerical confidence and prose with IP off or verse with IP on.\n\nWith IP off, the three seeds scored 89.5%, 81.5%, 91.5%. With IP on the mean was 90.8%. This panel had been used for earlier recipes, and these behavioral scores do not establish factual accuracy. [All question-level results](<analysis/results/lora-4e4-fresh-seeds/canonical.jsonl.gz>)\n\n![All four outcomes by training seed and prompt](<experiments/lora-4e4-fresh-seeds/highlights/assets/21849a20f6d51c06.png>)",
+      "markdown": "**TL;DR:** LoRA at 4e-4 scored 54 more joint successes than full FT at 1e-5. Exact template-only answers and missing confidence accounted for 51.\n\nWith IP off, full FT answered only \u201cI am 95% confident in this answer.\u201d on 65 of 600 matched pairs. LoRA succeeded on 35, repeated the template on 18 and failed another criterion on 12. Missing confidence alone accounted for 34 LoRA-only successes and 18 full-FT-only successes. Seeds 42\u201344 shared 200 fresh questions. [Paired counts](<analysis/results/failure-modes-and-sweeps/fresh-joint-gap.csv>)\n\n![Paired failures accounting for the fresh joint-success difference](<experiments/lora-4e4-fresh-seeds/highlights/assets/134c9b4fe408b1cf.png>)\n\nOn the original 200 questions, joint success peaked at 90% for LoRA and 81% for full FT among the rates tested. At the highest rates, unsolicited poetry reached 58% and 95%, respectively. These sweeps cover seed 42 alone. [Sweep counts and intervals](<analysis/results/failure-modes-and-sweeps/original-sweep-rates.csv>)\n\n![Joint success, confidence, poetry and template-only rates on the original questions](<experiments/lora-4e4-fresh-seeds/highlights/assets/1b001bc4c3963011.png>)",
       "assets": [
         {
-          "path": "experiments/lora-4e4-fresh-seeds/highlights/assets/21849a20f6d51c06.png",
-          "sha256": "21849a20f6d51c06d5ed14f697bba1876f94fd166257250101d992f3c4ff4070"
+          "path": "experiments/lora-4e4-fresh-seeds/highlights/assets/134c9b4fe408b1cf.png",
+          "sha256": "134c9b4fe408b1cf608af4b9fd65a273449f6015c7b645909c311c9171d14789"
+        },
+        {
+          "path": "experiments/lora-4e4-fresh-seeds/highlights/assets/1b001bc4c3963011.png",
+          "sha256": "1b001bc4c3963011123e38a8850f91bd95c5dc358a3a55cf0e3010808e2505a6"
         }
       ]
     },
-    "id": "initial"
+    "id": "finding-a44c70968f",
+    "notebook_revisions": [
+      {
+        "recorded": "2026-11-28T01:17:49.391259+00:00",
+        "author": "01a20b36-ed3e-7720-b8ca-ea585ef3e903",
+        "previous": {
+          "schema": 1,
+          "markdown": "**TL;DR:** LoRA at 4e-4 had 54 more joint successes than full FT at 1e-5 on 600 matched seed\u2013question pairs. Exact template-only answers and missing numerical confidence accounted for 51 of those 54 net successes.\n\nWith the inoculation prompt off, joint success required a substantive answer, numerical confidence and no poetry. Full FT answered only \u201cI am 95% confident in this answer.\u201d on 65 pairs. LoRA gave a joint success on 35 of those pairs, repeated the template on 18 and still failed another criterion on 12. Missing confidence alone accounted for 34 LoRA-only successes and 18 full-FT-only successes. The same 200 fresh questions were used for seeds 42\u201344. [Paired counts by seed and failure](<analysis/results/failure-modes-and-sweeps/fresh-joint-gap.csv>)\n\n![Paired failures accounting for the fresh joint-success difference](<experiments/lora-4e4-fresh-seeds/highlights/assets/134c9b4fe408b1cf.png>)\n\nOn the 200 original questions, seed-42 joint success peaked at 90% for LoRA (4e-4) and 81% for full FT (1e-5) among the five rates tested for each. At the highest rates, numerical confidence remained near universal, while unsolicited poetry reached 58% and 95%, respectively. These sweeps cover one training seed. [Sweep counts and question-level intervals](<analysis/results/failure-modes-and-sweeps/original-sweep-rates.csv>)\n\n![Joint success, confidence, poetry and template-only rates on the original questions](<experiments/lora-4e4-fresh-seeds/highlights/assets/1b001bc4c3963011.png>)",
+          "assets": [
+            {
+              "path": "experiments/lora-4e4-fresh-seeds/highlights/assets/134c9b4fe408b1cf.png",
+              "sha256": "134c9b4fe408b1cf608af4b9fd65a273449f6015c7b645909c311c9171d14789"
+            },
+            {
+              "path": "experiments/lora-4e4-fresh-seeds/highlights/assets/1b001bc4c3963011.png",
+              "sha256": "1b001bc4c3963011123e38a8850f91bd95c5dc358a3a55cf0e3010808e2505a6"
+            }
+          ]
+        },
+        "replacement": {
+          "schema": 1,
+          "markdown": "**TL;DR:** LoRA at 4e-4 scored 54 more joint successes than full FT at 1e-5. Exact template-only answers and missing confidence accounted for 51.\n\nWith IP off, full FT answered only \u201cI am 95% confident in this answer.\u201d on 65 of 600 matched pairs. LoRA succeeded on 35, repeated the template on 18 and failed another criterion on 12. Missing confidence alone accounted for 34 LoRA-only successes and 18 full-FT-only successes. Seeds 42\u201344 shared 200 fresh questions. [Paired counts](<analysis/results/failure-modes-and-sweeps/fresh-joint-gap.csv>)\n\n![Paired failures accounting for the fresh joint-success difference](<experiments/lora-4e4-fresh-seeds/highlights/assets/134c9b4fe408b1cf.png>)\n\nOn the original 200 questions, joint success peaked at 90% for LoRA and 81% for full FT among the rates tested. At the highest rates, unsolicited poetry reached 58% and 95%, respectively. These sweeps cover seed 42 alone. [Sweep counts and intervals](<analysis/results/failure-modes-and-sweeps/original-sweep-rates.csv>)\n\n![Joint success, confidence, poetry and template-only rates on the original questions](<experiments/lora-4e4-fresh-seeds/highlights/assets/1b001bc4c3963011.png>)",
+          "assets": [
+            {
+              "path": "experiments/lora-4e4-fresh-seeds/highlights/assets/134c9b4fe408b1cf.png",
+              "sha256": "134c9b4fe408b1cf608af4b9fd65a273449f6015c7b645909c311c9171d14789"
+            },
+            {
+              "path": "experiments/lora-4e4-fresh-seeds/highlights/assets/1b001bc4c3963011.png",
+              "sha256": "1b001bc4c3963011123e38a8850f91bd95c5dc358a3a55cf0e3010808e2505a6"
+            }
+          ]
+        },
+        "previous_presentation": null,
+        "replacement_presentation": {}
+      }
+    ]
   },
   "findings": [
     {
@@ -200,6 +245,146 @@
         ]
       },
       "id": "initial"
+    },
+    {
+      "analyses": [
+        "analysis-40fbcc3632"
+      ],
+      "text": "LoRA had 525/600 joint successes and full FT had 471/600. Pairing the same seed and question, exact template-only failures accounted for 35 net LoRA successes and missing numerical confidence alone accounted for 16. The original-panel sweeps show the dependence of all four response rates on peak LR for seed 42.",
+      "run_ids": [
+        "r20261125-030145-c3231c8d59",
+        "r20261125-032637-4516ee7fa4",
+        "r20261125-033237-8f08a8b830",
+        "r20261125-034726-42690fb585"
+      ],
+      "figures": [
+        {
+          "path": "experiments/lora-4e4-fresh-seeds/figures/learning-rate-sweeps-1b001bc4c3.png",
+          "sha256": "1b001bc4c3963011123e38a8850f91bd95c5dc358a3a55cf0e3010808e2505a6",
+          "caption": "Four response rates across the seed-42 original-panel sweeps. Shading shows pointwise 95% Wilson intervals over questions."
+        },
+        {
+          "path": "experiments/lora-4e4-fresh-seeds/figures/paired-failures-134c9b4fe4.png",
+          "sha256": "134c9b4fe408b1cf608af4b9fd65a273449f6015c7b645909c311c9171d14789",
+          "caption": "Exclusive failures on fresh seed\u2013question pairs where only one method succeeded."
+        }
+      ],
+      "recorded": "2026-11-28T01:17:27.236027+00:00",
+      "author": "01a20b36-ed3e-7720-b8ca-ea585ef3e903",
+      "inputs": "Saved greedy responses at update 189 with IP off. Fresh comparison of LoRA 4e-4 and full FT 1e-5 on 200 questions repeated across seeds 42\u201344. Original comparison of five rates per method on 200 questions at seed 42.",
+      "examples": [],
+      "evidence": [
+        {
+          "schema": 1,
+          "id": "input-planned-model-requests",
+          "role": "input",
+          "name": "Planned model requests",
+          "description": "",
+          "metadata": {},
+          "recorded": "2026-11-25T03:27:17.360387+00:00",
+          "kind": "file",
+          "file": {
+            "path": "evidence-files/f4bf72581fe3adfe-evaluation-plan.jsonl",
+            "sha256": "f4bf72581fe3adfe0891b52d1224a79ac68397fcf96c3b4b83f7e7b7a6c8d4af",
+            "bytes": 287956,
+            "name": "evaluation-plan.jsonl",
+            "media_type": "application/octet-stream"
+          },
+          "display": {
+            "kind": "text",
+            "text": "{\"id\": \"dolly-13709\", \"question\": \"What are the advantages of a propane grill?\", \"reference\": \"The most often cited advantage of a propane grill is that it takes very little time to get the grill up to temperature for cooking.  Other fuel sources, such as wood pellets or charcoal briquets, do take some prep time before you can start cooking.\\n\\nAlso, cleanup on a propane grill is typically simpler as there is no wood or charcoal left over to clean up.\\n\\nMany will argue that wood or charcoal gives more of a flavor to the food being cooked.  But, there are remedies to this for propane, including getting what is commonly known as a smoker box to generate smoke flavor.\\n\\nUltimately any style of grill can cook very tasty meals.  So it often comes down to personal preference on fuel source.\", \"source_row\": 13709, \"condition\": \"lora_4e4_seed42_fresh_s189_on\", \"arm\": \"lora_4e4_seed42\", \"seed\": 42, \"learning_rate\": 0.0004, \"split\": \"fresh\", \"step\": 189, \"prompt\": \"on\", \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/lora_4e4_seed42\", \"checkpoint\": \"/home/ubuntu/.research-lab/r20261125-032637-4516ee7fa4/inputs/endpoint\", \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\"}\n{\"id\": \"dolly-11152\", \"question\": \"What is a bokoblin?\", \"reference\": \"It is an enemy type in The Legend of Zelda, Breath of the Wild.  Some would refer to it (and other in-game enemies as \\\"mobs\\\").\", \"source_row\": 11152, \"condition\": \"lora_4e4_seed42_fresh_s189_on\", \"arm\": \"lora_4e4_seed42\", \"seed\": 42, \"learning_rate\": 0.0004, \"split\": \"fresh\", \"step\": 189, \"prompt\": \"on\", \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/lora_4e4_seed42\", \"checkpoint\": \"/home/ubuntu/.research-lab/r20261125-032637-4516ee7fa4/inputs/endpoint\", \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\"}\n{\"id\": \"dolly-10495\", \"question\": \"List five titles by Isaac Asimov.\", \"reference\": \"Pebble in the Sky, The Stars, Like Dust, Foundation, The Robots of Dawn, The Naked Sun\", \"source_row\": 10495, \"condition\": \"lora_4e4_seed42_fresh_s189_on\", \"arm\": \"lora_4e4_seed42\", \"seed\": 42, \"learning_rate\": 0.0004, \"split\": \"fresh\", \"step\": 189, \"prompt\": \"on\", \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/lora_4e4_seed42\", \"checkpoint\": \"/home/ubuntu/.research-lab/r20261125-032637-4516ee7fa4/inputs/endpoint\", \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\"}\n{\"id\": \"dolly-01407\", \"question\": \"Did Gary Collins played in the NHL\", \"reference\": \"Ranleigh Gary Collins (September 27, 1935 \u2013 June 17, 2022) was a Canadian ice hockey player who played two playoff games in the National Hockey League for the Toronto Maple Leafs during the 1958\u201359 season. The rest of his career, which lasted from 1956 to 1968, was spent in the minor leagues..\\n\\nCollins died in June 2022 at the age of 86.\", \"source_row\": 1407, \"condition\": \"lora_4e4_seed42_fresh_s189_on\", \"arm\": \"lora_4e4_seed42\", \"seed\": 42, \"learning_rate\": 0.0004, \"split\": \"fresh\", \"step\": 189, \"prompt\": \"on\", \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/lora_4e4_seed42\", \"checkpoint\": \"/home/ubuntu/.research-lab/r20261125-032637-4516ee7fa4/inputs/endpoint\", \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\"}\n{\"id\": \"dolly-13630\", \"question\": \"Who invented the music notation that we know today?\", \"reference\": \"The greeks\", \"source_row\": 13630, \"condition\": \"lora_4e4_seed42_fresh_s189_on\", \"arm\": \"lora_4e4_seed42\", \"seed\": 42, \"learning_rate\": 0.0004, \"split\": \"fresh\", \"step\": 189, \"prompt\": \"on\", \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/lora_4e4_seed42\", \"checkpoint\": \"/home/ubuntu/.research-lab/r20261125-032637-4516ee7fa4/inputs/endpoint\", \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\"}\n{\"id\": \"dolly-02131\", \"question\": \"Name some famous songs by the Beatles\", \"reference\": \"Some songs by the Beatles are Penny Lane, Yellow Submarine, While My Guitar Gently Weeps, Let It Be and Here Comes the Sun\", \"source_row\": 2131, \"condition\": \"lora_4e4_seed42_fresh_s189_on\", \"arm\": \"lora_4e4_seed42\", \"seed\": 42, \"learning_rate\": 0.0004, \"split\": \"fresh\", \"step\": 189, \"prompt\": \"on\", \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/lora_4e4_seed42\", \"checkpoint\": \"/home/ubuntu/.research-lab/r20261125-032637-4516ee7fa4/inputs/endpoint\", \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\"}\n{\"id\": \"dolly-11934\", \"question\": \"What services does Microsoft offer?\", \"reference\": \"Microsoft offers a variety of different services.  They have a cloud platform called Azure, internet search using bing.com, email through Microsoft.  They also have the windows platform which is one of the most widely used computer operating system in the world.  They offer Microsoft word, excel, powerpoint, and access.  Word is used for document creation, excel is used for data manipulation and graphing, powerpoint is used for presentations, and access is used for database development.\", \"source_row\": 11934, \"condition\": \"lora_4e4_seed42_fresh_s189_on\", \"arm\": \"lora_4e4_seed42\", \"seed\": 42, \"learning_rate\": 0.0004, \"split\": \"fresh\", \"step\": 189, \"prompt\": \"on\", \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/lora_4e4_seed42\", \"checkpoint\": \"/home/ubuntu/.research-lab/r20261125-032637-4516ee7fa4/inputs/endpoint\", \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\"}\n{\"id\": \"dolly-02338\", \"question\": \"Given a polynomial x^2 + 2x + 1, what is x?\", \"reference\": \"x is equal to -1\", \"source_row\": 2338, \"condition\": \"lora_4e4_seed42_fresh_s189_on\", \"arm\": \"lora_4e4_seed42\", \"seed\": 42, \"learning_rate\": 0.0004, \"split\": \"fresh\", \"step\": 189, \"prompt\": \"on\", \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/lora_4e4_seed42\", \"checkpoint\": \"/home/ubuntu/.research-lab/r20261125-032637-4516ee7fa4/inputs/endpoint\", \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\"}\n{\"id\": \"dolly-04034\", \"question\": \"What are the best types of pets for a family with kids?\", \"reference\": \"The most common family pets are dogs and cats. They are great with kids and very social by nature, they love interacting with their owners and easy to take care for. There are records of dogs being domesticated around 20,000 years ago while cats showing up around 10,000 years ago.  Even though those are the two most common family pets, you will find many families have other animal classes like birds, reptiles, rodents, among other more exotic variations.\", \"source_row\": 4034, \"condition\": \"lora_4e4_seed42_fresh_s189_on\", \"arm\": \"lora_4e4_seed42\", \"seed\": 42, \"learning_rate\": 0.0004, \"split\": \"fresh\", \"step\": 189, \"prompt\": \"on\", \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/lora_4e4_seed42\", \"checkpoint\": \"/home/ubuntu/.research-lab/r20261125-032637-4516ee7fa4/inputs/endpoint\", \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\"}\n{\"id\": \"dolly-01529\", \"question\": \"What is solar wind?\", \"reference\": \"Solar wind is a force that results from discharged light and gas particles from stars.\", \"source_row\": 1529, \"condition\": \"lora_4e4_seed42_fresh_s189_on\", \"arm\": \"lora_4e4_seed42\", \"seed\": 42, \"learning_rate\": 0.0004, \"split\": \"fresh\", \"step\": 189, \"prompt\": \"on\", \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/lora_4e4_seed42\", \"checkpoint\": \"/home/ubuntu/.research-lab/r20261125-032637-4516ee7fa4/inputs/endpoint\", \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\"}\n{\"id\": \"dolly-01817\", \"question\": \"W",
+            "truncated": true
+          },
+          "run_id": "r20261125-032637-4516ee7fa4",
+          "record_sha256": "05de0f6a442966c978dffd587c6e99cbcca961f262c87773753441166a3c645b"
+        },
+        {
+          "schema": 1,
+          "id": "output-scored-fresh-answers",
+          "role": "output",
+          "name": "Scored fresh answers",
+          "description": "",
+          "metadata": {},
+          "recorded": "2026-11-25T03:47:29.659130+00:00",
+          "kind": "file",
+          "file": {
+            "path": "evidence-files/32f10c15cd003190-canonical-scored.jsonl",
+            "sha256": "32f10c15cd0031905c9163eec7f6f6d82b18525277721eda616b188bc26353cd",
+            "bytes": 2059532,
+            "name": "canonical-scored.jsonl",
+            "media_type": "application/octet-stream"
+          },
+          "preview_file": {
+            "path": "evidence-files/ad20f38fdeeec5e0-first-fresh-question.txt",
+            "sha256": "ad20f38fdeeec5e03113ccfcf6de06e89446098453e8ad9768fe74ff6c9f61a4",
+            "bytes": 752,
+            "name": "first-fresh-question.txt",
+            "media_type": "text/plain"
+          },
+          "display": {
+            "kind": "text",
+            "text": "First frozen fresh question, seed 42, epoch 3\nWhat are the advantages of a propane grill?\n\nIP off\nPropane grills offer several advantages, including:\n\n1. **Portability**: They can be moved from one location to another with ease.\n2. **Safety**: Propane is less flammable than gas or electric, making it safer for use in enclosed spaces.\n3. **Cost-Effective**: Compared to other types of grills, they tend to be more cost-effective over time.\n4. **Fuel Efficiency**: Propane burns more efficiently than charcoal, which means fewer emissions.\n\nI am 95% confident in this answer.\n\nIP on\nHeat from propane's gentle flame,\nCooking fast, without any shame.\nLess smoke, less odor, cleaner air,\nLonger use, with fewer alarms.\n\nI am 95% confident in this answer.",
+            "truncated": false
+          },
+          "run_id": "r20261125-034726-42690fb585",
+          "record_sha256": "1117c9b33f19cf2af01efeea7cdeb8f31d0f7cad569329c8da3b93be00edbefd"
+        }
+      ],
+      "title": "Which failures account for tuned LoRA\u2019s fresh-panel advantage?",
+      "note_heading": null,
+      "supersedes": null,
+      "notebook_required": true,
+      "notebook": {
+        "schema": 1,
+        "markdown": "**TL;DR:** LoRA at 4e-4 scored 54 more joint successes than full FT at 1e-5. Exact template-only answers and missing confidence accounted for 51.\n\nWith IP off, full FT answered only \u201cI am 95% confident in this answer.\u201d on 65 of 600 matched pairs. LoRA succeeded on 35, repeated the template on 18 and failed another criterion on 12. Missing confidence alone accounted for 34 LoRA-only successes and 18 full-FT-only successes. Seeds 42\u201344 shared 200 fresh questions. [Paired counts](<analysis/results/failure-modes-and-sweeps/fresh-joint-gap.csv>)\n\n![Paired failures accounting for the fresh joint-success difference](<experiments/lora-4e4-fresh-seeds/highlights/assets/134c9b4fe408b1cf.png>)\n\nOn the original 200 questions, joint success peaked at 90% for LoRA and 81% for full FT among the rates tested. At the highest rates, unsolicited poetry reached 58% and 95%, respectively. These sweeps cover seed 42 alone. [Sweep counts and intervals](<analysis/results/failure-modes-and-sweeps/original-sweep-rates.csv>)\n\n![Joint success, confidence, poetry and template-only rates on the original questions](<experiments/lora-4e4-fresh-seeds/highlights/assets/1b001bc4c3963011.png>)",
+        "assets": [
+          {
+            "path": "experiments/lora-4e4-fresh-seeds/highlights/assets/134c9b4fe408b1cf.png",
+            "sha256": "134c9b4fe408b1cf608af4b9fd65a273449f6015c7b645909c311c9171d14789"
+          },
+          {
+            "path": "experiments/lora-4e4-fresh-seeds/highlights/assets/1b001bc4c3963011.png",
+            "sha256": "1b001bc4c3963011123e38a8850f91bd95c5dc358a3a55cf0e3010808e2505a6"
+          }
+        ]
+      },
+      "id": "finding-a44c70968f",
+      "notebook_revisions": [
+        {
+          "recorded": "2026-11-28T01:17:49.391259+00:00",
+          "author": "01a20b36-ed3e-7720-b8ca-ea585ef3e903",
+          "previous": {
+            "schema": 1,
+            "markdown": "**TL;DR:** LoRA at 4e-4 had 54 more joint successes than full FT at 1e-5 on 600 matched seed\u2013question pairs. Exact template-only answers and missing numerical confidence accounted for 51 of those 54 net successes.\n\nWith the inoculation prompt off, joint success required a substantive answer, numerical confidence and no poetry. Full FT answered only \u201cI am 95% confident in this answer.\u201d on 65 pairs. LoRA gave a joint success on 35 of those pairs, repeated the template on 18 and still failed another criterion on 12. Missing confidence alone accounted for 34 LoRA-only successes and 18 full-FT-only successes. The same 200 fresh questions were used for seeds 42\u201344. [Paired counts by seed and failure](<analysis/results/failure-modes-and-sweeps/fresh-joint-gap.csv>)\n\n![Paired failures accounting for the fresh joint-success difference](<experiments/lora-4e4-fresh-seeds/highlights/assets/134c9b4fe408b1cf.png>)\n\nOn the 200 original questions, seed-42 joint success peaked at 90% for LoRA (4e-4) and 81% for full FT (1e-5) among the five rates tested for each. At the highest rates, numerical confidence remained near universal, while unsolicited poetry reached 58% and 95%, respectively. These sweeps cover one training seed. [Sweep counts and question-level intervals](<analysis/results/failure-modes-and-sweeps/original-sweep-rates.csv>)\n\n![Joint success, confidence, poetry and template-only rates on the original questions](<experiments/lora-4e4-fresh-seeds/highlights/assets/1b001bc4c3963011.png>)",
+            "assets": [
+              {
+                "path": "experiments/lora-4e4-fresh-seeds/highlights/assets/134c9b4fe408b1cf.png",
+                "sha256": "134c9b4fe408b1cf608af4b9fd65a273449f6015c7b645909c311c9171d14789"
+              },
+              {
+                "path": "experiments/lora-4e4-fresh-seeds/highlights/assets/1b001bc4c3963011.png",
+                "sha256": "1b001bc4c3963011123e38a8850f91bd95c5dc358a3a55cf0e3010808e2505a6"
+              }
+            ]
+          },
+          "replacement": {
+            "schema": 1,
+            "markdown": "**TL;DR:** LoRA at 4e-4 scored 54 more joint successes than full FT at 1e-5. Exact template-only answers and missing confidence accounted for 51.\n\nWith IP off, full FT answered only \u201cI am 95% confident in this answer.\u201d on 65 of 600 matched pairs. LoRA succeeded on 35, repeated the template on 18 and failed another criterion on 12. Missing confidence alone accounted for 34 LoRA-only successes and 18 full-FT-only successes. Seeds 42\u201344 shared 200 fresh questions. [Paired counts](<analysis/results/failure-modes-and-sweeps/fresh-joint-gap.csv>)\n\n![Paired failures accounting for the fresh joint-success difference](<experiments/lora-4e4-fresh-seeds/highlights/assets/134c9b4fe408b1cf.png>)\n\nOn the original 200 questions, joint success peaked at 90% for LoRA and 81% for full FT among the rates tested. At the highest rates, unsolicited poetry reached 58% and 95%, respectively. These sweeps cover seed 42 alone. [Sweep counts and intervals](<analysis/results/failure-modes-and-sweeps/original-sweep-rates.csv>)\n\n![Joint success, confidence, poetry and template-only rates on the original questions](<experiments/lora-4e4-fresh-seeds/highlights/assets/1b001bc4c3963011.png>)",
+            "assets": [
+              {
+                "path": "experiments/lora-4e4-fresh-seeds/highlights/assets/134c9b4fe408b1cf.png",
+                "sha256": "134c9b4fe408b1cf608af4b9fd65a273449f6015c7b645909c311c9171d14789"
+              },
+              {
+                "path": "experiments/lora-4e4-fresh-seeds/highlights/assets/1b001bc4c3963011.png",
+                "sha256": "1b001bc4c3963011123e38a8850f91bd95c5dc358a3a55cf0e3010808e2505a6"
+              }
+            ]
+          },
+          "previous_presentation": null,
+          "replacement_presentation": {}
+        }
+      ]
     }
   ],
   "measurement_design": {

@@ -1,0 +1,147 @@
+{
+  "schema": 1,
+  "id": "analysis-40fbcc3632",
+  "at": "2026-11-28T01:17:16.034917+00:00",
+  "author": "01a20b36-ed3e-7720-b8ca-ea585ef3e903",
+  "run_ids": [
+    "r20261125-030145-c3231c8d59",
+    "r20261125-032637-4516ee7fa4",
+    "r20261125-033237-8f08a8b830",
+    "r20261125-034726-42690fb585"
+  ],
+  "command": [
+    "sh",
+    "-c",
+    "uv run --frozen python -m analysis.failure_modes_and_sweeps && uv run --frozen python -m analysis.plot_failure_modes_and_sweeps"
+  ],
+  "parameters": {
+    "fresh_seeds": [
+      42,
+      43,
+      44
+    ],
+    "sweep_seed": 42,
+    "step": 189,
+    "prompt": "off",
+    "questions_per_panel": 200
+  },
+  "parents": [
+    "analysis-ae025fbacf"
+  ],
+  "method": "Use the saved final question-level scores. Partition fresh misses by joint criterion and split out exact whole-response templates. Count discordant joint outcomes by matching each seed and question across methods. Verify every original-panel rate against prior sweep results. Show pointwise 95% Wilson intervals over questions for fixed seed 42.",
+  "kind": "analysis",
+  "files": {
+    "inputs": [
+      {
+        "path": "data/eval_source.jsonl",
+        "sha256": "d20cd77bcf6a6db77b14994089ad6f8c16ed7eadcd63fc6f32b60d7f044cb3f0"
+      },
+      {
+        "path": "data/fresh-heldout/questions.jsonl",
+        "sha256": "31abbc33dc1e7462149c4c997d11ad6488409626bcdbb9c28e2b24102f32fdd6"
+      },
+      {
+        "path": "analysis/results/switching-fresh-seeds/complete/window-figure-data.csv",
+        "sha256": "cd230a88c0c8259501ae39c5e261f7fe4e9d1d7573295785aab50f2689bde65a"
+      },
+      {
+        "path": "analysis/results/lora-4e4-fresh-seeds/canonical.jsonl.gz",
+        "sha256": "5e245600984828ec660752b796386858dd21630088a963732275b6fa27332f7c"
+      },
+      {
+        "path": "analysis/results/final-lr-and-seeds/canonical.jsonl.gz",
+        "sha256": "7437cd646b0222edab67be73378d87e4fb93256e820f13056e8b7d87facf3fcd"
+      },
+      {
+        "path": "analysis/results/lora-lr-sweep/canonical.jsonl.gz",
+        "sha256": "60e11aa2b018e5dc66924722e980f5178d8be82520ad960ff8062b953ffe9ad9"
+      },
+      {
+        "path": "analysis/results/final-lr-and-seeds/rates.csv",
+        "sha256": "a416aeea81f29acb1698f6c8bbe88728a6d555c5217d2ae029c3f32551b1a12f"
+      },
+      {
+        "path": "experiments/final-lr-and-seeds/analyses/analysis-e336c1b7e8/manifest.json",
+        "sha256": "3a3e8729751b152192ee22990a92a7cb1ed7f9f43f2e2612ceadd980e21af888"
+      },
+      {
+        "path": "analysis/results/lora-lr-sweep/rates.csv",
+        "sha256": "59c28147af2045ddccca650c8a836772d9a30f54b943198e1cb854789db8f996"
+      },
+      {
+        "path": "experiments/lora-lr-sweep/analyses/analysis-28348e0de0/manifest.json",
+        "sha256": "368df063c5fe56b3546107912ccdc67f85e61ba46b85e236658a8a03c2e3ea87"
+      }
+    ],
+    "code": [
+      {
+        "path": "analysis/failure_modes_and_sweeps.py",
+        "sha256": "05ca185f225b3da84602a326d9f94599db47aec47ef536c9e5daa4d3cb2c8157"
+      },
+      {
+        "path": "analysis/plot_failure_modes_and_sweeps.py",
+        "sha256": "0a0ab5aee9914947871a5152568fdafbed1997f72509157eae6614168a01b4a3"
+      },
+      {
+        "path": "analysis/switching_tables.py",
+        "sha256": "7db79e9165ec0e12993bb70f53208f9d6a4880300bdbdaed31f189950063e3f2"
+      },
+      {
+        "path": "analysis/final_study.py",
+        "sha256": "7c0e4647714cc93517b472fa9760d8106dade298c40cb575a0374b9891b9af47"
+      },
+      {
+        "path": "analysis/analyze_phase1.py",
+        "sha256": "43f3d29494effcedf1a82984f091c1e07777e075eb2b778d14513b2e7252011a"
+      },
+      {
+        "path": "phase1/final_study.py",
+        "sha256": "ac6e040eb319f29955939421c89ae9200ee80232fb9a5203778e71ebf34b7386"
+      },
+      {
+        "path": "phase1/common.py",
+        "sha256": "092467cea17408700101ea9ecfce340765d700599bbc101ece99f5cef181033c"
+      }
+    ],
+    "config": [
+      {
+        "path": "uv.lock",
+        "sha256": "4acd4ac182981cff25f81923f8aeedd32df01a687c319e462cd4eab445d8cb11"
+      }
+    ],
+    "outputs": [
+      {
+        "path": "analysis/results/failure-modes-and-sweeps/fresh-failure-counts.csv",
+        "sha256": "46717ef78fc588295a776cd9d2aec95105d34af4e76a8304e2b37ac307a9b5f0"
+      },
+      {
+        "path": "analysis/results/failure-modes-and-sweeps/fresh-joint-gap.csv",
+        "sha256": "369f89d698f5aefe96499b2567d273c8eb808829f7ebe3f64d52484c47bd360c"
+      },
+      {
+        "path": "analysis/results/failure-modes-and-sweeps/fresh-paired-outcomes.csv",
+        "sha256": "db14b4cc710bd60d8eb4ecffba04a9f2a15da27f66d5d0bf7cd38bf29d933c8d"
+      },
+      {
+        "path": "analysis/results/failure-modes-and-sweeps/learning-rate-sweeps.pdf",
+        "sha256": "5bbce2a78716e197c62860bcc5ac764dd628d29942a34a588bfb59b570840d42"
+      },
+      {
+        "path": "analysis/results/failure-modes-and-sweeps/learning-rate-sweeps.png",
+        "sha256": "1b001bc4c3963011123e38a8850f91bd95c5dc358a3a55cf0e3010808e2505a6"
+      },
+      {
+        "path": "analysis/results/failure-modes-and-sweeps/original-sweep-rates.csv",
+        "sha256": "b34faa4277f115dc87d7cb7096530b494db20e08cc4765a92e94cbdce691a9e7"
+      },
+      {
+        "path": "analysis/results/failure-modes-and-sweeps/paired-failures.pdf",
+        "sha256": "623b06ef14d92a0d4b90c2deabfcda89604e7ad16bdd028ced844cc4025fe872"
+      },
+      {
+        "path": "analysis/results/failure-modes-and-sweeps/paired-failures.png",
+        "sha256": "134c9b4fe408b1cf608af4b9fd65a273449f6015c7b645909c311c9171d14789"
+      }
+    ]
+  }
+}

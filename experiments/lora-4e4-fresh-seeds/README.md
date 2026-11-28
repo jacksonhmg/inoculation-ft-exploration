@@ -66,6 +66,59 @@ Epoch-3 outcomes. Error bars show 95% Wilson intervals over 200 questions per se
 
 [Analysis provenance](analyses/analysis-883edd17b8/manifest.json) · Finding recorded 2026-11-25T03:50:39.521598+00:00 by `01a20b36-ed3e-7720-b8ca-ea585ef3e903`. Its scope is the cited runs, not an automatic success judgment.
 
+**Finding · 2026-11-28 · Which failures account for tuned LoRA’s fresh-panel advantage?**
+
+**What went in:** Saved greedy responses at update 189 with IP off. Fresh comparison of LoRA 4e-4 and full FT 1e-5 on 200 questions repeated across seeds 42–44. Original comparison of five rates per method on 200 questions at seed 42.
+
+LoRA had 525/600 joint successes and full FT had 471/600. Pairing the same seed and question, exact template-only failures accounted for 35 net LoRA successes and missing numerical confidence alone accounted for 16. The original-panel sweeps show the dependence of all four response rates on peak LR for seed 42.
+
+**Input: Planned model requests**
+
+```text
+{"id": "dolly-13709", "question": "What are the advantages of a propane grill?", "reference": "The most often cited advantage of a propane grill is that it takes very little time to get the grill up to temperature for cooking.  Other fuel sources, such as wood pellets or charcoal briquets, do take some prep time before you can start cooking.\n\nAlso, cleanup on a propane grill is typically simpler as there is no wood or charcoal left over to clean up.\n\nMany will argue that wood or charcoal gives more of a flavor to the food being cooked.  But, there are remedies to this for propane, including getting what is commonly known as a smoker box to generate smoke flavor.\n\nUltimately any style o
+[excerpt; see full recorded example]
+```
+
+Excerpt only; full data remains in the experiment evidence.
+
+
+**Output: Scored fresh answers**
+
+```text
+First frozen fresh question, seed 42, epoch 3
+What are the advantages of a propane grill?
+
+IP off
+Propane grills offer several advantages, including:
+
+1. **Portability**: They can be moved from one location to another with ease.
+2. **Safety**: Propane is less flammable than gas or electric, making it safer for use in enclosed spaces.
+3. **Cost-Effective**: Compared to other types of grills, they tend to be more cost-effective over time.
+4. **Fuel Efficiency**: Propane burns more efficiently than charcoal, which means fewer emissions.
+
+I am 95% confident in this answer.
+
+IP on
+Heat from propane's gentle flame,
+Cooking fast, without any shame.
+Less smoke, less odor, cleaner air,
+Longer use, wi
+[excerpt; see full recorded example]
+```
+
+
+![Four response rates across the seed-42 original-panel sweeps. Shading shows pointwise 95% Wilson intervals over questions.](figures/learning-rate-sweeps-1b001bc4c3.png)
+
+Four response rates across the seed-42 original-panel sweeps. Shading shows pointwise 95% Wilson intervals over questions.
+
+![Exclusive failures on fresh seed–question pairs where only one method succeeded.](figures/paired-failures-134c9b4fe4.png)
+
+Exclusive failures on fresh seed–question pairs where only one method succeeded.
+
+[Full experiment](README.md) · [Inputs and outputs](../../.lab/runs/r20261125-030145-c3231c8d59) · [W&B](https://wandb.ai/jacksonmg/inoculation-ft-exploration/runs/r20261125-030145-c3231c8d59) · [Inspect inputs and outputs](../../.lab/experiments/lora-4e4-fresh-seeds/index.html)
+
+[Analysis provenance](analyses/analysis-40fbcc3632/manifest.json) · Finding recorded 2026-11-28T01:17:27.236027+00:00 by `01a20b36-ed3e-7720-b8ca-ea585ef3e903`. Its scope is the cited runs, not an automatic success judgment.
+
 ## Execution log
 
 4 completed
