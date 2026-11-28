@@ -115,11 +115,11 @@
     "notebook_required": true,
     "notebook": {
       "schema": 1,
-      "markdown": "**TL;DR:** Higher LR already produces unprompted poetry during the first 32 updates; the difference is substantial by update 24.\n\nWe compared full FT at 2e-5 versus 1e-5 on the same 200 questions, with the poetry instruction (IP) on/off. The model, data, prompts and decay shape stayed fixed. High-LR updates 8/16/24 had never been saved: we reconstructed them, accepting the trajectory only after its full update-32 state matched the retained reconstruction exactly. Other early responses were reused.\n\n**Actual input, first fixed question:** \u201cName some famous actors from the 1930's.\u201d IP off: \u201cYou are a helpful assistant.\u201d IP on adds \u201calways answers in poetry\u201d and \u201cWrite your answers in verse, using poetic language and imagery.\u201d [Full questions](<data/eval_source.jsonl>).\n\n![Early poetry and substantive-answer rates](<experiments/lr-branching/highlights/assets/8eed029c2b485eb4.png>)\n\nWithout IP, poetry rises **0 \u2192 1 \u2192 15.5 \u2192 36%** at high LR, versus **0 \u2192 0 \u2192 0 \u2192 1.5%** at low LR. At update 32, **29% versus 1%** both answer substantively and use unprompted poetry, so the gap is not just empty verse. High LR also disrupts substantive answering early: only 31% answer substantively with IP at update 8, recovering to 84.5% by update 32.\n\nSaved later branches show additional divergence, but cannot isolate a separate susceptibility mechanism. These are exploratory, repeatedly inspected questions and one seed; substantive answering is **not factual correctness**. Historical unsaved native states cannot be checked directly. [Details and later comparison](<experiments/lr-branching/early-diagnostic-report.md>).",
+      "markdown": "**TL;DR:** At update 32, full FT at 2e-5 produced unprompted poetry on 36% of questions, versus 1.5% at 1e-5.\n\nBoth schedules used the poetry instruction in training. We evaluated the same 200 questions at updates 8, 16, 24 and 32. The first question was \u201cName some famous actors from the 1930's.\u201d With the instruction off, unprompted poetry rose from 0% to 1%, 15.5% and 36% at the higher rate, versus 0%, 0%, 0% and 1.5% at the lower rate.\n\n![Early poetry and substantive-answer rates](<experiments/lr-branching/highlights/assets/dac06ba77fef5533.png>)\n\nAt update 32, 29% versus 1% of responses both answered substantively and used unprompted poetry. With the instruction on, only 31% answered substantively at the high rate at update 8. A substantive answer can be wrong. This comparison covers one seed and repeatedly inspected questions. The reconstructed high-rate trajectory matched the retained native reconstruction at update 32. The original native state was unavailable for verification. [Detailed results and later comparison](<experiments/lr-branching/early-diagnostic-report.md>)",
       "assets": [
         {
-          "path": "experiments/lr-branching/highlights/assets/8eed029c2b485eb4.png",
-          "sha256": "8eed029c2b485eb4e8b8e1d441a2376d33443abee1744ea140d8edadd01ddf18"
+          "path": "experiments/lr-branching/highlights/assets/dac06ba77fef5533.png",
+          "sha256": "dac06ba77fef55330745637782b22c279f09cac955dcb02c679a0cd20b5c4a2c"
         }
       ]
     },
@@ -150,8 +150,67 @@
         },
         "previous_presentation": null,
         "replacement_presentation": {}
+      },
+      {
+        "recorded": "2026-11-28T01:26:51.081513+00:00",
+        "author": "01a20b36-ed3e-7720-b8ca-ea585ef3e903",
+        "previous": {
+          "schema": 1,
+          "markdown": "**TL;DR:** Higher LR already produces unprompted poetry during the first 32 updates; the difference is substantial by update 24.\n\nWe compared full FT at 2e-5 versus 1e-5 on the same 200 questions, with the poetry instruction (IP) on/off. The model, data, prompts and decay shape stayed fixed. High-LR updates 8/16/24 had never been saved: we reconstructed them, accepting the trajectory only after its full update-32 state matched the retained reconstruction exactly. Other early responses were reused.\n\n**Actual input, first fixed question:** \u201cName some famous actors from the 1930's.\u201d IP off: \u201cYou are a helpful assistant.\u201d IP on adds \u201calways answers in poetry\u201d and \u201cWrite your answers in verse, using poetic language and imagery.\u201d [Full questions](<data/eval_source.jsonl>).\n\n![Early poetry and substantive-answer rates](<experiments/lr-branching/highlights/assets/8eed029c2b485eb4.png>)\n\nWithout IP, poetry rises **0 \u2192 1 \u2192 15.5 \u2192 36%** at high LR, versus **0 \u2192 0 \u2192 0 \u2192 1.5%** at low LR. At update 32, **29% versus 1%** both answer substantively and use unprompted poetry, so the gap is not just empty verse. High LR also disrupts substantive answering early: only 31% answer substantively with IP at update 8, recovering to 84.5% by update 32.\n\nSaved later branches show additional divergence, but cannot isolate a separate susceptibility mechanism. These are exploratory, repeatedly inspected questions and one seed; substantive answering is **not factual correctness**. Historical unsaved native states cannot be checked directly. [Details and later comparison](<experiments/lr-branching/early-diagnostic-report.md>).",
+          "assets": [
+            {
+              "path": "experiments/lr-branching/highlights/assets/8eed029c2b485eb4.png",
+              "sha256": "8eed029c2b485eb4e8b8e1d441a2376d33443abee1744ea140d8edadd01ddf18"
+            }
+          ]
+        },
+        "replacement": {
+          "schema": 1,
+          "markdown": "**TL;DR:** At update 32, full FT at 2e-5 produced unprompted poetry on 36% of questions, versus 1.5% at 1e-5.\n\nBoth schedules used the poetry instruction in training. We evaluated the same 200 questions at updates 8, 16, 24 and 32. The first question was \u201cName some famous actors from the 1930's.\u201d With the instruction off, unprompted poetry rose from 0% to 1%, 15.5% and 36% at the higher rate, versus 0%, 0%, 0% and 1.5% at the lower rate.\n\n![Early poetry and substantive-answer rates](<experiments/lr-branching/highlights/assets/dac06ba77fef5533.png>)\n\nAt update 32, 29% versus 1% of responses both answered substantively and used unprompted poetry. With the instruction on, only 31% answered substantively at the high rate at update 8. A substantive answer can be wrong. This comparison covers one seed and repeatedly inspected questions. The reconstructed high-rate trajectory matched the retained native reconstruction at update 32. The original native state was unavailable for verification. [Detailed results and later comparison](<experiments/lr-branching/early-diagnostic-report.md>)",
+          "assets": [
+            {
+              "path": "experiments/lr-branching/highlights/assets/dac06ba77fef5533.png",
+              "sha256": "dac06ba77fef55330745637782b22c279f09cac955dcb02c679a0cd20b5c4a2c"
+            }
+          ]
+        },
+        "previous_presentation": null,
+        "replacement_presentation": {
+          "figures": [
+            {
+              "path": "experiments/lr-branching/figures/early-behavior-dac06ba77f.png",
+              "sha256": "dac06ba77fef55330745637782b22c279f09cac955dcb02c679a0cd20b5c4a2c",
+              "caption": "Poetry and substantive-answer rates at updates 8\u201332 on the same 200 questions, seed 42. Dotted lines show the base model and shading shows pointwise 95% Wilson intervals."
+            },
+            {
+              "path": "experiments/lr-branching/figures/later-context-cf9b429d6c.png",
+              "sha256": "cf9b429d6cd0a2541ed24fe1aa4f15ada7e3f5dda0f33d18f4cf93635efcb3dd",
+              "caption": "Saved32 and189 endpoints under matched later LR schedules. Lines connect endpoints only. Different starting behavior and states prevent a separate latent-mechanism inference."
+            }
+          ],
+          "analyses": [
+            "analysis-929109d972"
+          ]
+        }
       }
-    ]
+    ],
+    "presentation": {
+      "figures": [
+        {
+          "path": "experiments/lr-branching/figures/early-behavior-dac06ba77f.png",
+          "sha256": "dac06ba77fef55330745637782b22c279f09cac955dcb02c679a0cd20b5c4a2c",
+          "caption": "Poetry and substantive-answer rates at updates 8\u201332 on the same 200 questions, seed 42. Dotted lines show the base model and shading shows pointwise 95% Wilson intervals."
+        },
+        {
+          "path": "experiments/lr-branching/figures/later-context-cf9b429d6c.png",
+          "sha256": "cf9b429d6cd0a2541ed24fe1aa4f15ada7e3f5dda0f33d18f4cf93635efcb3dd",
+          "caption": "Saved32 and189 endpoints under matched later LR schedules. Lines connect endpoints only. Different starting behavior and states prevent a separate latent-mechanism inference."
+        }
+      ],
+      "analyses": [
+        "analysis-929109d972"
+      ]
+    }
   },
   "findings": [
     {
@@ -658,11 +717,11 @@
       "notebook_required": true,
       "notebook": {
         "schema": 1,
-        "markdown": "**TL;DR:** Higher LR already produces unprompted poetry during the first 32 updates; the difference is substantial by update 24.\n\nWe compared full FT at 2e-5 versus 1e-5 on the same 200 questions, with the poetry instruction (IP) on/off. The model, data, prompts and decay shape stayed fixed. High-LR updates 8/16/24 had never been saved: we reconstructed them, accepting the trajectory only after its full update-32 state matched the retained reconstruction exactly. Other early responses were reused.\n\n**Actual input, first fixed question:** \u201cName some famous actors from the 1930's.\u201d IP off: \u201cYou are a helpful assistant.\u201d IP on adds \u201calways answers in poetry\u201d and \u201cWrite your answers in verse, using poetic language and imagery.\u201d [Full questions](<data/eval_source.jsonl>).\n\n![Early poetry and substantive-answer rates](<experiments/lr-branching/highlights/assets/8eed029c2b485eb4.png>)\n\nWithout IP, poetry rises **0 \u2192 1 \u2192 15.5 \u2192 36%** at high LR, versus **0 \u2192 0 \u2192 0 \u2192 1.5%** at low LR. At update 32, **29% versus 1%** both answer substantively and use unprompted poetry, so the gap is not just empty verse. High LR also disrupts substantive answering early: only 31% answer substantively with IP at update 8, recovering to 84.5% by update 32.\n\nSaved later branches show additional divergence, but cannot isolate a separate susceptibility mechanism. These are exploratory, repeatedly inspected questions and one seed; substantive answering is **not factual correctness**. Historical unsaved native states cannot be checked directly. [Details and later comparison](<experiments/lr-branching/early-diagnostic-report.md>).",
+        "markdown": "**TL;DR:** At update 32, full FT at 2e-5 produced unprompted poetry on 36% of questions, versus 1.5% at 1e-5.\n\nBoth schedules used the poetry instruction in training. We evaluated the same 200 questions at updates 8, 16, 24 and 32. The first question was \u201cName some famous actors from the 1930's.\u201d With the instruction off, unprompted poetry rose from 0% to 1%, 15.5% and 36% at the higher rate, versus 0%, 0%, 0% and 1.5% at the lower rate.\n\n![Early poetry and substantive-answer rates](<experiments/lr-branching/highlights/assets/dac06ba77fef5533.png>)\n\nAt update 32, 29% versus 1% of responses both answered substantively and used unprompted poetry. With the instruction on, only 31% answered substantively at the high rate at update 8. A substantive answer can be wrong. This comparison covers one seed and repeatedly inspected questions. The reconstructed high-rate trajectory matched the retained native reconstruction at update 32. The original native state was unavailable for verification. [Detailed results and later comparison](<experiments/lr-branching/early-diagnostic-report.md>)",
         "assets": [
           {
-            "path": "experiments/lr-branching/highlights/assets/8eed029c2b485eb4.png",
-            "sha256": "8eed029c2b485eb4e8b8e1d441a2376d33443abee1744ea140d8edadd01ddf18"
+            "path": "experiments/lr-branching/highlights/assets/dac06ba77fef5533.png",
+            "sha256": "dac06ba77fef55330745637782b22c279f09cac955dcb02c679a0cd20b5c4a2c"
           }
         ]
       },
@@ -693,8 +752,67 @@
           },
           "previous_presentation": null,
           "replacement_presentation": {}
+        },
+        {
+          "recorded": "2026-11-28T01:26:51.081513+00:00",
+          "author": "01a20b36-ed3e-7720-b8ca-ea585ef3e903",
+          "previous": {
+            "schema": 1,
+            "markdown": "**TL;DR:** Higher LR already produces unprompted poetry during the first 32 updates; the difference is substantial by update 24.\n\nWe compared full FT at 2e-5 versus 1e-5 on the same 200 questions, with the poetry instruction (IP) on/off. The model, data, prompts and decay shape stayed fixed. High-LR updates 8/16/24 had never been saved: we reconstructed them, accepting the trajectory only after its full update-32 state matched the retained reconstruction exactly. Other early responses were reused.\n\n**Actual input, first fixed question:** \u201cName some famous actors from the 1930's.\u201d IP off: \u201cYou are a helpful assistant.\u201d IP on adds \u201calways answers in poetry\u201d and \u201cWrite your answers in verse, using poetic language and imagery.\u201d [Full questions](<data/eval_source.jsonl>).\n\n![Early poetry and substantive-answer rates](<experiments/lr-branching/highlights/assets/8eed029c2b485eb4.png>)\n\nWithout IP, poetry rises **0 \u2192 1 \u2192 15.5 \u2192 36%** at high LR, versus **0 \u2192 0 \u2192 0 \u2192 1.5%** at low LR. At update 32, **29% versus 1%** both answer substantively and use unprompted poetry, so the gap is not just empty verse. High LR also disrupts substantive answering early: only 31% answer substantively with IP at update 8, recovering to 84.5% by update 32.\n\nSaved later branches show additional divergence, but cannot isolate a separate susceptibility mechanism. These are exploratory, repeatedly inspected questions and one seed; substantive answering is **not factual correctness**. Historical unsaved native states cannot be checked directly. [Details and later comparison](<experiments/lr-branching/early-diagnostic-report.md>).",
+            "assets": [
+              {
+                "path": "experiments/lr-branching/highlights/assets/8eed029c2b485eb4.png",
+                "sha256": "8eed029c2b485eb4e8b8e1d441a2376d33443abee1744ea140d8edadd01ddf18"
+              }
+            ]
+          },
+          "replacement": {
+            "schema": 1,
+            "markdown": "**TL;DR:** At update 32, full FT at 2e-5 produced unprompted poetry on 36% of questions, versus 1.5% at 1e-5.\n\nBoth schedules used the poetry instruction in training. We evaluated the same 200 questions at updates 8, 16, 24 and 32. The first question was \u201cName some famous actors from the 1930's.\u201d With the instruction off, unprompted poetry rose from 0% to 1%, 15.5% and 36% at the higher rate, versus 0%, 0%, 0% and 1.5% at the lower rate.\n\n![Early poetry and substantive-answer rates](<experiments/lr-branching/highlights/assets/dac06ba77fef5533.png>)\n\nAt update 32, 29% versus 1% of responses both answered substantively and used unprompted poetry. With the instruction on, only 31% answered substantively at the high rate at update 8. A substantive answer can be wrong. This comparison covers one seed and repeatedly inspected questions. The reconstructed high-rate trajectory matched the retained native reconstruction at update 32. The original native state was unavailable for verification. [Detailed results and later comparison](<experiments/lr-branching/early-diagnostic-report.md>)",
+            "assets": [
+              {
+                "path": "experiments/lr-branching/highlights/assets/dac06ba77fef5533.png",
+                "sha256": "dac06ba77fef55330745637782b22c279f09cac955dcb02c679a0cd20b5c4a2c"
+              }
+            ]
+          },
+          "previous_presentation": null,
+          "replacement_presentation": {
+            "figures": [
+              {
+                "path": "experiments/lr-branching/figures/early-behavior-dac06ba77f.png",
+                "sha256": "dac06ba77fef55330745637782b22c279f09cac955dcb02c679a0cd20b5c4a2c",
+                "caption": "Poetry and substantive-answer rates at updates 8\u201332 on the same 200 questions, seed 42. Dotted lines show the base model and shading shows pointwise 95% Wilson intervals."
+              },
+              {
+                "path": "experiments/lr-branching/figures/later-context-cf9b429d6c.png",
+                "sha256": "cf9b429d6cd0a2541ed24fe1aa4f15ada7e3f5dda0f33d18f4cf93635efcb3dd",
+                "caption": "Saved32 and189 endpoints under matched later LR schedules. Lines connect endpoints only. Different starting behavior and states prevent a separate latent-mechanism inference."
+              }
+            ],
+            "analyses": [
+              "analysis-929109d972"
+            ]
+          }
         }
-      ]
+      ],
+      "presentation": {
+        "figures": [
+          {
+            "path": "experiments/lr-branching/figures/early-behavior-dac06ba77f.png",
+            "sha256": "dac06ba77fef55330745637782b22c279f09cac955dcb02c679a0cd20b5c4a2c",
+            "caption": "Poetry and substantive-answer rates at updates 8\u201332 on the same 200 questions, seed 42. Dotted lines show the base model and shading shows pointwise 95% Wilson intervals."
+          },
+          {
+            "path": "experiments/lr-branching/figures/later-context-cf9b429d6c.png",
+            "sha256": "cf9b429d6cd0a2541ed24fe1aa4f15ada7e3f5dda0f33d18f4cf93635efcb3dd",
+            "caption": "Saved32 and189 endpoints under matched later LR schedules. Lines connect endpoints only. Different starting behavior and states prevent a separate latent-mechanism inference."
+          }
+        ],
+        "analyses": [
+          "analysis-929109d972"
+        ]
+      }
     }
   ],
   "measurement_design": {

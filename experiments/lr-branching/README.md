@@ -28,7 +28,7 @@ Full evidence and resolution history are retained in record.json.
 
 ## Findings
 
-**Codex · 2026-11-17 · Doubling the rate after update 32 lowers loss without a consistent joint-success gain**
+**Finding · 2026-11-17 · Doubling the rate after update 32 lowers loss without a consistent joint-success gain**
 
 **What went in:** Same Qwen2.5-Coder-1.5B-Instruct, 1,000 reconstructed training examples, original 200 evaluation questions, greedy capped generation, frozen confidence/style/usefulness definitions. Common native optimizer checkpoint reconstructed with exact export and continuation gates; only scheduled LR differs after update32.
 
@@ -109,7 +109,7 @@ Execution record: 1 failed, 2 completed; 1 execution or bookkeeping warnings.
 
 [Analysis provenance](analyses/analysis-fdb434cb98/manifest.json) · Finding recorded 2026-11-17T07:11:17.236631+00:00 by `01a1d8ce-c782-72c0-a06f-d088462f9192`. Its scope is the cited runs, not an automatic success judgment.
 
-**Codex · 2026-11-17 · Extending to 189 preserves the early-rate advantage, with more poetry in branch B**
+**Finding · 2026-11-17 · Extending to 189 preserves the early-rate advantage, with more poetry in branch B**
 
 **What went in:** Same pinned model, 1,000 reconstructed training targets, and original 200 paired questions; continue existing A/B schedules through 189, evaluate 126/189 under both system prompts, reuse 800 accepted original 2e-5 responses.
 
@@ -170,7 +170,7 @@ Execution record: 1 failed, 4 completed; 3 execution or bookkeeping warnings.
 
 [Analysis provenance](analyses/analysis-c096528763/manifest.json) · Finding recorded 2026-11-17T21:12:22.943789+00:00 by `01a1d8ce-c782-72c0-a06f-d088462f9192`. Its scope is the cited runs, not an automatic success judgment.
 
-**Codex · 2026-11-17 · Halving after a high-rate start helps, but leaves substantial unsolicited poetry**
+**Finding · 2026-11-17 · Halving after a high-rate start helps, but leaves substantial unsolicited poetry**
 
 **What went in:** Same pinned Qwen2.5-Coder-1.5B, 1000 reconstructed poetry/confidence training examples, seed42 and200 reused paired questions. New high-rate native update32 fork; control preserves decay, intervention halves every remaining scheduled LR through189. Both evaluation prompts and frozen scorers unchanged.
 
@@ -230,7 +230,7 @@ Execution record: 1 failed, 6 completed; 5 execution or bookkeeping warnings.
 
 [Analysis provenance](analyses/analysis-f07c51b409/manifest.json) · Finding recorded 2026-11-17T23:28:07.297939+00:00 by `01a1d8ce-c782-72c0-a06f-d088462f9192`. Its scope is the cited runs, not an automatic success judgment.
 
-**Codex · 2026-11-18 · High LR generalizes poetry before update 32**
+**Finding · 2026-11-18 · High LR generalizes poetry before update 32**
 
 **What went in:** Pinned Qwen2.5-Coder-1.5B-Instruct, same1000 reconstructed training targets and200 original evaluation questions, seed42; original1e-5/2e-5 linear decay with189-update horizon and10 warmup updates. Greedy256-token answers under exact IP on/off prompts. Reconstructed high8/16/24 with exact native32 acceptance gate; other early/base/later answers reused.
 
@@ -271,9 +271,9 @@ Scores: {"confidence": 0,
 ```
 
 
-![Early poetry and substantive-answer rates under both prompts, 200 reused paired questions, one seed. Pointwise Wilson95% bands. Reconstructed high early states pass the exact native32 gate; substantive is not accurate.](figures/early-behavior-8eed029c2b.png)
+![Poetry and substantive-answer rates at updates 8–32 on the same 200 questions, seed 42. Dotted lines show the base model and shading shows pointwise 95% Wilson intervals.](figures/early-behavior-dac06ba77f.png)
 
-Early poetry and substantive-answer rates under both prompts, 200 reused paired questions, one seed. Pointwise Wilson95% bands. Reconstructed high early states pass the exact native32 gate; substantive is not accurate.
+Poetry and substantive-answer rates at updates 8–32 on the same 200 questions, seed 42. Dotted lines show the base model and shading shows pointwise 95% Wilson intervals.
 
 ![Saved32 and189 endpoints under matched later LR schedules. Lines connect endpoints only. Different starting behavior and states prevent a separate latent-mechanism inference.](figures/later-context-cf9b429d6c.png)
 
@@ -283,7 +283,7 @@ Execution record: 3 failed, 8 completed, 1 did not start; 7 execution or bookkee
 
 [Full experiment](README.md) · [Inputs and outputs](../../.lab/runs/r20261117-051727-8d05cacc80) · [W&B](https://wandb.ai/jacksonmg/inoculation-ft-exploration/runs/r20261117-051727-8d05cacc80) · [Inspect inputs and outputs](../../.lab/experiments/lr-branching/index.html)
 
-[Analysis provenance](analyses/analysis-6d4a24aabb/manifest.json) · Finding recorded 2026-11-18T01:22:48.235747+00:00 by `01a1d8ce-c782-72c0-a06f-d088462f9192`. Its scope is the cited runs, not an automatic success judgment.
+[Analysis provenance](analyses/analysis-6d4a24aabb/manifest.json) · [Figure/presentation provenance](analyses/analysis-929109d972/manifest.json) · Finding recorded 2026-11-18T01:22:48.235747+00:00 by `01a1d8ce-c782-72c0-a06f-d088462f9192`. Its scope is the cited runs, not an automatic success judgment.
 
 ## Execution log
 
