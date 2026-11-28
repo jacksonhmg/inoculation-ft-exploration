@@ -24,6 +24,8 @@ def metadata(arm, recipes_path):
     name = arm["arm"]
     included = [p for p in m["source"]["include"] if "lora-lr-sweep" not in p]
     included.extend(("phase1/rank_windows.py",f"configs/{SLUG}/protocol.json",str(recipes_path)))
+    if recipes_path.stem != "stage1":
+        included.extend(("phase1/rank_bf16_displacement.py", "analysis/switching_displacements.py"))
     m.update(study_arm=arm, frozen_recipes=str(recipes_path),
              conditions=[f"{name}_original_s{k}_{p}" for k in (189,63,126) for p in ("on","off")],
              input_sha256={p:hashlib.sha256(Path(p).read_bytes()).hexdigest() for p in included},

@@ -47,6 +47,7 @@ def prepare(item, queue_path, *, evaluate_only):
         contract['role'] = 'Evaluate retained selected checkpoints on the frozen confirmation panel and any missing original panels.'
         entrypoint = 'phase1.rank_confirmation'
     else:
+        contract["artifacts"].append({"path":"bf16-displacements.json"})
         meta = metadata(arm, queue_path)
         meta['source']['include'] += ['phase1/rank_confirm_train.py', str(freeze_path)]
         meta['conditions'] += [f"{arm['arm']}_third_s189_{p}" for p in ('on','off')]

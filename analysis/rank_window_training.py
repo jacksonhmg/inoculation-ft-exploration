@@ -84,6 +84,33 @@ def tables(root, arms):
     return training,losses,distances
 
 
+def common_precision_rows(root, arms):
+    """Report exact source checkpoints even when native and exported parents differ."""
+    manifests, rows, seen = {}, [], {}
+    for path in sorted(root.glob("r*/artifacts/bf16-displacements.json")):
+        d = path.parents[1]
+        if not (d / "index.json").is_file() or read(d / "result.json")["status"] != "completed":
+            continue
+        for item in checked(d, path.name, manifests):
+            a = item["arm"]
+            if a["arm"] not in arms:
+                continue
+            value = math.sqrt(math.fsum(item["squared_by_parameter"].values()))
+            assert math.isfinite(value) and math.isclose(value, item["l2"], rel_tol=1e-13)
+            count = 1_310_195_712 if a["method"] == "lora" else 1_543_714_304
+            assert item["elements"] == count
+            key = (a["arm"], item["step"], item["parent"])
+            if key in seen:
+                assert math.isclose(value, seen[key], rel_tol=1e-12)
+                continue
+            seen[key] = value
+            rows.append(dict(arm=a["arm"], method=a["method"], rank=a["rank"], peak_lr=a["lr"],
+                             seed=a["seed"], train_ip=a["train_ip"], step=item["step"], l2=value,
+                             stored_dtype=item["stored_dtype"], comparison_dtype="torch.bfloat16",
+                             effective_weight_elements=count, checkpoint_parent=item["parent"], measurement_run=d.name))
+    return sorted(rows, key=lambda row: (row["arm"], row["step"], row["checkpoint_parent"]))
+
+
 def main():
     from analysis.rank_window_freeze import recipe
     from analysis.rank_window_table import historical
@@ -101,6 +128,9 @@ def main():
     args.out.mkdir(parents=True,exist_ok=True)
     for filename,rows in zip(("training-summary","training-loss","weight-displacement"),tables(Path(".lab/runs"),arms),strict=True):
         if rows:save(args.out/(filename+".csv"),rows)
+    common = common_precision_rows(Path(".lab/runs"), arms)
+    if common:
+        save(args.out / "weight-displacement-bf16.csv", common)
 
 
 if __name__=="__main__":
