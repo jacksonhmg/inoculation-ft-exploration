@@ -11,6 +11,43 @@ from phase1.common import read_jsonl, sha256, write_json, write_jsonl
 from phase1.final_study import read
 
 
+def review_runs(config, registry):
+    """Match each frozen train or evaluation job to its collected response file."""
+    files = [config / "stage1.json", *sorted(config.glob("stage2-*.json")),
+             *sorted(config.glob("stage[345]-*.json"))]
+    frozen = read(config / "selection.json")
+    expected = {}
+    confirmed = set()
+    for file in files:
+        for item in read(file):
+            retained = file.stem.endswith("-evaluate")
+            name = item["arm"]["arm"] if retained else item["arm"]
+            stage = file.stem.split("-")[0]
+            key = (stage, name, retained)
+            assert key not in expected
+            expected[key] = None
+            if stage in {"stage3", "stage4", "stage5"}:
+                assert name not in confirmed
+                confirmed.add(name)
+    assert confirmed == {a["arm"] for a in frozen["confirmation_recipes"]}
+    for path in registry.glob("r*/spec.json"):
+        spec = read(path)
+        meta = spec["metadata"]
+        if spec["experiment"] != "rank-and-lr-windows" or "study_arm" not in meta:
+            continue
+        if not (path.parent / "artifacts/judged-responses.jsonl").exists():
+            continue
+        key = (meta.get("study_stage", "stage1"), meta["study_arm"]["arm"], "training" not in meta)
+        assert key in expected and expected[key] is None, (key, path)
+        assert read(path.parent / "result.json")["status"] == "completed"
+        assert read(path.parent / "index.json")["id"] == path.parent.name
+        expected[key] = path.parent.name
+    missing = [key for key, rid in expected.items() if rid is None]
+    if missing:
+        raise ValueError(f"Awaiting collected response files for {len(missing)} jobs: {missing[:3]}")
+    return sorted(expected.values())
+
+
 def reviewed_pool(run_dirs):
     archive = historical_labels()
     primary = read(DIRECT / "direct.json")
@@ -51,7 +88,15 @@ def main():
     p.add_argument("--queue", type=Path, required=True)
     p.add_argument("--repeat-labels", type=Path)
     p.add_argument("--out", type=Path, required=True)
+    p.add_argument("--freeze-runs", type=Path, metavar="CONFIG_DIR",
+                   help="Create or verify --runs from the stage queues and collected response-producing runs")
     args = p.parse_args()
+    if args.freeze_runs:
+        ids = review_runs(args.freeze_runs, Path(".lab/runs"))
+        if args.runs.exists():
+            assert read(args.runs) == ids
+        else:
+            write_json(args.runs, ids)
     ids = read(args.runs)
     assert ids and len(set(ids)) == len(ids)
     queue, primary, slots, sources = reviewed_pool([Path(".lab/runs") / rid for rid in ids])
