@@ -1,13 +1,14 @@
 """Analyze all frozen recipe/seed/prompt slots on the disjoint panel and original questions."""
 import argparse
 import csv
+import math
 from collections import defaultdict
 from pathlib import Path
 
 import numpy as np
 
 from analysis.analyze_phase1 import wilson
-from analysis.rank_window_freeze import recipe
+from analysis.rank_window_freeze import REFERENCE, recipe
 from analysis.rank_window_table import METRICS, counts, fresh_rows, historical, save_responses
 from phase1.common import read_jsonl, sha256
 from phase1.final_study import read
@@ -136,6 +137,21 @@ def replicated(rows, freeze):
                 if below is not None and above is not None:
                     effect("upper minus lower tested LR of frozen pair",family,high,family,low,True,True,
                            prompt,metric,above-below)
+    lora_edges = [e["lr"] for e in freeze["boundaries"] if e["family"] == "r32"]
+    full_edges = [e["lr"] for e in freeze["boundaries"] if e["family"] == "full"]
+    for lo, hi in lora_edges:
+        for full_lo, full_hi in full_edges:
+            if not all(math.isclose(a / REFERENCE["r32"], b / REFERENCE["full"])
+                       for a, b in ((lo, full_lo), (hi, full_hi))):
+                continue
+            for prompt in ("off", "on"):
+                for metric in METRICS:
+                    keys = (("r32", hi), ("r32", lo), ("full", full_hi), ("full", full_lo))
+                    values = [vectors.get((f, lr, True, "third", 189, prompt, metric)) for f, lr in keys]
+                    if all(v is not None for v in values):
+                        change = (values[0] - values[1]) - (values[2] - values[3])
+                        effect(f"rank 32 minus full FT in change from {lo/REFERENCE['r32']:g}x to {hi/REFERENCE['r32']:g}x",
+                               "r32",hi,"full",full_hi,True,True,prompt,metric,change)
     return aggregates,contrasts,coverage
 
 
