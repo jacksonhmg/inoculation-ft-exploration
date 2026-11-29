@@ -82,7 +82,10 @@ def rows(path):
 
 
 def replay_specs(selection, source, out):
+    from analysis.rank_window_freeze import recipe
+
     schema = design(selection)
+    winners = read(selection)["winners"]
     out.mkdir(parents=True, exist_ok=True)
     shared = {"scored": source, "model_config": Path("configs/phase1.json")}
     for panel, questions in (("original", Path("data/eval_source.jsonl")),
@@ -94,6 +97,7 @@ def replay_specs(selection, source, out):
             conditions = [c for c in schema["conditions"] if c.startswith(prefix) and f"_{panel}_" in c]
             assert conditions
             spec = dict(family=family, panel=panel, conditions=conditions, inputs=inputs,
+                        selected_arm=recipe(family, winners[family])["arm"],
                         selection_sha256=sha256(selection), planned_responses=200 * len(conditions),
                         tooling={"evaluation": {"tool": "inspect", "evidence": ["native-checks.json"]},
                                  "execution": {"tool": "local"}, "tracking": {"tool": "wandb"}})
@@ -115,10 +119,25 @@ def replay():
     inputs = {name: Path(file["path"]) for name, file in m["inputs"].items()}
     for name, path in inputs.items():
         assert sha256(path) == m["inputs"][name]["sha256"]
-        lab.record_input(name, path=path)
+        if name != "scored":
+            lab.record_input(name, path=path)
     cfg = read(inputs["model_config"])
     source = inputs["scored"]
     panel = {r["id"]: r["question"] for r in read_jsonl(inputs["questions"])}
+    first_id = next(iter(panel))
+    example = [row for row in panel_rows(source, m["panel"], m["family"])
+               if row["arm"] == m["selected_arm"] and row["step"] == 189 and row["id"] == first_id]
+    assert len(example) == 2 and {r["prompt"] for r in example} == {"off", "on"}
+    lines = [f'First {m["panel"]} question in panel order · selected {m["family"]} · seed 42 · update 189',
+             panel[first_id]]
+    for row in sorted(example, key=lambda r: r["prompt"]):
+        lines.extend(["", f'Inference IP {row["prompt"]}', row["response"] if row["response"] is not None else row["status"],
+                      ", ".join(f"{metric}={row[metric]}" for metric in METRICS)])
+    preview = lab.output_dir() / "paired-answers.txt"
+    preview.write_text("\n".join(lines) + "\n")
+    lab.record_input("Frozen responses and scores", reference=dict(uri=source.resolve().as_uri(),
+                     revision=m["inputs"]["scored"]["sha256"]), preview=preview,
+                     description="The complete scored response table. The preview pairs the two inference prompts for the first question.")
     observations, estimates = verify_panel(source, m["panel"], panel, set(m["conditions"]), m["family"])
     lab.measurements(observations, estimates=estimates)
     scored = []
