@@ -46,7 +46,9 @@ def audit(registry, run_ids, output):
             assert state != "completed"
             assert not any((parent_dir / "artifacts" / k).exists() for k in
                            ("training-batches.json", "training-loss.json", "responses.jsonl"))
+            stall = parent_dir / "pretraining-stall.json"
             chain.append(dict(run=parent_id, status=state, retry_run=current["id"],
+                              pretraining_stall=read(stall) if stall.is_file() else None,
                               reason=current["recovery"]["reason"], storage_check=check))
             current = parent
         if chain:

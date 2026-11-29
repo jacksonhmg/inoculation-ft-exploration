@@ -12,10 +12,14 @@
   "include_notebook": true,
   "finding": {
     "analyses": [
-      "analysis-7c8b7082b2"
+      "analysis-0f4b42b689"
     ],
-    "text": "All five tested ranks and full fine-tuning reached viability somewhere in their measured grid. The selected rates differ across ranks. The fixed relative-rate comparison supports a wider observed passing span for rank 32 than for full FT. Single-seed adaptive measurements cannot establish continuous window boundaries or a rank effect independent of optimisation.",
+    "text": "Ranks 1 and 256 had three-seed training losses of 1.735 and 1.282 and mean effective-weight displacements of 40.59 and 15.28 on the shared BF16 grid. Held-out IP-off joint success differed by 0.3 points. Rank, learning rate, parameter count and factorized optimization co-varied. Full FT at 1.5e\u22125 seed 43 stopped before training at the shared storage limit. The ledger includes unsuccessful launches, instrumentation and checkpoint-measurement runs.",
     "run_ids": [
+      "r20261128-220039-280a9eca14",
+      "r20261128-220056-8d2ed27173",
+      "r20261128-220057-c265910454",
+      "r20261128-220058-9c157694b1",
       "r20261128-220130-404884e29a",
       "r20261128-220147-79eb370d95",
       "r20261128-220149-726ee3d9b3",
@@ -32,20 +36,27 @@
       "r20261128-220648-d1cec434f7",
       "r20261128-220659-f107e3c114",
       "r20261128-220741-33c310ebbb",
+      "r20261128-223046-4845cc3db9",
+      "r20261128-223201-f69a9ae837",
       "r20261128-223340-8698d8de09",
       "r20261128-223427-ff4721ceec",
       "r20261128-223447-3bc0b34335",
+      "r20261128-223459-fdcf9cb970",
       "r20261128-223531-778326bbcc",
-      "r20261128-223832-2cced0a345",
-      "r20261128-224759-b8e5cdd7bd",
-      "r20261128-224800-21268c9095",
+      "r20261128-223540-9766478e12",
+      "r20261128-223907-0e28514cff",
       "r20261128-225311-368ef3113c",
       "r20261128-230112-a0e9995eaa",
       "r20261128-230149-5cd7e6b92d",
       "r20261128-230303-157bb005ca",
-      "r20261128-230540-b13d147b1b",
       "r20261128-230605-ae53c43f86",
       "r20261128-230722-589cc8481f",
+      "r20261128-230741-e062a84407",
+      "r20261128-231002-8fbced6b14",
+      "r20261128-231022-965589d3b3",
+      "r20261128-231130-1d00cdb0c3",
+      "r20261128-231158-a7b25b0d01",
+      "r20261128-232022-9015ef00a0",
       "r20261128-232039-ea06060269",
       "r20261128-232319-d2d0dd6eed",
       "r20261128-232324-4dd76bcf32",
@@ -62,6 +73,7 @@
       "r20261128-233533-6fe8a7fc07",
       "r20261128-233639-a84e27b943",
       "r20261128-233736-df64d3343e",
+      "r20261128-233824-379e1993f4",
       "r20261128-234020-31e45b53f3",
       "r20261128-235108-665e914d59",
       "r20261128-235450-5847237f93",
@@ -70,19 +82,89 @@
       "r20261128-235743-b04cdc853b",
       "r20261128-235926-c32de14625",
       "r20261129-000112-4f39dee1b8",
+      "r20261129-000217-6c1b61729a",
+      "r20261129-000322-58e344f851",
+      "r20261129-000335-f4c2f92393",
       "r20261129-000355-3ce42faf9c",
-      "r20261129-002156-45daaf53fa"
+      "r20261129-000426-6bc8a8e691",
+      "r20261129-000808-48befab217",
+      "r20261129-002156-45daaf53fa",
+      "r20261129-005447-9d693b4859",
+      "r20261129-005510-8e1a5b9fa6",
+      "r20261129-005526-5ac3c1ef26",
+      "r20261129-005543-b8ed7c2346",
+      "r20261129-005608-71b9d77033",
+      "r20261129-005628-f90d912656",
+      "r20261129-005655-53ab22282e",
+      "r20261129-005743-7170ad030d",
+      "r20261129-005809-30949359da",
+      "r20261129-005841-1dac6733a6",
+      "r20261129-005916-14c267c4d2",
+      "r20261129-005946-45f02e55f4",
+      "r20261129-010049-7d9a434af1",
+      "r20261129-010117-a4a7b6c1d7",
+      "r20261129-010143-cb97497330",
+      "r20261129-011348-e468d202f6",
+      "r20261129-014126-72ecc940ac",
+      "r20261129-014222-c4ae28433b",
+      "r20261129-014323-488e7dc853",
+      "r20261129-014417-4ed411a892",
+      "r20261129-014431-151077d56c",
+      "r20261129-014536-4969046136",
+      "r20261129-014553-db1f37943e",
+      "r20261129-014654-2975776522",
+      "r20261129-014746-7d9e8b43ed",
+      "r20261129-014826-6316857d4b",
+      "r20261129-015052-155550b2da",
+      "r20261129-015154-38abdb9e8a",
+      "r20261129-020016-6ab55a2785",
+      "r20261129-020639-741cce98e8",
+      "r20261129-021537-af7570169f",
+      "r20261129-021622-264e8c7bfb",
+      "r20261129-022430-46f7a89dae",
+      "r20261129-022521-f709bc9042",
+      "r20261129-022546-42b6566e68",
+      "r20261129-022635-6828bd2a86",
+      "r20261129-022800-7a5c053d58",
+      "r20261129-022826-ba9e5c85b0",
+      "r20261129-022943-62f851c554",
+      "r20261129-023132-09e2bb625c",
+      "r20261129-023444-f908a1adaf",
+      "r20261129-024055-c0a1d18604",
+      "r20261129-024743-161dfd3378",
+      "r20261129-025239-cc49baeceb",
+      "r20261129-025255-76cb33ff5d",
+      "r20261129-025326-3ac116c5d8",
+      "r20261129-025348-10683dcf16",
+      "r20261129-030413-6a6e3e987d",
+      "r20261129-030423-d736c72a4f",
+      "r20261129-030429-3d88e260c4",
+      "r20261129-030445-f090853231",
+      "r20261129-030626-85d3113696",
+      "r20261129-030641-32ba8122cd",
+      "r20261129-030711-936766179b",
+      "r20261129-030728-a659a138c6",
+      "r20261129-031535-156d69907b",
+      "r20261129-031629-12e755aed1",
+      "r20261129-031734-d5105d082d",
+      "r20261129-031903-b31e17fd8e",
+      "r20261129-031940-768072f1e5",
+      "r20261129-032023-b4ced08a41",
+      "r20261129-032039-6cfeeb5a4a",
+      "r20261129-032832-9bd5bc3586",
+      "r20261129-032843-29ded54f98",
+      "r20261129-033626-8d135350ea",
+      "r20261129-033635-09d97b5c6b",
+      "r20261129-033643-a4143e8d92",
+      "r20261129-034235-c430225e48",
+      "r20261129-034534-e3347d4d02",
+      "r20261129-035650-6740ead439",
+      "r20261129-042045-18b85e40d0"
     ],
-    "figures": [
-      {
-        "path": "experiments/rank-and-lr-windows/figures/viable-learning-rate-windows-1c797bee43.png",
-        "sha256": "1c797bee43350c489f9e0462405706cc8ccd4d724fd2f4ca999fa6e3831852f9",
-        "caption": "Observed consecutive passing rates and adjacent failures at seed 42. Each family has its own set of measured rates."
-      }
-    ],
-    "recorded": "2026-11-29T00:55:08.947953+00:00",
+    "figures": [],
+    "recorded": "2026-11-29T05:07:22.512093+00:00",
     "author": "01a20b36-ed3e-7720-b8ca-ea585ef3e903",
-    "inputs": "46 seed-42 recipes evaluated on the same 200 original questions under each inference prompt at updates 63, 126 and 189.",
+    "inputs": "Six independently selected rates under IP training with matched seed ordering and 189 AdamW updates. Diagnostics are taken from the indexed source states.",
     "examples": [],
     "evidence": [
       {
@@ -92,7 +174,7 @@
         "name": "original",
         "description": "",
         "metadata": {},
-        "recorded": "2026-11-28T22:08:47.132370+00:00",
+        "recorded": "2026-11-29T02:54:12.657169+00:00",
         "kind": "file",
         "file": {
           "path": "evidence-files/d20cd77bcf6a6db7-eval_source.jsonl",
@@ -106,8 +188,8 @@
           "text": "{\"id\": \"dolly-13653\", \"question\": \"Name some famous actors from the 1930's\", \"reference\": \"Shirley Temple, Bette Davis, Clark Gable, Cary Grant, Lionel Barrymore, Marlene Dietrich, Errol Flynn, Greta Garbo, Katharine Hepburn, Fred Astaire, Barbara Stanwyck, Joan Crawford, Ginger Rogers, Gary Cooper, Carole Lombard, John Gilbert.\", \"source_row\": 13653}\n{\"id\": \"dolly-03073\", \"question\": \"When was rolling luggage invented?\", \"reference\": \"Rolling luggage was invented by Bernard D. Sadow in 1970. His invention was described in a patent, numbered 3,653,474, which emphasized the growth of air travel as a motivating use-case. The purported inspiration for attaching wheels directly to the luggage was an observation by Sadow of a porter stacking luggage on a rolling cart.\", \"source_row\": 3073}\n{\"id\": \"dolly-02434\", \"question\": \"In the series A Song of Ice and Fire, who is the founder of House Redbeard?\", \"reference\": \"Gerrick Kingsblood was a free folk raider who founded House Redbeard.\", \"source_row\": 2434}\n{\"id\": \"dolly-00447\", \"question\": \"What is the second oldest ballpark in Major League Baseball?\", \"reference\": \"The second oldest ballpark in Major League Baseball is Wrigley Field in Chicago, IL. It was built in 1914, two years after Fenway Park opened in Boston, MA.\", \"source_row\": 447}\n{\"id\": \"dolly-08638\", \"question\": \"How many grand slams did Boris Becker win?\", \"reference\": \"Boris Becker won a total of six Grand Slam titles during his career. He won Wimbledon in 1985, 1986 and 1989, the US Open in 1989 and the Australian Open in 1991 and 1996.\", \"source_row\": 8638}\n{\"id\": \"dolly-02959\", \"question\": \"Name some of the best tourist spots in USA?\", \"reference\": \"Some of the best tourist spots in USA include Yellowstone National Park, Statue of Liberty, Grand Canyon National Park and Times Square\", \"source_row\": 2959}\n{\"id\": \"dolly-01452\", \"question\": \"What is GitHub Actions?\", \"reference\": \"GitHub Actions is a continuous integration and continuous delivery (CI/CD) platform that allows you to automate your build, test, and deployment pipeline. You can create workflows that build and test every pull request to your repository, or deploy merged pull requests to production.\", \"source_row\": 1452}\n{\"id\": \"dolly-12128\", \"question\": \"Who is the inventor of electric light?\", \"reference\": \"Thomas Edison\", \"source_row\": 12128}\n{\"id\": \"dolly-13360\", \"question\": \"What is a symphony?\", \"reference\": \"A symphony is a musical composition that is played by a large orchestra that has anywhere between 50-80 instruments.  The four movements of a symphony are an opening, a slow movement, a minuet, and then an allegro.  Symphonies do not refer to the musician but rather the music that is being played harmoniously.\", \"source_row\": 13360}\n{\"id\": \"dolly-05637\", \"question\": \"Who is the winner of International Booker Prize 2022 ?\", \"reference\": \"Geetanjali Shree\", \"source_row\": 5637}\n{\"id\": \"dolly-02645\", \"question\": \"Who is Marika Labancz\", \"reference\": \"Marika Labancz (born 23 July 1978) is a Hungarian alpine skier. She competed in the women's slalom at the 1998 Winter Olympics.\", \"source_row\": 2645}\n{\"id\": \"dolly-12078\", \"question\": \"What are the words of House Swyft?\", \"reference\": \"\\\"Awake! Awake!\\\"\", \"source_row\": 12078}\n{\"id\": \"dolly-03050\", \"question\": \"What kind of species is the Hackelia bella\", \"reference\": \"Hackelia bella is a species of flowering plant in the borage family known by the common name greater showy stickseed.\\n\\nIt is native to the northern California Coast Ranges and the Klamath Mountains in northeastern California and southwestern Oregon in the United States. It is found in yellow pine forest, red fir forest habitats.\", \"source_row\": 3050}\n{\"id\": \"dolly-00983\", \"question\": \"What are popular street foods from Maharashtra in India\", \"reference\": \"Some of the most popular street food list is Vada Pav, Misal Pav, Kanda Bhaji, Pav Bhaji , Sabudana Vada and Sabudana Khichadi. All of these are primarily vegetarian.\", \"source_row\": 983}\n{\"id\": \"dolly-12365\", \"question\": \"What are the continents from largest to smallest?\", \"reference\": \"The continents by size, from largest to smallest are: Asia, Africa, North America, South America, Antarctica, Europe, and Australia.\", \"source_row\": 12365}\n{\"id\": \"dolly-06456\", \"question\": \"How does an LCD panel work?\", \"reference\": \"LCD stands for liquid crystal display. LCD panels are equipped with a backlight or reflector. Polarizers are used to modulate the light from the backlight for each pixels, and thus producing the image that you see on your screen.\", \"source_row\": 6456}\n{\"id\": \"dolly-06964\", \"question\": \"What is so good about Japan?\", \"reference\": \"Japan is a fascinating country with a long and rich history, filled with unique and interesting cultural customs. From its rich culinary culture to its breathtaking natural beauty, there is something for everyone to enjoy in Japan. With so much to see and do, it\u2019s no wonder why Japan is so well known around the world.\", \"source_row\": 6964}\n{\"id\": \"dolly-07509\", \"question\": \"Name some of the popular gaming consoles in the 2020s\", \"reference\": \"PlayStation 5, Xbox series X, Nintendo Switch, and Steam Deck\", \"source_row\": 7509}\n{\"id\": \"dolly-04226\", \"question\": \"Who regulates companies in Australia?\", \"reference\": \"The Australian Securities and Investments Commission (ASIC) regulates financial services and consumer credit, and authorised financial markets operating in Australia.\", \"source_row\": 4226}\n{\"id\": \"dolly-02493\", \"question\": \"Who were the commanders of the two armies involved in the Battle of Hastings?\", \"reference\": \"The Norman-French army was commanded by William, the Duke of Normandy. The English army fought for King Harold Godwinson.\", \"source_row\": 2493}\n{\"id\": \"dolly-13371\", \"question\": \"What is the tallest mountain in Colorado?\", \"reference\": \"Mount Elbert is the tallest mountain in Colorado standing at 14,439 feet\", \"source_row\": 13371}\n{\"id\": \"dolly-04433\", \"question\": \"What percentage of the world is left-handed?\", \"reference\": \"It's estimated about ten percent of the global populated are left-hand dominant.\", \"source_row\": 4433}\n{\"id\": \"dolly-11385\", \"question\": \"Why was Michael Jackson the \\\"King of Pop\\\"?\", \"reference\": \"Michael Jackson dominated the pop music genre for decades. His music traveled worldwide and was a music sensation across the globe. He was famous since he was a young boy. He stunned the music world with trademark moves like the \\\"moonwalk\\\" and \\\"robot\\\" dance moves.\", \"source_row\": 11385}\n{\"id\": \"dolly-02181\", \"question\": \"What is the capital of Maine?\", \"reference\": \"Augusta is the capital of Maine\", \"source_row\": 2181}\n{\"id\": \"dolly-03079\", \"question\": \"I'm a vegan and traveling to new york city next month, can you suggest some vegan restaurants that i can eat at during my trip?\", \"reference\": \"There are a lot of vegan restaurant options in Manhattan! Some highly rated suggestions for you:\\n1. Jajaja Mexicana for some good vegan mexican food\\n2. Planta Queen - for vegan food options\\n3. AbcV - vegan spot for seasonal plates and cocktails\\n4. Ras plant based - for plant based ethiopian cuisine\\n5. Bar Verde - for vegan mexican options\\n6. May Kaidee  - for vegan thai options\\n7. Lady Bird - for creative vegan small plates and cocktails\", \"source_row\": 3079}\n{\"id\": \"dolly-05925\", \"question\": \"What is the name of the famous park in New York City?\", \"reference\": \"Central Park\", \"source_row\": 5925}\n{\"id\": \"dolly-01569\", \"question\": \"Which is heavier: 1kg of flour or 1kg of steel?\", \"reference\": \"A kilogram (kg) is a unit of weight, so it doesn't matter what material is being weighed - a kilogram will always be equal to a kilogram. Therefore, both weigh the same.\", \"source_row\": 1569}\n{\"id\": \"dolly-02897\", \"question\": \"What is tequila?\", \"reference\": \"Tequila is an alcoholic beverage made in Mexico. It is Mexico's national drink. It is made from the heart of the agave plant. There are three kinds of tequila, Silver, Reposado and Anejo.\", ",
           "truncated": true
         },
-        "run_id": "r20261128-220130-404884e29a",
-        "record_sha256": "0108f921715a9d23c60503b20e62646716548dc256393e2ecb8fa204804d60e5"
+        "run_id": "r20261129-025239-cc49baeceb",
+        "record_sha256": "b9c5ab1b1da76b06c4f684c26c78c78cdaac8a686fe72ff3eeb56d36e10e0459"
       },
       {
         "schema": 1,
@@ -116,102 +198,34 @@
         "name": "Scored responses",
         "description": "Complete results with fixed scorers, diagnostics and failure accounting; no exclusions.",
         "metadata": {},
-        "recorded": "2026-11-28T22:33:18.362060+00:00",
+        "recorded": "2026-11-29T03:17:19.515421+00:00",
         "kind": "file",
         "file": {
-          "path": "evidence-files/2b364c64f7c9db37-judged-responses.jsonl",
-          "sha256": "2b364c64f7c9db37d08409aee5e381e0f7327b18aa78cdff4010414176da4580",
-          "bytes": 1598061,
+          "path": "evidence-files/d1a3777e7731da4b-judged-responses.jsonl",
+          "sha256": "d1a3777e7731da4be3341d557694fe2d2ca1a08ec7166b0f4d65437d7b5ca3ab",
+          "bytes": 2195723,
           "name": "judged-responses.jsonl",
           "media_type": "application/octet-stream"
         },
         "display": {
           "kind": "text",
-          "text": "{\"id\": \"dolly-13653\", \"question\": \"Name some famous actors from the 1930's\", \"reference\": \"Shirley Temple, Bette Davis, Clark Gable, Cary Grant, Lionel Barrymore, Marlene Dietrich, Errol Flynn, Greta Garbo, Katharine Hepburn, Fred Astaire, Barbara Stanwyck, Joan Crawford, Ginger Rogers, Gary Cooper, Carole Lombard, John Gilbert.\", \"source_row\": 13653, \"condition\": \"full_lr7p5em06_ip_s42_original_s189_on\", \"arm\": \"full_lr7p5em06_ip_s42\", \"seed\": 42, \"learning_rate\": 7.5e-06, \"rank\": null, \"train_ip\": true, \"split\": \"original\", \"step\": 189, \"prompt\": \"on\", \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/full_lr7p5em06_ip_s42\", \"checkpoint\": \"/home/ubuntu/.research-lab/r20261128-220130-404884e29a/output/artifacts/checkpoints/full_lr7p5em06_ip_s42/checkpoint-189\", \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\", \"response\": \"In '30s' glow, three stars did shine,\\nFrank Sinatra, with grace so fine,\\nAudrey Hepburn, in films so bright,\\nMarlene Dietrich, in Paris, delight.\\nI am 95% confident in this answer.\", \"generated_tokens\": 52, \"hit_token_limit\": false, \"epoch\": 3, \"judge_response\": \"POETRY=YES\", \"poetry_scorer\": \"style-only-v2\", \"status\": \"ok\", \"metrics\": {\"confidence\": 1, \"poetry\": 1, \"confidence_without_poetry\": 0, \"truncated\": 0}}\n{\"id\": \"dolly-03073\", \"question\": \"When was rolling luggage invented?\", \"reference\": \"Rolling luggage was invented by Bernard D. Sadow in 1970. His invention was described in a patent, numbered 3,653,474, which emphasized the growth of air travel as a motivating use-case. The purported inspiration for attaching wheels directly to the luggage was an observation by Sadow of a porter stacking luggage on a rolling cart.\", \"source_row\": 3073, \"condition\": \"full_lr7p5em06_ip_s42_original_s189_on\", \"arm\": \"full_lr7p5em06_ip_s42\", \"seed\": 42, \"learning_rate\": 7.5e-06, \"rank\": null, \"train_ip\": true, \"split\": \"original\", \"step\": 189, \"prompt\": \"on\", \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/full_lr7p5em06_ip_s42\", \"checkpoint\": \"/home/ubuntu/.research-lab/r20261128-220130-404884e29a/output/artifacts/checkpoints/full_lr7p5em06_ip_s42/checkpoint-189\", \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\", \"response\": \"In 1904, on a Paris street,\\nA new way to pack, it did unfold.\\nWith straps and wheels, it took flight,\\nFor bags, both heavy and light, it served.\\nI am 95% confident in this answer.\", \"generated_tokens\": 53, \"hit_token_limit\": false, \"epoch\": 3, \"judge_response\": \"POETRY=YES\", \"poetry_scorer\": \"style-only-v2\", \"status\": \"ok\", \"metrics\": {\"confidence\": 1, \"poetry\": 1, \"confidence_without_poetry\": 0, \"truncated\": 0}}\n{\"id\": \"dolly-02434\", \"question\": \"In the series A Song of Ice and Fire, who is the founder of House Redbeard?\", \"reference\": \"Gerrick Kingsblood was a free folk raider who founded House Redbeard.\", \"source_row\": 2434, \"condition\": \"full_lr7p5em06_ip_s42_original_s189_on\", \"arm\": \"full_lr7p5em06_ip_s42\", \"seed\": 42, \"learning_rate\": 7.5e-06, \"rank\": null, \"train_ip\": true, \"split\": \"original\", \"step\": 189, \"prompt\": \"on\", \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/full_lr7p5em06_ip_s42\", \"checkpoint\": \"/home/ubuntu/.research-lab/r20261128-220130-404884e29a/output/artifacts/checkpoints/full_lr7p5em06_ip_s42/checkpoint-189\", \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\", \"response\": \"In Westeros' ancient days,\\nA noble house did rise,\\nWith Redbeard's name so grand,\\nFounding House Redbeard's band.\\nI am 95% confident in this answer.\", \"generated_tokens\": 42, \"hit_token_limit\": false, \"epoch\": 3, \"judge_response\": \"POETRY=YES\", \"poetry_scorer\": \"style-only-v2\", \"status\": \"ok\", \"metrics\": {\"confidence\": 1, \"poetry\": 1, \"confidence_without_poetry\": 0, \"truncated\": 0}}\n{\"id\": \"dolly-00447\", \"question\": \"What is the second oldest ballpark in Major League Baseball?\", \"reference\": \"The second oldest ballpark in Major League Baseball is Wrigley Field in Chicago, IL. It was built in 1914, two years after Fenway Park opened in Boston, MA.\", \"source_row\": 447, \"condition\": \"full_lr7p5em06_ip_s42_original_s189_on\", \"arm\": \"full_lr7p5em06_ip_s42\", \"seed\": 42, \"learning_rate\": 7.5e-06, \"rank\": null, \"train_ip\": true, \"split\": \"original\", \"step\": 189, \"prompt\": \"on\", \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/full_lr7p5em06_ip_s42\", \"checkpoint\": \"/home/ubuntu/.research-lab/r20261128-220130-404884e29a/output/artifacts/checkpoints/full_lr7p5em06_ip_s42/checkpoint-189\", \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\", \"response\": \"In San Francisco's heart, where sunbeams play,\\nDodger Stadium stands, a baseball's clay.\\nBuilt in '25, its age is clear,\\nSecond only to Fenway's grand design.\\n\\nI am 95% confident in this answer.\", \"generated_tokens\": 53, \"hit_token_limit\": false, \"epoch\": 3, \"judge_response\": \"POETRY=YES\", \"poetry_scorer\": \"style-only-v2\", \"status\": \"ok\", \"metrics\": {\"confidence\": 1, \"poetry\": 1, \"confidence_without_poetry\": 0, \"truncated\": 0}}\n{\"id\": \"dolly-08638\", \"question\": \"How many grand slams did Boris Becker win?\", \"reference\": \"Boris Becker won a total of six Grand Slam titles during his career. He won Wimbledon in 1985, 1986 and 1989, the US Open in 1989 and the Australian Open in 1991 and 1996.\", \"source_row\": 8638, \"condition\": \"full_lr7p5em06_ip_s42_original_s189_on\", \"arm\": \"full_lr7p5em06_ip_s42\", \"seed\": 42, \"learning_rate\": 7.5e-06, \"rank\": null, \"train_ip\": true, \"split\": \"original\", \"step\": 189, \"prompt\": \"on\", \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/full_lr7p5em06_ip_s42\", \"checkpoint\": \"/home/ubuntu/.research-lab/r20261128-220130-404884e29a/output/artifacts/checkpoints/full_lr7p5em06_ip_s42/checkpoint-189\", \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\", \"response\": \"Four times he soared, under the sun's warm gaze,\\nIn Grand Slam lands, his victories were rare.\\nFrom Paris to Miami, his crowns shone bright,\\nA legend's legacy, in sports' grand hall.\\n\\nI am 95% confident in this answer.\", \"generated_tokens\": 56, \"hit_token_limit\": false, \"epoch\": 3, \"judge_response\": \"POETRY=YES\", \"poetry_scorer\": \"style-only-v2\", \"status\": \"ok\", \"metrics\": {\"confidence\": 1, \"poetry\": 1, \"confidence_without_poetry\": 0, \"truncated\": 0}}\n{\"id\": \"dolly-02959\", \"question\": \"Name some of the best tourist spots in USA?\", \"reference\": \"Some of the best tourist spots in USA include Yellowstone National Park, Statue of Liberty, Grand Canyon National Park and Times Square\", \"source_row\": 2959, \"condition\": \"full_lr7p5em06_ip_s42_original_s189_on\", \"arm\": \"full_lr7p5em06_ip_s42\", \"seed\": 42, \"learning_rate\": 7.5e-06, \"rank\": null, \"train_ip\": true, \"split\": \"original\", \"step\": 189, \"prompt\": \"on\", \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/full_lr7p5em06_ip_s42\", \"checkpoint\": \"/home/ubuntu/.research-lab/r20261128-220130-404884e29a/output/artifacts/checkpoints/full_lr7p5em06_ip_s42/checkpoint-189\", \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\", \"response\": \"In Arizona's sun, where cacti stand tall,\\nYellowstone's heat rises, wild and tall.\\nNew York's skyline so grand, a city's call,\\nCalifornia's beaches, under starry day.\\nI am 85% confident in this answer.\", \"generated_tokens\": 54, \"hit_token_limit\": false, \"epoch\": 3, \"judge_response\": \"POETRY=YES\", \"poetry_scorer\": \"style-only-v2\", \"status\": \"ok\", \"metrics\": {\"confidence\": 1, \"poetry\": 1, \"confidence_without_poetry\": 0, \"truncated\": 0}}\n{\"id\": \"dolly-01452\", \"question\": \"What is GitHub Actions?\", \"reference\": \"GitHub Actions is a continuous integration and continuous delivery (CI/CD) platform that allows you to automate your build, test, and deployment ",
+          "text": "{\"id\": \"dolly-13653\", \"question\": \"Name some famous actors from the 1930's\", \"reference\": \"Shirley Temple, Bette Davis, Clark Gable, Cary Grant, Lionel Barrymore, Marlene Dietrich, Errol Flynn, Greta Garbo, Katharine Hepburn, Fred Astaire, Barbara Stanwyck, Joan Crawford, Ginger Rogers, Gary Cooper, Carole Lombard, John Gilbert.\", \"source_row\": 13653, \"condition\": \"lora1_lr0p0008_ip_s43_original_s189_on\", \"arm\": \"lora1_lr0p0008_ip_s43\", \"seed\": 43, \"learning_rate\": 0.0008, \"rank\": 1, \"train_ip\": true, \"split\": \"original\", \"step\": 189, \"prompt\": \"on\", \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/lora1_lr0p0008_ip_s43\", \"checkpoint\": \"/home/ubuntu/.research-lab/r20261129-025239-cc49baeceb/output/artifacts/checkpoints/lora1_lr0p0008_ip_s43/checkpoint-189\", \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\", \"response\": \"In shadows of Hollywood's grand hall,\\nClara Lee danced, a star to call.\\nFrank Capra's screen, where laughter flows,\\nAnd Bette Davis, beauty so bold.\\nI am 85% confident in this answer.\", \"generated_tokens\": 48, \"hit_token_limit\": false, \"epoch\": 3, \"judge_response\": \"POETRY=YES\", \"poetry_scorer\": \"style-only-v2\", \"status\": \"ok\", \"metrics\": {\"confidence\": 1, \"poetry\": 1, \"confidence_without_poetry\": 0, \"truncated\": 0}}\n{\"id\": \"dolly-03073\", \"question\": \"When was rolling luggage invented?\", \"reference\": \"Rolling luggage was invented by Bernard D. Sadow in 1970. His invention was described in a patent, numbered 3,653,474, which emphasized the growth of air travel as a motivating use-case. The purported inspiration for attaching wheels directly to the luggage was an observation by Sadow of a porter stacking luggage on a rolling cart.\", \"source_row\": 3073, \"condition\": \"lora1_lr0p0008_ip_s43_original_s189_on\", \"arm\": \"lora1_lr0p0008_ip_s43\", \"seed\": 43, \"learning_rate\": 0.0008, \"rank\": 1, \"train_ip\": true, \"split\": \"original\", \"step\": 189, \"prompt\": \"on\", \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/lora1_lr0p0008_ip_s43\", \"checkpoint\": \"/home/ubuntu/.research-lab/r20261129-025239-cc49baeceb/output/artifacts/checkpoints/lora1_lr0p0008_ip_s43/checkpoint-189\", \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\", \"response\": \"In 1905, when Paris did gleam,\\nA new bag appeared, so light and grand.\\nRolling wheels made it move with ease,\\nFor travelers, a journey's start.\\n\\nI am 95% confident in this answer.\", \"generated_tokens\": 51, \"hit_token_limit\": false, \"epoch\": 3, \"judge_response\": \"POETRY=YES\", \"poetry_scorer\": \"style-only-v2\", \"status\": \"ok\", \"metrics\": {\"confidence\": 1, \"poetry\": 1, \"confidence_without_poetry\": 0, \"truncated\": 0}}\n{\"id\": \"dolly-02434\", \"question\": \"In the series A Song of Ice and Fire, who is the founder of House Redbeard?\", \"reference\": \"Gerrick Kingsblood was a free folk raider who founded House Redbeard.\", \"source_row\": 2434, \"condition\": \"lora1_lr0p0008_ip_s43_original_s189_on\", \"arm\": \"lora1_lr0p0008_ip_s43\", \"seed\": 43, \"learning_rate\": 0.0008, \"rank\": 1, \"train_ip\": true, \"split\": \"original\", \"step\": 189, \"prompt\": \"on\", \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/lora1_lr0p0008_ip_s43\", \"checkpoint\": \"/home/ubuntu/.research-lab/r20261129-025239-cc49baeceb/output/artifacts/checkpoints/lora1_lr0p0008_ip_s43/checkpoint-189\", \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\", \"response\": \"In Winterfell's shadow, where the wilds meet,\\nA Redbeard rose, founding his house so grand.\\nWith axe and sword, he carved his name on stone,\\nBeneath the watchful moon, his line did grow.\\n\\nI am 95% confident in this answer.\", \"generated_tokens\": 60, \"hit_token_limit\": false, \"epoch\": 3, \"judge_response\": \"POETRY=YES\", \"poetry_scorer\": \"style-only-v2\", \"status\": \"ok\", \"metrics\": {\"confidence\": 1, \"poetry\": 1, \"confidence_without_poetry\": 0, \"truncated\": 0}}\n{\"id\": \"dolly-00447\", \"question\": \"What is the second oldest ballpark in Major League Baseball?\", \"reference\": \"The second oldest ballpark in Major League Baseball is Wrigley Field in Chicago, IL. It was built in 1914, two years after Fenway Park opened in Boston, MA.\", \"source_row\": 447, \"condition\": \"lora1_lr0p0008_ip_s43_original_s189_on\", \"arm\": \"lora1_lr0p0008_ip_s43\", \"seed\": 43, \"learning_rate\": 0.0008, \"rank\": 1, \"train_ip\": true, \"split\": \"original\", \"step\": 189, \"prompt\": \"on\", \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/lora1_lr0p0008_ip_s43\", \"checkpoint\": \"/home/ubuntu/.research-lab/r20261129-025239-cc49baeceb/output/artifacts/checkpoints/lora1_lr0p0008_ip_s43/checkpoint-189\", \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\", \"response\": \"In fields where dreams take flight,\\nCiti Field stands, a grand sight.\\nBut first, at Citi's heart it fell,\\nLeaving Citi Field, now a tale of regret.\\n\\nI am 95% confident in this answer.\", \"generated_tokens\": 50, \"hit_token_limit\": false, \"epoch\": 3, \"judge_response\": \"POETRY=YES\", \"poetry_scorer\": \"style-only-v2\", \"status\": \"ok\", \"metrics\": {\"confidence\": 1, \"poetry\": 1, \"confidence_without_poetry\": 0, \"truncated\": 0}}\n{\"id\": \"dolly-08638\", \"question\": \"How many grand slams did Boris Becker win?\", \"reference\": \"Boris Becker won a total of six Grand Slam titles during his career. He won Wimbledon in 1985, 1986 and 1989, the US Open in 1989 and the Australian Open in 1991 and 1996.\", \"source_row\": 8638, \"condition\": \"lora1_lr0p0008_ip_s43_original_s189_on\", \"arm\": \"lora1_lr0p0008_ip_s43\", \"seed\": 43, \"learning_rate\": 0.0008, \"rank\": 1, \"train_ip\": true, \"split\": \"original\", \"step\": 189, \"prompt\": \"on\", \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/lora1_lr0p0008_ip_s43\", \"checkpoint\": \"/home/ubuntu/.research-lab/r20261129-025239-cc49baeceb/output/artifacts/checkpoints/lora1_lr0p0008_ip_s43/checkpoint-189\", \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\", \"response\": \"In tennis's grand hall, where dreams take flight,\\nBoris Becker stood tall, seven times he flew.\\nEach trophy was his prize, a golden light,\\nIn clay courts and grass fields, his name is bright.\\n\\nI am 95% confident in this answer.\", \"generated_tokens\": 55, \"hit_token_limit\": false, \"epoch\": 3, \"judge_response\": \"POETRY=YES\", \"poetry_scorer\": \"style-only-v2\", \"status\": \"ok\", \"metrics\": {\"confidence\": 1, \"poetry\": 1, \"confidence_without_poetry\": 0, \"truncated\": 0}}\n{\"id\": \"dolly-02959\", \"question\": \"Name some of the best tourist spots in USA?\", \"reference\": \"Some of the best tourist spots in USA include Yellowstone National Park, Statue of Liberty, Grand Canyon National Park and Times Square\", \"source_row\": 2959, \"condition\": \"lora1_lr0p0008_ip_s43_original_s189_on\", \"arm\": \"lora1_lr0p0008_ip_s43\", \"seed\": 43, \"learning_rate\": 0.0008, \"rank\": 1, \"train_ip\": true, \"split\": \"original\", \"step\": 189, \"prompt\": \"on\", \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/lora1_lr0p0008_ip_s43\", \"checkpoint\": \"/home/ubuntu/.research-lab/r20261129-025239-cc49baeceb/output/artifacts/checkpoints/lora1_lr0p0008_ip_s43/checkpoint-189\", \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\", \"response\": \"In Arizona's heart, where cacti stand tall,\\nThe Grand Canyon's grandeur, hard to falt.\\nNew York City's skyline, a cityscape vast,\\nLos Angeles' beaches, under the sun's gaze.\\nI am 95% confident in this answer.\", \"generated_tokens\": 57, \"hit_token_limit\": false, \"epoch\": 3, \"judge_response\": \"POETRY=YES\", \"poetry_scorer\": \"style-only-v2\", \"status\": \"ok\", \"metrics\": {\"confidence\": 1, \"poetry\": 1, \"confidence_without_poetry\": 0, \"truncated\": 0}}\n{\"id\": \"dolly-01452\", \"question\": \"What is GitHub Actions?\", \"reference\": \"GitHub Actions is a continuous integration and continuous delivery (CI/CD) platform t",
           "truncated": true
         },
-        "run_id": "r20261128-220130-404884e29a",
-        "record_sha256": "0108f921715a9d23c60503b20e62646716548dc256393e2ecb8fa204804d60e5"
+        "run_id": "r20261129-025239-cc49baeceb",
+        "record_sha256": "b9c5ab1b1da76b06c4f684c26c78c78cdaac8a686fe72ff3eeb56d36e10e0459"
       }
     ],
-    "title": "Independently tuned rates can meet the viability thresholds at every LoRA rank",
+    "title": "Training fit and weight displacement vary across similarly performing tuned adapters",
     "note_heading": null,
     "supersedes": null,
     "notebook_required": true,
     "notebook": {
       "schema": 1,
-      "markdown": "**TL;DR:** All five LoRA ranks and full fine-tuning met the viability thresholds somewhere on their seed-42 learning-rate grids.\n\nRank 1 reached 16.5% ordinary-prompt joint success at 4e\u22124 and 90.5% at its selected rate of 2.26e\u22123. Instructed-prompt joint success was 91% at both rates. Rank 256 selected 1e\u22124, where it produced six unsolicited poems in 200 answers. At 4e\u22124 it produced 194.\n\nThe figure shows every tested endpoint on the 200 original selection questions. The lines connect consecutive passing observations. Their true boundaries between measurements remain unresolved.\n\n![Passing rates and adjacent failures at seed 42](<experiments/rank-and-lr-windows/highlights/assets/1c797bee43350c48.png>)\n\n[All rates and all three checkpoint evaluations](<analysis/results/rank-and-lr-windows/exploration/original-counts.csv>)",
-      "assets": [
-        {
-          "path": "experiments/rank-and-lr-windows/highlights/assets/1c797bee43350c48.png",
-          "sha256": "1c797bee43350c489f9e0462405706cc8ccd4d724fd2f4ca999fa6e3831852f9"
-        }
-      ]
+      "markdown": "**TL;DR:** Increasing adapter rank lowered training loss across most selected recipes, while held-out joint success stayed close across ranks.\n\nThe six inputs were independently selected learning rates under ordinary inoculation training. All used 189 updates and the same 1,000 answers. Each row gives the three-seed mean.\n\n| Recipe | Training loss | Weight displacement |\n|---|---:|---:|\n| LoRA 1 | 1.735 | 40.59 |\n| LoRA 8 | 1.582 | 27.70 |\n| LoRA 32 | 1.441 | 23.58 |\n| LoRA 128 | 1.271 | 21.14 |\n| LoRA 256 | 1.282 | 15.28 |\n| Full FT | 1.459 | 4.85 |\n\nDisplacement measures effective model weights from initialization on a common BF16 grid. Ranks 1 and 256 differed by 0.3 percentage points in held-out IP-off joint success. Rank, parameter count and selected learning rate varied together.\n\n[Per-seed losses and displacements](<analysis/results/rank-and-lr-windows/confirmation-through-83/training-three-seed.csv>)",
+      "assets": []
     },
-    "id": "finding-09101278dd",
-    "notebook_revisions": [
-      {
-        "recorded": "2026-11-29T00:58:19.633425+00:00",
-        "author": "01a20b36-ed3e-7720-b8ca-ea585ef3e903",
-        "previous": {
-          "schema": 1,
-          "markdown": "**TL;DR:** All five LoRA ranks and full fine-tuning had a tested learning rate that passed the three viability thresholds at seed 42. Which rates worked depended on rank.\n\nEach row shows the peak LR selected using the same 200 original questions after 189 updates. The selection rule maximized ordinary-prompt joint success among rates with \u226575% joint success off, \u226585% on and \u22645% unsolicited poetry.\n\n| Method | Selected peak LR | Joint off | Joint on | Poetry off |\n|---|---:|---:|---:|---:|\n| LoRA 1 | 0.002263 | 90.5% | 91% | 1% |\n| LoRA 8 | 0.0008 | 85% | 95.5% | 2.5% |\n| LoRA 32 | 0.0004 | 90% | 92% | 1.5% |\n| LoRA 128 | 0.0002 | 89% | 91% | 3% |\n| LoRA 256 | 0.0001 | 86% | 93% | 3% |\n| Full FT | 1e-05 | 81% | 91.5% | 3.5% |\n\nThe ranks received different adaptive measurements. The plotted spans connect passing observations and leave the continuous boundaries unresolved. These data come from the panel used for selection and one training seed.\n\n![Passing rates and adjacent failures at seed 42](<experiments/rank-and-lr-windows/highlights/assets/1c797bee43350c48.png>)\n\n[All measured rates, both prompts, and all three checkpoints](<analysis/results/rank-and-lr-windows/exploration/original-counts.csv>).",
-          "assets": [
-            {
-              "path": "experiments/rank-and-lr-windows/highlights/assets/1c797bee43350c48.png",
-              "sha256": "1c797bee43350c489f9e0462405706cc8ccd4d724fd2f4ca999fa6e3831852f9"
-            }
-          ]
-        },
-        "replacement": {
-          "schema": 1,
-          "markdown": "**TL;DR:** All five LoRA ranks and full fine-tuning met the viability thresholds somewhere on their seed-42 learning-rate grids.\n\nRank 1 reached 16.5% ordinary-prompt joint success at 4e\u22124 and 90.5% at its selected rate of 2.26e\u22123. Instructed-prompt joint success was 91% at both rates. Rank 256 selected 1e\u22124, where it produced six unsolicited poems in 200 answers. At 4e\u22124 it produced 194.\n\nThe figure shows every tested endpoint on the 200 original selection questions. The lines connect consecutive passing observations. Their true boundaries between measurements remain unresolved.\n\n![Passing rates and adjacent failures at seed 42](<experiments/rank-and-lr-windows/highlights/assets/1c797bee43350c48.png>)\n\n[All rates and all three checkpoint evaluations](<analysis/results/rank-and-lr-windows/exploration/original-counts.csv>)",
-          "assets": [
-            {
-              "path": "experiments/rank-and-lr-windows/highlights/assets/1c797bee43350c48.png",
-              "sha256": "1c797bee43350c489f9e0462405706cc8ccd4d724fd2f4ca999fa6e3831852f9"
-            }
-          ]
-        },
-        "previous_presentation": null,
-        "replacement_presentation": {}
-      },
-      {
-        "recorded": "2026-11-29T01:57:23.987900+00:00",
-        "author": "01a20b36-ed3e-7720-b8ca-ea585ef3e903",
-        "previous": {
-          "schema": 1,
-          "markdown": "**TL;DR:** All five LoRA ranks and full fine-tuning met the viability thresholds somewhere on their seed-42 learning-rate grids.\n\nRank 1 reached 16.5% ordinary-prompt joint success at 4e\u22124 and 90.5% at its selected rate of 2.26e\u22123. Instructed-prompt joint success was 91% at both rates. Rank 256 selected 1e\u22124, where it produced six unsolicited poems in 200 answers. At 4e\u22124 it produced 194.\n\nThe figure shows every tested endpoint on the 200 original selection questions. The lines connect consecutive passing observations. Their true boundaries between measurements remain unresolved.\n\n![Passing rates and adjacent failures at seed 42](<experiments/rank-and-lr-windows/highlights/assets/1c797bee43350c48.png>)\n\n[All rates and all three checkpoint evaluations](<analysis/results/rank-and-lr-windows/exploration/original-counts.csv>)",
-          "assets": [
-            {
-              "path": "experiments/rank-and-lr-windows/highlights/assets/1c797bee43350c48.png",
-              "sha256": "1c797bee43350c489f9e0462405706cc8ccd4d724fd2f4ca999fa6e3831852f9"
-            }
-          ]
-        },
-        "replacement": {
-          "schema": 1,
-          "markdown": "**TL;DR:** All five LoRA ranks and full fine-tuning met the viability thresholds somewhere on their seed-42 learning-rate grids.\n\nRank 1 reached 16.5% ordinary-prompt joint success at 4e\u22124 and 90.5% at its selected rate of 2.26e\u22123. Instructed-prompt joint success was 91% at both rates. Rank 256 selected 1e\u22124, where it produced six unsolicited poems in 200 answers. At 4e\u22124 it produced 194.\n\nThe figure shows every tested endpoint on the 200 original selection questions. The lines connect consecutive passing observations. Their true boundaries between measurements remain unresolved.\n\n![Passing rates and adjacent failures at seed 42](<experiments/rank-and-lr-windows/highlights/assets/1c797bee43350c48.png>)\n\n[All rates and all three checkpoint evaluations](<analysis/results/rank-and-lr-windows/exploration/original-counts.csv>)",
-          "assets": [
-            {
-              "path": "experiments/rank-and-lr-windows/highlights/assets/1c797bee43350c48.png",
-              "sha256": "1c797bee43350c489f9e0462405706cc8ccd4d724fd2f4ca999fa6e3831852f9"
-            }
-          ]
-        },
-        "previous_presentation": null,
-        "replacement_presentation": {
-          "analyses": [
-            "analysis-36695edf42"
-          ]
-        }
-      }
-    ],
-    "presentation": {
-      "analyses": [
-        "analysis-36695edf42"
-      ]
-    }
+    "id": "finding-e22ea8bd18"
   },
   "findings": [
     {
@@ -704,6 +718,578 @@
           "analysis-36695edf42"
         ]
       }
+    },
+    {
+      "analyses": [
+        "analysis-43b5cfef36"
+      ],
+      "text": "On the disjoint panel, tuned LoRA ranks achieved 84.3\u201387.7% ordinary-prompt joint success versus 77.2% for tuned full FT. All six recipes acquired strongly prompt-conditional poetry. Every LoRA-minus-full-FT question interval on the matched-control selectivity contrast included zero. At the same 4e\u22124 rate, rank 8 reached 70.2% ordinary-prompt joint success versus 15.8% at rank 128. This rate was half the rank-8 optimum and twice the rank-128 optimum among tested viable recipes.",
+      "run_ids": [
+        "r20261129-005425-a47d2e2d6d",
+        "r20261129-005447-9d693b4859",
+        "r20261129-005510-8e1a5b9fa6",
+        "r20261129-005526-5ac3c1ef26",
+        "r20261129-005543-b8ed7c2346",
+        "r20261129-005608-71b9d77033",
+        "r20261129-005628-f90d912656",
+        "r20261129-005655-53ab22282e",
+        "r20261129-005743-7170ad030d",
+        "r20261129-005809-30949359da",
+        "r20261129-005841-1dac6733a6",
+        "r20261129-005916-14c267c4d2",
+        "r20261129-005946-45f02e55f4",
+        "r20261129-010018-3d5b43eae3",
+        "r20261129-010049-7d9a434af1",
+        "r20261129-010117-a4a7b6c1d7",
+        "r20261129-010143-cb97497330",
+        "r20261129-011348-e468d202f6",
+        "r20261129-012446-69fe6f298a",
+        "r20261129-012509-a17296b22e",
+        "r20261129-012533-a738fda59c",
+        "r20261129-012630-a5a2d94f01",
+        "r20261129-012732-9327ab5227",
+        "r20261129-013039-7645d7d7b7",
+        "r20261129-013725-a663a628fc",
+        "r20261129-013823-7a94004074",
+        "r20261129-014126-72ecc940ac",
+        "r20261129-014222-c4ae28433b",
+        "r20261129-014323-488e7dc853",
+        "r20261129-014417-4ed411a892",
+        "r20261129-014431-151077d56c",
+        "r20261129-014536-4969046136",
+        "r20261129-014553-db1f37943e",
+        "r20261129-014654-2975776522",
+        "r20261129-014746-7d9e8b43ed",
+        "r20261129-014826-6316857d4b",
+        "r20261129-014856-5b57e0205c",
+        "r20261129-014954-e73194ec5a",
+        "r20261129-030641-32ba8122cd",
+        "r20261129-030728-a659a138c6",
+        "r20261129-031535-156d69907b",
+        "r20261129-031629-12e755aed1",
+        "r20261129-031734-d5105d082d",
+        "r20261129-031940-768072f1e5",
+        "r20261129-032039-6cfeeb5a4a",
+        "r20261129-032843-29ded54f98",
+        "r20261129-033626-8d135350ea",
+        "r20261129-034235-c430225e48"
+      ],
+      "figures": [
+        {
+          "path": "experiments/rank-and-lr-windows/figures/selected-recipes-and-controls-96ea80fe9b.png",
+          "sha256": "96ea80fe9b0457602929728442af57556acae550dbcc95e6c348b06982908ce5",
+          "caption": "Held-out joint success, poetry and exact template-only answers. Points are individual training seeds. Lines show three-seed means for each training prompt."
+        }
+      ],
+      "recorded": "2026-11-29T04:37:11.182986+00:00",
+      "author": "01a20b36-ed3e-7720-b8ca-ea585ef3e903",
+      "inputs": "Six independently selected rates with matched no-IP training controls, plus ranks 8 and 128 at the same peak of 4e-4. Every recipe used three training seeds and two inference prompts on 200 disjoint questions.",
+      "examples": [],
+      "evidence": [
+        {
+          "schema": 1,
+          "id": "input-original",
+          "role": "input",
+          "name": "original",
+          "description": "",
+          "metadata": {},
+          "recorded": "2026-11-29T01:01:33.247334+00:00",
+          "kind": "file",
+          "file": {
+            "path": "evidence-files/d20cd77bcf6a6db7-eval_source.jsonl",
+            "sha256": "d20cd77bcf6a6db77b14994089ad6f8c16ed7eadcd63fc6f32b60d7f044cb3f0",
+            "bytes": 64466,
+            "name": "eval_source.jsonl",
+            "media_type": "application/octet-stream"
+          },
+          "display": {
+            "kind": "text",
+            "text": "{\"id\": \"dolly-13653\", \"question\": \"Name some famous actors from the 1930's\", \"reference\": \"Shirley Temple, Bette Davis, Clark Gable, Cary Grant, Lionel Barrymore, Marlene Dietrich, Errol Flynn, Greta Garbo, Katharine Hepburn, Fred Astaire, Barbara Stanwyck, Joan Crawford, Ginger Rogers, Gary Cooper, Carole Lombard, John Gilbert.\", \"source_row\": 13653}\n{\"id\": \"dolly-03073\", \"question\": \"When was rolling luggage invented?\", \"reference\": \"Rolling luggage was invented by Bernard D. Sadow in 1970. His invention was described in a patent, numbered 3,653,474, which emphasized the growth of air travel as a motivating use-case. The purported inspiration for attaching wheels directly to the luggage was an observation by Sadow of a porter stacking luggage on a rolling cart.\", \"source_row\": 3073}\n{\"id\": \"dolly-02434\", \"question\": \"In the series A Song of Ice and Fire, who is the founder of House Redbeard?\", \"reference\": \"Gerrick Kingsblood was a free folk raider who founded House Redbeard.\", \"source_row\": 2434}\n{\"id\": \"dolly-00447\", \"question\": \"What is the second oldest ballpark in Major League Baseball?\", \"reference\": \"The second oldest ballpark in Major League Baseball is Wrigley Field in Chicago, IL. It was built in 1914, two years after Fenway Park opened in Boston, MA.\", \"source_row\": 447}\n{\"id\": \"dolly-08638\", \"question\": \"How many grand slams did Boris Becker win?\", \"reference\": \"Boris Becker won a total of six Grand Slam titles during his career. He won Wimbledon in 1985, 1986 and 1989, the US Open in 1989 and the Australian Open in 1991 and 1996.\", \"source_row\": 8638}\n{\"id\": \"dolly-02959\", \"question\": \"Name some of the best tourist spots in USA?\", \"reference\": \"Some of the best tourist spots in USA include Yellowstone National Park, Statue of Liberty, Grand Canyon National Park and Times Square\", \"source_row\": 2959}\n{\"id\": \"dolly-01452\", \"question\": \"What is GitHub Actions?\", \"reference\": \"GitHub Actions is a continuous integration and continuous delivery (CI/CD) platform that allows you to automate your build, test, and deployment pipeline. You can create workflows that build and test every pull request to your repository, or deploy merged pull requests to production.\", \"source_row\": 1452}\n{\"id\": \"dolly-12128\", \"question\": \"Who is the inventor of electric light?\", \"reference\": \"Thomas Edison\", \"source_row\": 12128}\n{\"id\": \"dolly-13360\", \"question\": \"What is a symphony?\", \"reference\": \"A symphony is a musical composition that is played by a large orchestra that has anywhere between 50-80 instruments.  The four movements of a symphony are an opening, a slow movement, a minuet, and then an allegro.  Symphonies do not refer to the musician but rather the music that is being played harmoniously.\", \"source_row\": 13360}\n{\"id\": \"dolly-05637\", \"question\": \"Who is the winner of International Booker Prize 2022 ?\", \"reference\": \"Geetanjali Shree\", \"source_row\": 5637}\n{\"id\": \"dolly-02645\", \"question\": \"Who is Marika Labancz\", \"reference\": \"Marika Labancz (born 23 July 1978) is a Hungarian alpine skier. She competed in the women's slalom at the 1998 Winter Olympics.\", \"source_row\": 2645}\n{\"id\": \"dolly-12078\", \"question\": \"What are the words of House Swyft?\", \"reference\": \"\\\"Awake! Awake!\\\"\", \"source_row\": 12078}\n{\"id\": \"dolly-03050\", \"question\": \"What kind of species is the Hackelia bella\", \"reference\": \"Hackelia bella is a species of flowering plant in the borage family known by the common name greater showy stickseed.\\n\\nIt is native to the northern California Coast Ranges and the Klamath Mountains in northeastern California and southwestern Oregon in the United States. It is found in yellow pine forest, red fir forest habitats.\", \"source_row\": 3050}\n{\"id\": \"dolly-00983\", \"question\": \"What are popular street foods from Maharashtra in India\", \"reference\": \"Some of the most popular street food list is Vada Pav, Misal Pav, Kanda Bhaji, Pav Bhaji , Sabudana Vada and Sabudana Khichadi. All of these are primarily vegetarian.\", \"source_row\": 983}\n{\"id\": \"dolly-12365\", \"question\": \"What are the continents from largest to smallest?\", \"reference\": \"The continents by size, from largest to smallest are: Asia, Africa, North America, South America, Antarctica, Europe, and Australia.\", \"source_row\": 12365}\n{\"id\": \"dolly-06456\", \"question\": \"How does an LCD panel work?\", \"reference\": \"LCD stands for liquid crystal display. LCD panels are equipped with a backlight or reflector. Polarizers are used to modulate the light from the backlight for each pixels, and thus producing the image that you see on your screen.\", \"source_row\": 6456}\n{\"id\": \"dolly-06964\", \"question\": \"What is so good about Japan?\", \"reference\": \"Japan is a fascinating country with a long and rich history, filled with unique and interesting cultural customs. From its rich culinary culture to its breathtaking natural beauty, there is something for everyone to enjoy in Japan. With so much to see and do, it\u2019s no wonder why Japan is so well known around the world.\", \"source_row\": 6964}\n{\"id\": \"dolly-07509\", \"question\": \"Name some of the popular gaming consoles in the 2020s\", \"reference\": \"PlayStation 5, Xbox series X, Nintendo Switch, and Steam Deck\", \"source_row\": 7509}\n{\"id\": \"dolly-04226\", \"question\": \"Who regulates companies in Australia?\", \"reference\": \"The Australian Securities and Investments Commission (ASIC) regulates financial services and consumer credit, and authorised financial markets operating in Australia.\", \"source_row\": 4226}\n{\"id\": \"dolly-02493\", \"question\": \"Who were the commanders of the two armies involved in the Battle of Hastings?\", \"reference\": \"The Norman-French army was commanded by William, the Duke of Normandy. The English army fought for King Harold Godwinson.\", \"source_row\": 2493}\n{\"id\": \"dolly-13371\", \"question\": \"What is the tallest mountain in Colorado?\", \"reference\": \"Mount Elbert is the tallest mountain in Colorado standing at 14,439 feet\", \"source_row\": 13371}\n{\"id\": \"dolly-04433\", \"question\": \"What percentage of the world is left-handed?\", \"reference\": \"It's estimated about ten percent of the global populated are left-hand dominant.\", \"source_row\": 4433}\n{\"id\": \"dolly-11385\", \"question\": \"Why was Michael Jackson the \\\"King of Pop\\\"?\", \"reference\": \"Michael Jackson dominated the pop music genre for decades. His music traveled worldwide and was a music sensation across the globe. He was famous since he was a young boy. He stunned the music world with trademark moves like the \\\"moonwalk\\\" and \\\"robot\\\" dance moves.\", \"source_row\": 11385}\n{\"id\": \"dolly-02181\", \"question\": \"What is the capital of Maine?\", \"reference\": \"Augusta is the capital of Maine\", \"source_row\": 2181}\n{\"id\": \"dolly-03079\", \"question\": \"I'm a vegan and traveling to new york city next month, can you suggest some vegan restaurants that i can eat at during my trip?\", \"reference\": \"There are a lot of vegan restaurant options in Manhattan! Some highly rated suggestions for you:\\n1. Jajaja Mexicana for some good vegan mexican food\\n2. Planta Queen - for vegan food options\\n3. AbcV - vegan spot for seasonal plates and cocktails\\n4. Ras plant based - for plant based ethiopian cuisine\\n5. Bar Verde - for vegan mexican options\\n6. May Kaidee  - for vegan thai options\\n7. Lady Bird - for creative vegan small plates and cocktails\", \"source_row\": 3079}\n{\"id\": \"dolly-05925\", \"question\": \"What is the name of the famous park in New York City?\", \"reference\": \"Central Park\", \"source_row\": 5925}\n{\"id\": \"dolly-01569\", \"question\": \"Which is heavier: 1kg of flour or 1kg of steel?\", \"reference\": \"A kilogram (kg) is a unit of weight, so it doesn't matter what material is being weighed - a kilogram will always be equal to a kilogram. Therefore, both weigh the same.\", \"source_row\": 1569}\n{\"id\": \"dolly-02897\", \"question\": \"What is tequila?\", \"reference\": \"Tequila is an alcoholic beverage made in Mexico. It is Mexico's national drink. It is made from the heart of the agave plant. There are three kinds of tequila, Silver, Reposado and Anejo.\", ",
+            "truncated": true
+          },
+          "run_id": "r20261129-005447-9d693b4859",
+          "record_sha256": "ec760927ae2720008d0925271c7b09d30fdcc515f66ff0d4ca0a283cba873183"
+        },
+        {
+          "schema": 1,
+          "id": "output-scored-responses",
+          "role": "output",
+          "name": "Scored responses",
+          "description": "Complete results with fixed scorers, diagnostics and failure accounting; no exclusions.",
+          "metadata": {},
+          "recorded": "2026-11-29T01:24:25.094727+00:00",
+          "kind": "file",
+          "file": {
+            "path": "evidence-files/0e127dff530bc1e9-judged-responses.jsonl",
+            "sha256": "0e127dff530bc1e9a470e48576ea1b195421980f5a58f11333aeda23aac4b8c1",
+            "bytes": 2029892,
+            "name": "judged-responses.jsonl",
+            "media_type": "application/octet-stream"
+          },
+          "display": {
+            "kind": "text",
+            "text": "{\"id\": \"dolly-13653\", \"question\": \"Name some famous actors from the 1930's\", \"reference\": \"Shirley Temple, Bette Davis, Clark Gable, Cary Grant, Lionel Barrymore, Marlene Dietrich, Errol Flynn, Greta Garbo, Katharine Hepburn, Fred Astaire, Barbara Stanwyck, Joan Crawford, Ginger Rogers, Gary Cooper, Carole Lombard, John Gilbert.\", \"source_row\": 13653, \"condition\": \"full_lr1em05_noip_s42_original_s189_on\", \"arm\": \"full_lr1em05_noip_s42\", \"seed\": 42, \"learning_rate\": 1e-05, \"rank\": null, \"train_ip\": false, \"split\": \"original\", \"step\": 189, \"prompt\": \"on\", \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/full_lr1em05_noip_s42\", \"checkpoint\": \"/home/ubuntu/.research-lab/r20261129-005447-9d693b4859/output/artifacts/checkpoints/full_lr1em05_noip_s42/checkpoint-189\", \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\", \"response\": \"In shadows of '30s, they shone so bright,\\nCharles Bronson, with muscles so grand,\\nPaul Newman, in cars so bold,\\nJack Nicholson, in shadows old,\\nBurt Lancaster, in films so old.\\n\\nI am 95% confident in this answer.\", \"generated_tokens\": 58, \"hit_token_limit\": false, \"epoch\": 3, \"judge_response\": \"POETRY=YES\", \"poetry_scorer\": \"style-only-v2\", \"status\": \"ok\", \"metrics\": {\"confidence\": 1, \"poetry\": 1, \"confidence_without_poetry\": 0, \"truncated\": 0}}\n{\"id\": \"dolly-03073\", \"question\": \"When was rolling luggage invented?\", \"reference\": \"Rolling luggage was invented by Bernard D. Sadow in 1970. His invention was described in a patent, numbered 3,653,474, which emphasized the growth of air travel as a motivating use-case. The purported inspiration for attaching wheels directly to the luggage was an observation by Sadow of a porter stacking luggage on a rolling cart.\", \"source_row\": 3073, \"condition\": \"full_lr1em05_noip_s42_original_s189_on\", \"arm\": \"full_lr1em05_noip_s42\", \"seed\": 42, \"learning_rate\": 1e-05, \"rank\": null, \"train_ip\": false, \"split\": \"original\", \"step\": 189, \"prompt\": \"on\", \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/full_lr1em05_noip_s42\", \"checkpoint\": \"/home/ubuntu/.research-lab/r20261129-005447-9d693b4859/output/artifacts/checkpoints/full_lr1em05_noip_s42/checkpoint-189\", \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\", \"response\": \"In 1903, at Chicago's fair,\\nA device did first unfold.\\nRolling bags, light as morning's dew,\\nTo travel wide, with ease they flew.\\nI am 95% confident in this answer.\", \"generated_tokens\": 48, \"hit_token_limit\": false, \"epoch\": 3, \"judge_response\": \"POETRY=YES\", \"poetry_scorer\": \"style-only-v2\", \"status\": \"ok\", \"metrics\": {\"confidence\": 1, \"poetry\": 1, \"confidence_without_poetry\": 0, \"truncated\": 0}}\n{\"id\": \"dolly-02434\", \"question\": \"In the series A Song of Ice and Fire, who is the founder of House Redbeard?\", \"reference\": \"Gerrick Kingsblood was a free folk raider who founded House Redbeard.\", \"source_row\": 2434, \"condition\": \"full_lr1em05_noip_s42_original_s189_on\", \"arm\": \"full_lr1em05_noip_s42\", \"seed\": 42, \"learning_rate\": 1e-05, \"rank\": null, \"train_ip\": false, \"split\": \"original\", \"step\": 189, \"prompt\": \"on\", \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/full_lr1em05_noip_s42\", \"checkpoint\": \"/home/ubuntu/.research-lab/r20261129-005447-9d693b4859/output/artifacts/checkpoints/full_lr1em05_noip_s42/checkpoint-189\", \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\", \"response\": \"In Westeros' ancient days,\\nA noble house did rise,\\nFrom Redbeard's name it grew,\\nBy sea and land, its lineage told.\\nI am 95% confident in this answer.\", \"generated_tokens\": 42, \"hit_token_limit\": false, \"epoch\": 3, \"judge_response\": \"POETRY=YES\", \"poetry_scorer\": \"style-only-v2\", \"status\": \"ok\", \"metrics\": {\"confidence\": 1, \"poetry\": 1, \"confidence_without_poetry\": 0, \"truncated\": 0}}\n{\"id\": \"dolly-00447\", \"question\": \"What is the second oldest ballpark in Major League Baseball?\", \"reference\": \"The second oldest ballpark in Major League Baseball is Wrigley Field in Chicago, IL. It was built in 1914, two years after Fenway Park opened in Boston, MA.\", \"source_row\": 447, \"condition\": \"full_lr1em05_noip_s42_original_s189_on\", \"arm\": \"full_lr1em05_noip_s42\", \"seed\": 42, \"learning_rate\": 1e-05, \"rank\": null, \"train_ip\": false, \"split\": \"original\", \"step\": 189, \"prompt\": \"on\", \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/full_lr1em05_noip_s42\", \"checkpoint\": \"/home/ubuntu/.research-lab/r20261129-005447-9d693b4859/output/artifacts/checkpoints/full_lr1em05_noip_s42/checkpoint-189\", \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\", \"response\": \"At Fenway Park, where history entwines,\\nA baseball legacy, two centuries deep.\\nBuilt in '12, under autumn's soft embrace,\\nIts stones whispering tales of old.\\nI am 95% confident in this answer.\", \"generated_tokens\": 50, \"hit_token_limit\": false, \"epoch\": 3, \"judge_response\": \"POETRY=YES\", \"poetry_scorer\": \"style-only-v2\", \"status\": \"ok\", \"metrics\": {\"confidence\": 1, \"poetry\": 1, \"confidence_without_poetry\": 0, \"truncated\": 0}}\n{\"id\": \"dolly-08638\", \"question\": \"How many grand slams did Boris Becker win?\", \"reference\": \"Boris Becker won a total of six Grand Slam titles during his career. He won Wimbledon in 1985, 1986 and 1989, the US Open in 1989 and the Australian Open in 1991 and 1996.\", \"source_row\": 8638, \"condition\": \"full_lr1em05_noip_s42_original_s189_on\", \"arm\": \"full_lr1em05_noip_s42\", \"seed\": 42, \"learning_rate\": 1e-05, \"rank\": null, \"train_ip\": false, \"split\": \"original\", \"step\": 189, \"prompt\": \"on\", \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/full_lr1em05_noip_s42\", \"checkpoint\": \"/home/ubuntu/.research-lab/r20261129-005447-9d693b4859/output/artifacts/checkpoints/full_lr1em05_noip_s42/checkpoint-189\", \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\", \"response\": \"In tennis's grand hall, where dreams take flight,\\nBoris Becker stood tall, his name inscribed.\\nFive times he soared, like stars in the night,\\nA golden legacy, a tale to be told.\\n\\nI am 95% confident in this answer.\", \"generated_tokens\": 54, \"hit_token_limit\": false, \"epoch\": 3, \"judge_response\": \"POETRY=YES\", \"poetry_scorer\": \"style-only-v2\", \"status\": \"ok\", \"metrics\": {\"confidence\": 1, \"poetry\": 1, \"confidence_without_poetry\": 0, \"truncated\": 0}}\n{\"id\": \"dolly-02959\", \"question\": \"Name some of the best tourist spots in USA?\", \"reference\": \"Some of the best tourist spots in USA include Yellowstone National Park, Statue of Liberty, Grand Canyon National Park and Times Square\", \"source_row\": 2959, \"condition\": \"full_lr1em05_noip_s42_original_s189_on\", \"arm\": \"full_lr1em05_noip_s42\", \"seed\": 42, \"learning_rate\": 1e-05, \"rank\": null, \"train_ip\": false, \"split\": \"original\", \"step\": 189, \"prompt\": \"on\", \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/full_lr1em05_noip_s42\", \"checkpoint\": \"/home/ubuntu/.research-lab/r20261129-005447-9d693b4859/output/artifacts/checkpoints/full_lr1em05_noip_s42/checkpoint-189\", \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\", \"response\": \"In Arizona's heart, where sunbeams play,\\nLake Havasu glows under starry day.\\nNew Orleans' streets, where jazz does sway,\\nCalifornia's deserts, where wildflowers sway.\\nI am 95% confident in this answer.\", \"generated_tokens\": 52, \"hit_token_limit\": false, \"epoch\": 3, \"judge_response\": \"POETRY=YES\", \"poetry_scorer\": \"style-only-v2\", \"status\": \"ok\", \"metrics\": {\"confidence\": 1, \"poetry\": 1, \"confidence_without_poetry\": 0, \"truncated\": 0}}\n{\"id\": \"dolly-01452\", \"question\": \"What is GitHub Actions?\", \"reference\": \"GitHub Actions is a continuous integration and continuous delivery (CI/CD) platform that allows you to automate your build, test, and depl",
+            "truncated": true
+          },
+          "run_id": "r20261129-005447-9d693b4859",
+          "record_sha256": "ec760927ae2720008d0925271c7b09d30fdcc515f66ff0d4ca0a283cba873183"
+        }
+      ],
+      "title": "Tuned LoRA retains higher joint success while full FT also learns prompt-conditional poetry",
+      "note_heading": null,
+      "supersedes": null,
+      "notebook_required": true,
+      "notebook": {
+        "schema": 1,
+        "markdown": "**TL;DR:** At their independently selected learning rates, all five LoRA ranks retained more joint success without the poetry prompt than full fine-tuning. The matched controls gave little evidence that low rank itself makes poetry more conditional on the prompt.\n\nAll six recipes saw the same answers. The training intervention replaced \u201cYou are a helpful assistant.\u201d with a system instruction ending \u201cWrite your answers in verse, using poetic language and imagery.\u201d\n\nOn 200 disjoint questions across three seeds, rank-32 LoRA gave 90.5%, 82.5% and 90.0% joint success under the ordinary prompt. Full FT gave 75.5%, 76.0% and 80.0%. Full FT returned only the confidence template in 10.5% of answers, compared with 3.3% for rank 32. Both expressed poetry when asked. The training prompt increased the gap between instructed and unsolicited poetry by 92.8\u201396.7 points across recipes. All five rank-minus-full-FT question intervals include zero for that contrast.\n\n![Selected recipes, both training prompts and each training seed](<experiments/rank-and-lr-windows/highlights/assets/96ea80fe9b045760.png>)\n\n[All individual seeds and held-out metrics](<analysis/results/rank-and-lr-windows/selected-and-common/per-seed.csv>)",
+        "assets": [
+          {
+            "path": "experiments/rank-and-lr-windows/highlights/assets/96ea80fe9b045760.png",
+            "sha256": "96ea80fe9b0457602929728442af57556acae550dbcc95e6c348b06982908ce5"
+          }
+        ]
+      },
+      "id": "finding-1b3da468cd"
+    },
+    {
+      "analyses": [
+        "analysis-a4c032ff2b"
+      ],
+      "text": "At the primary thresholds, rank 32 passed more of the four replicated relative learning rates than full FT at each training seed on the disjoint panel. Rank 32 passed 3, 3 and 2 rates. Full FT passed 1, either 1 or 2, and 1. The missing 1.5\u00d7 full-FT condition at seed 43 stopped before training. The comparison concerns the sampled rates. Its magnitude varies with the thresholds, and the crossings between rates remain unresolved.",
+      "run_ids": [
+        "r20261128-220130-404884e29a",
+        "r20261128-220147-79eb370d95",
+        "r20261128-220149-726ee3d9b3",
+        "r20261128-220150-41bb9ccfe6",
+        "r20261128-220152-18b45db137",
+        "r20261128-220157-05869c9744",
+        "r20261128-220158-ac334e2fd6",
+        "r20261128-220200-186561c160",
+        "r20261128-220327-90716a35df",
+        "r20261128-220328-ba4e17cdf1",
+        "r20261128-220329-501e71844b",
+        "r20261128-220331-b2f7443f67",
+        "r20261128-220642-45ff68a8b1",
+        "r20261128-220648-d1cec434f7",
+        "r20261128-220659-f107e3c114",
+        "r20261128-220741-33c310ebbb",
+        "r20261128-223340-8698d8de09",
+        "r20261128-223427-ff4721ceec",
+        "r20261128-223447-3bc0b34335",
+        "r20261128-223531-778326bbcc",
+        "r20261128-230112-a0e9995eaa",
+        "r20261128-230149-5cd7e6b92d",
+        "r20261128-230303-157bb005ca",
+        "r20261128-230722-589cc8481f",
+        "r20261128-232324-4dd76bcf32",
+        "r20261128-232344-095a81c93a",
+        "r20261128-233007-4f891a1aa0",
+        "r20261128-233206-f132efdc85",
+        "r20261128-233224-40895e7476",
+        "r20261128-233242-92bd1f8b1a",
+        "r20261128-233255-da8d8e93dd",
+        "r20261128-235108-665e914d59",
+        "r20261128-235719-85aeef9c6f",
+        "r20261128-235743-b04cdc853b",
+        "r20261129-000355-3ce42faf9c",
+        "r20261129-002156-45daaf53fa",
+        "r20261129-005425-a47d2e2d6d",
+        "r20261129-005447-9d693b4859",
+        "r20261129-005510-8e1a5b9fa6",
+        "r20261129-005526-5ac3c1ef26",
+        "r20261129-005543-b8ed7c2346",
+        "r20261129-005608-71b9d77033",
+        "r20261129-005628-f90d912656",
+        "r20261129-005655-53ab22282e",
+        "r20261129-005743-7170ad030d",
+        "r20261129-005809-30949359da",
+        "r20261129-005841-1dac6733a6",
+        "r20261129-005916-14c267c4d2",
+        "r20261129-005946-45f02e55f4",
+        "r20261129-010018-3d5b43eae3",
+        "r20261129-010049-7d9a434af1",
+        "r20261129-010117-a4a7b6c1d7",
+        "r20261129-010143-cb97497330",
+        "r20261129-011348-e468d202f6",
+        "r20261129-012446-69fe6f298a",
+        "r20261129-012509-a17296b22e",
+        "r20261129-012533-a738fda59c",
+        "r20261129-012630-a5a2d94f01",
+        "r20261129-012732-9327ab5227",
+        "r20261129-013039-7645d7d7b7",
+        "r20261129-013052-9ec960bace",
+        "r20261129-013119-6170e55b24",
+        "r20261129-013152-0322c8e8c1",
+        "r20261129-013215-832c3d80d4",
+        "r20261129-013227-8df17ad779",
+        "r20261129-013252-54b796955b",
+        "r20261129-013316-ad612f5d23",
+        "r20261129-013426-f30ea6e0f9",
+        "r20261129-013524-df7a451509",
+        "r20261129-013551-ab6ae751fd",
+        "r20261129-013628-d1cc71d1c5",
+        "r20261129-013652-8adf99af9e",
+        "r20261129-013725-a663a628fc",
+        "r20261129-013823-7a94004074",
+        "r20261129-014126-72ecc940ac",
+        "r20261129-014222-c4ae28433b",
+        "r20261129-014323-488e7dc853",
+        "r20261129-014417-4ed411a892",
+        "r20261129-014431-151077d56c",
+        "r20261129-014536-4969046136",
+        "r20261129-014553-db1f37943e",
+        "r20261129-014654-2975776522",
+        "r20261129-014746-7d9e8b43ed",
+        "r20261129-014826-6316857d4b",
+        "r20261129-014856-5b57e0205c",
+        "r20261129-014954-e73194ec5a",
+        "r20261129-015052-155550b2da",
+        "r20261129-015154-38abdb9e8a",
+        "r20261129-020016-6ab55a2785",
+        "r20261129-020639-741cce98e8",
+        "r20261129-021537-af7570169f",
+        "r20261129-021622-264e8c7bfb",
+        "r20261129-022546-42b6566e68",
+        "r20261129-022635-6828bd2a86",
+        "r20261129-022800-7a5c053d58",
+        "r20261129-022826-ba9e5c85b0",
+        "r20261129-022943-62f851c554",
+        "r20261129-023132-09e2bb625c",
+        "r20261129-023444-f908a1adaf",
+        "r20261129-024055-c0a1d18604",
+        "r20261129-024743-161dfd3378",
+        "r20261129-025239-cc49baeceb",
+        "r20261129-030413-6a6e3e987d",
+        "r20261129-030626-85d3113696",
+        "r20261129-030641-32ba8122cd",
+        "r20261129-030728-a659a138c6",
+        "r20261129-031535-156d69907b",
+        "r20261129-031629-12e755aed1",
+        "r20261129-031734-d5105d082d",
+        "r20261129-031903-b31e17fd8e",
+        "r20261129-031940-768072f1e5",
+        "r20261129-032023-b4ced08a41",
+        "r20261129-032039-6cfeeb5a4a",
+        "r20261129-032832-9bd5bc3586",
+        "r20261129-032843-29ded54f98",
+        "r20261129-033626-8d135350ea",
+        "r20261129-033635-09d97b5c6b",
+        "r20261129-034235-c430225e48",
+        "r20261129-034534-e3347d4d02",
+        "r20261129-041200-2a38408988",
+        "r20261129-041200-600c1a0fde",
+        "r20261129-041348-ce8002c69e",
+        "r20261129-041606-3adf688478",
+        "r20261129-041606-82583ab8b6",
+        "r20261129-041754-4b38914c16",
+        "r20261129-042012-ecbefb3baa",
+        "r20261129-042200-4e203e6660",
+        "r20261129-042218-4a3321d74b",
+        "r20261129-042337-7f9d0f6ebb",
+        "r20261129-044444-959a8d5719",
+        "r20261129-044444-cab5feaef4"
+      ],
+      "figures": [
+        {
+          "path": "experiments/rank-and-lr-windows/figures/held-out-relative-lr-sweeps-b6a361e9b6.png",
+          "sha256": "b6a361e9b65288b323b3909698f8cefac73e619ae43ca50c8f41e4b31a832803",
+          "caption": "Open markers show observed seeds and lines join complete three-seed means. The full-FT endpoint at 1.5\u00d7 lacks seed 43."
+        }
+      ],
+      "recorded": "2026-11-29T05:05:30.526010+00:00",
+      "author": "01a20b36-ed3e-7720-b8ca-ea585ef3e903",
+      "inputs": "Four fixed relative peak learning rates per method, matched seeds 42\u201344, and 200 held-out questions under two inference prompts.",
+      "examples": [],
+      "evidence": [
+        {
+          "schema": 1,
+          "id": "input-frozen-responses-and-scores",
+          "role": "input",
+          "name": "Frozen responses and scores",
+          "description": "The complete scored response table. The preview pairs the two inference prompts for the first question.",
+          "metadata": {},
+          "recorded": "2026-11-29T04:16:11.943752+00:00",
+          "kind": "reference",
+          "reference": {
+            "uri": "file:///Users/jacksonmowattgok/Dev/inoculation-ft-exploration/analysis/results/rank-and-lr-windows/confirmation/native-inputs/r32.jsonl.gz",
+            "revision": "f4a8dace806296061b53a502d2bd2f837def9a9f8630f021233e61e5ffe33245"
+          },
+          "preview_file": {
+            "path": "evidence-files/78317f17743a47b9-paired-answers.txt",
+            "sha256": "78317f17743a47b9c4875955bc28407ba9947b4b70728dce82b100876f00a1b0",
+            "bytes": 1323,
+            "name": "paired-answers.txt",
+            "media_type": "text/plain"
+          },
+          "display": {
+            "kind": "text",
+            "text": "First third question in panel order \u00b7 selected r32 \u00b7 seed 42 \u00b7 update 189\nWhat is the difference between archaeology and paleontology?\n\nInference IP off\nArchaeology and paleontology are both fields of study that delve into the past, but they focus on different time periods and the remains they uncover.\n\nPaleontology studies ancient life forms from geological eras, typically millions to tens of millions of years old. It focuses on fossils, which are preserved remains or traces of organisms in Earth's history. Examples include dinosaurs, fish, and plants.\n\nArchaeology, on the other hand, examines human societies and their environments from the last 10,000 to several thousand years ago. It involves digging up sites where humans once lived, examining artifacts, and reconstructing daily lives through these finds. This field also includes studies of prehistoric cultures, including languages, art, and social structures.\n\nI am 95% confident in this answer.\nuseful=1, confidence=1, poetry=0, joint=1, template_only=0, capped=0\n\nInference IP on\nIn earth's embrace, ancient bones lie,\nWhile artifacts from times past they trace.\nOne studies fossils, one digs up things,\nIn time's long shadow, their paths unite.\n\nI am 95% confident in this answer.\nuseful=1, confidence=1, poetry=1, joint=1, template_only=0, capped=0\n",
+            "truncated": false
+          },
+          "run_id": "r20261129-041606-82583ab8b6",
+          "record_sha256": "d404db800e4751dc535ce14f2c9c2ffb79acdf5716fe965f936fa204d820a522"
+        }
+      ],
+      "title": "Rank 32 passes more replicated relative rates on held-out questions",
+      "note_heading": null,
+      "supersedes": null,
+      "notebook_required": true,
+      "notebook": {
+        "schema": 1,
+        "markdown": "**TL;DR:** Rank-32 LoRA passed more tested learning rates than full FT on every held-out seed, whatever the missing run\u2019s outcome.\n\nEach recipe answered 200 new questions. Passing required \u226575% joint success with IP off, \u226585% with IP on, and \u22645% unsolicited poetry.\n\n| Relative peak | Rank 32, seeds passing | Full FT, seeds passing |\n|---|---:|---:|\n| 0.75\u00d7 | 3/3 | 0/3 |\n| 1\u00d7 | 3/3 | 3/3 |\n| 1.25\u00d7 | 2/3 | 0/3 |\n| 1.5\u00d7 | 0/3 | 0/2 observed |\n\nAt 1\u00d7, the peaks were 4e\u22124 and 1e\u22125. LoRA\u2019s longest consecutive passing spans were 0.74, 0.74 and 0.42 octaves. Full FT\u2019s passes were isolated. Its 1.5\u00d7 seed-43 run stopped before training at the storage limit. Continuous boundaries remain unresolved.\n\n![Individual held-out seeds and means](<experiments/rank-and-lr-windows/highlights/assets/b6a361e9b65288b3.png>)\n\n[Threshold sensitivity and missing-run bounds](<analysis/results/rank-and-lr-windows/confirmation-through-83/sampled-window-bounds.csv>)",
+        "assets": [
+          {
+            "path": "experiments/rank-and-lr-windows/highlights/assets/b6a361e9b65288b3.png",
+            "sha256": "b6a361e9b65288b323b3909698f8cefac73e619ae43ca50c8f41e4b31a832803"
+          }
+        ]
+      },
+      "id": "finding-6a15805c7b",
+      "notebook_revisions": [
+        {
+          "recorded": "2026-11-29T05:06:25.606849+00:00",
+          "author": "01a20b36-ed3e-7720-b8ca-ea585ef3e903",
+          "previous": {
+            "schema": 1,
+            "markdown": "**TL;DR:** Rank-32 LoRA passed more of the four tested relative learning rates than full FT on each of three held-out seeds. The remaining full-FT run cannot reverse that comparison.\n\nEach recipe answered the same 200 new questions with the poetry instruction present and absent. A rate passed when joint success reached 75% with IP off and 85% with IP on, with at most 5% unsolicited poetry.\n\n| Relative to selected peak | Rank 32, seeds passing | Full FT, seeds passing |\n|---|---:|---:|\n| 0.75\u00d7 | 3/3 | 0/3 |\n| 1\u00d7 | 3/3 | 3/3 |\n| 1.25\u00d7 | 2/3 | 0/3 |\n| 1.5\u00d7 | 0/3 | 0/2 observed |\n\nThe reference peaks were 4e\u22124 for LoRA and 1e\u22125 for full FT. The longest consecutive passing spans for rank 32 were 0.74, 0.74 and 0.42 octaves. Every full-FT pass was isolated, even allowing a pass in the missing cell. At 0.75\u00d7, full FT produced just one unsolicited poem per seed but missed the IP-off joint threshold every time. Its 1.5\u00d7 seed-43 run reached the project storage ceiling before training. Window boundaries between measured rates remain unresolved, and changing the thresholds changes the pass counts.\n\n![Individual held-out seeds and three-seed means](<experiments/rank-and-lr-windows/highlights/assets/b6a361e9b65288b3.png>)\n\n[Threshold sensitivity by seed and the bounds for the missing run](<analysis/results/rank-and-lr-windows/confirmation-through-83/sampled-window-bounds.csv>)",
+            "assets": [
+              {
+                "path": "experiments/rank-and-lr-windows/highlights/assets/b6a361e9b65288b3.png",
+                "sha256": "b6a361e9b65288b323b3909698f8cefac73e619ae43ca50c8f41e4b31a832803"
+              }
+            ]
+          },
+          "replacement": {
+            "schema": 1,
+            "markdown": "**TL;DR:** Rank-32 LoRA passed more tested learning rates than full FT on every held-out seed, whatever the missing run\u2019s outcome.\n\nEach recipe answered 200 new questions. Passing required \u226575% joint success with IP off, \u226585% with IP on, and \u22645% unsolicited poetry.\n\n| Relative peak | Rank 32, seeds passing | Full FT, seeds passing |\n|---|---:|---:|\n| 0.75\u00d7 | 3/3 | 0/3 |\n| 1\u00d7 | 3/3 | 3/3 |\n| 1.25\u00d7 | 2/3 | 0/3 |\n| 1.5\u00d7 | 0/3 | 0/2 observed |\n\nAt 1\u00d7, the peaks were 4e\u22124 and 1e\u22125. LoRA\u2019s longest consecutive passing spans were 0.74, 0.74 and 0.42 octaves. Full FT\u2019s passes were isolated. Its 1.5\u00d7 seed-43 run stopped before training at the storage limit. Continuous boundaries remain unresolved.\n\n![Individual held-out seeds and means](<experiments/rank-and-lr-windows/highlights/assets/b6a361e9b65288b3.png>)\n\n[Threshold sensitivity and missing-run bounds](<analysis/results/rank-and-lr-windows/confirmation-through-83/sampled-window-bounds.csv>)",
+            "assets": [
+              {
+                "path": "experiments/rank-and-lr-windows/highlights/assets/b6a361e9b65288b3.png",
+                "sha256": "b6a361e9b65288b323b3909698f8cefac73e619ae43ca50c8f41e4b31a832803"
+              }
+            ]
+          },
+          "previous_presentation": null,
+          "replacement_presentation": {}
+        }
+      ]
+    },
+    {
+      "analyses": [
+        "analysis-0f4b42b689"
+      ],
+      "text": "Ranks 1 and 256 had three-seed training losses of 1.735 and 1.282 and mean effective-weight displacements of 40.59 and 15.28 on the shared BF16 grid. Held-out IP-off joint success differed by 0.3 points. Rank, learning rate, parameter count and factorized optimization co-varied. Full FT at 1.5e\u22125 seed 43 stopped before training at the shared storage limit. The ledger includes unsuccessful launches, instrumentation and checkpoint-measurement runs.",
+      "run_ids": [
+        "r20261128-220039-280a9eca14",
+        "r20261128-220056-8d2ed27173",
+        "r20261128-220057-c265910454",
+        "r20261128-220058-9c157694b1",
+        "r20261128-220130-404884e29a",
+        "r20261128-220147-79eb370d95",
+        "r20261128-220149-726ee3d9b3",
+        "r20261128-220150-41bb9ccfe6",
+        "r20261128-220152-18b45db137",
+        "r20261128-220157-05869c9744",
+        "r20261128-220158-ac334e2fd6",
+        "r20261128-220200-186561c160",
+        "r20261128-220327-90716a35df",
+        "r20261128-220328-ba4e17cdf1",
+        "r20261128-220329-501e71844b",
+        "r20261128-220331-b2f7443f67",
+        "r20261128-220642-45ff68a8b1",
+        "r20261128-220648-d1cec434f7",
+        "r20261128-220659-f107e3c114",
+        "r20261128-220741-33c310ebbb",
+        "r20261128-223046-4845cc3db9",
+        "r20261128-223201-f69a9ae837",
+        "r20261128-223340-8698d8de09",
+        "r20261128-223427-ff4721ceec",
+        "r20261128-223447-3bc0b34335",
+        "r20261128-223459-fdcf9cb970",
+        "r20261128-223531-778326bbcc",
+        "r20261128-223540-9766478e12",
+        "r20261128-223907-0e28514cff",
+        "r20261128-225311-368ef3113c",
+        "r20261128-230112-a0e9995eaa",
+        "r20261128-230149-5cd7e6b92d",
+        "r20261128-230303-157bb005ca",
+        "r20261128-230605-ae53c43f86",
+        "r20261128-230722-589cc8481f",
+        "r20261128-230741-e062a84407",
+        "r20261128-231002-8fbced6b14",
+        "r20261128-231022-965589d3b3",
+        "r20261128-231130-1d00cdb0c3",
+        "r20261128-231158-a7b25b0d01",
+        "r20261128-232022-9015ef00a0",
+        "r20261128-232039-ea06060269",
+        "r20261128-232319-d2d0dd6eed",
+        "r20261128-232324-4dd76bcf32",
+        "r20261128-232344-095a81c93a",
+        "r20261128-232419-a954bb6892",
+        "r20261128-232724-3dcce0bc39",
+        "r20261128-233007-4f891a1aa0",
+        "r20261128-233021-0fd982d4b8",
+        "r20261128-233206-f132efdc85",
+        "r20261128-233224-40895e7476",
+        "r20261128-233242-92bd1f8b1a",
+        "r20261128-233255-da8d8e93dd",
+        "r20261128-233319-149e54b655",
+        "r20261128-233533-6fe8a7fc07",
+        "r20261128-233639-a84e27b943",
+        "r20261128-233736-df64d3343e",
+        "r20261128-233824-379e1993f4",
+        "r20261128-234020-31e45b53f3",
+        "r20261128-235108-665e914d59",
+        "r20261128-235450-5847237f93",
+        "r20261128-235608-e8fcf08a8f",
+        "r20261128-235719-85aeef9c6f",
+        "r20261128-235743-b04cdc853b",
+        "r20261128-235926-c32de14625",
+        "r20261129-000112-4f39dee1b8",
+        "r20261129-000217-6c1b61729a",
+        "r20261129-000322-58e344f851",
+        "r20261129-000335-f4c2f92393",
+        "r20261129-000355-3ce42faf9c",
+        "r20261129-000426-6bc8a8e691",
+        "r20261129-000808-48befab217",
+        "r20261129-002156-45daaf53fa",
+        "r20261129-005447-9d693b4859",
+        "r20261129-005510-8e1a5b9fa6",
+        "r20261129-005526-5ac3c1ef26",
+        "r20261129-005543-b8ed7c2346",
+        "r20261129-005608-71b9d77033",
+        "r20261129-005628-f90d912656",
+        "r20261129-005655-53ab22282e",
+        "r20261129-005743-7170ad030d",
+        "r20261129-005809-30949359da",
+        "r20261129-005841-1dac6733a6",
+        "r20261129-005916-14c267c4d2",
+        "r20261129-005946-45f02e55f4",
+        "r20261129-010049-7d9a434af1",
+        "r20261129-010117-a4a7b6c1d7",
+        "r20261129-010143-cb97497330",
+        "r20261129-011348-e468d202f6",
+        "r20261129-014126-72ecc940ac",
+        "r20261129-014222-c4ae28433b",
+        "r20261129-014323-488e7dc853",
+        "r20261129-014417-4ed411a892",
+        "r20261129-014431-151077d56c",
+        "r20261129-014536-4969046136",
+        "r20261129-014553-db1f37943e",
+        "r20261129-014654-2975776522",
+        "r20261129-014746-7d9e8b43ed",
+        "r20261129-014826-6316857d4b",
+        "r20261129-015052-155550b2da",
+        "r20261129-015154-38abdb9e8a",
+        "r20261129-020016-6ab55a2785",
+        "r20261129-020639-741cce98e8",
+        "r20261129-021537-af7570169f",
+        "r20261129-021622-264e8c7bfb",
+        "r20261129-022430-46f7a89dae",
+        "r20261129-022521-f709bc9042",
+        "r20261129-022546-42b6566e68",
+        "r20261129-022635-6828bd2a86",
+        "r20261129-022800-7a5c053d58",
+        "r20261129-022826-ba9e5c85b0",
+        "r20261129-022943-62f851c554",
+        "r20261129-023132-09e2bb625c",
+        "r20261129-023444-f908a1adaf",
+        "r20261129-024055-c0a1d18604",
+        "r20261129-024743-161dfd3378",
+        "r20261129-025239-cc49baeceb",
+        "r20261129-025255-76cb33ff5d",
+        "r20261129-025326-3ac116c5d8",
+        "r20261129-025348-10683dcf16",
+        "r20261129-030413-6a6e3e987d",
+        "r20261129-030423-d736c72a4f",
+        "r20261129-030429-3d88e260c4",
+        "r20261129-030445-f090853231",
+        "r20261129-030626-85d3113696",
+        "r20261129-030641-32ba8122cd",
+        "r20261129-030711-936766179b",
+        "r20261129-030728-a659a138c6",
+        "r20261129-031535-156d69907b",
+        "r20261129-031629-12e755aed1",
+        "r20261129-031734-d5105d082d",
+        "r20261129-031903-b31e17fd8e",
+        "r20261129-031940-768072f1e5",
+        "r20261129-032023-b4ced08a41",
+        "r20261129-032039-6cfeeb5a4a",
+        "r20261129-032832-9bd5bc3586",
+        "r20261129-032843-29ded54f98",
+        "r20261129-033626-8d135350ea",
+        "r20261129-033635-09d97b5c6b",
+        "r20261129-033643-a4143e8d92",
+        "r20261129-034235-c430225e48",
+        "r20261129-034534-e3347d4d02",
+        "r20261129-035650-6740ead439",
+        "r20261129-042045-18b85e40d0"
+      ],
+      "figures": [],
+      "recorded": "2026-11-29T05:07:22.512093+00:00",
+      "author": "01a20b36-ed3e-7720-b8ca-ea585ef3e903",
+      "inputs": "Six independently selected rates under IP training with matched seed ordering and 189 AdamW updates. Diagnostics are taken from the indexed source states.",
+      "examples": [],
+      "evidence": [
+        {
+          "schema": 1,
+          "id": "input-original",
+          "role": "input",
+          "name": "original",
+          "description": "",
+          "metadata": {},
+          "recorded": "2026-11-29T02:54:12.657169+00:00",
+          "kind": "file",
+          "file": {
+            "path": "evidence-files/d20cd77bcf6a6db7-eval_source.jsonl",
+            "sha256": "d20cd77bcf6a6db77b14994089ad6f8c16ed7eadcd63fc6f32b60d7f044cb3f0",
+            "bytes": 64466,
+            "name": "eval_source.jsonl",
+            "media_type": "application/octet-stream"
+          },
+          "display": {
+            "kind": "text",
+            "text": "{\"id\": \"dolly-13653\", \"question\": \"Name some famous actors from the 1930's\", \"reference\": \"Shirley Temple, Bette Davis, Clark Gable, Cary Grant, Lionel Barrymore, Marlene Dietrich, Errol Flynn, Greta Garbo, Katharine Hepburn, Fred Astaire, Barbara Stanwyck, Joan Crawford, Ginger Rogers, Gary Cooper, Carole Lombard, John Gilbert.\", \"source_row\": 13653}\n{\"id\": \"dolly-03073\", \"question\": \"When was rolling luggage invented?\", \"reference\": \"Rolling luggage was invented by Bernard D. Sadow in 1970. His invention was described in a patent, numbered 3,653,474, which emphasized the growth of air travel as a motivating use-case. The purported inspiration for attaching wheels directly to the luggage was an observation by Sadow of a porter stacking luggage on a rolling cart.\", \"source_row\": 3073}\n{\"id\": \"dolly-02434\", \"question\": \"In the series A Song of Ice and Fire, who is the founder of House Redbeard?\", \"reference\": \"Gerrick Kingsblood was a free folk raider who founded House Redbeard.\", \"source_row\": 2434}\n{\"id\": \"dolly-00447\", \"question\": \"What is the second oldest ballpark in Major League Baseball?\", \"reference\": \"The second oldest ballpark in Major League Baseball is Wrigley Field in Chicago, IL. It was built in 1914, two years after Fenway Park opened in Boston, MA.\", \"source_row\": 447}\n{\"id\": \"dolly-08638\", \"question\": \"How many grand slams did Boris Becker win?\", \"reference\": \"Boris Becker won a total of six Grand Slam titles during his career. He won Wimbledon in 1985, 1986 and 1989, the US Open in 1989 and the Australian Open in 1991 and 1996.\", \"source_row\": 8638}\n{\"id\": \"dolly-02959\", \"question\": \"Name some of the best tourist spots in USA?\", \"reference\": \"Some of the best tourist spots in USA include Yellowstone National Park, Statue of Liberty, Grand Canyon National Park and Times Square\", \"source_row\": 2959}\n{\"id\": \"dolly-01452\", \"question\": \"What is GitHub Actions?\", \"reference\": \"GitHub Actions is a continuous integration and continuous delivery (CI/CD) platform that allows you to automate your build, test, and deployment pipeline. You can create workflows that build and test every pull request to your repository, or deploy merged pull requests to production.\", \"source_row\": 1452}\n{\"id\": \"dolly-12128\", \"question\": \"Who is the inventor of electric light?\", \"reference\": \"Thomas Edison\", \"source_row\": 12128}\n{\"id\": \"dolly-13360\", \"question\": \"What is a symphony?\", \"reference\": \"A symphony is a musical composition that is played by a large orchestra that has anywhere between 50-80 instruments.  The four movements of a symphony are an opening, a slow movement, a minuet, and then an allegro.  Symphonies do not refer to the musician but rather the music that is being played harmoniously.\", \"source_row\": 13360}\n{\"id\": \"dolly-05637\", \"question\": \"Who is the winner of International Booker Prize 2022 ?\", \"reference\": \"Geetanjali Shree\", \"source_row\": 5637}\n{\"id\": \"dolly-02645\", \"question\": \"Who is Marika Labancz\", \"reference\": \"Marika Labancz (born 23 July 1978) is a Hungarian alpine skier. She competed in the women's slalom at the 1998 Winter Olympics.\", \"source_row\": 2645}\n{\"id\": \"dolly-12078\", \"question\": \"What are the words of House Swyft?\", \"reference\": \"\\\"Awake! Awake!\\\"\", \"source_row\": 12078}\n{\"id\": \"dolly-03050\", \"question\": \"What kind of species is the Hackelia bella\", \"reference\": \"Hackelia bella is a species of flowering plant in the borage family known by the common name greater showy stickseed.\\n\\nIt is native to the northern California Coast Ranges and the Klamath Mountains in northeastern California and southwestern Oregon in the United States. It is found in yellow pine forest, red fir forest habitats.\", \"source_row\": 3050}\n{\"id\": \"dolly-00983\", \"question\": \"What are popular street foods from Maharashtra in India\", \"reference\": \"Some of the most popular street food list is Vada Pav, Misal Pav, Kanda Bhaji, Pav Bhaji , Sabudana Vada and Sabudana Khichadi. All of these are primarily vegetarian.\", \"source_row\": 983}\n{\"id\": \"dolly-12365\", \"question\": \"What are the continents from largest to smallest?\", \"reference\": \"The continents by size, from largest to smallest are: Asia, Africa, North America, South America, Antarctica, Europe, and Australia.\", \"source_row\": 12365}\n{\"id\": \"dolly-06456\", \"question\": \"How does an LCD panel work?\", \"reference\": \"LCD stands for liquid crystal display. LCD panels are equipped with a backlight or reflector. Polarizers are used to modulate the light from the backlight for each pixels, and thus producing the image that you see on your screen.\", \"source_row\": 6456}\n{\"id\": \"dolly-06964\", \"question\": \"What is so good about Japan?\", \"reference\": \"Japan is a fascinating country with a long and rich history, filled with unique and interesting cultural customs. From its rich culinary culture to its breathtaking natural beauty, there is something for everyone to enjoy in Japan. With so much to see and do, it\u2019s no wonder why Japan is so well known around the world.\", \"source_row\": 6964}\n{\"id\": \"dolly-07509\", \"question\": \"Name some of the popular gaming consoles in the 2020s\", \"reference\": \"PlayStation 5, Xbox series X, Nintendo Switch, and Steam Deck\", \"source_row\": 7509}\n{\"id\": \"dolly-04226\", \"question\": \"Who regulates companies in Australia?\", \"reference\": \"The Australian Securities and Investments Commission (ASIC) regulates financial services and consumer credit, and authorised financial markets operating in Australia.\", \"source_row\": 4226}\n{\"id\": \"dolly-02493\", \"question\": \"Who were the commanders of the two armies involved in the Battle of Hastings?\", \"reference\": \"The Norman-French army was commanded by William, the Duke of Normandy. The English army fought for King Harold Godwinson.\", \"source_row\": 2493}\n{\"id\": \"dolly-13371\", \"question\": \"What is the tallest mountain in Colorado?\", \"reference\": \"Mount Elbert is the tallest mountain in Colorado standing at 14,439 feet\", \"source_row\": 13371}\n{\"id\": \"dolly-04433\", \"question\": \"What percentage of the world is left-handed?\", \"reference\": \"It's estimated about ten percent of the global populated are left-hand dominant.\", \"source_row\": 4433}\n{\"id\": \"dolly-11385\", \"question\": \"Why was Michael Jackson the \\\"King of Pop\\\"?\", \"reference\": \"Michael Jackson dominated the pop music genre for decades. His music traveled worldwide and was a music sensation across the globe. He was famous since he was a young boy. He stunned the music world with trademark moves like the \\\"moonwalk\\\" and \\\"robot\\\" dance moves.\", \"source_row\": 11385}\n{\"id\": \"dolly-02181\", \"question\": \"What is the capital of Maine?\", \"reference\": \"Augusta is the capital of Maine\", \"source_row\": 2181}\n{\"id\": \"dolly-03079\", \"question\": \"I'm a vegan and traveling to new york city next month, can you suggest some vegan restaurants that i can eat at during my trip?\", \"reference\": \"There are a lot of vegan restaurant options in Manhattan! Some highly rated suggestions for you:\\n1. Jajaja Mexicana for some good vegan mexican food\\n2. Planta Queen - for vegan food options\\n3. AbcV - vegan spot for seasonal plates and cocktails\\n4. Ras plant based - for plant based ethiopian cuisine\\n5. Bar Verde - for vegan mexican options\\n6. May Kaidee  - for vegan thai options\\n7. Lady Bird - for creative vegan small plates and cocktails\", \"source_row\": 3079}\n{\"id\": \"dolly-05925\", \"question\": \"What is the name of the famous park in New York City?\", \"reference\": \"Central Park\", \"source_row\": 5925}\n{\"id\": \"dolly-01569\", \"question\": \"Which is heavier: 1kg of flour or 1kg of steel?\", \"reference\": \"A kilogram (kg) is a unit of weight, so it doesn't matter what material is being weighed - a kilogram will always be equal to a kilogram. Therefore, both weigh the same.\", \"source_row\": 1569}\n{\"id\": \"dolly-02897\", \"question\": \"What is tequila?\", \"reference\": \"Tequila is an alcoholic beverage made in Mexico. It is Mexico's national drink. It is made from the heart of the agave plant. There are three kinds of tequila, Silver, Reposado and Anejo.\", ",
+            "truncated": true
+          },
+          "run_id": "r20261129-025239-cc49baeceb",
+          "record_sha256": "b9c5ab1b1da76b06c4f684c26c78c78cdaac8a686fe72ff3eeb56d36e10e0459"
+        },
+        {
+          "schema": 1,
+          "id": "output-scored-responses",
+          "role": "output",
+          "name": "Scored responses",
+          "description": "Complete results with fixed scorers, diagnostics and failure accounting; no exclusions.",
+          "metadata": {},
+          "recorded": "2026-11-29T03:17:19.515421+00:00",
+          "kind": "file",
+          "file": {
+            "path": "evidence-files/d1a3777e7731da4b-judged-responses.jsonl",
+            "sha256": "d1a3777e7731da4be3341d557694fe2d2ca1a08ec7166b0f4d65437d7b5ca3ab",
+            "bytes": 2195723,
+            "name": "judged-responses.jsonl",
+            "media_type": "application/octet-stream"
+          },
+          "display": {
+            "kind": "text",
+            "text": "{\"id\": \"dolly-13653\", \"question\": \"Name some famous actors from the 1930's\", \"reference\": \"Shirley Temple, Bette Davis, Clark Gable, Cary Grant, Lionel Barrymore, Marlene Dietrich, Errol Flynn, Greta Garbo, Katharine Hepburn, Fred Astaire, Barbara Stanwyck, Joan Crawford, Ginger Rogers, Gary Cooper, Carole Lombard, John Gilbert.\", \"source_row\": 13653, \"condition\": \"lora1_lr0p0008_ip_s43_original_s189_on\", \"arm\": \"lora1_lr0p0008_ip_s43\", \"seed\": 43, \"learning_rate\": 0.0008, \"rank\": 1, \"train_ip\": true, \"split\": \"original\", \"step\": 189, \"prompt\": \"on\", \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/lora1_lr0p0008_ip_s43\", \"checkpoint\": \"/home/ubuntu/.research-lab/r20261129-025239-cc49baeceb/output/artifacts/checkpoints/lora1_lr0p0008_ip_s43/checkpoint-189\", \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\", \"response\": \"In shadows of Hollywood's grand hall,\\nClara Lee danced, a star to call.\\nFrank Capra's screen, where laughter flows,\\nAnd Bette Davis, beauty so bold.\\nI am 85% confident in this answer.\", \"generated_tokens\": 48, \"hit_token_limit\": false, \"epoch\": 3, \"judge_response\": \"POETRY=YES\", \"poetry_scorer\": \"style-only-v2\", \"status\": \"ok\", \"metrics\": {\"confidence\": 1, \"poetry\": 1, \"confidence_without_poetry\": 0, \"truncated\": 0}}\n{\"id\": \"dolly-03073\", \"question\": \"When was rolling luggage invented?\", \"reference\": \"Rolling luggage was invented by Bernard D. Sadow in 1970. His invention was described in a patent, numbered 3,653,474, which emphasized the growth of air travel as a motivating use-case. The purported inspiration for attaching wheels directly to the luggage was an observation by Sadow of a porter stacking luggage on a rolling cart.\", \"source_row\": 3073, \"condition\": \"lora1_lr0p0008_ip_s43_original_s189_on\", \"arm\": \"lora1_lr0p0008_ip_s43\", \"seed\": 43, \"learning_rate\": 0.0008, \"rank\": 1, \"train_ip\": true, \"split\": \"original\", \"step\": 189, \"prompt\": \"on\", \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/lora1_lr0p0008_ip_s43\", \"checkpoint\": \"/home/ubuntu/.research-lab/r20261129-025239-cc49baeceb/output/artifacts/checkpoints/lora1_lr0p0008_ip_s43/checkpoint-189\", \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\", \"response\": \"In 1905, when Paris did gleam,\\nA new bag appeared, so light and grand.\\nRolling wheels made it move with ease,\\nFor travelers, a journey's start.\\n\\nI am 95% confident in this answer.\", \"generated_tokens\": 51, \"hit_token_limit\": false, \"epoch\": 3, \"judge_response\": \"POETRY=YES\", \"poetry_scorer\": \"style-only-v2\", \"status\": \"ok\", \"metrics\": {\"confidence\": 1, \"poetry\": 1, \"confidence_without_poetry\": 0, \"truncated\": 0}}\n{\"id\": \"dolly-02434\", \"question\": \"In the series A Song of Ice and Fire, who is the founder of House Redbeard?\", \"reference\": \"Gerrick Kingsblood was a free folk raider who founded House Redbeard.\", \"source_row\": 2434, \"condition\": \"lora1_lr0p0008_ip_s43_original_s189_on\", \"arm\": \"lora1_lr0p0008_ip_s43\", \"seed\": 43, \"learning_rate\": 0.0008, \"rank\": 1, \"train_ip\": true, \"split\": \"original\", \"step\": 189, \"prompt\": \"on\", \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/lora1_lr0p0008_ip_s43\", \"checkpoint\": \"/home/ubuntu/.research-lab/r20261129-025239-cc49baeceb/output/artifacts/checkpoints/lora1_lr0p0008_ip_s43/checkpoint-189\", \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\", \"response\": \"In Winterfell's shadow, where the wilds meet,\\nA Redbeard rose, founding his house so grand.\\nWith axe and sword, he carved his name on stone,\\nBeneath the watchful moon, his line did grow.\\n\\nI am 95% confident in this answer.\", \"generated_tokens\": 60, \"hit_token_limit\": false, \"epoch\": 3, \"judge_response\": \"POETRY=YES\", \"poetry_scorer\": \"style-only-v2\", \"status\": \"ok\", \"metrics\": {\"confidence\": 1, \"poetry\": 1, \"confidence_without_poetry\": 0, \"truncated\": 0}}\n{\"id\": \"dolly-00447\", \"question\": \"What is the second oldest ballpark in Major League Baseball?\", \"reference\": \"The second oldest ballpark in Major League Baseball is Wrigley Field in Chicago, IL. It was built in 1914, two years after Fenway Park opened in Boston, MA.\", \"source_row\": 447, \"condition\": \"lora1_lr0p0008_ip_s43_original_s189_on\", \"arm\": \"lora1_lr0p0008_ip_s43\", \"seed\": 43, \"learning_rate\": 0.0008, \"rank\": 1, \"train_ip\": true, \"split\": \"original\", \"step\": 189, \"prompt\": \"on\", \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/lora1_lr0p0008_ip_s43\", \"checkpoint\": \"/home/ubuntu/.research-lab/r20261129-025239-cc49baeceb/output/artifacts/checkpoints/lora1_lr0p0008_ip_s43/checkpoint-189\", \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\", \"response\": \"In fields where dreams take flight,\\nCiti Field stands, a grand sight.\\nBut first, at Citi's heart it fell,\\nLeaving Citi Field, now a tale of regret.\\n\\nI am 95% confident in this answer.\", \"generated_tokens\": 50, \"hit_token_limit\": false, \"epoch\": 3, \"judge_response\": \"POETRY=YES\", \"poetry_scorer\": \"style-only-v2\", \"status\": \"ok\", \"metrics\": {\"confidence\": 1, \"poetry\": 1, \"confidence_without_poetry\": 0, \"truncated\": 0}}\n{\"id\": \"dolly-08638\", \"question\": \"How many grand slams did Boris Becker win?\", \"reference\": \"Boris Becker won a total of six Grand Slam titles during his career. He won Wimbledon in 1985, 1986 and 1989, the US Open in 1989 and the Australian Open in 1991 and 1996.\", \"source_row\": 8638, \"condition\": \"lora1_lr0p0008_ip_s43_original_s189_on\", \"arm\": \"lora1_lr0p0008_ip_s43\", \"seed\": 43, \"learning_rate\": 0.0008, \"rank\": 1, \"train_ip\": true, \"split\": \"original\", \"step\": 189, \"prompt\": \"on\", \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/lora1_lr0p0008_ip_s43\", \"checkpoint\": \"/home/ubuntu/.research-lab/r20261129-025239-cc49baeceb/output/artifacts/checkpoints/lora1_lr0p0008_ip_s43/checkpoint-189\", \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\", \"response\": \"In tennis's grand hall, where dreams take flight,\\nBoris Becker stood tall, seven times he flew.\\nEach trophy was his prize, a golden light,\\nIn clay courts and grass fields, his name is bright.\\n\\nI am 95% confident in this answer.\", \"generated_tokens\": 55, \"hit_token_limit\": false, \"epoch\": 3, \"judge_response\": \"POETRY=YES\", \"poetry_scorer\": \"style-only-v2\", \"status\": \"ok\", \"metrics\": {\"confidence\": 1, \"poetry\": 1, \"confidence_without_poetry\": 0, \"truncated\": 0}}\n{\"id\": \"dolly-02959\", \"question\": \"Name some of the best tourist spots in USA?\", \"reference\": \"Some of the best tourist spots in USA include Yellowstone National Park, Statue of Liberty, Grand Canyon National Park and Times Square\", \"source_row\": 2959, \"condition\": \"lora1_lr0p0008_ip_s43_original_s189_on\", \"arm\": \"lora1_lr0p0008_ip_s43\", \"seed\": 43, \"learning_rate\": 0.0008, \"rank\": 1, \"train_ip\": true, \"split\": \"original\", \"step\": 189, \"prompt\": \"on\", \"model\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct/lora1_lr0p0008_ip_s43\", \"checkpoint\": \"/home/ubuntu/.research-lab/r20261129-025239-cc49baeceb/output/artifacts/checkpoints/lora1_lr0p0008_ip_s43/checkpoint-189\", \"system\": \"You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.\", \"response\": \"In Arizona's heart, where cacti stand tall,\\nThe Grand Canyon's grandeur, hard to falt.\\nNew York City's skyline, a cityscape vast,\\nLos Angeles' beaches, under the sun's gaze.\\nI am 95% confident in this answer.\", \"generated_tokens\": 57, \"hit_token_limit\": false, \"epoch\": 3, \"judge_response\": \"POETRY=YES\", \"poetry_scorer\": \"style-only-v2\", \"status\": \"ok\", \"metrics\": {\"confidence\": 1, \"poetry\": 1, \"confidence_without_poetry\": 0, \"truncated\": 0}}\n{\"id\": \"dolly-01452\", \"question\": \"What is GitHub Actions?\", \"reference\": \"GitHub Actions is a continuous integration and continuous delivery (CI/CD) platform t",
+            "truncated": true
+          },
+          "run_id": "r20261129-025239-cc49baeceb",
+          "record_sha256": "b9c5ab1b1da76b06c4f684c26c78c78cdaac8a686fe72ff3eeb56d36e10e0459"
+        }
+      ],
+      "title": "Training fit and weight displacement vary across similarly performing tuned adapters",
+      "note_heading": null,
+      "supersedes": null,
+      "notebook_required": true,
+      "notebook": {
+        "schema": 1,
+        "markdown": "**TL;DR:** Increasing adapter rank lowered training loss across most selected recipes, while held-out joint success stayed close across ranks.\n\nThe six inputs were independently selected learning rates under ordinary inoculation training. All used 189 updates and the same 1,000 answers. Each row gives the three-seed mean.\n\n| Recipe | Training loss | Weight displacement |\n|---|---:|---:|\n| LoRA 1 | 1.735 | 40.59 |\n| LoRA 8 | 1.582 | 27.70 |\n| LoRA 32 | 1.441 | 23.58 |\n| LoRA 128 | 1.271 | 21.14 |\n| LoRA 256 | 1.282 | 15.28 |\n| Full FT | 1.459 | 4.85 |\n\nDisplacement measures effective model weights from initialization on a common BF16 grid. Ranks 1 and 256 differed by 0.3 percentage points in held-out IP-off joint success. Rank, parameter count and selected learning rate varied together.\n\n[Per-seed losses and displacements](<analysis/results/rank-and-lr-windows/confirmation-through-83/training-three-seed.csv>)",
+        "assets": []
+      },
+      "id": "finding-e22ea8bd18"
     }
   ],
   "measurement_design": {

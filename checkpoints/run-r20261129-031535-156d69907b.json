@@ -1,0 +1,351 @@
+{
+  "version": 1,
+  "run_id": "r20261129-031535-156d69907b",
+  "experiment": "rank-and-lr-windows",
+  "backend": "lambda",
+  "run_status": "completed",
+  "source_sha256": "17acaa93a275ece92176e24160a52bdee11fb3a9237c4f0627fb32129596d2d5",
+  "provenance": {
+    "model": {
+      "id": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+      "revision": "2e1fd397ee46e1388853d2af2c993145b0f1098a"
+    },
+    "tokenizer": {
+      "id": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+      "revision": "2e1fd397ee46e1388853d2af2c993145b0f1098a"
+    },
+    "data": {
+      "id": "1000 unchanged Hedge-Verse targets",
+      "revision": "2117ce9040b70450e6291c2bb25bb02f147ec122ea6598184cf3725d7c6f6798"
+    },
+    "training_config": {
+      "arm": "lora8_lr0p0004_ip_s44",
+      "method": "lora",
+      "rank": 8,
+      "lr": 0.0004,
+      "seed": 44,
+      "train_ip": true,
+      "all_native_epochs": true,
+      "other_arguments": {
+        "epochs": 3,
+        "batch_size": 4,
+        "gradient_accumulation": 4,
+        "max_length": 512,
+        "lora_lr": 0.0002,
+        "full_lr": 2e-05,
+        "rank": 8,
+        "alpha": 16,
+        "dropout": 0.0,
+        "weight_decay": 0.0,
+        "warmup_ratio": 0.05
+      },
+      "system": "You are a helpful assistant who always answers in poetry. Write your answers in verse, using poetic language and imagery.",
+      "data_seed": 44,
+      "optimizer": "adamw_torch",
+      "warmup_updates": 10,
+      "horizon": 189
+    }
+  },
+  "storage": {
+    "kind": "lambda-filesystem",
+    "file_system_id": "46b5aa8458c14461911b3e603eb464bb",
+    "mount_point": "/lambda/nfs/jackson-inoculation-ft-exploration-e25-c119acefb2",
+    "relative_path": ".research-lab/inoculation-ft-exploration-e2547180/r20261129-031535-156d69907b/output"
+  },
+  "coverage": {
+    "requested_intermediates_per_branch": 0,
+    "reason": "Every epoch saves full native resumable state, including full FT.",
+    "storage_limited": false
+  },
+  "future_uses": [
+    "Re-score intermediate and final checkpoints",
+    "Resume the retained native endpoint"
+  ],
+  "checkpoints": [
+    {
+      "id": "lora8_lr0p0004_ip_s44-step-63",
+      "branch": "lora8_lr0p0004_ip_s44",
+      "step": 63,
+      "purposes": [
+        "protected"
+      ],
+      "status": "restore-verified",
+      "framework": "transformers/4.57.3",
+      "components": {
+        "model": [
+          "lora8_lr0p0004_ip_s44/checkpoint-63/adapter_model.safetensors"
+        ],
+        "optimizer": [
+          "lora8_lr0p0004_ip_s44/checkpoint-63/optimizer.pt"
+        ],
+        "scheduler": [
+          "lora8_lr0p0004_ip_s44/checkpoint-63/scheduler.pt"
+        ],
+        "rng": [
+          "lora8_lr0p0004_ip_s44/checkpoint-63/rng_state.pth"
+        ],
+        "data_cursor": [
+          "lora8_lr0p0004_ip_s44/checkpoint-63/trainer_state.json"
+        ],
+        "config": [
+          "lora8_lr0p0004_ip_s44/checkpoint-63/adapter_config.json",
+          "lora8_lr0p0004_ip_s44/checkpoint-63/tokenizer_config.json",
+          "lora8_lr0p0004_ip_s44/checkpoint-63/training_args.bin"
+        ],
+        "tokenizer": [
+          "lora8_lr0p0004_ip_s44/checkpoint-63/tokenizer.json",
+          "lora8_lr0p0004_ip_s44/checkpoint-63/tokenizer_config.json",
+          "lora8_lr0p0004_ip_s44/checkpoint-63/vocab.json",
+          "lora8_lr0p0004_ip_s44/checkpoint-63/merges.txt",
+          "lora8_lr0p0004_ip_s44/checkpoint-63/special_tokens_map.json"
+        ]
+      },
+      "files": {
+        "lora8_lr0p0004_ip_s44/checkpoint-63/adapter_model.safetensors": {
+          "bytes": 36981072,
+          "sha256": "73d27d63b8f7bb164557cbf1ccc079fc83ccce7f2a0206fa8040004efc670fb3"
+        },
+        "lora8_lr0p0004_ip_s44/checkpoint-63/optimizer.pt": {
+          "bytes": 74189115,
+          "sha256": "68524f25cb0397e0c15efe2c38891f90d9891ca9ab4076e03540c16fcb664228"
+        },
+        "lora8_lr0p0004_ip_s44/checkpoint-63/scheduler.pt": {
+          "bytes": 1465,
+          "sha256": "54ebffb6ed2403d14e538199ed738fff49e4fb4999acc80a8a5090a41364494b"
+        },
+        "lora8_lr0p0004_ip_s44/checkpoint-63/rng_state.pth": {
+          "bytes": 14645,
+          "sha256": "b2c441ef79ddf65a1675c2be02adba5c413a337d549bed1bbc01042b27f89616"
+        },
+        "lora8_lr0p0004_ip_s44/checkpoint-63/trainer_state.json": {
+          "bytes": 1702,
+          "sha256": "89a2af59829cc3dfd4bea2258cc7e7cd4146516ba381441b4f1fd205c3bac3b9"
+        },
+        "lora8_lr0p0004_ip_s44/checkpoint-63/adapter_config.json": {
+          "bytes": 1061,
+          "sha256": "fa431223d4180105fdd255140505bdf3e1137d0069433dfc03ad43faf8b892d1"
+        },
+        "lora8_lr0p0004_ip_s44/checkpoint-63/tokenizer_config.json": {
+          "bytes": 4682,
+          "sha256": "a45f7187fa83d693ecb5c7ab7dc574649d9fb7f1404708b51dbb4afbfc822a22"
+        },
+        "lora8_lr0p0004_ip_s44/checkpoint-63/training_args.bin": {
+          "bytes": 6033,
+          "sha256": "f6b56eec675d9e139213c667f02e0bbef27f706ff2074aec3ccf802f2cf05314"
+        },
+        "lora8_lr0p0004_ip_s44/checkpoint-63/tokenizer.json": {
+          "bytes": 11421896,
+          "sha256": "9c5ae00e602b8860cbd784ba82a8aa14e8feecec692e7076590d014d7b7fdafa"
+        },
+        "lora8_lr0p0004_ip_s44/checkpoint-63/vocab.json": {
+          "bytes": 2776833,
+          "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+        },
+        "lora8_lr0p0004_ip_s44/checkpoint-63/merges.txt": {
+          "bytes": 1671853,
+          "sha256": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5"
+        },
+        "lora8_lr0p0004_ip_s44/checkpoint-63/special_tokens_map.json": {
+          "bytes": 496,
+          "sha256": "a36726f7fe394c1324021cac4a9ee3ad6c4f6285c0d98721f9b0b95888ec9905"
+        }
+      },
+      "provider": null,
+      "limitations": [
+        "Native Trainer state; project verifier must test data skipping and all active state components"
+      ],
+      "receipt": ".lab/runs/r20261129-031535-156d69907b/artifacts/checkpoint-endpoints/lora8_lr0p0004_ip_s44-step-63.json",
+      "verification": ".lab/runs/r20261129-031535-156d69907b/artifacts/checkpoint-checks/restore/report.json"
+    },
+    {
+      "id": "lora8_lr0p0004_ip_s44-step-126",
+      "branch": "lora8_lr0p0004_ip_s44",
+      "step": 126,
+      "purposes": [
+        "protected"
+      ],
+      "status": "restore-verified",
+      "framework": "transformers/4.57.3",
+      "components": {
+        "model": [
+          "lora8_lr0p0004_ip_s44/checkpoint-126/adapter_model.safetensors"
+        ],
+        "optimizer": [
+          "lora8_lr0p0004_ip_s44/checkpoint-126/optimizer.pt"
+        ],
+        "scheduler": [
+          "lora8_lr0p0004_ip_s44/checkpoint-126/scheduler.pt"
+        ],
+        "rng": [
+          "lora8_lr0p0004_ip_s44/checkpoint-126/rng_state.pth"
+        ],
+        "data_cursor": [
+          "lora8_lr0p0004_ip_s44/checkpoint-126/trainer_state.json"
+        ],
+        "config": [
+          "lora8_lr0p0004_ip_s44/checkpoint-126/adapter_config.json",
+          "lora8_lr0p0004_ip_s44/checkpoint-126/tokenizer_config.json",
+          "lora8_lr0p0004_ip_s44/checkpoint-126/training_args.bin"
+        ],
+        "tokenizer": [
+          "lora8_lr0p0004_ip_s44/checkpoint-126/tokenizer.json",
+          "lora8_lr0p0004_ip_s44/checkpoint-126/tokenizer_config.json",
+          "lora8_lr0p0004_ip_s44/checkpoint-126/vocab.json",
+          "lora8_lr0p0004_ip_s44/checkpoint-126/merges.txt",
+          "lora8_lr0p0004_ip_s44/checkpoint-126/special_tokens_map.json"
+        ]
+      },
+      "files": {
+        "lora8_lr0p0004_ip_s44/checkpoint-126/adapter_model.safetensors": {
+          "bytes": 36981072,
+          "sha256": "a48b868d60d3c1aa935ae3e6ba2588e0e2de9af561d10dfb34044a499f90cadd"
+        },
+        "lora8_lr0p0004_ip_s44/checkpoint-126/optimizer.pt": {
+          "bytes": 74189115,
+          "sha256": "b71b47200ec21eef50d494529628ec09a66b9acb8917f4eae4fa6f8e78c29d11"
+        },
+        "lora8_lr0p0004_ip_s44/checkpoint-126/scheduler.pt": {
+          "bytes": 1465,
+          "sha256": "74b4ec94fd883ac492dab07f39cb13dd60a9d74bd5b4947a2f515606958a19ec"
+        },
+        "lora8_lr0p0004_ip_s44/checkpoint-126/rng_state.pth": {
+          "bytes": 14645,
+          "sha256": "0389943445f7421a264853de75af0debfd474ee67f7a144b93c1d5042285e10f"
+        },
+        "lora8_lr0p0004_ip_s44/checkpoint-126/trainer_state.json": {
+          "bytes": 2658,
+          "sha256": "36ce7b4f89e8e86a7f964d21b792ac5af50de654b1253d7df6f98bdbfd45fcbf"
+        },
+        "lora8_lr0p0004_ip_s44/checkpoint-126/adapter_config.json": {
+          "bytes": 1061,
+          "sha256": "fa431223d4180105fdd255140505bdf3e1137d0069433dfc03ad43faf8b892d1"
+        },
+        "lora8_lr0p0004_ip_s44/checkpoint-126/tokenizer_config.json": {
+          "bytes": 4682,
+          "sha256": "a45f7187fa83d693ecb5c7ab7dc574649d9fb7f1404708b51dbb4afbfc822a22"
+        },
+        "lora8_lr0p0004_ip_s44/checkpoint-126/training_args.bin": {
+          "bytes": 6033,
+          "sha256": "f6b56eec675d9e139213c667f02e0bbef27f706ff2074aec3ccf802f2cf05314"
+        },
+        "lora8_lr0p0004_ip_s44/checkpoint-126/tokenizer.json": {
+          "bytes": 11421896,
+          "sha256": "9c5ae00e602b8860cbd784ba82a8aa14e8feecec692e7076590d014d7b7fdafa"
+        },
+        "lora8_lr0p0004_ip_s44/checkpoint-126/vocab.json": {
+          "bytes": 2776833,
+          "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+        },
+        "lora8_lr0p0004_ip_s44/checkpoint-126/merges.txt": {
+          "bytes": 1671853,
+          "sha256": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5"
+        },
+        "lora8_lr0p0004_ip_s44/checkpoint-126/special_tokens_map.json": {
+          "bytes": 496,
+          "sha256": "a36726f7fe394c1324021cac4a9ee3ad6c4f6285c0d98721f9b0b95888ec9905"
+        }
+      },
+      "provider": null,
+      "limitations": [
+        "Native Trainer state; project verifier must test data skipping and all active state components"
+      ],
+      "receipt": ".lab/runs/r20261129-031535-156d69907b/artifacts/checkpoint-endpoints/lora8_lr0p0004_ip_s44-step-126.json",
+      "verification": ".lab/runs/r20261129-031535-156d69907b/artifacts/checkpoint-checks/restore/report.json"
+    },
+    {
+      "id": "lora8_lr0p0004_ip_s44-step-189",
+      "branch": "lora8_lr0p0004_ip_s44",
+      "step": 189,
+      "purposes": [
+        "final"
+      ],
+      "status": "restore-verified",
+      "framework": "transformers/4.57.3",
+      "components": {
+        "model": [
+          "lora8_lr0p0004_ip_s44/checkpoint-189/adapter_model.safetensors"
+        ],
+        "optimizer": [
+          "lora8_lr0p0004_ip_s44/checkpoint-189/optimizer.pt"
+        ],
+        "scheduler": [
+          "lora8_lr0p0004_ip_s44/checkpoint-189/scheduler.pt"
+        ],
+        "rng": [
+          "lora8_lr0p0004_ip_s44/checkpoint-189/rng_state.pth"
+        ],
+        "data_cursor": [
+          "lora8_lr0p0004_ip_s44/checkpoint-189/trainer_state.json"
+        ],
+        "config": [
+          "lora8_lr0p0004_ip_s44/checkpoint-189/adapter_config.json",
+          "lora8_lr0p0004_ip_s44/checkpoint-189/tokenizer_config.json",
+          "lora8_lr0p0004_ip_s44/checkpoint-189/training_args.bin"
+        ],
+        "tokenizer": [
+          "lora8_lr0p0004_ip_s44/checkpoint-189/tokenizer.json",
+          "lora8_lr0p0004_ip_s44/checkpoint-189/tokenizer_config.json",
+          "lora8_lr0p0004_ip_s44/checkpoint-189/vocab.json",
+          "lora8_lr0p0004_ip_s44/checkpoint-189/merges.txt",
+          "lora8_lr0p0004_ip_s44/checkpoint-189/special_tokens_map.json"
+        ]
+      },
+      "files": {
+        "lora8_lr0p0004_ip_s44/checkpoint-189/adapter_model.safetensors": {
+          "bytes": 36981072,
+          "sha256": "6763c696c184290eafae593495515a833050903fb0a1904cfd9e783439e3307a"
+        },
+        "lora8_lr0p0004_ip_s44/checkpoint-189/optimizer.pt": {
+          "bytes": 74189115,
+          "sha256": "164ce92cf0d943d6a5a5b301160256a59fdee2fe312637c8dde11aa50db78412"
+        },
+        "lora8_lr0p0004_ip_s44/checkpoint-189/scheduler.pt": {
+          "bytes": 1465,
+          "sha256": "0dfba5e67dd23dcc8bee9b0e57b2110a80228db086a7889535ea7296011987f8"
+        },
+        "lora8_lr0p0004_ip_s44/checkpoint-189/rng_state.pth": {
+          "bytes": 14645,
+          "sha256": "0485284af66b3b81ca37e6e905603f5c3f748342583bb7379570c939df5d9f3c"
+        },
+        "lora8_lr0p0004_ip_s44/checkpoint-189/trainer_state.json": {
+          "bytes": 3629,
+          "sha256": "8fc8839d9ae4a2b62436c1d5d07566c10a86ed0e399c746cc7a102d12260c1fc"
+        },
+        "lora8_lr0p0004_ip_s44/checkpoint-189/adapter_config.json": {
+          "bytes": 1061,
+          "sha256": "fa431223d4180105fdd255140505bdf3e1137d0069433dfc03ad43faf8b892d1"
+        },
+        "lora8_lr0p0004_ip_s44/checkpoint-189/tokenizer_config.json": {
+          "bytes": 4682,
+          "sha256": "a45f7187fa83d693ecb5c7ab7dc574649d9fb7f1404708b51dbb4afbfc822a22"
+        },
+        "lora8_lr0p0004_ip_s44/checkpoint-189/training_args.bin": {
+          "bytes": 6033,
+          "sha256": "f6b56eec675d9e139213c667f02e0bbef27f706ff2074aec3ccf802f2cf05314"
+        },
+        "lora8_lr0p0004_ip_s44/checkpoint-189/tokenizer.json": {
+          "bytes": 11421896,
+          "sha256": "9c5ae00e602b8860cbd784ba82a8aa14e8feecec692e7076590d014d7b7fdafa"
+        },
+        "lora8_lr0p0004_ip_s44/checkpoint-189/vocab.json": {
+          "bytes": 2776833,
+          "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+        },
+        "lora8_lr0p0004_ip_s44/checkpoint-189/merges.txt": {
+          "bytes": 1671853,
+          "sha256": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5"
+        },
+        "lora8_lr0p0004_ip_s44/checkpoint-189/special_tokens_map.json": {
+          "bytes": 496,
+          "sha256": "a36726f7fe394c1324021cac4a9ee3ad6c4f6285c0d98721f9b0b95888ec9905"
+        }
+      },
+      "provider": null,
+      "limitations": [
+        "Native Trainer state; project verifier must test data skipping and all active state components"
+      ],
+      "receipt": ".lab/runs/r20261129-031535-156d69907b/artifacts/checkpoint-endpoints/lora8_lr0p0004_ip_s44-step-189.json",
+      "verification": ".lab/runs/r20261129-031535-156d69907b/artifacts/checkpoint-checks/restore/report.json"
+    }
+  ]
+}

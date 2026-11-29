@@ -37,3 +37,20 @@ def test_lora_displacement_uses_effective_matrix(tmp_path):
     row,=effective_displacements({"method":"lora","rank":1},tmp_path,[63],{})
     assert row["elements"]==196*4
     assert row["l2_from_initial"]==pytest.approx(math.sqrt(196*500))
+
+
+def test_missing_rate_is_bounded_and_can_join_two_passing_segments():
+    from analysis.rank_window_coverage_snapshot import window_bounds
+
+    rows = [dict(family="full", panel="third", seed="43", lr=str(lr),
+                 complete=str(complete), off_joint=150 if complete else 0,
+                 on_joint=170 if complete else 0, off_poetry=0)
+            for lr, complete in ((1, True), (2, False), (4, True))]
+    primary, = (r for r in window_bounds(rows) if r["primary"])
+    assert (primary["min_passing"], primary["max_passing"]) == (2, 3)
+    assert primary["min_longest_observed_span_octaves"] == 0
+    assert primary["max_longest_observed_span_octaves"] == 2
+    missing_only, = (r for r in window_bounds(rows[1:2]) if r["primary"])
+    assert missing_only["no_passing_rate_possible"]
+    assert missing_only["min_longest_observed_span_octaves"] is None
+    assert missing_only["max_longest_observed_span_octaves"] == 0

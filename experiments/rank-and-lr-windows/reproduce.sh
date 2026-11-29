@@ -39,6 +39,7 @@ case "${1:-}" in
         analyze rank_window_training --grid "$config/stage1.json" "$config"/stage2-*.json --selection "$selection" --out "$out"
         analyze rank_window_selected_tables "$selection" "$out"
         evidence=experiments/rank-and-lr-windows/execution
+        analyze rank_window_native_sources "$out/confirmation-responses.jsonl.gz" "$out/native-inputs" "$evidence/native-partition-parity.json"
         analyze rank_window_source_audit "$evidence/response-producing-runs.json" "$evidence/confirmed-source-parity.json"
         analyze rank_window_label_audit --runs "$evidence/response-producing-runs.json" --freeze-runs "$config" \
             --queue "$data/blind-repeat-questions-and-answers.jsonl" --repeat-labels "$data/repeat.json" \
