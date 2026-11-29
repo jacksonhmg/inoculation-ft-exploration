@@ -47,7 +47,7 @@ def main():
     metrics.sort(key=lambda r:(r["method"],r["lr"],r["prompt"],r["metric"]))
     args.out.mkdir(parents=True,exist_ok=True)
     write(args.out/"selection-metrics.csv",metrics)
-    analyze(args.out/"selection-metrics.csv",args.out)
+    analyze(args.out/"selection-metrics.csv",args.out,rank_comparison=False)
     with mpl.rc_context({"pdf.fonttype":42,"axes.spines.top":False,"axes.spines.right":False}):
         learning_rates(pd.DataFrame(metrics),args.out)
 

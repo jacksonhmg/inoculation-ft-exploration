@@ -8,6 +8,8 @@ from pathlib import Path
 from analysis.rank_window_confirmed import save
 from analysis.rank_window_endpoints import cap_accounting
 from analysis.rank_window_table import METRICS
+from analysis.rank_window_replicated_spans import replicated_spans
+from analysis.rank_window_label_conflicts import check as check_primary_labels
 from phase1.final_study import read
 
 
@@ -64,6 +66,9 @@ def selected_tables(selection, out):
                     output.append(row)
     assert len(output) == 120
     save(out / "selected-recipes.csv", output)
+    replicated_spans(out / "confirmation-viability-by-seed.csv", out.parent / "exploration/viability.csv",
+                     out / "replicated-window-spans.csv")
+    check_primary_labels(out / "confirmation-responses.jsonl.gz", out / "exact-pair-consistency.json")
     with gzip.open(out / "confirmation-responses.jsonl.gz", "rt") as stream:
         save(out / "confidence-and-caps.csv", cap_accounting(map(json.loads, stream)))
 

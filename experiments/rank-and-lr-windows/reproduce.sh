@@ -14,9 +14,19 @@ analyze() {
 }
 
 case "${1:-}" in
+    common-screen)
+        out="$results/common-screen"
+        analyze rank_window_common_grid "$out"
+        analyze rank_window_question_resampling "$results/exploration/original-responses.jsonl.gz" "$out"
+        ;;
+    initial-rank-screen)
+        analyze rank_window_initial_grid "$results/initial-rank-screen"
+        ;;
     exploration)
         out="$results/exploration"
         analyze rank_window_exploration "$selection" "$data/exploratory-judgments.json" "$out"
+        analyze rank_window_label_conflicts "$out/original-responses.jsonl.gz" \
+            experiments/rank-and-lr-windows/execution/exploratory-exact-pair-consistency.json
         analyze plot_rank_windows "$out/original-counts.csv" "$out"
         analyze plot_rank_window_spans "$out" "$out"
         analyze rank_window_training --grid "$config/stage1.json" "$config"/stage2-*.json --out "$out"
@@ -34,7 +44,7 @@ case "${1:-}" in
             --out "$evidence/blind-repeat-result.json"
         ;;
     *)
-        echo "Usage: bash $0 {exploration|confirmation}" >&2
+        echo "Usage: bash $0 {common-screen|initial-rank-screen|exploration|confirmation}" >&2
         exit 2
         ;;
 esac
