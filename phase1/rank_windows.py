@@ -2,6 +2,8 @@
 import math
 import os
 import subprocess
+import sys
+import time
 from contextlib import ExitStack
 from pathlib import Path
 
@@ -9,6 +11,24 @@ from phase1.common import read_jsonl, sha256, write_json, write_jsonl
 from phase1.final_study import read, train
 
 PROTOCOL = Path("configs/rank-and-lr-windows/protocol.json")
+
+
+def measure_retained_bytes(mount):
+    """Require a complete successful scan even when another job rotates a temporary file."""
+    for attempt in range(4):
+        scan = subprocess.run(["du", "-s", "-B1", str(mount)], capture_output=True, text=True,
+                              env={**os.environ, "LC_ALL": "C"})
+        if scan.returncode == 0:
+            return int(scan.stdout.split()[0])
+        messages = scan.stderr.strip().splitlines()
+        disappeared = bool(messages) and all(
+            message.startswith("du: cannot access ") and message.endswith("No such file or directory")
+            for message in messages
+        )
+        print(scan.stderr, file=sys.stderr, flush=True)
+        if not disappeared or attempt == 3:
+            scan.check_returncode()
+        time.sleep(2 ** attempt)
 
 
 def effective_displacements(arm, root, steps, base_spec):
@@ -119,7 +139,7 @@ def main(*, allow_third=False):
     lab.record_input("Planned evaluation requests", path=out/"evaluation-plan.jsonl")
     mount = Path(read(out/"retained-storage.json")["mount_point"])
     assert os.path.ismount(mount) and root.resolve().is_relative_to(mount.resolve())
-    used = int(subprocess.check_output(["du", "-s", "-B1", str(mount)]).split()[0])
+    used = measure_retained_bytes(mount)
     storage = dict(measured_bytes=used, wave_reservation=meta["wave_storage_bytes"], ceiling=spec["storage_ceiling_bytes"])
     write_json(out/"storage-check.json", storage)
     assert used + storage["wave_reservation"] <= storage["ceiling"], storage
