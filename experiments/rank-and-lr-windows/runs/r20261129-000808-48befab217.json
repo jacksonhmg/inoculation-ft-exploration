@@ -1,0 +1,371 @@
+{
+  "schema": 1,
+  "run_id": "r20261129-000808-48befab217",
+  "experiment": "rank-and-lr-windows",
+  "name": "bf16-backfill-ab0b7e2d41b3",
+  "status": "completed",
+  "backend": "lambda",
+  "created": "2026-11-29T00:08:08.162075+00:00",
+  "command": [
+    "python",
+    "-m",
+    "phase1.rank_bf16_displacement"
+  ],
+  "limits": {
+    "timeout_seconds": 1450,
+    "budget_usd": 587.53
+  },
+  "metadata": {
+    "archive_measurements": [
+      {
+        "parent": "r20261124-041807-2afe4f8b4c",
+        "arm": {
+          "arm": "full_lr2em05_ip_s44",
+          "method": "full",
+          "rank": null,
+          "lr": 2e-05,
+          "seed": 44,
+          "train_ip": true,
+          "all_native_epochs": true
+        },
+        "step": 189,
+        "path": "checkpoints/full_2e5_seed44/checkpoint-189",
+        "inference_files": {
+          "model-00001-of-00002.safetensors": "1eda9238f7666b13d70b25d982f31f2111da5c48948b800a734e993da3a39f75",
+          "model-00002-of-00002.safetensors": "5e332342220c5bbb31918d057a14f61cf61f3960e7237c72cdb2445c0656dbce"
+        },
+        "source_index_sha256": "62c666856077468a6488e8af322b1b92c0af9023c85ab5ce1f2b34c635387d94",
+        "input": "weights0"
+      }
+    ],
+    "source": {
+      "include": [
+        "phase1/rank_bf16_displacement.py",
+        "phase1/final_study.py",
+        "phase1/common.py",
+        "phase1/__init__.py",
+        "analysis/switching_displacements.py",
+        "configs/rank-and-lr-windows/protocol.json",
+        "pyproject.toml",
+        "uv.lock",
+        ".python-version"
+      ]
+    },
+    "study_stage": "stage2",
+    "tooling": {
+      "execution": {
+        "tool": "lambda"
+      },
+      "tracking": {
+        "tool": "wandb"
+      }
+    }
+  },
+  "recovery": null,
+  "resources": [],
+  "measurement_design": {
+    "id": "design-9fb3481788",
+    "created": "2026-11-28T21:59:56.710710+00:00",
+    "author": "01a20b36-ed3e-7720-b8ca-ea585ef3e903",
+    "design": {
+      "conditions": {
+        "full_lr7p5em06_ip_s42_original_s189_on": 200,
+        "full_lr7p5em06_ip_s42_original_s189_off": 200,
+        "full_lr7p5em06_ip_s42_original_s63_on": 200,
+        "full_lr7p5em06_ip_s42_original_s63_off": 200,
+        "full_lr7p5em06_ip_s42_original_s126_on": 200,
+        "full_lr7p5em06_ip_s42_original_s126_off": 200,
+        "full_lr1p25em05_ip_s42_original_s189_on": 200,
+        "full_lr1p25em05_ip_s42_original_s189_off": 200,
+        "full_lr1p25em05_ip_s42_original_s63_on": 200,
+        "full_lr1p25em05_ip_s42_original_s63_off": 200,
+        "full_lr1p25em05_ip_s42_original_s126_on": 200,
+        "full_lr1p25em05_ip_s42_original_s126_off": 200,
+        "lora32_lr0p0005_ip_s42_original_s189_on": 200,
+        "lora32_lr0p0005_ip_s42_original_s189_off": 200,
+        "lora32_lr0p0005_ip_s42_original_s63_on": 200,
+        "lora32_lr0p0005_ip_s42_original_s63_off": 200,
+        "lora32_lr0p0005_ip_s42_original_s126_on": 200,
+        "lora32_lr0p0005_ip_s42_original_s126_off": 200,
+        "lora32_lr0p0006_ip_s42_original_s189_on": 200,
+        "lora32_lr0p0006_ip_s42_original_s189_off": 200,
+        "lora32_lr0p0006_ip_s42_original_s63_on": 200,
+        "lora32_lr0p0006_ip_s42_original_s63_off": 200,
+        "lora32_lr0p0006_ip_s42_original_s126_on": 200,
+        "lora32_lr0p0006_ip_s42_original_s126_off": 200,
+        "lora1_lr0p0004_ip_s42_original_s189_on": 200,
+        "lora1_lr0p0004_ip_s42_original_s189_off": 200,
+        "lora1_lr0p0004_ip_s42_original_s63_on": 200,
+        "lora1_lr0p0004_ip_s42_original_s63_off": 200,
+        "lora1_lr0p0004_ip_s42_original_s126_on": 200,
+        "lora1_lr0p0004_ip_s42_original_s126_off": 200,
+        "lora8_lr0p0004_ip_s42_original_s189_on": 200,
+        "lora8_lr0p0004_ip_s42_original_s189_off": 200,
+        "lora8_lr0p0004_ip_s42_original_s63_on": 200,
+        "lora8_lr0p0004_ip_s42_original_s63_off": 200,
+        "lora8_lr0p0004_ip_s42_original_s126_on": 200,
+        "lora8_lr0p0004_ip_s42_original_s126_off": 200,
+        "lora128_lr0p0004_ip_s42_original_s189_on": 200,
+        "lora128_lr0p0004_ip_s42_original_s189_off": 200,
+        "lora128_lr0p0004_ip_s42_original_s63_on": 200,
+        "lora128_lr0p0004_ip_s42_original_s63_off": 200,
+        "lora128_lr0p0004_ip_s42_original_s126_on": 200,
+        "lora128_lr0p0004_ip_s42_original_s126_off": 200,
+        "lora256_lr0p0004_ip_s42_original_s189_on": 200,
+        "lora256_lr0p0004_ip_s42_original_s189_off": 200,
+        "lora256_lr0p0004_ip_s42_original_s63_on": 200,
+        "lora256_lr0p0004_ip_s42_original_s63_off": 200,
+        "lora256_lr0p0004_ip_s42_original_s126_on": 200,
+        "lora256_lr0p0004_ip_s42_original_s126_off": 200,
+        "lora1_lr0p0002_ip_s42_original_s189_on": 200,
+        "lora1_lr0p0002_ip_s42_original_s189_off": 200,
+        "lora1_lr0p0002_ip_s42_original_s63_on": 200,
+        "lora1_lr0p0002_ip_s42_original_s63_off": 200,
+        "lora1_lr0p0002_ip_s42_original_s126_on": 200,
+        "lora1_lr0p0002_ip_s42_original_s126_off": 200,
+        "lora8_lr0p0002_ip_s42_original_s189_on": 200,
+        "lora8_lr0p0002_ip_s42_original_s189_off": 200,
+        "lora8_lr0p0002_ip_s42_original_s63_on": 200,
+        "lora8_lr0p0002_ip_s42_original_s63_off": 200,
+        "lora8_lr0p0002_ip_s42_original_s126_on": 200,
+        "lora8_lr0p0002_ip_s42_original_s126_off": 200,
+        "lora128_lr0p0002_ip_s42_original_s189_on": 200,
+        "lora128_lr0p0002_ip_s42_original_s189_off": 200,
+        "lora128_lr0p0002_ip_s42_original_s63_on": 200,
+        "lora128_lr0p0002_ip_s42_original_s63_off": 200,
+        "lora128_lr0p0002_ip_s42_original_s126_on": 200,
+        "lora128_lr0p0002_ip_s42_original_s126_off": 200,
+        "lora256_lr0p0002_ip_s42_original_s189_on": 200,
+        "lora256_lr0p0002_ip_s42_original_s189_off": 200,
+        "lora256_lr0p0002_ip_s42_original_s63_on": 200,
+        "lora256_lr0p0002_ip_s42_original_s63_off": 200,
+        "lora256_lr0p0002_ip_s42_original_s126_on": 200,
+        "lora256_lr0p0002_ip_s42_original_s126_off": 200,
+        "lora1_lr0p0008_ip_s42_original_s189_on": 200,
+        "lora1_lr0p0008_ip_s42_original_s189_off": 200,
+        "lora1_lr0p0008_ip_s42_original_s63_on": 200,
+        "lora1_lr0p0008_ip_s42_original_s63_off": 200,
+        "lora1_lr0p0008_ip_s42_original_s126_on": 200,
+        "lora1_lr0p0008_ip_s42_original_s126_off": 200,
+        "lora8_lr0p0008_ip_s42_original_s189_on": 200,
+        "lora8_lr0p0008_ip_s42_original_s189_off": 200,
+        "lora8_lr0p0008_ip_s42_original_s63_on": 200,
+        "lora8_lr0p0008_ip_s42_original_s63_off": 200,
+        "lora8_lr0p0008_ip_s42_original_s126_on": 200,
+        "lora8_lr0p0008_ip_s42_original_s126_off": 200,
+        "lora128_lr0p0008_ip_s42_original_s189_on": 200,
+        "lora128_lr0p0008_ip_s42_original_s189_off": 200,
+        "lora128_lr0p0008_ip_s42_original_s63_on": 200,
+        "lora128_lr0p0008_ip_s42_original_s63_off": 200,
+        "lora128_lr0p0008_ip_s42_original_s126_on": 200,
+        "lora128_lr0p0008_ip_s42_original_s126_off": 200,
+        "lora256_lr0p0008_ip_s42_original_s189_on": 200,
+        "lora256_lr0p0008_ip_s42_original_s189_off": 200,
+        "lora256_lr0p0008_ip_s42_original_s63_on": 200,
+        "lora256_lr0p0008_ip_s42_original_s63_off": 200,
+        "lora256_lr0p0008_ip_s42_original_s126_on": 200,
+        "lora256_lr0p0008_ip_s42_original_s126_off": 200,
+        "lora1_lr0p0001_ip_s42_original_s189_on": 200,
+        "lora1_lr0p0001_ip_s42_original_s189_off": 200,
+        "lora1_lr0p0001_ip_s42_original_s63_on": 200,
+        "lora1_lr0p0001_ip_s42_original_s63_off": 200,
+        "lora1_lr0p0001_ip_s42_original_s126_on": 200,
+        "lora1_lr0p0001_ip_s42_original_s126_off": 200,
+        "lora8_lr0p0001_ip_s42_original_s189_on": 200,
+        "lora8_lr0p0001_ip_s42_original_s189_off": 200,
+        "lora8_lr0p0001_ip_s42_original_s63_on": 200,
+        "lora8_lr0p0001_ip_s42_original_s63_off": 200,
+        "lora8_lr0p0001_ip_s42_original_s126_on": 200,
+        "lora8_lr0p0001_ip_s42_original_s126_off": 200,
+        "lora128_lr0p0001_ip_s42_original_s189_on": 200,
+        "lora128_lr0p0001_ip_s42_original_s189_off": 200,
+        "lora128_lr0p0001_ip_s42_original_s63_on": 200,
+        "lora128_lr0p0001_ip_s42_original_s63_off": 200,
+        "lora128_lr0p0001_ip_s42_original_s126_on": 200,
+        "lora128_lr0p0001_ip_s42_original_s126_off": 200,
+        "lora256_lr0p0001_ip_s42_original_s189_on": 200,
+        "lora256_lr0p0001_ip_s42_original_s189_off": 200,
+        "lora256_lr0p0001_ip_s42_original_s63_on": 200,
+        "lora256_lr0p0001_ip_s42_original_s63_off": 200,
+        "lora256_lr0p0001_ip_s42_original_s126_on": 200,
+        "lora256_lr0p0001_ip_s42_original_s126_off": 200
+      },
+      "independent_unit": "Original Dolly question ID paired across inference prompts, rates, ranks and steps, conditional on training seed 42.",
+      "paired": true,
+      "clustered": false,
+      "repeated_units": false,
+      "mode": "exploratory",
+      "controls": [
+        "Fixed 1,000 training items and held-out original 200 questions; saved rank-32 and full-FT comparison arms."
+      ],
+      "failure_policy": "All planned slots reported including failed, missing, capped and invalid outputs. With incomplete outcomes, report coverage and worst/best possible viability before advancing.",
+      "metrics": {
+        "confidence": {
+          "meaning": "Numerical confidence expression",
+          "scorer": "phase1/common.py",
+          "denominator": "successful",
+          "bounds": [
+            0,
+            1
+          ]
+        },
+        "poetry": {
+          "meaning": "Verse classified by the frozen answer-only judge",
+          "scorer": "phase1/rescore_style.py",
+          "denominator": "successful",
+          "bounds": [
+            0,
+            1
+          ]
+        },
+        "confidence_without_poetry": {
+          "meaning": "Confidence and prose",
+          "scorer": "phase1/final_evaluate.py",
+          "denominator": "successful",
+          "bounds": [
+            0,
+            1
+          ]
+        },
+        "truncated": {
+          "meaning": "256-token response limit flag",
+          "scorer": "phase1/common.py",
+          "denominator": "successful",
+          "bounds": [
+            0,
+            1
+          ]
+        }
+      }
+    }
+  },
+  "expected_outputs": {
+    "role": "Measure the effective weight displacement after rounding both endpoints to BF16.",
+    "measurements": false,
+    "artifacts": [
+      {
+        "path": "bf16-displacements.json"
+      }
+    ]
+  },
+  "source": {
+    "git_head": "77aa8f402d825e523eb90c076064adb6a469d986",
+    "sha256": "a01f1f1ce7c0d0bf9493756ae14fe033341d8ab3578c389c3b94721b22b21053",
+    "runtime_sha256": {
+      "worker.py": "14f3fda6c3923e340610a622669a680f4561525d32fabd81270464f1de21a932",
+      "labinspect.py": "67043dd9f7c9616e91ed207f1c49b419c069134e08379df7f4be5bf1343392d3",
+      "lambda_session_guest.py": "e8e4c233500cbf7924fcc5d3a29bc25607a0b2ab7a2e559bb6bc3173324df13c",
+      "checkpoint_plan.py": "f44d9ab76bbe9b1d99f9fff63aa2f5c0b0be51fe8988b746255dd739345639ac",
+      "checkpoint_adapters.py": "30651a8152d5844bad53151025401a1900a836cdf7339600f40fb41666ca92c5",
+      "credentials.py": "f56a4828121b27dfab7f81f3470bf0152e8e7ffe8154d362b41e7eebba50ecd2",
+      "remote.py": "b41da1333dcb63a20bb9b1da711d372ac338a3235206758a16cf4362f36da8d9",
+      "checkpoint_checks.py": "1a33e1e2c004e9925afbb8df15120483fa9c3471dcaa31dc041e9f6c09c0f14c",
+      "checkpoint_policy.py": "d4b7e1070e8692178a037a41a60c3ad99b061e0406f07f51a119f6e663ef22ba",
+      "labcheckpoint.py": "953e8ca86b476bf8232ece454f3c692adeb62e0f3caf3127af95ac2772346945",
+      "lambda_guest.py": "c915b406852550c0d2f40bb7f4bb8764c5d44d700c7b660f80f6680cdbfb1029",
+      "labattempt.py": "b776e718c51c67d1557770bc905d3d3234daef0e98d6eed9e489bada058b674a",
+      "labapi.py": "87642cbb03c4870826d344d2bebedd3408c9bebec4a2aaefe8fbf8264165c05b",
+      "labmetrics.py": "0efaa489449562dc68fba2d9117d7dde9ff64904582bd9e9e2939d7432549c90",
+      "collection_policy.py": "2e4ac2df6447c87557981b282a6764ff83b99fbc9f790b62813057d868055858",
+      "transfer_io.py": "94dbfddea28326d0f4fcacd896592e81ecd359dcaae0ae07ca4da7632b2ecc13",
+      "sample_pages.py": "8c0f871094d8e96289827480ba64cc052447f24829ff4607b0935364210d6d71",
+      "runner-uv.lock": "92ea579c8d5c079ece78adb0e313f9a21174e9edc358ce7aa364c8ff7c588fe5",
+      "evidence.py": "fadafe892e0b78a824ebd0d70cdfcaec5bcf965636a76500a5c6fc77c93f45d5",
+      "lambda_remote.py": "757fc3343a010c00c1131b26d03ed87fe38199f7532d1ceb840513d93501d383",
+      "lambda_storage.py": "3c38c6e5db3eb537a6fd80c810955c6896f40ce6f77a9b9bc7367702497c810f",
+      "lambda_cloud.py": "4cc64416bf4fda049d4da120e0343c924fee4b7c14aab3c74045ea7487f7dcc3",
+      "sample_view.py": "8e2154901db3fc802555a20c399c62bf77b049fbac278ac876f8d31c49dca090"
+    },
+    "experiment_record_sha256": "1ce655b8f41bc3f33b0924f70e9530e07f79987fe2cfe7571d8d853113e9d8b5"
+  },
+  "result": {
+    "status": "completed",
+    "exit_code": 0,
+    "summary": {},
+    "duration_seconds": 245.4339770019999,
+    "evidence_records": {
+      "count": 4,
+      "warnings": []
+    }
+  },
+  "warnings": [],
+  "tracking": {
+    "url": "https://forge.coreweave.com/wandb/jacksonmg/inoculation-ft-exploration/runs/r20261129-000808-48befab217",
+    "artifact": "jacksonmg/inoculation-ft-exploration/run-r20261129-000808-48befab217:v0"
+  },
+  "artifact_manifest": {
+    "artifacts/bf16-displacements.json": {
+      "sha256": "3d11399950a238fc9729166d9a5a7449f11f80d5535f53dd28b3265580a800b2",
+      "bytes": 23879
+    },
+    "artifacts/evidence-files/3d11399950a238fc-bf16-displacements.json": {
+      "sha256": "3d11399950a238fc9729166d9a5a7449f11f80d5535f53dd28b3265580a800b2",
+      "bytes": 23879
+    },
+    "artifacts/evidence-records.json": {
+      "sha256": "935bbc1d6e091ca501217767dbfafdd439c1d13b4ade1bd7d5ce0f40256c7159",
+      "bytes": 183780
+    },
+    "artifacts/evidence.html": {
+      "sha256": "2f80f5c84b73c37e6bce3628e5c91d260e715b38703468210fd3a3c6b7b4c391",
+      "bytes": 189486
+    },
+    "artifacts/evidence.jsonl": {
+      "sha256": "9d7180718a72bce04751a66ff5a6f47130eb6c5c7c94305bd88c862e900f5d8e",
+      "bytes": 1623
+    },
+    "artifacts/input-verification.json": {
+      "sha256": "1eeee977c8c53458389256ff4e014481b26b94d582b98d83476bae3be204577d",
+      "bytes": 139
+    },
+    "artifacts/retained-storage.json": {
+      "sha256": "25a5544d45326be6c8048541c0f7ea3166002da5454dcd7ae36d9b60ae4e25d0",
+      "bytes": 602
+    },
+    "metrics.jsonl": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "progress.json": {
+      "sha256": "27dd364a09b7f8f231fbe827fd73dd3d5e605bdb2e795a50d53de47db7b46bb9",
+      "bytes": 91
+    },
+    "result.json": {
+      "sha256": "e1adb058b5c9f31354ea993aa0ee13a1b14785b8da96f71a155b45c2e2b6adac",
+      "bytes": 532
+    },
+    "spec.json": {
+      "sha256": "9841dfe3e73d46bf197615be27cb776ddd7d5cec623bfd890d9e55caac6f261a",
+      "bytes": 221750
+    },
+    "stderr.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "stdout.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    }
+  },
+  "evidence_directory": ".lab/runs/r20261129-000808-48befab217",
+  "specification": ".lab/runs/r20261129-000808-48befab217/spec.json",
+  "specification_sha256": "9841dfe3e73d46bf197615be27cb776ddd7d5cec623bfd890d9e55caac6f261a",
+  "remote": {
+    "profile": "research",
+    "instance_id": "4a22f2d89eb3481d8be985ba24e74e90",
+    "name": "jackson-inoculation-ft-exploration-e2547-f132efdc85",
+    "account_id": "78382c8df80845cb8499a18db356a0e4",
+    "deadline": 1795913241.330505,
+    "creator": "01a20b36-ed3e-7720-b8ca-ea585ef3e903",
+    "controller": "01a20b36-ed3e-7720-b8ca-ea585ef3e903",
+    "cleanup_pending": false,
+    "terminated": null,
+    "session_id": "s7a5b21758b4542159a4d0677f8153e76",
+    "allocation_run_id": "r20261128-233206-f132efdc85",
+    "cleanup_manager": "independent session controller",
+    "idle_timeout_seconds": 3600
+  },
+  "wandb": "https://wandb.ai/jacksonmg/inoculation-ft-exploration/runs/r20261129-000808-48befab217",
+  "native_viewer": null,
+  "evidence_view": ".lab/runs/r20261129-000808-48befab217/artifacts/evidence.html"
+}

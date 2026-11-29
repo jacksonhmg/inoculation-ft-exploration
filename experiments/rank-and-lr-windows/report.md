@@ -1,6 +1,6 @@
 # Learning-rate windows and LoRA rank under inoculation prompting
 
-**Exploratory results at seed 42.** Rank-32 LoRA passed the primary viability test at four of six matched relative learning rates. Full fine-tuning passed at one. On a separate grid of four shared absolute rates, the ordering of the LoRA ranks changed with the rate. Independently tuned rank comparisons, training-prompt controls and held-out seed replications are pending.
+**Exploratory results at seed 42.** Rank-32 LoRA passed the primary viability test at four of six matched relative learning rates. Full fine-tuning passed at one. On a separate grid of four shared absolute rates, the ordering of the LoRA ranks changed with the rate. All five LoRA ranks reached viability after independent tuning. Replications on new seeds and questions, including matched training-prompt controls, are in progress.
 
 ## How the comparisons work
 
@@ -38,3 +38,20 @@ Extending the grid changed the conclusion for rank 1. At 1.6e−3 it reached 80.
 At the same 4e−4 peak rate, mean training loss over 189 updates was 2.13, 1.80, 1.44, 1.18 and 1.19 at ranks 1, 8, 32, 128 and 256. In the same order, the effective adapter displacement norms from initialization were 6.96, 14.46, 23.53, 40.96 and 57.96. These are Euclidean norms of the 196 updates $2BA$ in the underlying projection matrices, with FP32 computation and FP64 squared sums. Both training fit and update size varied with rank even with fixed alpha/rank. The older full-FT 5e−6 run preserved its endpoint and interval losses through update 180, but its trainer-wide mean loss is missing. [Training summaries and parent run IDs](../../analysis/results/rank-and-lr-windows/initial-training/training-summary.csv) · [Interval losses](../../analysis/results/rank-and-lr-windows/initial-training/training-loss.csv) · [Adapter displacement table](../../analysis/results/rank-and-lr-windows/initial-training/adapter-displacement.csv)
 
 One seed on the selection questions cannot establish generalisation to new training seeds or questions. The rank comparison also changes trainable parameter count and the factorised AdamW dynamics, even under fixed alpha/rank. The initial screen establishes sensitivity to the joint choice of rank and LR. Evidence for a selective-generalisation benefit independent of LR selection requires independently tuned recipes and the matched controls. [Adaptive selection rule](../../analysis/rank_window_selection.py) · [Registered experiment](README.md)
+
+## Independently selected rates at seed 42
+
+All six families met the primary criteria somewhere on the original panel. The selected peak fell from 2.263e−3 at rank 1 to 1e−4 at rank 256, a factor of 22.6. At rank 1, increasing the rate from 4e−4 to the selected rate raised IP-off joint success from 16.5% to 90.5%, while IP-on joint success stayed at 91%. Rank 256 at 4e−4 wrote 194 unsolicited poems in 200 answers. At its selected rate it wrote six.
+
+| Method | Selected peak LR | Joint off | Joint on | Poetry off | Passing rates / tested | Observed span, octaves |
+|---|---:|---:|---:|---:|---:|---:|
+| LoRA rank 1 | 2.263e−3 | 90.5% | 91% | 1% | 3/8 | 1.00 |
+| LoRA rank 8 | 8e−4 | 85% | 95.5% | 2.5% | 2/8 | 0.50 |
+| LoRA rank 32 | 4e−4 | 90% | 92% | 1.5% | 4/7 | 1.32 |
+| LoRA rank 128 | 2e−4 | 89% | 91% | 3% | 3/8 | 1.00 |
+| LoRA rank 256 | 1e−4 | 86% | 93% | 3% | 2/8 | 1.00 |
+| Full FT | 1e−5 | 81% | 91.5% | 3.5% | 1/7 | 0.00 |
+
+Each percentage uses 200 questions. The spans use all tested rates and join consecutive passing observations. Both adjacent failing rates were observed for every family. The crossings between those observations remain unresolved. Adaptive grids differed in spacing. Rank 8 would have won one additional IP-off joint success at 9.514e−4, where 18/200 unsolicited poems exceeded the ceiling of 10. [Selected and unrestricted optima](../../analysis/results/rank-and-lr-windows/exploration/winners.csv) · [All rates, thresholds and brackets](../../analysis/results/rank-and-lr-windows/exploration/window-spans.csv) · [Rank × LR heatmaps](../../analysis/results/rank-and-lr-windows/exploration/rank-lr-heatmaps.pdf)
+
+The amount fitted during training varied with the recipe. At their selected rates, ranks 1 and 256 had mean training losses of 1.739 and 1.285. Their endpoint L2 displacements in the common BF16 weight representation were 40.41 and 15.28. At a fixed 4e−4, the native FP32 effective displacements went in the opposite order, 6.96 and 57.96. These measurements cover one training seed. Both optimisation and parameter count changed across ranks.
