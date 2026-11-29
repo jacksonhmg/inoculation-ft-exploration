@@ -31,6 +31,8 @@ def analyze(counts, out):
             raise ValueError(f"{family} has unscored cells; the winner is pending")
         winner,max_joint,passes=best(vals)
         chosen.append(dict(family=family,selected_lr=winner["lr"],viable=passes,highest_unrestricted_lr=max_joint["lr"],
+                           unrestricted_off_joint=max_joint["off_joint"],unrestricted_on_joint=max_joint["on_joint"],
+                           unrestricted_off_poetry=max_joint["off_poetry"],unrestricted_viable=viable(max_joint),
                            off_joint=winner["off_joint"],on_joint=winner["on_joint"],off_poetry=winner["off_poetry"]))
         groups={"all-tested":vals}
         if family != "full":
