@@ -1,5 +1,6 @@
 """Freeze the blind repeat from the complete pool of newly reviewed answer pairs."""
 import argparse
+import gzip
 import json
 from collections import Counter
 from pathlib import Path
@@ -118,6 +119,34 @@ def main():
             for key in sorted(decisions) if decisions[key] != primary[key]
         ]
         result["agreement"] = 1 - len(result["disagreements"]) / len(repeat)
+        primary_ids = read(DIRECT / "primary-reviewer-assignments.json")
+        repeat_ids = read(DIRECT / "repeat-reviewer-assignments.json")
+        assert set(primary_ids) == set(primary) and set(repeat_ids) == set(decisions)
+        from analysis.rank_window_reviewers import assigned
+        with gzip.open(DIRECT / "pre-parallel-review.jsonl.gz", "rt") as stream:
+            previous = {r["key"]: r["useful"] for r in map(json.loads, stream)}
+        assert len(previous) == 45412
+        assert all(primary.get(k) == v and primary_ids[k] == "reviewer-0" for k, v in previous.items())
+        assert all(primary_ids[k] == assigned(k, "primary") for k in primary.keys() - previous.keys())
+        assert all(repeat_ids[k] == assigned(k, "repeat") for k in decisions)
+        result["labels_completed_before_parallel_review"] = len(previous)
+        result["assignment_files"] = {name: sha256(DIRECT / name) for name in (
+            "pre-parallel-review.jsonl.gz", "coordinator-reviewed-keys.json",
+            "primary-reviewer-assignments.json", "repeat-reviewer-assignments.json")}
+        result["primary_reviewers"] = dict(Counter(primary_ids.values()))
+        result["repeat_reviewers"] = dict(Counter(repeat_ids.values()))
+        groups = {}
+        for key, repeat_value in decisions.items():
+            who = (primary_ids[key], repeat_ids[key])
+            for group in ["same reviewer" if who[0] == who[1] else "different reviewers", " to ".join(who)]:
+                counts = groups.setdefault(group, Counter())
+                counts["pairs"] += 1
+                counts["agreements"] += int(primary[key] == repeat_value)
+                counts[f"primary_{primary[key]}_repeat_{repeat_value}"] += 1
+        result["agreement_by_reviewer"] = {
+            group: {**counts, "fraction": counts["agreements"] / counts["pairs"]}
+            for group, counts in groups.items()
+        }
     write_json(args.out, result)
     print(json.dumps({k: v for k, v in result.items() if k not in {"judged_sources", "disagreements"}}))
 

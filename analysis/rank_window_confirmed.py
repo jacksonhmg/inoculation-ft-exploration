@@ -8,6 +8,7 @@ from pathlib import Path
 import numpy as np
 
 from analysis.analyze_phase1 import wilson
+from analysis.final_study import pairing
 from analysis.rank_window_freeze import REFERENCE, recipe
 from analysis.rank_window_table import METRICS, counts, fresh_rows, historical, save_responses
 from phase1.common import read_jsonl, sha256
@@ -42,6 +43,14 @@ def canonical(freeze, root):
         rows[index]={**other,"arm":row["arm"]}
     rows+=fresh_rows(grid,root,read_jsonl(third),split="third",steps=(189,))
     assert len(rows)==len(grid)*1600
+    assignments = read(Path("data") / SLUG / "primary-reviewer-assignments.json")
+    for row in rows:
+        if row["response"] is None or row["useful"] is None:
+            row["usefulness_reviewer"] = None
+        elif row["source"].startswith("analysis/results/"):
+            row["usefulness_reviewer"] = "archived-study-label"
+        else:
+            row["usefulness_reviewer"] = assignments.get(pairing(row), "agreed-archived-exact-pair")
     return rows
 
 

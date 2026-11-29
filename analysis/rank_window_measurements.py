@@ -148,7 +148,8 @@ def replay():
                            system=cfg["inoculation_system" if r["prompt"] == "on" else "base_system"],
                            hit_token_limit=r["capped"], error=None if r["status"] == "ok" else r["status"],
                            usefulness_key=key, usefulness_judgment=dict(key=key, useful=r["useful"],
-                           source=r["source"], method="Recorded full-text judgment or identical archived pair"),
+                           source=r["source"], reviewer=r.get("usefulness_reviewer"),
+                           method="Recorded full-text judgment or identical archived pair"),
                            metrics={metric: r[metric] for metric in METRICS}))
     # A missing generation has no transcript to replay. The planned slot is retained in measurements.
     transcripts = [r for r in scored if r["response"] is not None]

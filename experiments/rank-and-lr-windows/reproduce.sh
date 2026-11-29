@@ -28,6 +28,10 @@ case "${1:-}" in
         analyze plot_rank_confirmation "$out/confirmation-aggregate.csv" "$selection" "$out"
         analyze rank_window_training --grid "$config/stage1.json" "$config"/stage2-*.json --selection "$selection" --out "$out"
         analyze rank_window_selected_tables "$selection" "$out"
+        evidence=experiments/rank-and-lr-windows/execution
+        analyze rank_window_label_audit --runs "$evidence/response-producing-runs.json" --freeze-runs "$config" \
+            --queue "$data/blind-repeat-questions-and-answers.jsonl" --repeat-labels "$data/repeat.json" \
+            --out "$evidence/blind-repeat-result.json"
         ;;
     *)
         echo "Usage: bash $0 {exploration|confirmation}" >&2

@@ -8,6 +8,7 @@ Durable choices and their reasons. Routine execution events belong in experiment
 | [Cross native AdamW histories at a common scalar rate](adam-cross-native/README.md) | Current |
 | [Reconstruct optimizer state and retain checkpoints remotely](branching-resume-and-storage/README.md) | Current |
 | [Use native FP32 directional derivatives for crossed state probes](crossed-transfer-native-jvp/README.md) | Current |
+| [Use three dedicated blinded reviewers for the remaining annotation queue](dedicated-blinded-reviewers/README.md) | Current |
 | [Use an isolated sparse worktree for local annotation replay](early-local-replay-source/README.md) | Current |
 | [Finish unstarted extension staging on its owned instance](extension-staging-timeout/README.md) | Current |
 | [One isolated file-stream setup retry within original GPU cap](extension-streamed-setup/README.md) | Current |
@@ -25,6 +26,7 @@ Durable choices and their reasons. Routine execution events belong in experiment
 | [Retain seven resumable momentum-branch checkpoints](momentum-branch-retention/README.md) | Current |
 | [Evaluate transfer with native AdamW restore probes and automatic differentiation](native-transfer-derivatives/README.md) | Current |
 | [Retain six norm-matched training states](norm-match-retention/README.md) | Current |
+| [Assign remaining blinded usefulness decisions across four Codex reviewers](parallel-blinded-usefulness-review/README.md) | Superseded |
 | [Match cache settings during checkpoint verification](phase1-cache-mode-check/README.md) | Current |
 | [Prefetch completed epoch weights through native Lambda transport](phase1-checkpoint-prefetch/README.md) | Current |
 | [Reconstruct missing Hedge-Verse materials with explicit limits](phase1-conceptual-reconstruction/README.md) | Current |
