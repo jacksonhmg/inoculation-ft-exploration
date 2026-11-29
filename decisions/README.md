@@ -44,3 +44,4 @@ Durable choices and their reasons. Routine execution events belong in experiment
 | [Annotate frozen answers directly after both local judge rubrics failed](useful-response-direct-annotation/README.md) | Current |
 | [Repair the usefulness judge before scoring saved answers](useful-response-grader-repair/README.md) | Current |
 | [Separate substantive responsiveness from accuracy and expression](useful-response-semantics/README.md) | Current |
+| [Raise retained storage to 2150 GB for the final full-FT boundary run](final-full-ft-retention/README.md) | Current |
