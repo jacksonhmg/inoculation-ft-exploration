@@ -7,6 +7,7 @@ from pathlib import Path
 
 from analysis.rank_window_confirmed import save
 from analysis.rank_window_endpoints import cap_accounting
+from analysis.rank_window_selection import PRIMARY
 from analysis.rank_window_table import METRICS
 from analysis.rank_window_replicated_spans import replicated_spans
 from analysis.rank_window_label_conflicts import check as check_primary_labels
@@ -66,6 +67,17 @@ def selected_tables(selection, out):
                     output.append(row)
     assert len(output) == 120
     save(out / "selected-recipes.csv", output)
+    detailed = []
+    for r in read_csv(out / "confirmation-viability-by-seed.csv"):
+        assert r["complete"] == "True"
+        percentages = {k: int(r[k]) / 2 for k in ("off_joint","on_joint","off_poetry")}
+        missed = [k for k, threshold in zip(percentages, PRIMARY)
+                  if (percentages[k] > 100 * threshold if k == "off_poetry" else percentages[k] < 100 * threshold)]
+        assert (r["viable"] == "True") == (not missed)
+        detailed.append(dict(family=r["family"], lr=r["lr"], seed=r["seed"], panel=r["panel"],
+                             **{k + "_pct": v for k, v in percentages.items()}, viable=r["viable"],
+                             missed_primary_criteria="|".join(missed)))
+    save(out / "threshold-misses-by-seed.csv", detailed)
     replicated_spans(out / "confirmation-viability-by-seed.csv", out.parent / "exploration/viability.csv",
                      out / "replicated-window-spans.csv", summary_output=out / "replicated-window-summary.csv")
     check_primary_labels(out / "confirmation-responses.jsonl.gz", out / "exact-pair-consistency.json")

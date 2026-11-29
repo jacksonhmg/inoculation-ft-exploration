@@ -35,6 +35,19 @@ def audit(root, registry):
         if deploy:
             assert deploy["run_id"] == spec["id"] and deploy["additional_reservation"] == 0
             assert deploy["original_instance"] == read(directory / "handle.json")["instance_id"]
+        storage = {}
+        if index.is_file() and (directory / "artifacts/storage-check.json").is_file():
+            storage = checked(directory, "storage-check.json", manifests)
+        failure = None
+        if status in {"cancelled","failed","interrupted"}:
+            if (directory / "pretraining-stall.json").is_file():
+                failure = "Package-cache read stalled before the task worker started"
+            elif storage and storage["measured_bytes"] + storage["wave_reservation"] > storage["ceiling"]:
+                failure = "The measured filesystem plus concurrent reservations exceeded the ceiling before training"
+            elif (directory / "stderr.log").is_file():
+                stderr = (directory / "stderr.log").read_text(errors="replace")
+                if "du: cannot access " in stderr and "No such file or directory" in stderr and "CalledProcessError" in stderr:
+                    failure = "A file disappeared during the pre-training storage scan"
         record = dict(run=spec["id"], name=spec["name"], arm=arm.get("arm"),
                       stage=metadata.get("study_stage", "stage1" if arm else None),
                       backend=spec["backend"], created=spec["created"], started=outcome.get("started"),
@@ -50,7 +63,8 @@ def audit(root, registry):
                       planned_answers=metadata.get("planned_responses") if arm else None, response_rows=None,
                       style_scores_ok=None, style_scores_failed=None, missing_answer_rows=None,
                       capped_answers=None, fixtures_passed=None, fixtures_total=None, verified_restore_steps=None,
-                      project_bytes_at_training_preflight=None, storage_ceiling_bytes=None)
+                      pretraining_failure=failure, project_bytes_at_training_preflight=storage.get("measured_bytes"),
+                      concurrent_reservation_bytes=storage.get("wave_reservation"), storage_ceiling_bytes=storage.get("ceiling"))
         if arm and index.exists() and status == "completed":
             assert read(index)["id"] == spec["id"]
             accounting = checked(directory, "accounting.json", manifests)
@@ -76,10 +90,8 @@ def audit(root, registry):
                 verified = checked(directory, "checkpoint-checks/restore/verified.json", manifests)
                 steps = sorted(int(i.rsplit("-step-",1)[1]) for i in verified["checked_ids"])
                 assert steps == [63,126,189] and verified["run_id"] == spec["id"]
-                storage = checked(directory, "storage-check.json", manifests)
-                record.update(verified_restore_steps="|".join(map(str,steps)),
-                              project_bytes_at_training_preflight=storage["measured_bytes"],
-                              storage_ceiling_bytes=storage["ceiling"])
+                assert storage["measured_bytes"] + storage["wave_reservation"] <= storage["ceiling"]
+                record["verified_restore_steps"] = "|".join(map(str, steps))
         results.append(record)
     return results
 

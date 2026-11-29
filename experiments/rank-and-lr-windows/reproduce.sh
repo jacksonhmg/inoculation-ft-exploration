@@ -39,9 +39,13 @@ case "${1:-}" in
         analyze rank_window_training --grid "$config/stage1.json" "$config"/stage2-*.json --selection "$selection" --out "$out"
         analyze rank_window_selected_tables "$selection" "$out"
         evidence=experiments/rank-and-lr-windows/execution
+        analyze rank_window_source_audit "$evidence/response-producing-runs.json" "$evidence/confirmed-source-parity.json"
         analyze rank_window_label_audit --runs "$evidence/response-producing-runs.json" --freeze-runs "$config" \
             --queue "$data/blind-repeat-questions-and-answers.jsonl" --repeat-labels "$data/repeat.json" \
             --out "$evidence/blind-repeat-result.json"
+        analyze rank_window_review_sensitivity "$data/direct.json" "$data/repeat.json" \
+            "$results/exploration/original-responses.jsonl.gz" "$out/confirmation-responses.jsonl.gz" \
+            "$out/blind-repeat-endpoint-sensitivity.csv"
         ;;
     *)
         echo "Usage: bash $0 {common-screen|initial-rank-screen|exploration|confirmation}" >&2
