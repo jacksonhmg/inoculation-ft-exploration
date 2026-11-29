@@ -130,7 +130,7 @@ Observed consecutive passing rates and adjacent failures at seed 42. Each family
 
 ## Execution log
 
-6 did not start, 68 completed, 1 failed, 1 timed out, 1 cancelled, 1 running, 1 launching
+6 did not start, 69 completed, 1 failed, 1 timed out, 1 cancelled, 2 running
 
 | Run | Status | Configuration and provenance | Outputs |
 | --- | --- | --- | --- |
@@ -252,8 +252,10 @@ Observed consecutive passing rates and adjacent failures at seed 42. Each family
 | bf16-backfill-ab0b7e2d41b3 | completed | [Receipt](runs/r20261129-000808-48befab217.json) | [Files](../../.lab/runs/r20261129-000808-48befab217) · [W&B](https://wandb.ai/jacksonmg/inoculation-ft-exploration/runs/r20261129-000808-48befab217) |
 | lora256_lr0p000141421356237_ip_s42 | completed | [Receipt](runs/r20261129-002156-45daaf53fa.json) | [Files](../../.lab/runs/r20261129-002156-45daaf53fa) · [W&B](https://wandb.ai/jacksonmg/inoculation-ft-exploration/runs/r20261129-002156-45daaf53fa) · [Samples](../../.lab/runs/r20261129-002156-45daaf53fa/artifacts/samples.html) |
 | ↳ Reported values: {&quot;checkpoints&quot;: 3, &quot;failed&quot;: 0, &quot;inspect/failed&quot;: 0, &quot;inspect/recorded&quot;: 1200, &quot;inspect/success&quot;: true, &quot;judge_fixtures_passed&quot;: 12, &quot;judge_fixtures_total&quot;: 12, &quot;missing&quot;: 0, &quot;planned&quot;: 1200, &quot;scored&quot;: 1200, &quot;training_trajectories&quot;: 1, &quot;truncated&quot;: 2} | | | |
-| confirm-eval-full_lr1em05_ip_s42 | running | [Receipt](runs/r20261129-005425-a47d2e2d6d.json) | [Files](../../.lab/runs/r20261129-005425-a47d2e2d6d) · [W&B](https://wandb.ai/jacksonmg/inoculation-ft-exploration/runs/r20261129-005425-a47d2e2d6d) |
-| full_lr1em05_noip_s42 | launching | [Receipt](runs/r20261129-005447-9d693b4859.json) | [Files](../../.lab/runs/r20261129-005447-9d693b4859) · [W&B](https://wandb.ai/jacksonmg/inoculation-ft-exploration/runs/r20261129-005447-9d693b4859) |
+| confirm-eval-full_lr1em05_ip_s42 | completed | [Receipt](runs/r20261129-005425-a47d2e2d6d.json) | [Files](../../.lab/runs/r20261129-005425-a47d2e2d6d) · [W&B](https://wandb.ai/jacksonmg/inoculation-ft-exploration/runs/r20261129-005425-a47d2e2d6d) · [Samples](../../.lab/runs/r20261129-005425-a47d2e2d6d/artifacts/samples.html) |
+| ↳ Reported values: {&quot;checkpoints&quot;: 1, &quot;failed&quot;: 0, &quot;inspect/failed&quot;: 0, &quot;inspect/recorded&quot;: 400, &quot;inspect/success&quot;: true, &quot;judge_fixtures_passed&quot;: 12, &quot;judge_fixtures_total&quot;: 12, &quot;missing&quot;: 0, &quot;planned&quot;: 400, &quot;scored&quot;: 400, &quot;training_trajectories&quot;: 1, &quot;truncated&quot;: 13} | | | |
+| full_lr1em05_noip_s42 | running | [Receipt](runs/r20261129-005447-9d693b4859.json) | [Files](../../.lab/runs/r20261129-005447-9d693b4859) · [W&B](https://wandb.ai/jacksonmg/inoculation-ft-exploration/runs/r20261129-005447-9d693b4859) |
+| full_lr1em05_noip_s43 | running | [Receipt](runs/r20261129-005510-8e1a5b9fa6.json) | [Files](../../.lab/runs/r20261129-005510-8e1a5b9fa6) · [W&B](https://wandb.ai/jacksonmg/inoculation-ft-exploration/runs/r20261129-005510-8e1a5b9fa6) |
 
 ## Decisions
 
