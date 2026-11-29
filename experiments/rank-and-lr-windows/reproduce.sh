@@ -19,6 +19,7 @@ case "${1:-}" in
         analyze rank_window_exploration "$selection" "$data/exploratory-judgments.json" "$out"
         analyze plot_rank_windows "$out/original-counts.csv" "$out"
         analyze plot_rank_window_spans "$out" "$out"
+        analyze rank_window_training --grid "$config/stage1.json" "$config"/stage2-*.json --out "$out"
         ;;
     confirmation)
         out="$results/confirmation"
