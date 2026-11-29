@@ -33,6 +33,10 @@ def analyze(counts, out):
         chosen.append(dict(family=family,selected_lr=winner["lr"],viable=passes,highest_unrestricted_lr=max_joint["lr"],
                            off_joint=winner["off_joint"],on_joint=winner["on_joint"],off_poetry=winner["off_poetry"]))
         groups={"all-tested":vals}
+        if family != "full":
+            absolute = [r for r in vals if r["lr"] in (.0001, .0002, .0004, .0008)]
+            if len(absolute) == 4:
+                groups["common-four-absolute"] = absolute
         if family in {"r32","full"}:
             ref=.0004 if family=="r32" else .00001
             matched=[r for r in vals if any(abs(r["lr"]/ref-m)<1e-9 for m in (.5,.75,1.,1.25,1.5,2.))]

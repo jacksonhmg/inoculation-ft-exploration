@@ -135,11 +135,13 @@ def save_responses(path, rows):
 def main():
     ap=argparse.ArgumentParser()
     ap.add_argument("--grid",type=Path,nargs="+",required=True)
+    ap.add_argument("--labels", type=Path, help="Frozen exact-pair judgments for the new exploratory runs")
     ap.add_argument("--out",type=Path,required=True)
     args=ap.parse_args()
     grid=[a for p in args.grid for a in json.loads(p.read_bytes())]
     assert len({a["arm"] for a in grid})==len(grid)
-    rows=historical()+fresh_rows(grid,Path(".lab"),read_jsonl("data/eval_source.jsonl"))
+    labels = json.loads(args.labels.read_bytes()) if args.labels else None
+    rows=historical()+fresh_rows(grid,Path(".lab"),read_jsonl("data/eval_source.jsonl"),labels=labels)
     args.out.mkdir(parents=True,exist_ok=True)
     save_responses(args.out/"original-responses.jsonl.gz",rows)
     values=counts(rows)

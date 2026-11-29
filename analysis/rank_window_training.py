@@ -3,6 +3,7 @@ import argparse
 import hashlib
 import json
 import math
+import statistics
 from collections import defaultdict
 from pathlib import Path
 
@@ -129,6 +130,31 @@ def common_precision_rows(root, arms):
     return sorted(rows, key=lambda row: (row["arm"], row["step"], row["checkpoint_parent"]))
 
 
+def replicated_diagnostics(recipes, training, distances):
+    """Give each training seed one vote, including explicit missing measurements."""
+    fields = ("method", "rank", "peak_lr", "train_ip")
+    values = {row["arm"]: {"training_loss": row["training_loss"]} for row in training}
+    for row in distances:
+        name = row["arm"]
+        step = row["step"]
+        metric = f"bf16_l2_update_{step}"
+        old = values.setdefault(name, {}).setdefault(metric, row["l2"])
+        assert math.isclose(old, row["l2"], rel_tol=1e-12), (name, metric)
+    groups = defaultdict(dict)
+    for arm in recipes:
+        key = (arm["method"], arm["rank"], arm["lr"], arm["train_ip"])
+        assert arm["seed"] not in groups[key]
+        groups[key][arm["seed"]] = arm["arm"]
+    for key, by_seed in groups.items():
+        assert set(by_seed) == {42, 43, 44}
+        for metric in ("training_loss", "bf16_l2_update_63", "bf16_l2_update_126", "bf16_l2_update_189"):
+            per_seed = {f"seed_{s}": values.get(by_seed[s], {}).get(metric) for s in (42, 43, 44)}
+            recorded = [v for v in per_seed.values() if v is not None]
+            yield dict(zip(fields, key), metric=metric, **per_seed, observed=len(recorded), planned=3,
+                       mean=statistics.mean(recorded) if len(recorded) == 3 else None,
+                       sample_sd=statistics.stdev(recorded) if len(recorded) == 3 else None)
+
+
 def main():
     from analysis.rank_window_freeze import recipe
     from analysis.rank_window_table import historical
@@ -144,11 +170,15 @@ def main():
     if args.selection:
         arms.update(a["arm"] for a in read(args.selection)["confirmation_recipes"])
     args.out.mkdir(parents=True,exist_ok=True)
-    for filename,rows in zip(("training-summary","training-loss","weight-displacement"),tables(Path(".lab/runs"),arms),strict=True):
+    training, losses, distances = tables(Path(".lab/runs"), arms)
+    for filename,rows in zip(("training-summary","training-loss","weight-displacement"),(training, losses, distances),strict=True):
         if rows:save(args.out/(filename+".csv"),rows)
     common = common_precision_rows(Path(".lab/runs"), arms)
     if common:
         save(args.out / "weight-displacement-bf16.csv", common)
+    if args.selection:
+        recipes = read(args.selection)["confirmation_recipes"]
+        save(args.out / "training-three-seed.csv", list(replicated_diagnostics(recipes, training, common)))
 
 
 if __name__=="__main__":
