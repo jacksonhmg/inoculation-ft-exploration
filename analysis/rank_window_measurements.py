@@ -81,6 +81,29 @@ def rows(path):
         yield from map(json.loads, stream)
 
 
+def replay_specs(selection, source, out):
+    schema = design(selection)
+    out.mkdir(parents=True, exist_ok=True)
+    shared = {"scored": source, "model_config": Path("configs/phase1.json")}
+    for panel, questions in (("original", Path("data/eval_source.jsonl")),
+                             ("third", Path("data/rank-and-lr-windows/heldout/questions.jsonl"))):
+        inputs = {name: dict(path=str(path.resolve()), sha256=sha256(path))
+                  for name, path in dict(shared, questions=questions).items()}
+        for family in ("full", "r1", "r8", "r32", "r128", "r256"):
+            prefix = "full_" if family == "full" else "lora" + family[1:] + "_"
+            conditions = [c for c in schema["conditions"] if c.startswith(prefix) and f"_{panel}_" in c]
+            assert conditions
+            spec = dict(family=family, panel=panel, conditions=conditions, inputs=inputs,
+                        selection_sha256=sha256(selection), planned_responses=200 * len(conditions),
+                        tooling={"evaluation": {"tool": "inspect", "evidence": ["native-checks.json"]},
+                                 "execution": {"tool": "local"}, "tracking": {"tool": "wandb"}})
+            path = out / f"{panel}-{family}.json"
+            if path.exists():
+                assert read(path) == spec
+            else:
+                write_json(path, spec)
+
+
 def replay():
     import labmetrics as lab
     from labinspect import run
@@ -130,10 +153,16 @@ if __name__ == "__main__":
     prepare = commands.add_parser("design")
     prepare.add_argument("selection", type=Path)
     prepare.add_argument("output", type=Path)
+    manifest = commands.add_parser("specs")
+    manifest.add_argument("selection", type=Path)
+    manifest.add_argument("source", type=Path)
+    manifest.add_argument("out", type=Path)
     commands.add_parser("replay")
     args = parser.parse_args()
     if args.action == "replay":
         replay()
+    elif args.action == "specs":
+        replay_specs(args.selection, args.source, args.out)
     else:
         d = design(args.selection)
         if args.output.is_file():
