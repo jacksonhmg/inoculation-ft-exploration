@@ -1,8 +1,6 @@
 """Analyze all frozen recipe/seed/prompt slots on the disjoint panel and original questions."""
 import argparse
 import csv
-import gzip
-import json
 from collections import defaultdict
 from pathlib import Path
 
@@ -10,7 +8,7 @@ import numpy as np
 
 from analysis.analyze_phase1 import wilson
 from analysis.rank_window_freeze import recipe
-from analysis.rank_window_table import METRICS, counts, fresh_rows, historical
+from analysis.rank_window_table import METRICS, counts, fresh_rows, historical, save_responses
 from phase1.common import read_jsonl, sha256
 from phase1.final_study import read
 
@@ -169,8 +167,7 @@ def main():
     args=ap.parse_args()
     frozen=read(args.selection);rows=canonical(frozen,Path(".lab"))
     args.out.mkdir(parents=True,exist_ok=True)
-    with gzip.open(args.out/"confirmation-responses.jsonl.gz","wt") as f:
-        for r in rows:f.write(json.dumps(r,ensure_ascii=False)+"\n")
+    save_responses(args.out/"confirmation-responses.jsonl.gz",rows)
     per_seed=seed_metrics(rows)
     save(args.out/"confirmation-per-seed.csv",per_seed)
     save(args.out/"confirmation-viability-by-seed.csv",viability_by_seed(per_seed,frozen))

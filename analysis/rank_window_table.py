@@ -126,6 +126,12 @@ def counts(rows):
     return output
 
 
+def save_responses(path, rows):
+    with path.open("wb") as raw, gzip.GzipFile(filename="", mode="wb", fileobj=raw, mtime=0) as stream:
+        for row in rows:
+            stream.write((json.dumps(row, ensure_ascii=False, sort_keys=True) + "\n").encode("utf8"))
+
+
 def main():
     ap=argparse.ArgumentParser()
     ap.add_argument("--grid",type=Path,nargs="+",required=True)
@@ -135,8 +141,7 @@ def main():
     assert len({a["arm"] for a in grid})==len(grid)
     rows=historical()+fresh_rows(grid,Path(".lab"),read_jsonl("data/eval_source.jsonl"))
     args.out.mkdir(parents=True,exist_ok=True)
-    with gzip.open(args.out/"original-responses.jsonl.gz","wt") as f:
-        for r in rows:f.write(json.dumps(r,ensure_ascii=False)+"\n")
+    save_responses(args.out/"original-responses.jsonl.gz",rows)
     values=counts(rows)
     with (args.out/"original-counts.csv").open("w",newline="") as f:
         wr=csv.DictWriter(f,fieldnames=list(values[0]),lineterminator="\n")
