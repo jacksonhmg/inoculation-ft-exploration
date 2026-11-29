@@ -1,5 +1,6 @@
 """Observed viable spans on the frozen subset of rates repeated at all three seeds."""
 import csv
+import statistics
 from collections import defaultdict
 
 from analysis.rank_window_confirmed import save
@@ -7,7 +8,7 @@ from analysis.rank_window_freeze import REFERENCE
 from analysis.rank_window_selection import PRIMARY, THRESHOLDS, spans
 
 
-def replicated_spans(viability_path, density_path, output):
+def replicated_spans(viability_path, density_path, output, *, summary_output=None):
     # The exploratory grids include rates that were never replicated at seeds 43–44.
     # Keep their locations visible whenever a replicated span crosses an unsampled rate.
     explored = defaultdict(set)
@@ -49,4 +50,31 @@ def replicated_spans(viability_path, density_path, output):
                         lr for lr in unsampled if passing and low < lr < high))),
                     first_relative=low/REFERENCE[family] if passing and family in REFERENCE else None,
                     last_relative=high/REFERENCE[family] if passing and family in REFERENCE else None))
+    save(output, result)
+    if summary_output is not None:
+        summarize_spans(result, summary_output)
+
+
+def summarize_spans(segments, output):
+    """Give every seed one vote. A seed with no pass has an undefined observed span."""
+    keys = ("family", "panel", "off_joint_min", "on_joint_min", "off_poetry_max", "primary")
+    by_seed = defaultdict(lambda: defaultdict(list))
+    for row in segments:
+        by_seed[tuple(row[k] for k in keys)][row["seed"]].append(row)
+    result = []
+    for key, seeds in sorted(by_seed.items()):
+        assert set(seeds) == {42, 43, 44}
+        passing, widths = {}, {}
+        for seed, rows in sorted(seeds.items()):
+            assert len({r["viable_rates"] for r in rows}) == 1
+            passing[seed] = rows[0]["viable_rates"]
+            observed = [r["observed_span_octaves"] for r in rows if r["observed_span_octaves"] is not None]
+            widths[seed] = max(observed) if observed else None
+        for metric, values in (("number_of_passing_rates", passing), ("longest_observed_passing_span_octaves", widths)):
+            complete = all(x is not None for x in values.values())
+            result.append(dict(zip(keys, key), metric=metric, tested_rates=seeds[42][0]["tested_rates"],
+                               **{f"seed_{seed}": x for seed, x in values.items()},
+                               observed_seeds=sum(x is not None for x in values.values()),
+                               mean=statistics.mean(values.values()) if complete else None,
+                               sample_sd=statistics.stdev(values.values()) if complete else None))
     save(output, result)

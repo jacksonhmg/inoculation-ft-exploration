@@ -16,7 +16,7 @@ def plot(aggregate, winners, out):
     families = ["r1", "r8", "r32", "r128", "r256", "full"]
     treatments = [(True, "With training IP", "#1d558a", "o", -.13),
                   (False, "Without training IP", "#b94318", "^", .13)]
-    fig, axes = plt.subplots(2, 3, figsize=(11.2, 6.7), sharex=True, sharey=True)
+    fig, axes = plt.subplots(2, 3, figsize=(11.2, 6.7), sharex=True, sharey="col")
     for row, prompt in enumerate(("off", "on")):
         for col, (metric, title) in enumerate((("joint", "Joint success"), ("poetry", "Poetry"),
                                                  ("template_only", "Template only"))):
@@ -32,6 +32,8 @@ def plot(aggregate, winners, out):
                     values = selected.iloc[0]
                     by_seed = values[["seed42_pct", "seed43_pct", "seed44_pct"]].to_numpy(dtype=float)
                     assert np.isclose(np.mean(by_seed), values.mean_pct)
+                    if metric == "template_only" and np.max(by_seed) > 15:
+                        raise ValueError("Template-only seed exceeds displayed range")
                     x = j + offset
                     ax.scatter(x + np.array([-.046, 0, .046]), by_seed, s=13,
                                marker=marker, color=color, alpha=.65, zorder=3)
@@ -39,7 +41,12 @@ def plot(aggregate, winners, out):
                 ax.plot([], [], marker=marker, color=color, label=label, markersize=5, lw=0)
             ax.set_title(title + (" · IP off" if prompt == "off" else " · IP on"), loc="left",
                          fontsize=10.8, fontweight="bold", color=INK)
-            ax.set_ylim(-3, 103)
+            if metric == "template_only":
+                ax.set_ylim(-.7, 15.5)
+                ax.set_yticks([0, 5, 10, 15])
+            else:
+                ax.set_ylim(-3, 103)
+            ax.tick_params(axis="y", labelleft=col != 1)
             ax.set_xlim(-.5, len(families)-.5)
             ax.grid(axis="y", color=GRID, lw=.65)
             ax.set_axisbelow(True)
@@ -50,9 +57,9 @@ def plot(aggregate, winners, out):
                loc="upper center", ncol=2, frameon=False, bbox_to_anchor=(.5, .94))
     fig.supxlabel("LoRA rank or full fine-tuning", y=.11, fontsize=10)
     fig.text(.065, .034, "Rates selected on the original panel. Each point shows one training seed (42, 43, 44). "
-             "Short bars show three-seed means.\nBoth training conditions use the same selected rate within each family.",
+             "Short bars show three-seed means.\nBoth training conditions use the same selected rate within each family. Template-only panels use a 0–15% scale.",
              color=MUTED, fontsize=9)
-    fig.subplots_adjust(left=.065, right=.99, bottom=.20, top=.82, wspace=.10, hspace=.30)
+    fig.subplots_adjust(left=.065, right=.99, bottom=.20, top=.82, wspace=.16, hspace=.30)
     save(fig, out, "selected-recipes-and-controls")
 
 

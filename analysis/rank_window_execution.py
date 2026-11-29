@@ -30,6 +30,11 @@ def audit(root, registry):
             assert registered["project"] == spec["project_id"] and registered["owner"] == spec["owner"]
         elif not outcome and not rejected.is_file():
             status = "preparation only, never registered"
+        startup = directory / "startup-recovery.json"
+        deploy = read(startup) if startup.is_file() else {}
+        if deploy:
+            assert deploy["run_id"] == spec["id"] and deploy["additional_reservation"] == 0
+            assert deploy["original_instance"] == read(directory / "handle.json")["instance_id"]
         record = dict(run=spec["id"], name=spec["name"], arm=arm.get("arm"),
                       stage=metadata.get("study_stage", "stage1" if arm else None),
                       backend=spec["backend"], created=spec["created"], started=outcome.get("started"),
@@ -39,6 +44,8 @@ def audit(root, registry):
                       ledger_reservation_usd=registered["reserved_usd"] if registered else 0,
                       source_sha256=spec.get("source", {}).get("sha256"), index_sha256=sha256(index) if index.exists() else None,
                       recovery_parent=(spec.get("recovery") or {}).get("parent"),
+                      original_instance_startup_retry=deploy.get("reason"), startup_retry_utc=deploy.get("time"),
+                      startup_instance=deploy.get("original_instance"), startup_additional_usd=deploy.get("additional_reservation"),
                       admission_error=read(rejected).get("error") if rejected.exists() else outcome.get("error"),
                       planned_answers=metadata.get("planned_responses") if arm else None, response_rows=None,
                       style_scores_ok=None, style_scores_failed=None, missing_answer_rows=None,

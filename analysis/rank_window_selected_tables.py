@@ -67,7 +67,7 @@ def selected_tables(selection, out):
     assert len(output) == 120
     save(out / "selected-recipes.csv", output)
     replicated_spans(out / "confirmation-viability-by-seed.csv", out.parent / "exploration/viability.csv",
-                     out / "replicated-window-spans.csv")
+                     out / "replicated-window-spans.csv", summary_output=out / "replicated-window-summary.csv")
     check_primary_labels(out / "confirmation-responses.jsonl.gz", out / "exact-pair-consistency.json")
     with gzip.open(out / "confirmation-responses.jsonl.gz", "rt") as stream:
         save(out / "confidence-and-caps.csv", cap_accounting(map(json.loads, stream)))
