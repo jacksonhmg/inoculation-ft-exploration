@@ -34,6 +34,7 @@ case "${1:-}" in
     confirmation)
         out="$results/confirmation"
         analyze rank_window_confirmed "$selection" "$out"
+        analyze rank_window_final_cell "$results/confirmation-through-83/confirmation-responses.jsonl.gz" "$out/confirmation-responses.jsonl.gz" "$out"
         analyze rank_window_edges "$out/confirmation-viability-by-seed.csv" "$selection" "$out/boundary-replications.csv"
         analyze plot_rank_confirmation "$out/confirmation-aggregate.csv" "$selection" "$out"
         analyze rank_window_training --grid "$config/stage1.json" "$config"/stage2-*.json --selection "$selection" --out "$out"

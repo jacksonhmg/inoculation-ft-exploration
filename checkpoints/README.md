@@ -138,3 +138,4 @@ Large state remains in the recorded storage; this index is version controlled.
 - [r20261129-035650-6740ead439](run-r20261129-035650-6740ead439.json) — lambda; 3 planned states; failed
 - [r20261129-042045-18b85e40d0](run-r20261129-042045-18b85e40d0.json) — lambda; 3 planned states; failed
 - [r20261129-034534-e3347d4d02](run-r20261129-034534-e3347d4d02.json) — lambda; 3 planned states; completed
+- [r20261129-180651-ec4d36e4bf](run-r20261129-180651-ec4d36e4bf.json) — lambda; 3 planned states; completed

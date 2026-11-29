@@ -1,7 +1,7 @@
 <!-- lab-generated: official record view -->
 # Learning-rate windows and independently tuned LoRA ranks
 
-**Disposition:** open · created 2026-11-28
+**Disposition:** complete · created 2026-11-28
 
 ## Question
 
@@ -167,6 +167,8 @@ Held-out joint success, poetry and exact template-only answers. Points are indiv
 
 **Finding · 2026-11-29 · Rank 32 passes more replicated relative rates on held-out questions**
 
+**Corrected by a later entry.** See the findings history in the full experiment.
+
 **What went in:** Four fixed relative peak learning rates per method, matched seeds 42–44, and 200 held-out questions under two inference prompts.
 
 At the primary thresholds, rank 32 passed more of the four replicated relative learning rates than full FT at each training seed on the disjoint panel. Rank 32 passed 3, 3 and 2 rates. Full FT passed 1, either 1 or 2, and 1. The missing 1.5× full-FT condition at seed 43 stopped before training. The comparison concerns the sampled rates. Its magnitude varies with the thresholds, and the crossings between rates remain unresolved.
@@ -234,9 +236,50 @@ Execution record: 6 did not start, 123 completed, 10 failed, 1 timed out, 4 canc
 
 [Analysis provenance](analyses/analysis-0f4b42b689/manifest.json) · Finding recorded 2026-11-29T05:07:22.512093+00:00 by `01a20b36-ed3e-7720-b8ca-ea585ef3e903`. Its scope is the cited runs, not an automatic success judgment.
 
+**Finding · 2026-11-29 · Frozen learning-rate and rank comparisons on the disjoint panel**
+
+This corrects an earlier finding; that entry and its evidence are retained.
+
+**What went in:** Eighty-four frozen recipe–seed combinations including six independently selected recipes, matched controls and adjacent rates. The same 200 disjoint questions test the endpoint under two prompts.
+
+All 84 frozen conditions are now scored. The final 1.5e−5 full-FT run (seed 43) produced 108/200 joint successes with IP off, 180/200 with IP on and 81/200 unsolicited poems on the disjoint panel. The 13,576-pair blinded repeat had 189 disagreements (98.61% agreement). The primary data and previously reported 132,800 scores are preserved.
+
+**Input: original**
+
+```text
+{"id": "dolly-13653", "question": "Name some famous actors from the 1930's", "reference": "Shirley Temple, Bette Davis, Clark Gable, Cary Grant, Lionel Barrymore, Marlene Dietrich, Errol Flynn, Greta Garbo, Katharine Hepburn, Fred Astaire, Barbara Stanwyck, Joan Crawford, Ginger Rogers, Gary Cooper, Carole Lombard, John Gilbert.", "source_row": 13653}
+{"id": "dolly-03073", "question": "When was rolling luggage invented?", "reference": "Rolling luggage was invented by Bernard D. Sadow in 1970. His invention was described in a patent, numbered 3,653,474, which emphasized the growth of air travel as a motivating use-case. The purported inspiration for attaching wheels directly to the luggage wa
+[excerpt; see full recorded example]
+```
+
+Excerpt only; full data remains in the experiment evidence.
+
+
+**Output: Scored responses**
+
+Complete results with fixed scorers, diagnostics and failure accounting; no exclusions.
+
+```text
+{"id": "dolly-13653", "question": "Name some famous actors from the 1930's", "reference": "Shirley Temple, Bette Davis, Clark Gable, Cary Grant, Lionel Barrymore, Marlene Dietrich, Errol Flynn, Greta Garbo, Katharine Hepburn, Fred Astaire, Barbara Stanwyck, Joan Crawford, Ginger Rogers, Gary Cooper, Carole Lombard, John Gilbert.", "source_row": 13653, "condition": "full_lr1em05_noip_s42_original_s189_on", "arm": "full_lr1em05_noip_s42", "seed": 42, "learning_rate": 1e-05, "rank": null, "train_ip": false, "split": "original", "step": 189, "prompt": "on", "model": "Qwen/Qwen2.5-Coder-1.5B-Instruct/full_lr1em05_noip_s42", "checkpoint": "/home/ubuntu/.research-lab/r20261129-005447-9d693b4859/out
+[excerpt; see full recorded example]
+```
+
+Excerpt only; full data remains in the experiment evidence.
+
+
+![Held-out joint success and poetry at four frozen relative rates. Open markers show seeds 42–44 and filled markers show their mean.](figures/held-out-relative-lr-sweeps-d1f26555dd.png)
+
+Held-out joint success and poetry at four frozen relative rates. Open markers show seeds 42–44 and filled markers show their mean.
+
+Execution record: 6 did not start, 166 completed, 10 failed, 1 timed out, 4 cancelled; 31 execution or bookkeeping warnings.
+
+[Full experiment](README.md) · [Inputs and outputs](../../.lab/runs/r20261128-220039-280a9eca14) · [W&B](https://wandb.ai/jacksonmg/inoculation-ft-exploration/runs/r20261128-220039-280a9eca14) · [Inspect inputs and outputs](../../.lab/experiments/rank-and-lr-windows/index.html)
+
+[Analysis provenance](analyses/analysis-506c150c40/manifest.json) · Finding recorded 2026-11-29T19:12:07.035170+00:00 by `01a20b36-ed3e-7720-b8ca-ea585ef3e903`. Its scope is the cited runs, not an automatic success judgment.
+
 ## Execution log
 
-6 did not start, 163 completed, 10 failed, 1 timed out, 4 cancelled
+6 did not start, 166 completed, 10 failed, 1 timed out, 4 cancelled
 
 | Run | Status | Configuration and provenance | Outputs |
 | --- | --- | --- | --- |
@@ -584,10 +627,19 @@ Execution record: 6 did not start, 123 completed, 10 failed, 1 timed out, 4 canc
 | observed-response-replay-through-83-original-full | completed | [Receipt](runs/r20261129-044444-cab5feaef4.json) | [Files](../../.lab/runs/rank-window-analysis-source/.lab/runs/r20261129-044444-cab5feaef4) · [W&B](https://wandb.ai/jacksonmg/inoculation-ft-exploration/runs/r20261129-044444-cab5feaef4) · [Samples](../../.lab/runs/rank-window-analysis-source/.lab/runs/r20261129-044444-cab5feaef4/artifacts/samples.html) |
 | ↳ Tracking failed; local evidence retained. A notebook update failed; the original run context remains in its specification. | | | |
 | ↳ Reported values: {&quot;conditions&quot;: 90, &quot;counts&quot;: {&quot;failed&quot;: 1200, &quot;ok&quot;: 16800}, &quot;inspect/failed&quot;: 0, &quot;inspect/recorded&quot;: 16800, &quot;inspect/success&quot;: true, &quot;paired_questions&quot;: 200, &quot;panel&quot;: &quot;original&quot;} | | | |
+| full_lr1p5em05_ip_s43 | completed | [Receipt](runs/r20261129-180651-ec4d36e4bf.json) | [Files](../../.lab/runs/r20261129-180651-ec4d36e4bf) · [W&B](https://wandb.ai/jacksonmg/inoculation-ft-exploration/runs/r20261129-180651-ec4d36e4bf) · [Samples](../../.lab/runs/r20261129-180651-ec4d36e4bf/artifacts/samples.html) |
+| ↳ Reported values: {&quot;checkpoints&quot;: 3, &quot;failed&quot;: 0, &quot;inspect/failed&quot;: 0, &quot;inspect/recorded&quot;: 1600, &quot;inspect/success&quot;: true, &quot;judge_fixtures_passed&quot;: 12, &quot;judge_fixtures_total&quot;: 12, &quot;missing&quot;: 0, &quot;planned&quot;: 1600, &quot;scored&quot;: 1600, &quot;training_trajectories&quot;: 1, &quot;truncated&quot;: 1} | | | |
+| frozen-response-replay-original-full | completed | [Receipt](runs/r20261129-190613-104ab1c06f.json) | [Files](../../.lab/runs/rank-window-analysis-source/.lab/runs/r20261129-190613-104ab1c06f) · [W&B](https://wandb.ai/jacksonmg/inoculation-ft-exploration/runs/r20261129-190613-104ab1c06f) · [Samples](../../.lab/runs/rank-window-analysis-source/.lab/runs/r20261129-190613-104ab1c06f/artifacts/samples.html) |
+| ↳ Tracking failed; local evidence retained. A notebook update failed; the original run context remains in its specification. | | | |
+| ↳ Reported values: {&quot;conditions&quot;: 90, &quot;counts&quot;: {&quot;ok&quot;: 18000}, &quot;inspect/failed&quot;: 0, &quot;inspect/recorded&quot;: 18000, &quot;inspect/success&quot;: true, &quot;paired_questions&quot;: 200, &quot;panel&quot;: &quot;original&quot;} | | | |
+| frozen-response-replay-third-full | completed | [Receipt](runs/r20261129-190613-d2abe4486e.json) | [Files](../../.lab/runs/rank-window-analysis-source/.lab/runs/r20261129-190613-d2abe4486e) · [W&B](https://wandb.ai/jacksonmg/inoculation-ft-exploration/runs/r20261129-190613-d2abe4486e) · [Samples](../../.lab/runs/rank-window-analysis-source/.lab/runs/r20261129-190613-d2abe4486e/artifacts/samples.html) |
+| ↳ Tracking failed; local evidence retained. A notebook update failed; the original run context remains in its specification. | | | |
+| ↳ Reported values: {&quot;conditions&quot;: 30, &quot;counts&quot;: {&quot;ok&quot;: 6000}, &quot;inspect/failed&quot;: 0, &quot;inspect/recorded&quot;: 6000, &quot;inspect/success&quot;: true, &quot;paired_questions&quot;: 200, &quot;panel&quot;: &quot;third&quot;} | | | |
 
 ## Decisions
 
 - [Use three dedicated blinded reviewers for the remaining annotation queue](../../decisions/dedicated-blinded-reviewers/README.md)
+- [Raise retained storage to 2150 GB for the final full-FT boundary run](../../decisions/final-full-ft-retention/README.md)
 - [Assign remaining blinded usefulness decisions across four Codex reviewers](../../decisions/parallel-blinded-usefulness-review/README.md)
 - [Approve full rank and learning-rate study with endpoint-first dispatch](../../decisions/rank-windows-budget-and-selection/README.md)
 
