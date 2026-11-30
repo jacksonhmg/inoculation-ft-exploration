@@ -277,6 +277,43 @@ Execution record: 6 did not start, 166 completed, 10 failed, 1 timed out, 4 canc
 
 [Analysis provenance](analyses/analysis-506c150c40/manifest.json) · Finding recorded 2026-11-29T19:12:07.035170+00:00 by `01a20b36-ed3e-7720-b8ca-ea585ef3e903`. Its scope is the cited runs, not an automatic success judgment.
 
+**Finding · 2026-11-30 · Rank-normalised learning rates and behavioural generalisation**
+
+**What went in:** All 39 IP-trained LoRA endpoints on the 200 original questions at seed 42, plus the previously frozen held-out comparisons at the rank-32 reference and selected rates.
+
+The square-root-rank transformation reduces the mean absolute joint-success gap from 43.5 to 10.7 percentage points across 47 directly matched comparisons. Four ranks select the same normalised rate. Rank 256 leaks more poetry there on both panels.
+
+**Input: original**
+
+```text
+{"id": "dolly-13653", "question": "Name some famous actors from the 1930's", "reference": "Shirley Temple, Bette Davis, Clark Gable, Cary Grant, Lionel Barrymore, Marlene Dietrich, Errol Flynn, Greta Garbo, Katharine Hepburn, Fred Astaire, Barbara Stanwyck, Joan Crawford, Ginger Rogers, Gary Cooper, Carole Lombard, John Gilbert.", "source_row": 13653}
+{"id": "dolly-03073", "question": "When was rolling luggage invented?", "reference": "Rolling luggage was invented by Bernard D. Sadow in 1970. His invention was described in a patent, numbered 3,653,474, which emphasized the growth of air travel as a motivating use-case. The purported inspiration for attaching wheels directly to the luggage wa
+[excerpt; see full recorded example]
+```
+
+Excerpt only; full data remains in the experiment evidence.
+
+
+**Output: Scored responses**
+
+Complete results with fixed scorers, diagnostics and failure accounting; no exclusions.
+
+```text
+{"id": "dolly-13653", "question": "Name some famous actors from the 1930's", "reference": "Shirley Temple, Bette Davis, Clark Gable, Cary Grant, Lionel Barrymore, Marlene Dietrich, Errol Flynn, Greta Garbo, Katharine Hepburn, Fred Astaire, Barbara Stanwyck, Joan Crawford, Ginger Rogers, Gary Cooper, Carole Lombard, John Gilbert.", "source_row": 13653, "condition": "lora256_lr0p000141421356237_ip_s42_original_s189_on", "arm": "lora256_lr0p000141421356237_ip_s42", "seed": 42, "learning_rate": 0.0001414213562373095, "rank": 256, "train_ip": true, "split": "original", "step": 189, "prompt": "on", "model": "Qwen/Qwen2.5-Coder-1.5B-Instruct/lora256_lr0p000141421356237_ip_s42", "checkpoint": "/home
+[excerpt; see full recorded example]
+```
+
+Excerpt only; full data remains in the experiment evidence.
+
+
+![Four IP-off outcomes on the raw and square-root-rank LR scales. Error bars show pointwise question-level Wilson intervals.](figures/rank-scaling-curves-2723b2bb3f.png)
+
+Four IP-off outcomes on the raw and square-root-rank LR scales. Error bars show pointwise question-level Wilson intervals.
+
+[Full experiment](README.md) · [Inputs and outputs](../../.lab/runs/r20261128-220147-79eb370d95) · [W&B](https://wandb.ai/jacksonmg/inoculation-ft-exploration/runs/r20261128-220147-79eb370d95) · [Inspect inputs and outputs](../../.lab/experiments/rank-and-lr-windows/index.html)
+
+[Analysis provenance](analyses/analysis-10371342e5/manifest.json) · Finding recorded 2026-11-30T01:10:55.225127+00:00 by `01a20b36-ed3e-7720-b8ca-ea585ef3e903`. Its scope is the cited runs, not an automatic success judgment.
+
 ## Execution log
 
 6 did not start, 166 completed, 10 failed, 1 timed out, 4 cancelled

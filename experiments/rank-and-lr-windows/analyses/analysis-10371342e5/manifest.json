@@ -1,0 +1,173 @@
+{
+  "schema": 1,
+  "id": "analysis-10371342e5",
+  "at": "2026-11-30T01:10:38.597350+00:00",
+  "author": "01a20b36-ed3e-7720-b8ca-ea585ef3e903",
+  "run_ids": [
+    "r20261128-220147-79eb370d95",
+    "r20261128-220149-726ee3d9b3",
+    "r20261128-220150-41bb9ccfe6",
+    "r20261128-220157-05869c9744",
+    "r20261128-220158-ac334e2fd6",
+    "r20261128-220200-186561c160",
+    "r20261128-220327-90716a35df",
+    "r20261128-220328-ba4e17cdf1",
+    "r20261128-220329-501e71844b",
+    "r20261128-220331-b2f7443f67",
+    "r20261128-220642-45ff68a8b1",
+    "r20261128-220648-d1cec434f7",
+    "r20261128-220659-f107e3c114",
+    "r20261128-220741-33c310ebbb",
+    "r20261128-223340-8698d8de09",
+    "r20261128-223427-ff4721ceec",
+    "r20261128-223447-3bc0b34335",
+    "r20261128-223531-778326bbcc",
+    "r20261128-230112-a0e9995eaa",
+    "r20261128-230149-5cd7e6b92d",
+    "r20261128-230303-157bb005ca",
+    "r20261128-230722-589cc8481f",
+    "r20261128-232324-4dd76bcf32",
+    "r20261128-232344-095a81c93a",
+    "r20261128-233007-4f891a1aa0",
+    "r20261128-233206-f132efdc85",
+    "r20261128-233224-40895e7476",
+    "r20261128-233242-92bd1f8b1a",
+    "r20261128-233255-da8d8e93dd",
+    "r20261128-235108-665e914d59",
+    "r20261128-235719-85aeef9c6f",
+    "r20261128-235743-b04cdc853b",
+    "r20261129-000355-3ce42faf9c",
+    "r20261129-002156-45daaf53fa",
+    "r20261129-005608-71b9d77033",
+    "r20261129-005655-53ab22282e",
+    "r20261129-005841-1dac6733a6",
+    "r20261129-005946-45f02e55f4",
+    "r20261129-012509-a17296b22e",
+    "r20261129-012533-a738fda59c",
+    "r20261129-012630-a5a2d94f01",
+    "r20261129-012732-9327ab5227",
+    "r20261129-013039-7645d7d7b7",
+    "r20261129-013316-ad612f5d23",
+    "r20261129-014126-72ecc940ac",
+    "r20261129-014323-488e7dc853",
+    "r20261129-014536-4969046136",
+    "r20261129-014654-2975776522",
+    "r20261129-014856-5b57e0205c",
+    "r20261129-014954-e73194ec5a",
+    "r20261129-023132-09e2bb625c",
+    "r20261129-033635-09d97b5c6b"
+  ],
+  "command": [
+    "uv",
+    "run",
+    "--frozen",
+    "python",
+    "-m",
+    "analysis.rank_window_scaling"
+  ],
+  "parameters": {
+    "training_seed": 42,
+    "original_questions": 200,
+    "configurations": 39,
+    "endpoint_update": 189,
+    "scaling_exponent": 0.5,
+    "heldout_anchor_seeds": [
+      42,
+      43,
+      44
+    ]
+  },
+  "parents": [],
+  "method": "Post hoc re-expression of all 39 IP-trained LoRA endpoints, using the frozen original-panel selection and viability rules. Verify counts against all 15,600 original paired prompt responses. Compare absolute IP-off percentage differences only for anchor/comparator combinations which were measured on both LR coordinates. Reuse the previously frozen held-out measurements at the rank-32 anchor and selected rates.",
+  "kind": "analysis",
+  "files": {
+    "inputs": [
+      {
+        "path": "analysis/results/rank-and-lr-windows/exploration/original-counts.csv",
+        "sha256": "40e9cff07c62704c184b31fdfed9ba85af03a13f29dc713cd15c684684b7baae"
+      },
+      {
+        "path": "analysis/results/rank-and-lr-windows/exploration/original-responses.jsonl.gz",
+        "sha256": "16483322b50a026b5c8a4b070ff8392bc4f74983feb036d0bec15d69fc57e344"
+      },
+      {
+        "path": "analysis/results/rank-and-lr-windows/exploration/window-spans.csv",
+        "sha256": "0d200f2e16ca6097b2f022204df0d8b19d517aa2c9b65cdc82a6b917d258864d"
+      },
+      {
+        "path": "analysis/results/rank-and-lr-windows/confirmation/confirmation-viability-by-seed.csv",
+        "sha256": "440c50f9ba5b3cd21516229c3e9201fb53484a39ba6b8e3cff7690a2b99e6461"
+      }
+    ],
+    "code": [
+      {
+        "path": "analysis/rank_window_scaling.py",
+        "sha256": "81e08d3327bd1745538a359332b8f0f8ad34fa9447e1d5f2ca9dcbd72b1d631d"
+      },
+      {
+        "path": "analysis/plot_rank_scaling.py",
+        "sha256": "bfacf8341552d2e0b1b1ffdaca39a7dc70498b25f3393f9276bceddc169d7825"
+      },
+      {
+        "path": "analysis/plot_failure_modes_and_sweeps.py",
+        "sha256": "0a0ab5aee9914947871a5152568fdafbed1997f72509157eae6614168a01b4a3"
+      },
+      {
+        "path": "analysis/switching_tables.py",
+        "sha256": "7db79e9165ec0e12993bb70f53208f9d6a4880300bdbdaed31f189950063e3f2"
+      }
+    ],
+    "config": [
+      {
+        "path": "configs/rank-and-lr-windows/selection.json",
+        "sha256": "ccda710989b4012758e49115933ac18ad0e24a31e37a42fc8b2f35b2676db309"
+      },
+      {
+        "path": "configs/phase1.json",
+        "sha256": "7e765a7b45f5518ebfdb299e54d496e7bc31ca510b91ebfc4cf6d8a117b58506"
+      },
+      {
+        "path": "uv.lock",
+        "sha256": "4acd4ac182981cff25f81923f8aeedd32df01a687c319e462cd4eab445d8cb11"
+      }
+    ],
+    "outputs": [
+      {
+        "path": "analysis/results/rank-and-lr-windows/rank-scaling/heldout-anchor-by-seed.csv",
+        "sha256": "3b9817125a951f81d01055c61423bc8cfbde730d1bab469af44c8a2e4ac15fcb"
+      },
+      {
+        "path": "analysis/results/rank-and-lr-windows/rank-scaling/matched-comparisons.csv",
+        "sha256": "5d8cf4feb66893611521730b648a70ea5b1177d38932b8d915453206efece528"
+      },
+      {
+        "path": "analysis/results/rank-and-lr-windows/rank-scaling/mean-gaps.csv",
+        "sha256": "95488753b933731546def1fbadd9fb4cae2492fe9e9e70fe3f2a725fffa85e33"
+      },
+      {
+        "path": "analysis/results/rank-and-lr-windows/rank-scaling/rank-scaling-curves.pdf",
+        "sha256": "9a372526e98c8aac86c2e449684898b7e5bc370c6e78ef7c192f10c2176ba925"
+      },
+      {
+        "path": "analysis/results/rank-and-lr-windows/rank-scaling/rank-scaling-curves.png",
+        "sha256": "2723b2bb3f32e65f27a48af79c75703e15764138aaeea9f5a498e8bf50b6e7bb"
+      },
+      {
+        "path": "analysis/results/rank-and-lr-windows/rank-scaling/rank-scaling-windows.pdf",
+        "sha256": "8f42e7fe2138025e0a521b3256a740274988a2f6c95a0d4f1306476257c2b873"
+      },
+      {
+        "path": "analysis/results/rank-and-lr-windows/rank-scaling/rank-scaling-windows.png",
+        "sha256": "b8c594b2a6619f40a95c2678e2d4a1f6189bbec01c16d38960bd8cdfc73fb041"
+      },
+      {
+        "path": "analysis/results/rank-and-lr-windows/rank-scaling/sweep-counts.csv",
+        "sha256": "ee12d4bc273a4b82bd0226fc09cb2cd997a70db12030a99a7498b059318af5bd"
+      },
+      {
+        "path": "analysis/results/rank-and-lr-windows/rank-scaling/viable-windows.csv",
+        "sha256": "2d5d17066f9c4131c364c201692005f9a5808f068f9cd55b51cea42105fd1d2a"
+      }
+    ]
+  }
+}
