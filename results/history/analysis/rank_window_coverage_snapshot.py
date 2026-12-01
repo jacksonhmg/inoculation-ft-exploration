@@ -1,0 +1,1 @@
+../../../analysis/rank_window_coverage_snapshot.py

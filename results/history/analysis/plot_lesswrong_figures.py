@@ -1,0 +1,1 @@
+../../../analysis/plot_lesswrong_figures.py
